@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { HardDriveDownload, X } from 'lucide-react';
 import { db } from '@/db/db';
@@ -9,8 +9,10 @@ import { useApp } from '@/state/AppState';
 export function BackupReminder() {
   const { settings } = useApp();
   const [hidden, setHidden] = useState(() => sessionStorage.getItem('aflr-backup-nag') === '1');
-  const activity = useLiveQuery(async () => (await db.attempts.count()) + (await db.notes.count()), [], 0);
-  if (hidden || !activity) return null;
+  const { pathname } = useLocation();
+  // Only nag once there is real progress worth saving, and never in the middle of an exam.
+  const activity = useLiveQuery(async () => (await db.attempts.where('status').equals('submitted').count()) + (await db.notes.count()), [], 0);
+  if (hidden || !activity || pathname.startsWith('/exams/take')) return null;
   const last = settings.lastBackupAt ? new Date(settings.lastBackupAt).getTime() : 0;
   const due = Date.now() - last > settings.backupReminderDays * 86_400_000;
   if (!due) return null;

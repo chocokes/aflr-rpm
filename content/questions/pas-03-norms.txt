@@ -1,0 +1,319 @@
+# SUBJECT: assessment
+# TOPIC: Norms and Standardization
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapter on norms
+# REF: AERA, APA, & NCME, Standards for Educational and Psychological Testing (2014)
+
+::E | Norm-referenced interpretation | Define norm-referenced interpretation
+A norm-referenced interpretation of a test score:
++ compares the examinee's score with the scores of a reference group
+- compares the examinee's score with a fixed standard of mastery
+- describes only the number of items answered correctly
+- compares the examinee's current score with their previous score
+= Norm-referenced scores, such as percentiles and standard scores, show standing relative to others.
+~ Comparison with a mastery standard is criterion-referenced; raw counts need a reference to be meaningful; comparison with oneself is ipsative.
+
+::E | Criterion-referenced interpretation | Define criterion-referenced interpretation
+A licensure examination that passes every candidate who reaches a set level of competence, regardless of how others perform, uses:
++ criterion-referenced interpretation
+- norm-referenced interpretation
+- ipsative interpretation
+- age-equivalent interpretation
+= Criterion-referenced (or domain-referenced) interpretation judges performance against a defined standard rather than against other examinees.
+~ Norm-referenced interpretation ranks examinees; ipsative interpretation compares a person's own scores; age equivalents are developmental norms.
+
+::M | Criterion-referenced interpretation | Identify a feature of mastery testing
+Which statement best describes criterion-referenced tests used to check mastery?
++ They are designed to show what an examinee can or cannot do in a defined content domain.
+- They are designed to spread examinees out as widely as possible.
+- They require a nationally representative norm sample to be interpreted.
+- They report only percentile ranks.
+= Mastery tests focus on clearly defined skills; many examinees may score near the top if they have mastered the content.
+~ Spreading examinees out and relying on norm samples and percentiles are features of norm-referenced tests.
+
+::D | Criterion-referenced interpretation | Explain item analysis differences in mastery tests
+Why are traditional item-discrimination indices less useful for a criterion-referenced mastery test given after instruction?
++ When most examinees master the content, score variability is low, so items may discriminate poorly even if they measure the objectives well.
+- Mastery tests never contain multiple-choice items.
+- Mastery tests always have reliability coefficients of zero.
+- Item discrimination can be computed only for personality tests.
+= Classical discrimination depends on spreading examinees apart; an item everyone answers correctly after good teaching can still be a valid indicator of mastery.
+~ Mastery tests may use multiple-choice items; their reliability is not zero; discrimination indices apply to ability tests generally.
+
+::E | Ipsative scores | Define ipsative comparison
+Comparing a student's reading score with the same student's mathematics score, to identify relative strengths, is an example of:
++ ipsative comparison
+- norm-referenced comparison with a national sample
+- criterion-referenced mastery decision
+- test equating
+= Ipsative interpretation compares scores within the same person rather than with other people.
+~ Comparison with a national sample is norm-referenced; mastery decisions use a standard; equating links different test forms.
+
+::E | Standardization sample | Define a standardization sample
+The group of people whose test performance is used to develop a test's norms is the:
++ standardization (normative) sample
+- target population for treatment
+- pilot group of item writers
+- validation criterion group
+= The standardization or normative sample provides the reference distribution for interpreting individual scores.
+~ Treatment populations, item writers and criterion groups serve different purposes.
+
+::M | Sampling | Identify stratified random sampling
+A test developer divides the population by region, sex, age and socioeconomic level, then randomly selects people within each group in proportion to the census. This is:
++ stratified random sampling
+- simple random sampling
+- convenience (incidental) sampling
+- purposive sampling
+= Stratification ensures the sample matches key population characteristics, with random selection within each stratum.
+~ Simple random sampling ignores strata; convenience sampling uses whoever is available; purposive sampling selects cases judged typical.
+
+::M | Sampling | Identify convenience sampling
+Norming a test only on students in the psychology classes of one university, because they were easy to reach, is an example of:
++ incidental or convenience sampling
+- stratified random sampling
+- cluster sampling of a national population
+- purposive sampling of representative cases
+= Convenience samples are chosen for accessibility, which limits how far the norms can be generalized.
+~ The other methods involve planned representativeness, not mere availability.
+
+::M | Sampling | Identify purposive sampling
+Selecting a few cities believed to be typical of the whole country, and testing only there, is called:
++ purposive sampling
+- simple random sampling
+- stratified random sampling
+- convenience sampling
+= In purposive sampling, the developer chooses cases judged to represent the population; the judgment may be wrong.
+~ Random methods rely on chance selection; convenience sampling is based on accessibility, not judged typicality.
+
+::D | Sampling | Identify cluster sampling
+A test developer randomly selects 50 schools nationwide and tests every Grade 6 student in each selected school. This method is:
++ cluster sampling
+- stratified random sampling within individuals
+- purposive sampling
+- quota sampling by convenience
+= In cluster sampling, intact groups are randomly selected and everyone in the selected groups is included.
+~ Stratified sampling selects individuals within strata; purposive and quota-by-convenience methods are not random selections of clusters.
+
+::E | Types of norms | Identify age norms
+Norms that show the average performance of people at different ages are called:
++ age norms
+- grade norms
+- local norms
+- subgroup norms
+= Age norms, also called age-equivalent scores, indicate the age group whose average performance matches a given score.
+~ Grade norms use school grade; local norms use a local population; subgroup norms use a defined segment of the sample.
+
+::M | Types of norms | Identify a grade-equivalent misinterpretation
+A Grade 4 student obtains a grade-equivalent score of 7.2 on a reading test. The most appropriate interpretation is that the student:
++ read this test as well as a typical student in the second month of Grade 7 would be expected to read it
+- is ready to be placed in a Grade 7 reading class
+- has mastered the Grade 7 reading curriculum
+- reads at the level of the lowest Grade 7 students
+= Grade equivalents describe performance on the test taken, often extrapolated; they do not mean the student has mastered higher-grade content.
+~ Placement and curricular mastery cannot be inferred from a grade equivalent; 7.2 refers to the typical, not the lowest, Grade 7 performance.
+
+::M | Types of norms | Identify local norms
+A school district builds norms from the scores of its own students so that it can compare students with their local peers. These are:
++ local norms
+- national norms
+- age norms
+- fixed reference group norms
+= Local norms reflect a specific population such as a school, company or region.
+~ National norms represent a whole country; age norms are by age; fixed reference groups anchor a scale over time.
+
+::M | Types of norms | Identify subgroup norms
+Norms reported separately for groups defined by characteristics such as sex or educational level are called:
++ subgroup norms
+- local norms
+- developmental norms
+- user norms
+= Subgroup norms segment the normative sample by a characteristic of interest.
+~ Local norms are defined by place; developmental norms track growth; user norms come from those who happen to take the test.
+
+::D | Types of norms | Distinguish user norms from program norms
+User norms (also called program norms) are based on:
++ the descriptive statistics of whichever group took the test in a given period, not a designed representative sample
+- a carefully stratified national standardization sample
+- a fixed reference group used to anchor future forms
+- the performance of examinees who reached a mastery criterion
+= User norms summarize the people who actually took the test, which may not represent any defined population.
+~ They are not a designed national sample, an anchor group or a mastery group.
+
+::D | Types of norms | Identify a fixed reference group scoring system
+A testing program keeps the score scale of a test anchored to the performance of one original group, so that scores on later forms remain comparable. This is a:
++ fixed reference group scoring system
+- local norm
+- user norm
+- criterion-referenced cut score
+= Scores on new forms are linked back to the scale defined by the original reference group, as was done historically with the SAT.
+~ Local and user norms are recomputed from current takers; cut scores define pass/fail, not a reporting scale.
+
+::M | Types of norms | Identify percentile norms
+A table showing the percentage of the normative sample falling below each raw score provides:
++ percentile norms
+- age norms
+- an expectancy table
+- grade norms
+= Percentile norms convert raw scores to percentile ranks based on the norm group.
+~ Age and grade norms are organized by age or grade; expectancy tables show likely criterion outcomes.
+
+::D | Types of norms | Define tracking in developmental norms
+On pediatric growth charts, children tend to stay at about the same percentile for height as they grow older. This tendency is called:
++ tracking
+- equating
+- regression toward the mean
+- norm drift
+= Tracking describes the stability of a person's relative standing over time; it is one reason age-based percentiles can be used to anticipate later standing.
+~ Equating links test forms; regression toward the mean describes extreme scores moving toward the average; "norm drift" is not the term for this pattern.
+
+::E | Norm quality | Identify a requirement for useful norms
+For norms to be useful in interpreting a person's score, the normative sample should be:
++ representative of the population with whom the person is being compared
+- as small as possible to save time
+- composed only of high-scoring examinees
+- tested under different conditions from the examinee
+= A score can be meaningfully compared only with a relevant, adequately sized group tested under the same standardized conditions.
+~ Small, high-scoring or differently tested samples produce misleading comparisons.
+
+::M | Norm quality | Recognize outdated norms
+Why should test users be cautious about tests with norms collected several decades ago?
++ Population performance may have changed, making old norms an inaccurate reference.
+- Older norms are always more accurate than recent ones.
+- Norms never change, so age does not matter.
+- Old norms automatically lower everyone's scores.
+= Changes in education, culture and population characteristics can shift average performance, so outdated norms may misclassify examinees.
+~ Norms can and do change; outdated norms tend to inflate, not automatically lower, scores on ability tests.
+
+::D | Norm quality | Explain the Flynn effect's impact on norms
+Because of the Flynn effect, an examinee tested with an intelligence test whose norms are 20 years old is likely to obtain an IQ that is:
++ higher than the IQ they would obtain on a newly normed test
+- lower than the IQ they would obtain on a newly normed test
+- identical to the IQ they would obtain on a newly normed test
+- impossible to compute
+= Average raw-score performance on intelligence tests rose over decades, so comparing today's examinee with an older, lower-performing norm group inflates the IQ.
+~ Older norms make scores look higher, not lower or identical.
+
+::E | Standardization | Identify a standardized administration feature
+Which practice is an essential part of standardized test administration?
++ Following the manual's instructions, time limits and wording exactly
+- Changing time limits for each examinee as the examiner sees fit
+- Rewording items so they are easier to understand
+- Allowing the examinee to choose which items to answer
+= Uniform administration makes scores comparable with those of the standardization sample.
+~ Changing timing, wording or item selection departs from the conditions under which the norms were obtained.
+
+::D | Standardization | Evaluate a nonstandard administration
+A psychologist gives a timed subtest without a time limit to a nervous client. The most appropriate interpretation is that:
++ the score cannot be compared directly with the norms, and the departure should be reported
+- the score is more valid than a standard administration and needs no comment
+- the norms automatically adjust for the missing time limit
+- the score should be doubled to correct for the change
+= Departures from standard procedure change what the score means; any accommodation must be documented and considered in interpretation.
+~ Nonstandard scores are not automatically more valid, norms do not adjust themselves, and there is no doubling rule.
+
+::M | Equating and linking | Define test equating
+Equating alternate forms of a test means:
++ statistically adjusting scores so that scores on different forms have equivalent meaning
+- making every form contain identical items
+- giving both forms to the same person on the same day
+- ensuring both forms have the same title
+= Equating places scores from different forms on a common scale so that examinees are not advantaged by taking an easier form.
+~ Identical items, same-day administration and identical titles do not make scores equivalent.
+
+::D | Equating and linking | Define co-norming
+Co-norming refers to:
++ norming two or more tests on the same standardization sample
+- comparing the norms of a test across two countries
+- reusing norms from an older edition of a test
+- creating norms from user data only
+= When two tests are co-normed, such as an intelligence test and an achievement test, differences between the scores are not distorted by sampling differences.
+~ Cross-national comparison, reuse of old norms and user norms are different practices.
+
+::M | Equating and linking | Identify an anchor-test design
+In an equating design, a set of common items included in two test forms to link their score scales is called:
++ an anchor test
+- a distractor set
+- a filler scale
+- a validity scale
+= Performance on the anchor items lets developers estimate differences in group ability and form difficulty.
+~ Distractors are wrong options; filler items disguise a test's purpose; validity scales detect response distortion.
+
+::M | Norms and culture | Identify a concern with imported norms
+A test standardized in the United States is used in the Philippines with the original US norms. The main concern is that:
++ the US norm group may not represent Filipino examinees, so score comparisons may be misleading
+- the test will automatically become more reliable
+- Filipino examinees cannot take multiple-choice tests
+- US norms are always lower than local norms
+= Norms are only as useful as the similarity between the normative sample and the examinee; local norms or adaptation studies may be needed.
+~ Reliability does not increase automatically; test format is not the issue; the direction of any difference is not fixed.
+
+::D | Norms and culture | Distinguish translation from adaptation
+A test adaptation, as opposed to a simple translation, includes:
++ checking cultural relevance of content, establishing equivalence and collecting new norms where needed
+- only changing the language of the instructions
+- keeping all original norms unchanged
+- removing all items that any examinee fails
+= Adaptation guidelines, such as those of the International Test Commission, call for linguistic, cultural and psychometric equivalence evidence.
+~ Translation alone is insufficient; original norms may not apply; removing hard items distorts the test.
+
+::E | Cut scores | Define a cut score
+A cut score is:
++ a reference point used to divide examinees into categories, such as pass and fail
+- the highest possible score on a test
+- the average score of the norm group
+- a score that has been corrected for guessing
+= Cut scores support decisions such as hiring, licensure and placement.
+~ The maximum score, mean and guessing-corrected score are different concepts.
+
+::M | Cut scores | Distinguish fixed from relative cut scores
+A company hires the top 10% of applicants each month, regardless of their actual scores. This uses a:
++ relative (norm-referenced) cut score
+- fixed (absolute) cut score
+- multiple hurdle procedure
+- compensatory model
+= A relative cut score depends on the performance of the group; a fixed cut score is set at a level of minimum proficiency.
+~ A fixed cut score would not change with the group; multiple hurdles and compensatory models concern combining several predictors.
+
+::M | Cut scores | Identify the use of multiple cut scores
+A school sorts reading-test scores into "needs support", "on track" and "advanced". Doing this requires:
++ multiple cut scores
+- a single fixed cut score
+- a compensatory model of several predictors
+- equating the test with another form
+= Two or more cut points divide one score scale into three or more categories.
+~ One cut score yields only two categories; compensatory models combine several predictors; equating links test forms.
+
+::D | Norms and fairness | Identify race norming
+Converting each applicant's raw score into a percentile computed only within the applicant's own racial group, then ranking applicants on these within-group percentiles, is called:
++ race norming, a practice prohibited in US employment testing by the Civil Rights Act of 1991
+- equating, a practice required by professional standards
+- co-norming, used to compare two tests on one sample
+- the known-groups method of standard setting
+= Within-group score adjustment was used to reduce adverse impact but was outlawed for US employment decisions in 1991.
+~ Equating links test forms; co-norming uses one sample for several tests; the known-groups method sets cut scores.
+
+::E | Norm quality | Identify information a test manual should report about norms
+When reviewing a test manual, which information about the normative sample is most important for judging whether the norms suit a particular examinee?
++ The sample's size, demographic make-up, location and the year the data were collected
+- The names of the people in the sample
+- The color of the test booklet used for the sample
+- Only the highest score obtained in the sample
+= Users need to know who was tested, how many, where and when to judge whether the examinee is fairly compared with the norm group.
+~ Individual names are confidential, and booklet color and the single highest score say nothing about suitability.
+
+::M | Norms | Explain the meaning of a "norm"
+In psychometrics, norms are best described as:
++ test performance data of a particular group, used as a reference for evaluating individual scores
+- rules of proper behavior for test administrators
+- the ideal score every examinee should obtain
+- the passing standard set by law
+= Norms describe how a reference group actually performed; they are descriptive, not prescriptive standards.
+~ Administrative conduct, ideal scores and legal passing standards are not norms in the psychometric sense.
+
+::M | Norms | Identify developmental norms
+Norms that describe the typical sequence of attaining skills, such as when most children begin to walk, are:
++ developmental norms
+- local norms
+- national anchor norms
+- user norms
+= Developmental norms, including age and grade norms, relate a trait or ability to developmental level.
+~ Local, anchor and user norms are defined by place, linking or test takers, not developmental stage.

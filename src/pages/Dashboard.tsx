@@ -6,9 +6,10 @@ import { db } from '@/db/db';
 import { useApp } from '@/state/AppState';
 import { APP, dashboardHeadline } from '@/db/defaults';
 import { SUBJECTS } from '@/data/subjects';
-import { Card, KyleAvatar, ProgressBar, Stat, useToast } from '@/components/ui';
+import { Card, ProgressBar, Stat, useToast } from '@/components/ui';
+import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
 import { activeDatesFrom, studyStreak, subjectPerformance, weakTopics } from '@/lib/analytics';
-import { daysBetween, formatDate, localDate, parseLocalDate, pct } from '@/lib/utils';
+import { daysBetween, formatDate, localDate, parseLocalDate, pct, useMediaQuery } from '@/lib/utils';
 import { createAttempt } from '@/lib/exam/service';
 import { defaultConfig } from '@/lib/exam/generator';
 import { isDue } from '@/lib/srs';
@@ -20,6 +21,7 @@ function greeting() {
 
 export default function Dashboard() {
   const { profile, settings } = useApp();
+  const showHeroAvatar = useMediaQuery('(min-width: 640px)');
   const navigate = useNavigate();
   const toast = useToast();
   const today = localDate();
@@ -64,7 +66,7 @@ export default function Dashboard() {
       <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="glass relative overflow-hidden p-5 sm:p-7" data-tour="dashboard-hero">
         <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand opacity-25 blur-3xl" aria-hidden />
         <div className="relative flex flex-col gap-5 md:flex-row md:items-center">
-          <KyleAvatar size={84} className="hidden sm:block" />
+          {showHeroAvatar && <KyleAvatar3D size={92} expression="friendly" debugId="dashboard" />}
           <div className="min-w-0 flex-1">
             <div className="text-sm font-medium text-muted">{greeting()}, {profile.nickname || 'there'} 👋</div>
             <h1 className="mt-1 font-display text-[clamp(1.25rem,0.9rem+2vw,2.35rem)] font-extrabold leading-tight tracking-tight text-gradient break-words">
@@ -98,13 +100,13 @@ export default function Dashboard() {
         <Stat label="Recent average" value={avgScore == null ? '—' : `${avgScore}%`} hint={`${submitted.length} exam${submitted.length === 1 ? '' : 's'} taken`} icon={<Trophy size={18} />} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="section-title">Subject progress</h2>
             <Link to="/subjects" className="text-sm font-semibold text-accent">All subjects</Link>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {SUBJECTS.map((s) => {
               const total = lessons.filter((l) => l.subject === s.id).length;
               const done = lessons.filter((l) => l.subject === s.id && completed.has(l.id)).length;
@@ -150,6 +152,8 @@ export default function Dashboard() {
                   <div className="text-xs text-muted">{SUBJECTS.find((s) => s.id === recommended.subject)?.short} · {recommended.readingMinutes} min read{weak[0] ? ` · targets your weak topic "${weak[0].topic}"` : ''}</div>
                 </div>
               </Link>
+            ) : ordered.length === 0 ? (
+              <p className="text-sm text-muted">Lessons are not installed in this version yet. Start with a quick practice exam or ask KYLE about a topic.</p>
             ) : <p className="text-sm text-muted">You've completed every lesson — amazing! Keep practising with mock exams.</p>}
             {weak.length > 0 && (
               <button className="btn btn-sm mt-3 w-full" onClick={() => quickExam('weakness')}><Target size={15} /> Practice my weak topics</button>

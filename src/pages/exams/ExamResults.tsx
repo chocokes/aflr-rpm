@@ -5,12 +5,44 @@ import { Bot, CheckCircle2, Download, Layers, MinusCircle, RotateCcw, Trophy, XC
 import { db } from '@/db/db';
 import { getQuestionsByIds } from '@/db/content';
 import { SUBJECT_MAP } from '@/data/subjects';
-import { Card, KyleAvatar, PageHeader, ProgressBar, StatusBadge, Tabs, useToast } from '@/components/ui';
+import { Card, PageHeader, ProgressBar, StatusBadge, Tabs, useToast } from '@/components/ui';
 import { createAttemptFromIds } from '@/lib/exam/service';
 import { newCard } from '@/lib/srs';
 import { cx, formatDate, formatDuration, LETTERS } from '@/lib/utils';
 import type { Question, SubjectId } from '@/types';
 import NotFound from '../NotFound';
+import { kyleSpeech } from '@/kyle/speech/controller';
+import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
+import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
+import { KyleSpeechStatus, KyleVoiceControls } from '@/kyle/KylePanel';
+
+/** KYLE reacts to the result: happy when passed, encouraging when not. Speaks only when asked. */
+function KyleEncouragement({ passed, attemptId }: { passed: boolean; attemptId: string }) {
+  const message = passed
+    ? 'Congratulations, you passed this exam! Review the items you missed so they stick.'
+    : "Not quite there yet, and that's okay. Every mistake is a lesson. Let's review the explanations together. You've got this!";
+  const sourceId = `results:${attemptId}`;
+  const snap = useKyleSpeech();
+  useEffect(() => {
+    kyleSpeech.load(message, { sourceId, intent: passed ? 'celebration' : 'encouragement', idleExpression: passed ? 'happy' : 'encouraging' });
+    return () => { if (kyleSpeech.getSnapshot().sourceId === sourceId) kyleSpeech.stop(); };
+  }, [message, sourceId, passed]);
+  const mine = snap.sourceId === sourceId;
+  return (
+    <div className="flex items-start gap-3 md:w-72" data-testid="kyle-encouragement">
+      <KyleAvatar3D size={76} bindSpeech expression={passed ? 'happy' : 'encouraging'} debugId="results" />
+      <div className="glass-soft min-w-0 flex-1 p-3 text-sm">
+        <p>{message}</p>
+        {mine && (
+          <>
+            <KyleSpeechStatus snap={snap} className="mt-2" />
+            <KyleVoiceControls snap={snap} size="sm" className="mt-1" />
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
 
 type Filter = 'all' | 'incorrect' | 'correct' | 'marked' | 'unanswered';
 
@@ -78,7 +110,7 @@ export default function ExamResults() {
             </div>
             <div className="text-sm text-muted">{r.correct} of {r.total} correct · {r.answered} answered · Rule: {r.passRule}</div>
             {r.failedSubjects.length > 0 && <div className="mt-1 text-sm text-danger">Below the 60% subject floor: {r.failedSubjects.map((s) => SUBJECT_MAP[s].short).join(', ')}</div>}
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {(Object.entries(r.bySubject) as [SubjectId, { correct: number; total: number; percent: number }][]).map(([s, v]) => (
                 <div key={s}>
                   <div className="mb-1 flex justify-between text-xs"><span className="font-semibold">{SUBJECT_MAP[s].short}</span><span className="text-muted">{v.correct}/{v.total} · {Math.round(v.percent)}%</span></div>
@@ -87,12 +119,7 @@ export default function ExamResults() {
               ))}
             </div>
           </div>
-          <div className="flex items-start gap-3 md:w-64">
-            <KyleAvatar size={44} />
-            <p className="glass-soft p-3 text-sm">
-              {r.passed ? 'Great job! Review the items you missed so they stick.' : "Every mistake is a lesson. Let's review the explanations together — you've got this!"}
-            </p>
-          </div>
+          <KyleEncouragement passed={r.passed} attemptId={attempt.id} />
         </div>
         <div className="relative mt-4 flex flex-wrap gap-2">
           {missedIds.length > 0 && <button className="btn btn-sm" onClick={retakeMissed}><RotateCcw size={15} /> Retake {missedIds.length} missed</button>}

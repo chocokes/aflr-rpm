@@ -1,0 +1,274 @@
+# SUBJECT: assessment
+# TOPIC: Intelligence: Theories and Tests
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapters on intelligence and its measurement
+# REF: Sternberg, R. J. (Ed.), The Cambridge Handbook of Intelligence (Cambridge University Press)
+
+::E | Spearman | Identify Spearman's two-factor theory
+Spearman's two-factor theory proposes that performance on any intellectual task depends on:
++ a general factor (g) plus a factor specific to that task (s)
+- seven independent primary mental abilities
+- fluid and crystallized intelligence only
+- eight separate intelligences
+= Spearman observed that ability tests all correlate positively and explained this with a general factor shared by all tasks.
+~ Primary mental abilities are Thurstone's; Gf-Gc is Cattell and Horn's; eight intelligences are Gardner's.
+
+::M | Spearman | Identify the evidence behind g
+The finding that scores on different kinds of mental tests tend to correlate positively with one another is called the:
++ positive manifold
+- Flynn effect
+- ceiling effect
+- halo effect
+= The positive manifold is the main empirical support for a general intelligence factor.
+~ The Flynn effect concerns rising scores over time; ceiling and halo effects are measurement artifacts.
+
+::E | Thurstone | Identify Thurstone's theory
+Louis Thurstone argued that intelligence consists of:
++ several primary mental abilities, such as verbal comprehension, number and spatial ability
+- a single general factor with no other components
+- analytic, creative and practical abilities
+- planning, attention, simultaneous and successive processes
+= Thurstone's factor analyses yielded about seven primary mental abilities rather than one dominant g.
+~ A single factor is Spearman's emphasis; the triarchic abilities are Sternberg's; PASS processes come from Das and Naglieri.
+
+::D | Thurstone | Recall the primary mental abilities
+Which is NOT one of Thurstone's primary mental abilities?
++ Emotional regulation
+- Word fluency
+- Perceptual speed
+- Associative memory
+= Thurstone's list included verbal comprehension, word fluency, number, space, associative memory, perceptual speed and reasoning.
+~ Word fluency, perceptual speed and associative memory are all on Thurstone's list.
+
+::D | Guilford | Identify the dimensions of Guilford's model
+Guilford's structure-of-intellect model classifies intellectual abilities along which three dimensions?
++ Operations, contents and products
+- Fluid, crystallized and general abilities
+- Analytic, creative and practical abilities
+- Verbal, performance and full-scale abilities
+= Crossing types of operations, contents and products produced a cube of 120 abilities, later expanded to 180.
+~ Fluid and crystallized abilities come from Cattell and Horn; analytic-creative-practical is Sternberg's; verbal and performance are Wechsler scale groupings.
+
+::M | Guilford | Identify divergent production
+In Guilford's model, generating many different uses for a brick is an example of:
++ divergent production
+- convergent production
+- evaluation
+- memory retention
+= Divergent production, producing many possible answers, is closely associated with creativity.
+~ Convergent production seeks one correct answer; evaluation judges information; memory retention stores it.
+
+::E | Cattell-Horn | Define fluid intelligence
+Fluid intelligence (Gf) refers to the ability to:
++ solve novel problems through reasoning that depends little on prior learning
+- recall facts acquired through schooling
+- use vocabulary learned from one's culture
+- perform well-practiced motor skills
+= Fluid intelligence is reasoning with new information, as in matrix problems.
+~ Recalling learned facts and vocabulary reflect crystallized intelligence; motor skills are outside this distinction.
+
+::E | Cattell-Horn | Define crystallized intelligence
+Vocabulary knowledge and general information acquired through education and culture are examples of:
++ crystallized intelligence
+- fluid intelligence
+- processing speed
+- divergent production
+= Crystallized intelligence (Gc) reflects accumulated knowledge and verbal skills.
+~ Fluid intelligence is novel reasoning; processing speed is how fast simple tasks are done; divergent production is Guilford's creativity operation.
+
+::M | Cattell-Horn | Describe age changes in fluid and crystallized abilities
+Research on aging and intelligence generally finds that:
++ fluid abilities decline earlier in adulthood, while crystallized abilities remain stable or increase into later life
+- crystallized abilities decline earlier than fluid abilities
+- both decline sharply after age 25
+- neither changes at all after adolescence
+= Cross-sectional and longitudinal studies show earlier decline in speeded, novel reasoning than in accumulated knowledge.
+~ The reverse pattern, early sharp decline in both, and no change at all are not supported.
+
+::D | Carroll and CHC | Identify Carroll's three-stratum theory
+In Carroll's three-stratum theory, the second stratum consists of:
++ broad abilities, such as fluid intelligence, crystallized intelligence and processing speed
+- a single general factor
+- many narrow, specific abilities
+- the examinee's achievement test scores
+= Stratum III is g, stratum II contains about eight broad abilities, and stratum I contains many narrow abilities.
+~ g is at the top stratum; narrow abilities form stratum I; achievement scores are not a stratum.
+
+::M | Carroll and CHC | Identify the CHC model
+The Cattell-Horn-Carroll (CHC) model is important in modern testing because it:
++ integrates the Gf-Gc theory and Carroll's three-stratum theory into a hierarchical framework used to design many tests
+- rejects all factor-analytic research on intelligence
+- defines intelligence as eight unrelated talents
+- holds that intelligence cannot be measured
+= Tests such as the Woodcock-Johnson IV and later Binet and Kaufman editions use CHC broad abilities to organize subtests.
+~ CHC is built on factor analysis, keeps a hierarchy, and supports measurement.
+
+::E | Gardner | Identify Gardner's theory
+Howard Gardner's theory of multiple intelligences proposes that:
++ people have several relatively independent intelligences, such as musical, bodily-kinesthetic and interpersonal
+- all intelligence is a single general factor
+- intelligence consists of analytic, creative and practical abilities
+- intelligence is the same as the score on any IQ test
+= Gardner identified eight intelligences, including linguistic, logical-mathematical, spatial, musical, bodily-kinesthetic, interpersonal, intrapersonal and naturalist.
+~ A single factor is Spearman's view; the three abilities are Sternberg's; equating intelligence with test scores is Boring's operational definition.
+
+::M | Gardner | Identify an intelligence in Gardner's model
+In Gardner's theory, the capacity to understand one's own feelings and motives is called:
++ intrapersonal intelligence
+- interpersonal intelligence
+- naturalist intelligence
+- logical-mathematical intelligence
+= Intrapersonal intelligence involves self-knowledge; interpersonal intelligence involves understanding others.
+~ Interpersonal is about others; naturalist concerns recognizing living things; logical-mathematical concerns reasoning and numbers.
+
+::D | Gardner | Evaluate a criticism of multiple intelligences
+A common criticism of Gardner's theory of multiple intelligences is that:
++ some "intelligences" may be talents or skills, and the theory has limited psychometric support for independent abilities
+- it relies entirely on a single IQ score
+- it ignores musical and athletic abilities
+- it was developed only from factor analysis of Wechsler subtests
+= Critics note that many of Gardner's abilities correlate with g and that few valid measures exist for them.
+~ The theory rejects reliance on one score, emphasizes music and movement, and was based on several criteria rather than factor analysis alone.
+
+::E | Sternberg | Identify Sternberg's triarchic theory
+Sternberg's triarchic theory describes intelligence in terms of:
++ analytical, creative and practical abilities
+- verbal, quantitative and spatial abilities
+- fluid and crystallized abilities
+- general and specific factors
+= The triarchic (later "successful intelligence") theory emphasizes adapting to, shaping and selecting environments as well as academic reasoning.
+~ The other options describe content-based batteries, Cattell and Horn, and Spearman.
+
+::M | Sternberg | Identify practical intelligence
+A salesperson who has little formal schooling but excels at reading customers and solving everyday work problems shows high:
++ practical intelligence
+- crystallized intelligence measured by vocabulary
+- divergent production of semantic units
+- intrapersonal intelligence
+= Practical (contextual) intelligence in Sternberg's theory is the ability to adapt to and shape real-world environments.
+~ Vocabulary-based crystallized knowledge, Guilford's divergent production and self-knowledge are not the focus here.
+
+::D | Sternberg | Identify the subtheories of the triarchic theory
+In Sternberg's original triarchic theory, the subtheory that deals with how people handle novel tasks and automatize familiar ones is the:
++ experiential subtheory
+- componential subtheory
+- contextual subtheory
+- hierarchical subtheory
+= The experiential subtheory links intelligence to coping with novelty and automatizing processing; it relates to creative ability.
+~ The componential subtheory covers mental processes (analytic); the contextual subtheory covers adaptation (practical); "hierarchical" is not one of the three.
+
+::M | PASS theory | Identify the PASS model
+The PASS model, measured by the Cognitive Assessment System, is based on Luria's work and includes:
++ planning, attention, simultaneous and successive processing
+- perception, analysis, synthesis and speed
+- practical, analytical, social and semantic abilities
+- primary, ancillary, specific and secondary factors
+= Das and Naglieri's PASS theory organizes cognition by neuropsychological processes rather than content.
+~ The other lists are not the PASS components.
+
+::D | PASS theory | Distinguish simultaneous from successive processing
+Remembering and repeating a series of digits in exact order mainly involves:
++ successive processing
+- simultaneous processing
+- planning only
+- crystallized knowledge
+= Successive processing handles information in serial order; simultaneous processing integrates elements into a whole, as in seeing a spatial pattern.
+~ Integrating elements into wholes is simultaneous processing; planning concerns strategy; digit order recall does not require learned knowledge.
+
+::E | Emotional intelligence | Identify the originators of emotional intelligence
+The term emotional intelligence was introduced in psychological research by:
++ Peter Salovey and John Mayer
+- Alfred Binet and Theodore Simon
+- Raymond Cattell and John Horn
+- Howard Gardner and Daniel Goleman
+= Salovey and Mayer described emotional intelligence in 1990; Goleman's 1995 book later popularized it.
+~ Binet and Simon built the first intelligence scale; Cattell and Horn developed Gf-Gc theory; Gardner and Goleman did not co-originate the term.
+
+::M | Emotional intelligence | Identify an ability measure of emotional intelligence
+Which instrument measures emotional intelligence as an ability, using performance tasks rather than self-ratings?
++ The Mayer-Salovey-Caruso Emotional Intelligence Test (MSCEIT)
+- The Minnesota Multiphasic Personality Inventory
+- The Thematic Apperception Test
+- The Raven's Progressive Matrices
+= The MSCEIT assesses perceiving, using, understanding and managing emotions through problem-solving tasks.
+~ The MMPI measures psychopathology; the TAT is projective; Raven's measures nonverbal reasoning.
+
+::M | Other theories | Identify Vernon's hierarchical model
+Vernon's hierarchical model places g at the top, followed by two major group factors:
++ verbal-educational and practical-mechanical-spatial abilities
+- fluid and crystallized abilities
+- analytic and creative abilities
+- simultaneous and successive processing
+= Vernon's major group factors, v:ed and k:m, divide into minor group factors and specific factors.
+~ Fluid and crystallized, analytic and creative, and simultaneous and successive belong to other theories.
+
+::D | Other theories | Identify Jensen's levels of ability
+Arthur Jensen distinguished Level I abilities, involving rote memory and association, from Level II abilities, which involve:
++ abstract reasoning and conceptual thinking
+- motor speed
+- emotional sensitivity
+- musical aptitude
+= Jensen's Level II abilities correspond closely to g-loaded reasoning tasks.
+~ Motor, emotional and musical abilities are not part of this distinction.
+
+::M | Definitions | Identify the operational definition of intelligence
+The statement "intelligence is what intelligence tests measure" is attributed to:
++ Edwin Boring
+- David Wechsler
+- Alfred Binet
+- Howard Gardner
+= Boring's 1923 remark is the classic example of an operational definition of intelligence.
+~ Wechsler gave a global-capacity definition; Binet emphasized judgment; Gardner proposed multiple intelligences.
+
+::M | Definitions | Identify Binet's emphasis
+Binet considered which capacity to be central to intelligence?
++ Judgment, or good sense, along with reasoning and comprehension
+- Sensory acuity and reaction time
+- Physical strength and coordination
+- Speed of rote memorization only
+= Binet's tests sampled complex mental processes such as judgment and comprehension, unlike the earlier sensory tests.
+~ Sensory and reaction-time measures were Galton and Cattell's approach; strength and rote speed were not his emphasis.
+
+::E | Heritability | Define heritability
+A heritability estimate for intelligence indicates:
++ the proportion of variation in intelligence within a population that is attributable to genetic differences
+- the percentage of a single person's intelligence that comes from genes
+- that intelligence cannot be changed by the environment
+- the IQ that a child will inherit from the parents
+= Heritability is a population statistic; it says nothing about how much of one individual's ability is "genetic".
+~ It does not apply to individuals, does not imply unchangeability and does not predict a specific IQ.
+
+::D | Heritability | Interpret a heritability estimate
+If the heritability of a trait is high in one population, it follows that:
++ genetic differences explain much of the variation within that population under its current environments
+- differences between populations must also be genetic
+- the trait cannot be improved by environmental intervention
+- the heritability will be the same in every population
+= Heritability depends on the range of environments sampled; high within-group heritability does not explain between-group differences or rule out environmental change.
+~ The other conclusions are common misinterpretations of heritability.
+
+::E | Intelligence classification | Recall the range of average IQ
+On most modern intelligence tests with a mean of 100 and SD of 15, the "average" range is generally:
++ 90 to 109
+- 70 to 79
+- 110 to 119
+- 130 and above
+= Most Wechsler classifications label 90-109 as Average.
+~ 70-79 is below average (borderline or very low); 110-119 is high average; 130 and above is the very superior or extremely high range.
+
+::M | Intelligence classification | Identify the percentage within one SD on an IQ scale
+Approximately what percentage of the population obtains deviation IQs between 85 and 115?
++ 68%
+- 50%
+- 95%
+- 34%
+= 85 to 115 is one standard deviation (15 points) on each side of the mean of 100.
+~ 95% is within two SD (70-130); 34% is the area on one side only; 50% is not a standard band.
+
+::M | Intelligence classification | Relate IQ to intellectual disability criteria
+In DSM-5-TR, intellectual disability involves deficits in intellectual functioning, typically an IQ about two standard deviations below the mean, together with:
++ deficits in adaptive functioning with onset during the developmental period
+- a diagnosis of a psychotic disorder
+- an IQ below 90 alone
+- poor performance on a single subtest
+= Severity levels are defined by adaptive functioning in conceptual, social and practical domains, not by IQ alone.
+~ Psychosis is not required; an IQ below 90 is not the criterion; one subtest score is insufficient.

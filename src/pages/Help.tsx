@@ -1,9 +1,15 @@
 import { Link } from 'react-router-dom';
 import { Apple, Bot, Database, Download, HardDrive, Monitor, PlayCircle, Route as RouteIcon, ShieldCheck, Smartphone, WifiOff } from 'lucide-react';
-import { Card, KyleAvatar, PageHeader } from '@/components/ui';
+import { Card, PageHeader } from '@/components/ui';
+import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
+import { KyleSpeechStatus, KyleVoiceControls } from '@/kyle/KylePanel';
+import { kyleSpeech } from '@/kyle/speech/controller';
+import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { replayIntro, replayTour } from '@/components/onboarding/Onboarding';
 import { APP } from '@/db/defaults';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
+
+const HELP_TALK = `Hi! I'm KYLE, an AI study companion, not a real person. On this page you can learn how to install the app, how it works offline, how to back up your data, and how I answer questions. You can replay my introduction or the app walkthrough any time with the buttons here.`;
 
 function Section({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
@@ -15,14 +21,25 @@ function Section({ icon, title, children }: { icon: ReactNode; title: string; ch
 }
 
 export default function Help() {
+  const snap = useKyleSpeech();
+  useEffect(() => {
+    kyleSpeech.load(HELP_TALK, { sourceId: 'help', intent: 'guidance', idleExpression: 'friendly' });
+    return () => { if (kyleSpeech.getSnapshot().sourceId === 'help') kyleSpeech.stop(); };
+  }, []);
   return (
     <>
       <PageHeader eyebrow={APP.tagline} title="Help & Install" />
       <Card className="mb-4 flex flex-wrap items-center gap-4">
-        <KyleAvatar size={64} />
+        <KyleAvatar3D size={76} bindSpeech expression="friendly" debugId="help" />
         <div className="min-w-0 flex-1">
           <div className="font-display text-lg font-bold">{APP.tutor} — {APP.tutorDescription}</div>
           <p className="text-sm text-muted">KYLE is an AI tutor created by {APP.creator}. KYLE is not a person, can make mistakes, and is not a substitute for a licensed professional.</p>
+          {snap.sourceId === 'help' && (
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              <KyleVoiceControls snap={snap} size="sm" />
+              <KyleSpeechStatus snap={snap} />
+            </div>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
           <button className="btn" onClick={replayIntro}><PlayCircle size={16} /> Replay KYLE’s introduction</button>
@@ -30,7 +47,7 @@ export default function Help() {
         </div>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Section icon={<Download size={18} />} title="Install AFLR RPm">
           <p>AFLR RPm is a <b>Progressive Web App</b>: you install it from the website, not from an app store. It is not a native App Store or Play Store app, and no Apple Developer account is needed.</p>
           <p className="flex items-center gap-1.5 font-semibold text-ink"><Apple size={16} /> iPhone and iPad</p>

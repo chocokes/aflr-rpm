@@ -58,7 +58,7 @@ export default function Weakness() {
     <>
       <PageHeader eyebrow="Based on your real results" title="Weakness Analysis" subtitle={`From ${answered} answers across ${attempts.length} submitted exams on this device. Topics need at least 4 answers to be rated.`}
         actions={<button className="btn btn-primary" onClick={weaknessExam}><Target size={16} /> Weakness-based exam</button>} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <h2 className="section-title mb-3">Subjects, weakest first</h2>
           <ul className="flex flex-col gap-3">

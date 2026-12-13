@@ -1,0 +1,365 @@
+# SUBJECT: assessment
+# TOPIC: Clinical, Neuropsychological and Behavioral Assessment
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapters on clinical, counseling and neuropsychological assessment
+# REF: Lezak, M. D., et al., Neuropsychological Assessment (Oxford University Press)
+# REF: Groth-Marnat, G., & Wright, A. J., Handbook of Psychological Assessment (Wiley)
+
+::E | Clinical interview | Identify a structured diagnostic interview
+Which is a structured or semi-structured interview used to make DSM diagnoses?
++ Structured Clinical Interview for DSM-5 (SCID-5)
+- Thematic Apperception Test
+- Wechsler Adult Intelligence Scale
+- Strong Interest Inventory
+= The SCID-5 guides the interviewer through diagnostic criteria with standard questions and probes.
+~ The TAT is projective; the WAIS measures intelligence; the Strong measures interests.
+
+::E | Clinical interview | Identify the advantage of structured interviews
+The main advantage of a structured interview over an unstructured interview is:
++ greater reliability of diagnoses across interviewers
+- greater freedom to follow any topic the client raises
+- no need for interviewer training
+- a shorter administration time in every case
+= Standard questions and decision rules reduce differences between interviewers.
+~ Flexibility is a strength of unstructured interviews; training is still needed; structured interviews are often longer.
+
+::E | Mental status examination | Identify the purpose of the mental status examination
+The mental status examination is used to:
++ describe a person's current appearance, behavior, mood, thinking, perception and cognition
+- measure IQ with standardized subtests
+- assess vocational interests
+- obtain a complete developmental history
+= The MSE is a structured snapshot of present mental functioning, usually recorded during the interview.
+~ IQ testing, interest assessment and developmental history are separate parts of an evaluation.
+
+::M | Mental status examination | Distinguish mood from affect
+In a mental status examination, how does mood differ from affect?
++ Mood is the client's reported sustained emotional state; affect is the emotional expression observed by the clinician.
+- Mood is observed by the clinician; affect is reported by the client.
+- Mood refers to thinking; affect refers to perception.
+- They are identical terms.
+= For example, a client may report feeling "fine" (mood) while showing a tearful, constricted expression (affect).
+~ The definitions are reversed in the second option; thinking and perception are separate MSE areas.
+
+::E | Mental status examination | Identify orientation
+When a clinician asks a client to state their name, the current date and where they are, the clinician is assessing:
++ orientation
+- insight
+- abstract reasoning
+- affect
+= Orientation to person, place and time is a basic cognitive area of the mental status examination.
+~ Insight concerns awareness of illness; abstract reasoning is tested with proverbs or similarities; affect is observed emotion.
+
+::M | Mental status examination | Identify circumstantiality
+A client answers a simple question with many unnecessary details but eventually reaches the point. This thought process is called:
++ circumstantiality
+- tangentiality
+- loosening of associations
+- thought blocking
+= In circumstantial speech the goal is reached; in tangential speech it is never reached.
+~ Tangentiality wanders away without returning; loose associations shift between unrelated ideas; blocking is a sudden stop in thought.
+
+::D | Mental status examination | Distinguish insight from judgment
+A client recognizes that they have a mental illness that needs treatment but repeatedly makes risky decisions such as stopping medication without advice. The client shows:
++ relatively good insight but poor judgment
+- poor insight and good judgment
+- intact orientation but impaired affect
+- impaired perception but intact thought process
+= Insight is awareness and understanding of one's condition; judgment is the capacity to make sound decisions.
+~ The pattern described does not match the other combinations.
+
+::E | Clinical interview | Identify collateral information
+Information about a client obtained from family members, teachers or records is called:
++ collateral information
+- self-report data
+- projective data
+- normative data
+= Collateral sources help verify and enrich what the client reports, especially when insight or memory is limited.
+~ Self-report comes from the client; projective and normative data are different types of information.
+
+::E | Neuropsychological screening | Identify the MMSE
+The Mini-Mental State Examination is mainly used as a:
++ brief screening test for cognitive impairment, such as dementia
+- full measure of intelligence
+- personality inventory
+- vocational aptitude test
+= The MMSE has a maximum of 30 points and covers orientation, registration, attention, recall, language and copying.
+~ It is too brief to measure intelligence fully and is not a personality or aptitude test.
+
+::M | Neuropsychological screening | Compare the MoCA with the MMSE
+The Montreal Cognitive Assessment (MoCA) is often preferred to the MMSE for detecting mild cognitive impairment because it:
++ includes more demanding items on executive function and delayed recall
+- takes several hours to administer
+- requires no training
+- measures only orientation
+= The MoCA's executive, attention and memory tasks make it more sensitive to subtle deficits.
+~ It is a brief screen (about 10 minutes), still requires training, and covers many domains.
+
+::D | Neuropsychological screening | Interpret a screening score
+An older adult with a university degree scores 27 out of 30 on the MMSE but has significant everyday memory complaints. The most appropriate conclusion is that:
++ a normal-range screening score does not rule out cognitive decline, especially in highly educated people, and further assessment may be needed
+- the person definitely has no cognitive impairment
+- the person definitely has dementia
+- the MMSE score should be doubled to adjust for education
+= Ceiling effects and education reduce the MMSE's sensitivity; a fuller evaluation can clarify the complaints.
+~ A single screen neither rules in nor rules out impairment, and no doubling rule exists.
+
+::E | Neuropsychological tests | Identify the Bender-Gestalt
+The Bender Visual-Motor Gestalt Test requires the examinee to:
++ copy geometric designs
+- tell stories about pictures
+- sort cards by changing rules
+- tap a key as fast as possible
+= Lauretta Bender's test assesses visual-motor integration; errors such as rotation may suggest developmental or neurological problems.
+~ Storytelling is the TAT; card sorting is the Wisconsin Card Sorting Test; tapping is the Finger Tapping Test.
+
+::M | Neuropsychological tests | Identify the Wisconsin Card Sorting Test
+The Wisconsin Card Sorting Test is mainly used to assess:
++ executive functions such as concept formation and set shifting
+- vocabulary knowledge
+- visual acuity
+- long-term autobiographical memory
+= Many perseverative errors, continuing to sort by an old rule after it has changed, are associated with frontal-lobe dysfunction.
+~ Vocabulary, acuity and autobiographical memory are measured by other tasks.
+
+::M | Neuropsychological tests | Identify Trail Making Test Part B
+Trail Making Test Part B, which requires alternating between numbers and letters (1-A-2-B...), is especially sensitive to:
++ cognitive flexibility and set-shifting
+- vocabulary knowledge
+- auditory discrimination
+- color perception
+= Part A measures visual scanning and speed; Part B adds the demand of switching between sequences.
+~ The test does not measure vocabulary, hearing or color perception.
+
+::M | Neuropsychological tests | Identify the Stroop task
+In the Stroop Color-Word Test, naming the ink color of a color word printed in a different color (such as "RED" in blue ink) measures:
++ response inhibition and selective attention
+- long-term memory for colors
+- color blindness
+- reading speed alone
+= Reading is automatic, so naming the ink color requires inhibiting the automatic response.
+~ The task is not a test of color memory, color blindness or simple reading speed.
+
+::D | Neuropsychological batteries | Identify the Halstead-Reitan Battery
+The Halstead-Reitan Neuropsychological Battery includes the Category Test, Tactual Performance Test and Finger Tapping Test, and summarizes performance with:
++ an Impairment Index
+- a Full Scale IQ only
+- a base rate score for personality disorders
+- a stanine for vocational interest
+= The Impairment Index is the proportion of key tests scored in the impaired range.
+~ The battery does not reduce to an IQ, a personality score or an interest score.
+
+::D | Neuropsychological batteries | Distinguish fixed from flexible batteries
+A neuropsychologist chooses specific tests for each patient based on the referral question and early findings, rather than giving the same full battery to everyone. This is the:
++ flexible (process-oriented) battery approach
+- fixed battery approach
+- projective approach
+- actuarial screening approach
+= Flexible approaches tailor assessment; fixed batteries such as the Halstead-Reitan give a standard set of tests to everyone.
+~ Fixed batteries are standard sets; projective and screening approaches are different.
+
+::D | Neuropsychological batteries | Identify the Luria-Nebraska Battery
+The Luria-Nebraska Neuropsychological Battery was developed by standardizing items based on the work of:
++ Alexander Luria
+- Ward Halstead
+- David Wechsler
+- Hermann Rorschach
+= Golden and colleagues created standardized scales from Luria's qualitative neuropsychological examination.
+~ Halstead developed a different battery; Wechsler developed intelligence scales; Rorschach developed inkblots.
+
+::M | Neuropsychological tests | Identify the WMS-IV
+The Wechsler Memory Scale, Fourth Edition, is used to assess:
++ auditory and visual memory, including immediate and delayed recall
+- vocational interests
+- personality traits
+- reading achievement
+= The WMS-IV is often co-administered with the WAIS-IV to compare memory and general ability.
+~ Interests, personality and reading achievement are measured by other instruments.
+
+::D | Neuropsychological tests | Identify the Rey-Osterrieth Complex Figure
+In the Rey-Osterrieth Complex Figure Test, the examinee copies a complex drawing and later reproduces it from memory. This assesses:
++ visuoconstructional ability, planning and visual memory
+- verbal fluency only
+- emotional intelligence
+- reaction time to tones
+= Both the copy strategy and the delayed recall score provide useful information.
+~ Verbal fluency, emotional intelligence and reaction time are not its focus.
+
+::D | Neuropsychological interpretation | Estimate premorbid functioning
+To estimate a patient's level of functioning before a brain injury, neuropsychologists often use:
++ reading tests of irregularly spelled words and demographic information, which are relatively resistant to brain damage
+- the patient's current processing speed score alone
+- the Rorschach
+- the patient's current memory test score alone
+= Oral reading of irregular words, such as in the Wechsler Test of Adult Reading, reflects prior learning and tends to "hold" after injury.
+~ Current speed and memory scores are affected by the injury; the Rorschach does not estimate premorbid ability.
+
+::D | Neuropsychological interpretation | Identify a pathognomonic sign
+In neuropsychology, a pathognomonic sign is:
++ a finding that by itself strongly indicates the presence of a particular disorder
+- any score below the mean
+- a sign that is common in healthy people
+- the examinee's preferred hand
+= True pathognomonic signs are rare; most neuropsychological conclusions depend on patterns of results.
+~ Below-average scores, common findings and handedness do not by themselves indicate a disorder.
+
+::M | Performance validity | Identify the purpose of performance validity tests
+Tests such as the Test of Memory Malingering (TOMM) are used to:
++ check whether a person is giving adequate effort on cognitive testing
+- measure intelligence directly
+- diagnose dementia without other tests
+- identify vocational interests
+= Performance validity tests are easy enough that even people with genuine impairment usually pass; failures suggest invalid effort.
+~ They do not measure IQ, diagnose dementia alone or assess interests.
+
+::E | Neurological screening | Identify the Glasgow Coma Scale
+The Glasgow Coma Scale assesses level of consciousness after brain injury using:
++ eye opening, verbal response and motor response
+- vocabulary, arithmetic and block design
+- mood, affect and insight
+- reading, spelling and writing
+= Scores range from 3 to 15; lower scores indicate more severe impairment of consciousness.
+~ The other options list intelligence subtests, mental status areas and achievement skills.
+
+::E | Behavioral assessment | Identify the ABC model
+In behavioral assessment, the ABC model refers to:
++ antecedents, behavior and consequences
+- aptitude, behavior and cognition
+- anxiety, beliefs and coping
+- attention, balance and coordination
+= Recording what happens before and after a behavior helps identify what triggers and maintains it.
+~ The other expansions are not the behavioral ABC model.
+
+::M | Behavioral assessment | Identify functional behavioral assessment
+The main goal of a functional behavioral assessment is to:
++ identify the purpose a problem behavior serves, such as gaining attention or escaping a task
+- assign a personality type
+- measure intelligence
+- predict vocational success
+= Knowing the behavior's function allows interventions that teach replacement behaviors meeting the same need.
+~ Personality typing, IQ and vocational prediction are not FBA goals.
+
+::E | Behavioral observation | Identify event recording
+Counting the number of times a child gets out of their seat during a class period is an example of:
++ frequency (event) recording
+- duration recording
+- latency recording
+- momentary time sampling
+= Frequency recording suits discrete behaviors with clear beginnings and ends.
+~ Duration records how long, latency how long until the behavior begins, and time sampling records occurrence at set moments.
+
+::M | Behavioral observation | Identify duration recording
+Measuring how many minutes a toddler spends crying during each tantrum is an example of:
++ duration recording
+- frequency recording
+- latency recording
+- partial-interval recording
+= Duration recording is appropriate when the length of a behavior is the main concern.
+~ Frequency counts occurrences; latency measures time until onset; interval recording notes occurrence within intervals.
+
+::D | Behavioral observation | Identify a bias of partial-interval recording
+Partial-interval recording, in which an interval is scored if the behavior occurs at any time during it, tends to:
++ overestimate the actual amount of the behavior
+- underestimate the actual amount of the behavior
+- measure latency precisely
+- give an exact count of occurrences
+= A single brief occurrence makes the whole interval count; whole-interval recording tends to underestimate instead.
+~ Underestimation is typical of whole-interval recording; interval methods do not give precise latency or exact counts.
+
+::M | Behavioral observation | Identify latency recording
+Measuring the time between a teacher's instruction and the moment a student begins working is:
++ latency recording
+- duration recording
+- frequency recording
+- whole-interval recording
+= Latency is the time from a cue to the onset of a response.
+~ Duration measures how long a behavior lasts; frequency counts occurrences; whole-interval recording scores sustained behavior within intervals.
+
+::D | Behavioral observation | Identify observer drift
+Over several weeks, two trained observers gradually change how they define "aggression" from the original definition, while still agreeing with each other. This problem is:
++ observer drift
+- reactivity
+- the halo effect
+- regression toward the mean
+= Periodic retraining and checks against the original definitions help prevent drift; high agreement does not guarantee accuracy.
+~ Reactivity is a change in the observed person's behavior; the halo effect is a rating bias; regression toward the mean concerns extreme scores.
+
+::E | Behavioral observation | Identify reactivity
+A student behaves unusually well because they know they are being observed. This is called:
++ reactivity
+- observer drift
+- acquiescence
+- the Barnum effect
+= Reactivity also occurs in self-monitoring, when recording one's own behavior changes it.
+~ Observer drift is a change in observers; acquiescence is agreeing with items; the Barnum effect is accepting vague descriptions.
+
+::M | Behavioral assessment | Identify analogue observation
+Asking a socially anxious client to role-play starting a conversation with a stranger in the clinic, while the therapist records behavior, is an example of:
++ analogue (simulated) observation
+- naturalistic observation
+- a projective technique
+- a structured diagnostic interview
+= Analogue settings create situations that resemble real life under controlled conditions.
+~ Naturalistic observation occurs in real settings; projective tests use ambiguous stimuli; structured interviews ask questions.
+
+::M | Behavioral assessment | Identify ecological momentary assessment
+Having clients report their mood on a smartphone at random times several times a day, in their natural settings, is called:
++ ecological momentary assessment
+- analogue observation
+- retrospective case history
+- the Q-sort technique
+= EMA reduces recall bias by collecting data in real time and real environments.
+~ Analogue observation is simulated; case histories are retrospective; the Q-sort is a self-description method.
+
+::E | Rating scales | Identify the Child Behavior Checklist
+The Child Behavior Checklist (CBCL), completed by parents, groups problems into broad internalizing and:
++ externalizing dimensions
+- intellectual dimensions
+- vocational dimensions
+- perceptual dimensions
+= Achenbach's system includes parent, teacher and youth forms, allowing multi-informant comparison.
+~ Intellectual, vocational and perceptual dimensions are not the CBCL's broad-band scales.
+
+::M | Adaptive behavior | Identify an adaptive behavior measure
+The Vineland Adaptive Behavior Scales are used mainly to assess:
++ everyday functioning in communication, daily living skills and socialization
+- unconscious conflicts
+- vocational interests
+- reading comprehension
+= Adaptive behavior measures are central to diagnosing intellectual disability, along with intelligence tests.
+~ Unconscious conflict, interests and reading are measured by other instruments.
+
+::D | Clinical rating scales | Distinguish clinician-rated from self-report scales
+The Hamilton Rating Scale for Depression differs from the Beck Depression Inventory-II in that the Hamilton scale is:
++ rated by a clinician on the basis of an interview
+- completed by the client alone
+- a projective storytelling task
+- a measure of intelligence
+= Clinician-rated scales draw on observation and interview; self-report scales depend on the client's own ratings.
+~ The BDI-II is the self-report measure; the Hamilton is not projective or an ability test.
+
+::D | Risk assessment | Identify a principle of suicide risk assessment
+Which statement best reflects good practice in suicide risk assessment?
++ Ask directly about suicidal thoughts, plans, intent and means, and consider both risk and protective factors.
+- Avoid asking about suicide because asking may put the idea in the client's mind.
+- Rely only on a single questionnaire score to decide risk.
+- Assume risk is absent if the client is smiling.
+= Direct questioning does not increase risk; clinical judgment integrates history, current state, plans, access to means and protective factors.
+~ Avoiding the topic, relying on one score and judging by appearance are unsafe practices.
+
+::M | Clinical interview | Identify the purpose of rapport
+In clinical assessment, establishing rapport is important mainly because it:
++ encourages the client to cooperate and give accurate, complete information
+- guarantees a higher test score
+- replaces the need for standardized procedures
+- makes the interview shorter in every case
+= A trusting working relationship improves the quality of interview and test data without changing standard procedures.
+~ Rapport does not guarantee higher scores, replace standardization or always shorten interviews.
+
+::E | Behavioral assessment | Identify self-monitoring
+A client trying to quit smoking records the time, place and mood each time they smoke a cigarette. This behavioral assessment method is:
++ self-monitoring
+- analogue observation
+- a projective technique
+- psychophysiological assessment
+= Self-monitoring yields data from everyday settings; recording can itself change the behavior (reactivity).
+~ Analogue observation is done by others in simulated settings; projective tests use ambiguous stimuli; psychophysiological methods record bodily responses.

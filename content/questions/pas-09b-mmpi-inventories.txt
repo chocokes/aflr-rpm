@@ -1,0 +1,274 @@
+# SUBJECT: assessment
+# TOPIC: Objective Personality Assessment
+# REF: Graham, J. R., MMPI-2: Assessing Personality and Psychopathology (Oxford University Press)
+# REF: Groth-Marnat, G., & Wright, A. J., Handbook of Psychological Assessment (Wiley)
+
+::E | MMPI | Identify the developers of the MMPI
+The original Minnesota Multiphasic Personality Inventory was developed by:
++ Starke Hathaway and J. Charnley McKinley
+- Raymond Cattell
+- Paul Costa and Robert McCrae
+- Henry Murray and Christiana Morgan
+= The MMPI was published in 1943 at the University of Minnesota.
+~ Cattell developed the 16PF; Costa and McCrae developed the NEO; Murray and Morgan developed the TAT.
+
+::E | MMPI | Identify the item format of the MMPI-2
+Test takers respond to MMPI-2 items by answering:
++ true or false
+- on a five-point agreement scale
+- by telling a story
+- by ranking statements
+= The MMPI-2 contains 567 true-false items.
+~ Five-point scales are used by inventories such as the NEO; storytelling is projective; ranking is a Q-sort or forced-choice format.
+
+::M | MMPI | Identify the clinical elevation cutoff on the MMPI-2
+On the MMPI-2, a clinical scale is generally considered clinically elevated at a T score of:
++ 65 or higher
+- 50 or higher
+- 30 or lower
+- 100 or higher
+= The MMPI-2 uses T ≥ 65 (uniform T scores); the original MMPI used T ≥ 70.
+~ T = 50 is the mean; low scores are not elevations; T = 100 is extreme and not the cutoff.
+
+::E | MMPI | Identify the meaning of scale 2
+On the MMPI, clinical scale 2 measures:
++ depression
+- hypochondriasis
+- paranoia
+- social introversion
+= The ten clinical scales are 1 Hs, 2 D, 3 Hy, 4 Pd, 5 Mf, 6 Pa, 7 Pt, 8 Sc, 9 Ma and 0 Si.
+~ Hypochondriasis is scale 1, paranoia is scale 6, and social introversion is scale 0.
+
+::M | MMPI | Identify scale 4
+MMPI clinical scale 4 (Pd) was developed to identify patients with:
++ psychopathic deviate characteristics, such as rebelliousness and conflict with authority
+- psychasthenia, such as obsessive worry
+- hypomania, such as elevated mood and energy
+- hysteria, such as conversion symptoms
+= Scale 4 elevations are associated with antisocial attitudes, family conflict and impulsivity.
+~ Psychasthenia is scale 7; hypomania is scale 9; hysteria is scale 3.
+
+::M | MMPI | Identify scale 7
+Which MMPI clinical scale is associated with anxiety, obsessive thinking and self-doubt?
++ Scale 7 (Psychasthenia)
+- Scale 9 (Hypomania)
+- Scale 5 (Masculinity-Femininity)
+- Scale 1 (Hypochondriasis)
+= Psychasthenia, an older term, described anxiety and obsessive-compulsive features.
+~ Scale 9 reflects high energy; scale 5 reflects gender-role interests; scale 1 reflects bodily concerns.
+
+::D | MMPI | Identify scales not keyed on diagnostic groups
+Which two MMPI clinical scales were not derived by contrasting a psychiatric diagnostic group with normal individuals in the same way as the others?
++ Scale 5 (Masculinity-Femininity) and Scale 0 (Social Introversion)
+- Scale 2 (Depression) and Scale 7 (Psychasthenia)
+- Scale 1 (Hypochondriasis) and Scale 3 (Hysteria)
+- Scale 6 (Paranoia) and Scale 8 (Schizophrenia)
+= Scale 5 was built from differences in gender-related interests and scale 0 from college students differing in social participation.
+~ The other scales were keyed against diagnosed psychiatric groups.
+
+::E | MMPI validity scales | Identify the L scale
+The MMPI L (Lie) scale detects:
++ naive attempts to present oneself in an unrealistically favorable light
+- random responding to all items
+- severe psychotic symptoms
+- a tendency to answer "true" to everything
+= L items describe minor faults most people admit; denying them suggests an unsophisticated attempt to look good.
+~ Random responding is detected by VRIN; psychosis by clinical scales; acquiescence by TRIN.
+
+::M | MMPI validity scales | Interpret a high F scale
+A very high score on the MMPI F (Infrequency) scale may indicate:
++ random responding, exaggeration of symptoms, or severe psychopathology
+- an especially well-adjusted test taker
+- a defensive, guarded test-taking attitude
+- strong vocational interests
+= F items are rarely endorsed by normal individuals; high scores require ruling out random or exaggerated responding before interpreting the profile.
+~ Good adjustment and defensiveness produce low or average F scores; vocational interests are not measured.
+
+::D | MMPI validity scales | Identify the K scale and K-correction
+The MMPI K scale measures subtle defensiveness and is used to:
++ correct several clinical scales for the test taker's defensiveness
+- measure intelligence
+- detect left-handedness
+- determine whether the test taker can read
+= A portion of K is added to scales 1, 4, 7, 8 and 9 to improve their ability to detect psychopathology in defensive test takers.
+~ K is unrelated to intelligence, handedness or reading level.
+
+::D | MMPI validity scales | Distinguish VRIN from TRIN
+On the MMPI-2, an elevated TRIN (True Response Inconsistency) scale suggests that the test taker:
++ tended to answer "true" (or "false") indiscriminately regardless of item content
+- responded randomly without any directional bias
+- was exaggerating psychological symptoms
+- was trying to appear unrealistically virtuous
+= TRIN uses item pairs opposite in content; VRIN detects inconsistent, random responding to similar or opposite pairs.
+~ Random responding is VRIN; exaggeration is reflected in the F-family scales; unrealistic virtue is reflected in L.
+
+::M | MMPI validity scales | Identify the Cannot Say score
+The MMPI "Cannot Say" (?) score is:
++ the number of items left unanswered or answered both true and false
+- the number of items answered true
+- a scale for detecting malingering of memory problems
+- the test taker's reading grade level
+= Many omitted items lower scale scores and may invalidate the profile.
+~ Count of true answers, memory malingering and reading level are not what "?" measures.
+
+::M | MMPI interpretation | Define a code type
+In MMPI interpretation, a "code type" such as 2-7 refers to:
++ the two clinical scales with the highest elevations in the profile
+- the two validity scales with the lowest scores
+- the items answered in the first two minutes
+- the test taker's age and education
+= Code types summarize profile configuration; interpretive research describes typical correlates of common code types.
+~ Code types are based on the highest clinical scales, not validity scales, timing or demographics.
+
+::D | MMPI interpretation | Interpret a 4-9 code type
+An MMPI-2 profile with scales 4 and 9 as the highest elevations is most often associated with:
++ impulsivity, poor judgment and antisocial behavior
+- anxious depression and worry
+- somatic complaints with denial of emotional problems
+- social withdrawal and shyness
+= The 4-9 code type combines rebelliousness (scale 4) with energy and acting out (scale 9).
+~ Anxious depression suggests 2-7; somatic complaints with denial suggests the 1-3 or "conversion V" pattern; shyness suggests scale 0.
+
+::D | MMPI-2 developments | Identify the Restructured Clinical scales
+The Restructured Clinical (RC) scales were developed to:
++ remove a common demoralization factor from the clinical scales, making them more distinct
+- measure vocational interests
+- replace all validity scales
+- convert the MMPI into a projective test
+= Tellegen and colleagues first created a demoralization scale (RCd) and then purified the other scales; the RC scales form part of the MMPI-2-RF.
+~ The RC scales do not measure interests, eliminate validity scales or change the test's format.
+
+::M | MMPI-2 developments | Identify the MMPI-2-RF
+The MMPI-2-RF differs from the MMPI-2 chiefly in that it:
++ uses a shorter set of 338 items scored on restructured scales
+- is a projective inkblot test
+- is designed only for children under 12
+- contains no validity scales
+= The MMPI-2-RF retains validity scales and adds RC, specific problem and interest scales.
+~ It is not projective or for young children, and it includes validity scales.
+
+::E | MMPI-2 developments | Identify the version for adolescents
+Which version of the MMPI was developed for adolescents?
++ MMPI-A
+- MMPI-2
+- MMPI-2-RF
+- MCMI-IV
+= The MMPI-A has adolescent norms and content relevant to teenagers, such as school problems.
+~ The MMPI-2 and MMPI-2-RF are for adults; the MCMI-IV is Millon's adult inventory.
+
+::E | Other clinical inventories | Identify the focus of the MCMI
+The Millon Clinical Multiaxial Inventory (MCMI) is especially designed to assess:
++ personality disorders and clinical syndromes in adults in treatment settings
+- vocational interests of high school students
+- intelligence in preschool children
+- normal personality in job applicants
+= The MCMI is linked to Millon's theory and coordinated with DSM categories.
+~ Vocational, preschool intelligence and normal-personality uses belong to other instruments.
+
+::D | Other clinical inventories | Identify MCMI base rate scores
+The MCMI reports base rate (BR) scores rather than T scores because:
++ scores are anchored to the expected prevalence of each disorder in the clinical population
+- the test has no norms
+- base rate scores are identical to percentiles of the general population
+- it measures only normal personality
+= BR transformations aim to classify the expected proportion of patients as showing a trait or disorder.
+~ The MCMI is normed on clinical samples; BR scores are not general-population percentiles; it targets psychopathology.
+
+::M | Other clinical inventories | Identify the Personality Assessment Inventory
+The Personality Assessment Inventory (PAI) by Morey differs from the MMPI-2 in that it:
++ uses a four-point response format and scales without overlapping items
+- uses true-false items with heavy item overlap
+- is a projective storytelling test
+- measures only vocational interests
+= The PAI's 344 items include validity, clinical, treatment consideration and interpersonal scales, with each item scored on only one scale.
+~ True-false format and overlapping items describe the MMPI; it is not projective or interest-focused.
+
+::E | Normal personality inventories | Identify the CPI
+The California Psychological Inventory (CPI), developed by Harrison Gough, mainly assesses:
++ normal personality characteristics, using "folk concepts" such as dominance and responsibility
+- severe psychopathology in hospitalized patients
+- intelligence and aptitude
+- neuropsychological impairment
+= The CPI uses everyday personality constructs and shares some items with the MMPI.
+~ It is designed for normal populations rather than for psychopathology, ability or brain impairment.
+
+::M | Self-report symptom measures | Identify the BDI-II
+The Beck Depression Inventory-II asks respondents to rate depressive symptoms experienced over the past:
++ two weeks
+- twenty-four hours
+- six months
+- lifetime
+= The BDI-II has 21 items aligned with DSM-IV depression criteria, using a two-week time frame.
+~ The other time frames do not match the BDI-II instructions.
+
+::M | Self-report symptom measures | Distinguish state from trait anxiety measurement
+The State-Trait Anxiety Inventory (STAI) is useful because it separately measures:
++ how anxious a person feels right now and how anxious they generally tend to be
+- anxiety and intelligence
+- anxiety in children and in animals
+- conscious and unconscious anxiety through projective cards
+= Spielberger distinguished temporary state anxiety from the more stable disposition of trait anxiety.
+~ Intelligence, animal anxiety and projective methods are not part of the STAI.
+
+::D | MMPI interpretation | Identify the conversion V pattern
+In MMPI interpretation, the "conversion V" refers to:
++ elevated scales 1 and 3 with a noticeably lower scale 2
+- elevated scales 2 and 7 with low scale 9
+- elevated validity scales L and K with low F
+- elevated scales 4 and 9 with low scale 0
+= The pattern suggests a person expressing distress through physical complaints while denying depression and emotional problems.
+~ The second option describes anxious depression; the third a defensive validity pattern; the fourth an acting-out profile.
+
+::D | MMPI interpretation | Interpret an elevated F with a low K pattern
+An MMPI-2 profile shows a very high F scale and a low K scale, with many clinical scales elevated. Before interpreting the clinical scales, the psychologist should first:
++ consider overreporting or random responding, checking scales such as VRIN and F(p)
+- conclude the client is well adjusted
+- interpret only scale 5
+- assume the client was extremely defensive
+= This validity pattern can reflect genuine severe distress, a cry for help, malingering or random responding; additional validity scales help distinguish these.
+~ The pattern is inconsistent with good adjustment or defensiveness, and ignoring all scales but one is not justified.
+
+::M | MMPI-2 developments | Identify the purpose of the F(p) scale
+The MMPI-2 Infrequency-Psychopathology scale, F(p), was designed to help:
++ distinguish exaggerated symptom reporting from genuine severe psychopathology
+- detect acquiescent responding
+- measure social introversion
+- correct scales for defensiveness
+= F(p) items are rarely endorsed even by psychiatric inpatients, so high scores point to overreporting.
+~ Acquiescence is TRIN; social introversion is scale 0; correction for defensiveness uses K.
+
+::M | Other clinical inventories | Identify a screening measure
+A brief self-report scale used to identify people who may need a full evaluation, but not to make a diagnosis by itself, is a:
++ screening instrument
+- comprehensive diagnostic battery
+- projective technique
+- neuropsychological battery
+= Screening tools favor speed and sensitivity; positive results call for further assessment.
+~ Comprehensive batteries, projective tests and neuropsychological batteries are more extensive or different in purpose.
+
+::E | MMPI | Identify the main use of the MMPI-2
+The MMPI-2 is used mainly to:
++ assess psychopathology and personality in adults
+- measure vocational interests in adolescents
+- test intelligence in preschool children
+- screen for reading disabilities
+= It is one of the most widely used and researched clinical personality inventories.
+~ It is not an interest, preschool intelligence or reading measure.
+
+::D | MMPI | Identify the uniform T score
+The MMPI-2 introduced uniform T scores for the eight main clinical scales in order to:
++ make a given T score correspond to the same percentile across those scales
+- make every scale normally distributed
+- eliminate the need for validity scales
+- convert the scales to an ipsative format
+= With linear T scores, the same T could mean different percentiles on scales with different skewness; uniform T scores fix this while keeping the positive skew.
+~ Uniform T scores do not normalize the scales, replace validity scales or make scores ipsative.
+
+::M | MMPI interpretation | Identify a 2-7 code type
+An MMPI-2 profile with scales 2 and 7 as the highest elevations most often suggests:
++ anxiety and depression with worry, tension and self-criticism
+- antisocial acting out
+- grandiosity and euphoria
+- physical complaints with denial of distress
+= The 2-7 code type is one of the most common in outpatient settings and is associated with anxious depression.
+~ Acting out suggests 4-9; grandiosity suggests scale 9; somatic complaints with denial suggests the conversion V.

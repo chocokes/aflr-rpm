@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, Monitor, WifiOff, Wifi } from 'lucide-react';
 import { NAV, MOBILE_PRIMARY, type NavItem } from './nav';
@@ -8,6 +8,8 @@ import { KYLE_MODE_LABEL, useKyleStatus } from '@/ai/status';
 import { APP } from '@/db/defaults';
 import { cx } from '@/lib/utils';
 import type { ThemePref } from '@/types';
+import { kyleSpeech } from '@/kyle/speech/controller';
+import { useKyleSpeechSettings } from '@/kyle/speech/useKyleSpeech';
 
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
@@ -62,7 +64,7 @@ export function KyleStatusChip({ compact = false }: { compact?: boolean }) {
   return (
     <span className={cx('chip', tone)} title={st.detail ?? label} aria-live="polite">
       <span className={cx('h-1.5 w-1.5 rounded-full bg-current', st.mode === 'switching' && 'animate-pulse')} aria-hidden />
-      {compact ? label.replace('KYLE ', '') : label}
+      {compact ? label.replace(/^KYLE\s*·?\s*/, '') : label}
     </span>
   );
 }
@@ -87,6 +89,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   ];
   const current = NAV.find((n) => (n.to === '/' ? location.pathname === '/' : location.pathname.startsWith(n.to)));
   const inExam = location.pathname.startsWith('/exams/take/');
+  useKyleSpeechSettings();
+  // KYLE never talks over an exam, and speech does not follow the user to another page.
+  useEffect(() => { kyleSpeech.stop(); }, [location.pathname]);
 
   return (
     <div className="min-h-dvh">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
-import { RefreshCw, CloudOff } from 'lucide-react';
+import { RefreshCw, CloudCheck } from 'lucide-react';
 
 /** Shows "ready for offline use" once, and an explicit update button when a new version is waiting. */
 export function PwaUpdatePrompt() {
@@ -33,7 +33,7 @@ export function PwaUpdatePrompt() {
   if (offlineReady && !dismissedOffline) {
     return (
       <div className="glass-strong fixed inset-x-3 bottom-24 z-[85] mx-auto flex max-w-md items-center gap-3 p-3 text-sm md:bottom-6" role="status">
-        <CloudOff size={18} className="shrink-0 text-success" aria-hidden />
+        <CloudCheck size={18} className="shrink-0 text-success" aria-hidden />
         <div className="flex-1">AFLR RPm is now available offline on this device.</div>
         <button className="btn btn-sm" onClick={() => { localStorage.setItem('aflr-offline-ready-shown', '1'); setDismissedOffline(true); }}>OK</button>
       </div>

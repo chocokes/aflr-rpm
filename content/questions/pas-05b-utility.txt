@@ -30,7 +30,7 @@ Taylor-Russell tables estimate:
 ~ Dollar value is estimated by utility formulas; average performance gains come from Naylor-Shine tables; reliability is unrelated.
 
 ::M | Naylor-Shine tables | Distinguish Naylor-Shine from Taylor-Russell tables
-Unlike Taylor-Russell tables, Naylor-Shine tables estimate:
+Taylor-Russell tables require a success/failure cutoff on the criterion. Naylor-Shine tables need no such cutoff and instead estimate:
 + the increase in the average criterion performance (mean standard score) of those selected
 - the proportion of selected people classified as successful
 - the monetary utility of a selection program
@@ -57,7 +57,7 @@ Holding validity constant, a test contributes most to the success of selection d
 ~ High or 1.00 selection ratios leave little room for the test to improve decisions.
 
 ::D | Base rate | Relate the base rate to a test's usefulness
-Tests generally produce the greatest improvement in selection accuracy when the base rate is:
+Other things being equal, a valid selection test adds the most to the overall accuracy of decisions, compared with simply using the base rate to predict everyone's outcome, when the base rate is:
 + moderate, near .50
 - very high, near .95
 - very low, near .05

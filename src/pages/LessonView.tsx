@@ -84,7 +84,7 @@ export default function LessonView() {
       {lesson.keyTerms.length > 0 && (
         <Card>
           <h2 className="section-title mb-3">Key definitions</h2>
-          <dl className="grid gap-3 sm:grid-cols-2">
+          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {lesson.keyTerms.map((t) => (
               <div key={t.term} className="glass-soft p-3">
                 <dt className="font-semibold">{t.term}</dt>
@@ -98,7 +98,7 @@ export default function LessonView() {
       {lesson.theorists.length > 0 && (
         <Card>
           <h2 className="section-title mb-3 flex items-center gap-2"><Users size={18} className="text-accent" /> Researchers & theorists</h2>
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {lesson.theorists.map((t) => (
               <li key={t.name} className="glass-soft p-3"><div className="font-semibold">{t.name}</div><div className="mt-1 text-sm text-muted">{t.contribution}</div></li>
             ))}

@@ -115,7 +115,7 @@ function Uploader({ onDone }: { onDone: (id: string) => void }) {
         <p className="text-xs text-faint">Limits: PDF/PPTX 60 MB, DOCX 30 MB, images 15 MB, TXT 5 MB · up to {LIMITS.maxPages} pages · OCR up to {LIMITS.maxOcrPages} scanned pages per file.</p>
       </div>
 
-      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
         <Toggle checked={ocr} onChange={setOcr} label="Read scanned pages and images (OCR)" description="Slower; runs on this device. Needed for photos and scanned PDFs." />
         <label className="py-2"><span className="label">OCR language</span>
           <select className="select" value={lang} onChange={(e) => setLang(e.target.value as OcrLang)} disabled={!ocr}>
@@ -344,10 +344,10 @@ function CandidateCard({ c, index, dupe, onChange }: { c: ImportCandidate; index
       {!open ? (
         <div className="mt-2 text-sm">
           <p className="font-medium">{c.stem}</p>
-          <ul className="mt-1 grid gap-0.5 text-muted sm:grid-cols-2">{c.choices.map((ch, i) => <li key={i} className={i === c.answer ? 'font-semibold text-success' : ''}>{LETTERS[i]}. {ch}</li>)}</ul>
+          <ul className="mt-1 grid grid-cols-1 gap-0.5 text-muted sm:grid-cols-2">{c.choices.map((ch, i) => <li key={i} className={i === c.answer ? 'font-semibold text-success' : ''}>{LETTERS[i]}. {ch}</li>)}</ul>
         </div>
       ) : (
-        <fieldset className="mt-2 grid gap-2" disabled={locked}>
+        <fieldset className="mt-2 grid grid-cols-1 gap-2" disabled={locked}>
           <label><span className="label">Question</span><textarea className="textarea min-h-20" value={c.stem} onChange={(e) => onChange({ stem: e.target.value })} /></label>
           {c.choices.map((ch, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -358,7 +358,7 @@ function CandidateCard({ c, index, dupe, onChange }: { c: ImportCandidate; index
           ))}
           {c.choices.length < 5 && <button className="btn btn-sm self-start" onClick={() => onChange({ choices: [...c.choices, ''] })}>Add choice</button>}
           <label><span className="label">Explanation (optional)</span><textarea className="textarea min-h-16" value={c.explanation} onChange={(e) => onChange({ explanation: e.target.value })} /></label>
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <label><span className="label">Subject</span><select className="select" value={c.subject ?? ''} onChange={(e) => onChange({ subject: (e.target.value || null) as SubjectId | null, topic: null })}><option value="">Choose…</option>{SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
             <label><span className="label">Topic</span><select className="select" value={c.topic ?? ''} onChange={(e) => onChange({ topic: e.target.value || null })} disabled={!subject}><option value="">Imported (no topic)</option>{subject?.topics.map((t) => <option key={t.name} value={t.name}>{t.name}</option>)}</select></label>
             <label><span className="label">Difficulty</span><select className="select" value={c.difficulty} onChange={(e) => onChange({ difficulty: e.target.value as Difficulty })}><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="difficult">Difficult</option></select></label>

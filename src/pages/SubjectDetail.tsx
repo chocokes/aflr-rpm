@@ -60,7 +60,7 @@ export default function SubjectDetail() {
       )}
 
       {tab === 'lessons' && (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {data.lessons.map((l) => (
             <Link key={l.id} to={`/lessons/${l.id}`} className="glass flex items-start gap-3 p-4 hover:shadow-[var(--shadow-glow)]">
               <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft font-bold text-accent">{l.order}</div>
@@ -79,7 +79,7 @@ export default function SubjectDetail() {
       )}
 
       {tab === 'theories' && (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {subject.topics.map((t) => {
             const lessons = data.lessons.filter((l) => l.topics.includes(t.name));
             return (
@@ -97,7 +97,7 @@ export default function SubjectDetail() {
       )}
 
       {tab === 'definitions' && (
-        <div className="grid gap-2 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
           {terms.filter((t) => filter(t.term + t.definition)).map((t, i) => (
             <Card key={i} as="div" className="p-4">
               <div className="font-semibold">{t.term}</div>
@@ -109,7 +109,7 @@ export default function SubjectDetail() {
       )}
 
       {tab === 'researchers' && (
-        <div className="grid gap-2 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
           {people.filter((t) => filter(t.name + t.contribution)).map((t, i) => (
             <Card key={i} as="div" className="flex gap-3 p-4">
               <Users size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
@@ -124,7 +124,7 @@ export default function SubjectDetail() {
       )}
 
       {tab === 'examples' && (
-        <div className="grid gap-2 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
           {examples.filter((e) => filter(e.text)).map((e, i) => (
             <Card key={i} as="div" className="p-4">
               <p className="text-sm">{e.text}</p>

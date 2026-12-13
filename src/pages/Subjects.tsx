@@ -17,7 +17,7 @@ export default function Subjects() {
   return (
     <>
       <PageHeader eyebrow="Board coverage" title="Subjects & Lessons" subtitle="The four subjects of the PRC Psychometricians Licensure Examination, weighted as in the official exam program." />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {SUBJECTS.map((s, idx) => {
           const lessons = data.lessons.filter((l) => l.subject === s.id);
           const completed = lessons.filter((l) => done.has(l.id)).length;

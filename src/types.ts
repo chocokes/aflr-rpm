@@ -113,6 +113,18 @@ export interface Settings {
   lastBackupAt?: string;
   includeUnreviewedImports: boolean;
   preferredLocalModel?: string;
+  /** Where KYLE's voice comes from: the device's speech engine (default, offline) or the cloud voice via the server gateway. */
+  voiceSource?: 'device' | 'cloud';
+  /** Read KYLE's chat replies aloud automatically. */
+  kyleAutoSpeak?: boolean;
+  /** Show the 3D avatar when an approved model is installed. */
+  avatar3d?: boolean;
+  avatarQuality?: 'auto' | 'low' | 'high';
+  /** The user agreed to download the 3D model even on a metered/mobile connection. */
+  avatarAllowMetered?: boolean;
+  /** Owner preview of a model that has not been approved yet. */
+  avatarPreviewUnapproved?: boolean;
+  kylePanelMinimized?: boolean;
 }
 
 export type ExamMode =

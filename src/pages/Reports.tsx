@@ -27,7 +27,7 @@ export default function Reports() {
   return (
     <>
       <PageHeader eyebrow="Download & print" title="PDF Reports" subtitle="Reports are created on this device from your own data. Practice results are not official PRC records." />
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {reports.map((r) => (
           <Card key={r.key} className="flex flex-col">
             <div className="mb-2 grid h-11 w-11 place-items-center rounded-xl bg-accent-soft text-accent">{r.icon}</div>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { AlertTriangle, Bot, Database, HardDrive, Monitor, Moon, Palette, PlayCircle, Route as RouteIcon, Sun, Trash2, User, Volume2 } from 'lucide-react';
+import { AlertTriangle, Bot, Box, Database, HardDrive, Monitor, Moon, Palette, PlayCircle, Route as RouteIcon, Sun, Trash2, User, Volume2 } from 'lucide-react';
 import { db } from '@/db/db';
 import { dashboardHeadline } from '@/db/defaults';
 import { getRouter } from '@/ai/router';
@@ -12,7 +12,13 @@ import { BackupPanel } from '@/components/settings/BackupPanel';
 import { replayIntro, replayTour } from '@/components/onboarding/Onboarding';
 import { eraseEverything } from '@/lib/backup';
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/lib/storage';
-import { loadVoices, pickKyleVoice, scoreVoice, speakOnce, speechSupported, stopSpeaking } from '@/lib/voice';
+import { loadVoices, pickKyleVoice, scoreVoice, speechSupported } from '@/lib/voice';
+import { kyleSpeech } from '@/kyle/speech/controller';
+import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
+import { KyleSpeechStatus } from '@/kyle/KylePanel';
+import { KyleAvatar3D, type AvatarStatus } from '@/kyle/avatar/KyleAvatar3D';
+import { fetchAvatarManifest, isApproved, type AvatarManifest } from '@/kyle/avatar/manifest';
+import { formatMB } from '@/kyle/avatar/capabilities';
 import { cx, formatBytes } from '@/lib/utils';
 import { useApp } from '@/state/AppState';
 import type { ReactNode } from 'react';
@@ -43,6 +49,7 @@ export default function SettingsPage() {
         <AppearanceSection />
         <StudySection />
         <VoiceSection />
+        <AvatarSection />
         <AiSection />
         <StorageSection />
         <Section id="backup" icon={<Database size={18} />} title="Backup & restore"><BackupPanel /></Section>
@@ -61,7 +68,7 @@ function ProfileSection() {
   const dirty = form.fullName !== profile.fullName || form.nickname !== profile.nickname || form.school !== profile.school || form.examDate !== profile.examDate;
   return (
     <Section id="profile" icon={<User size={18} />} title="Examinee profile" description="Anyone preparing for the exam can use AFLR RPm — just change the name. The profile stays on this device.">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label><span className="label">Full name</span><input className="input" value={form.fullName} maxLength={80} onChange={(e) => setForm({ ...form, fullName: e.target.value })} autoComplete="name" /></label>
         <label><span className="label">What KYLE calls you</span><input className="input" value={form.nickname} maxLength={30} onChange={(e) => setForm({ ...form, nickname: e.target.value })} /></label>
         <label><span className="label">School (optional)</span><input className="input" value={form.school ?? ''} maxLength={120} onChange={(e) => setForm({ ...form, school: e.target.value || undefined })} /></label>
@@ -114,36 +121,111 @@ function StudySection() {
 
 /* ---------------- Voice ---------------- */
 function VoiceSection() {
-  const { settings, updateSettings, profile } = useApp();
+  const { settings, updateSettings, profile, online } = useApp();
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [cloud, setCloud] = useState<'checking' | 'available' | 'unavailable'>('checking');
   const supported = speechSupported();
-  useEffect(() => { loadVoices().then((v) => setVoices(v.filter((x) => scoreVoice(x) > -100).sort((a, b) => scoreVoice(b) - scoreVoice(a)))); return () => stopSpeaking(); }, []);
+  const snap = useKyleSpeech();
+  useEffect(() => {
+    loadVoices().then((v) => setVoices(v.filter((x) => scoreVoice(x) > -100).sort((a, b) => scoreVoice(b) - scoreVoice(a))));
+    return () => { if (kyleSpeech.getSnapshot().sourceId === 'settings-test') kyleSpeech.stop(); };
+  }, []);
+  useEffect(() => {
+    if (!online) { setCloud('unavailable'); return; }
+    let alive = true;
+    fetch('/api/kyle-tts/status').then((r) => (r.ok ? r.json() : null)).then((j: { configured?: boolean } | null) => alive && setCloud(j?.configured ? 'available' : 'unavailable')).catch(() => alive && setCloud('unavailable'));
+    return () => { alive = false; };
+  }, [online]);
   const auto = pickKyleVoice(voices);
-  async function test() {
-    stopSpeaking();
-    const v = voices.find((x) => x.voiceURI === settings.voiceURI) ?? auto;
-    await speakOnce(`Hi ${profile.nickname || 'there'}! I'm Kyle, your AI study companion. Ready to review?`, { voice: v, rate: settings.voiceRate, pitch: settings.voicePitch });
+  const localOnly = settings.aiMode === 'local-only';
+  function test() {
+    kyleSpeech.load(`Hi ${profile.nickname || 'there'}! I'm Kyle, your AI study companion. Ready to review?`, { sourceId: 'settings-test', intent: 'greeting', autoplay: true });
   }
   return (
-    <Section id="voice" icon={<Volume2 size={18} />} title="KYLE's voice" description="Uses the voices built into your device. Voices sound different on each device and some need internet.">
-      {!supported ? <p className="text-sm text-muted">This browser doesn't support speech. KYLE's introduction is shown as text.</p> : (
-        <>
-          <Toggle checked={settings.voiceEnabled} onChange={(v) => updateSettings({ voiceEnabled: v })} label="Speak KYLE's introduction" />
-          <div className="grid gap-3 sm:grid-cols-3">
-            <label className="sm:col-span-3"><span className="label">Voice</span>
+    <Section id="voice" icon={<Volume2 size={18} />} title="KYLE's voice" description="By default KYLE uses the voices built into your device (works offline). Voices sound different on each device and some need internet.">
+      <div className="flex flex-col gap-3">
+        <Toggle checked={settings.voiceEnabled} onChange={(v) => updateSettings({ voiceEnabled: v })} label="KYLE speaks aloud" description="When off, KYLE shows subtitles only and his mouth stays still." />
+        <Toggle checked={!!settings.kyleAutoSpeak} onChange={(v) => updateSettings({ kyleAutoSpeak: v })} label="Read chat replies aloud automatically" />
+        <fieldset>
+          <legend className="label">Voice source</legend>
+          <div className="flex flex-wrap gap-2" role="radiogroup">
+            <button role="radio" aria-checked={(settings.voiceSource ?? 'device') === 'device'} className={cx('btn btn-sm', (settings.voiceSource ?? 'device') === 'device' && 'btn-primary')} onClick={() => updateSettings({ voiceSource: 'device' })}>Device voice</button>
+            <button role="radio" aria-checked={settings.voiceSource === 'cloud'} disabled={cloud !== 'available' || localOnly} className={cx('btn btn-sm', settings.voiceSource === 'cloud' && 'btn-primary')} onClick={() => updateSettings({ voiceSource: 'cloud' })}>Cloud voice</button>
+          </div>
+          <p className="mt-1 text-xs text-muted">
+            {localOnly ? 'Local AI Only mode is on, so the cloud voice is never used.'
+              : cloud === 'checking' ? 'Checking whether this site has a cloud voice…'
+              : cloud === 'available' ? 'Cloud voice: sentences are sent to the site’s server to be voiced. If it fails, KYLE switches to the device voice.'
+              : 'No cloud voice is configured on this site’s server (or you are offline), so the device voice is used.'}
+          </p>
+        </fieldset>
+        {!supported ? <p className="text-sm text-muted">This browser has no built-in speech engine. KYLE shows subtitles instead{cloud === 'available' && !localOnly ? ' unless the cloud voice is selected' : ''}.</p> : (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <label className="sm:col-span-3"><span className="label">Device voice</span>
               <select className="select" value={settings.voiceURI ?? ''} onChange={(e) => updateSettings({ voiceURI: e.target.value || undefined })}>
                 <option value="">Automatic{auto ? ` (${auto.name})` : ''}</option>
                 {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang}{v.localService ? '' : ' · online'}</option>)}
               </select></label>
             <label><span className="label">Speed {settings.voiceRate.toFixed(2)}×</span><input type="range" className="w-full accent-[var(--accent)]" min={0.7} max={1.5} step={0.05} value={settings.voiceRate} onChange={(e) => updateSettings({ voiceRate: Number(e.target.value) })} /></label>
             <label><span className="label">Pitch {settings.voicePitch.toFixed(2)}</span><input type="range" className="w-full accent-[var(--accent)]" min={0.8} max={1.4} step={0.02} value={settings.voicePitch} onChange={(e) => updateSettings({ voicePitch: Number(e.target.value) })} /></label>
-            <div className="flex items-end"><button className="btn w-full" onClick={test}><Volume2 size={16} /> Test voice</button></div>
+            <div className="flex items-end"><button className="btn w-full" onClick={test} data-testid="settings-test-voice"><Volume2 size={16} /> Test voice</button></div>
           </div>
-        </>
-      )}
+        )}
+        {snap.sourceId === 'settings-test' && <KyleSpeechStatus snap={snap} />}
+      </div>
     </Section>
   );
 }
+
+/* ---------------- 3D avatar ---------------- */
+function AvatarSection() {
+  const { settings, updateSettings } = useApp();
+  const [manifest, setManifest] = useState<AvatarManifest | null | undefined>(undefined);
+  const [status, setStatus] = useState<AvatarStatus | null>(null);
+  useEffect(() => { void fetchAvatarManifest().then(setManifest); }, []);
+  const approved = isApproved(manifest ?? null);
+  return (
+    <Section id="avatar" icon={<Box size={18} />} title="KYLE in 3D" description="KYLE's animated 3D avatar moves his mouth only while he is actually speaking. Turn it off to save battery; the 2D portrait is used instead.">
+      <div className="flex flex-col gap-4 sm:flex-row">
+        <div className="flex shrink-0 flex-col items-center gap-2">
+          <KyleAvatar3D size={132} bindSpeech allowConsentPrompt onStatus={setStatus} debugId="settings" />
+          <span className="text-xs text-muted" data-testid="avatar-mode">
+            {status?.mode === '3d' ? `3D · ${status.tier === 'high' ? 'high' : 'battery-saver'} quality` : status?.mode === 'loading' ? 'Loading 3D…' : status?.mode === 'consent' ? 'Waiting for your OK to download' : status?.mode === '2d' ? '2D portrait' : ''}
+          </span>
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <Toggle checked={settings.avatar3d !== false} onChange={(v) => updateSettings({ avatar3d: v })} label="Show KYLE in 3D" description="Needs WebGL. Never shown during exams." />
+          <label><span className="label">Quality</span>
+            <select className="select max-w-full sm:max-w-xs" value={settings.avatarQuality ?? 'auto'} onChange={(e) => updateSettings({ avatarQuality: e.target.value as 'auto' | 'low' | 'high' })}>
+              <option value="auto">Automatic (adjusts to this device)</option>
+              <option value="low">Battery saver (30 fps, lower resolution)</option>
+              <option value="high">High (up to 60 fps, sharper)</option>
+            </select>
+          </label>
+          <Toggle checked={!!settings.avatarAllowMetered} onChange={(v) => updateSettings({ avatarAllowMetered: v })}
+            label="Allow downloading the 3D model on mobile data"
+            description={`Off by default: on mobile data (or when your browser cannot tell), KYLE asks first.${manifest ? ` The model is ${formatMB(manifest.bytes)} and is kept for offline use after the first download.` : ''}`} />
+          {status?.mode === '2d' && status.code !== 'off' && <p className="text-xs text-warning">{status.reason}</p>}
+          <p className="text-xs text-muted">{LIP_SYNC_NOTE}</p>
+          {manifest && (
+            <details className="text-xs text-muted">
+              <summary className="cursor-pointer font-semibold text-accent">About the model</summary>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                <li>{manifest.name} · {manifest.rig} rig · {manifest.triangles.toLocaleString()} triangles · {manifest.morphTargets.length} face shapes · {manifest.clips.length} body animations</li>
+                <li>Status: {approved ? `approved by ${manifest.approval?.by} (${manifest.approval?.date}) — ${manifest.approval?.how}` : 'waiting for the project owner’s approval'}</li>
+              </ul>
+            </details>
+          )}
+          {manifest && !approved && (
+            <Toggle checked={!!settings.avatarPreviewUnapproved} onChange={(v) => updateSettings({ avatarPreviewUnapproved: v })} label="Preview the unapproved model (owner review)" />
+          )}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+const LIP_SYNC_NOTE = 'About lip sync: with the device voice, mouth shapes are estimated from each word and timed to the voice’s word events; with the cloud voice, the mouth follows the audio’s loudness. Both are approximations, not phoneme-accurate animation.';
 
 /* ---------------- AI ---------------- */
 function AiSection() {
@@ -156,7 +238,7 @@ function AiSection() {
   useEffect(() => { if (online && settings.aiMode !== 'local-only') getRouter().configuredProviders(true).then(setProviders); }, [online, settings.aiMode]);
   return (
     <Section id="kyle-ai" icon={<Bot size={18} />} title="KYLE AI">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label><span className="label">KYLE's language</span>
           <select className="select" value={settings.language} onChange={(e) => updateSettings({ language: e.target.value as TutorLanguage })}>
             <option value="en">English</option><option value="fil">Filipino</option><option value="taglish">Taglish</option>
@@ -203,7 +285,7 @@ function StorageSection() {
           <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             {info.persisted ? <span className="chip chip-success">Persistent storage granted</span> : (
               <>
-                <span className="chip chip-warning">Browser may clear data under storage pressure</span>
+                <span className="chip chip-warning max-w-full !whitespace-normal">Browser may clear data under storage pressure</span>
                 <button className="btn btn-sm" onClick={async () => { const ok = await requestPersistentStorage(); toast(ok ? 'Persistent storage granted.' : 'The browser declined. Installing the app to your home screen usually helps.', ok ? 'success' : 'info'); void refresh(); }}>Request persistent storage</button>
               </>
             )}

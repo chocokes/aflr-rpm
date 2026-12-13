@@ -143,7 +143,7 @@ function Browser({ all, initialSource }: { all: Question[]; initialSource?: Ques
               <span className="text-faint">{x.source}</span>
             </div>
             <p className="mt-1.5 font-medium">{x.stem}</p>
-            <ul className="mt-1 grid gap-0.5 sm:grid-cols-2">{x.choices.map((c, i) => <li key={i} className={i === x.answer ? 'font-semibold text-success' : 'text-muted'}>{LETTERS[i]}. {c}</li>)}</ul>
+            <ul className="mt-1 grid grid-cols-1 gap-0.5 sm:grid-cols-2">{x.choices.map((c, i) => <li key={i} className={i === x.answer ? 'font-semibold text-success' : 'text-muted'}>{LETTERS[i]}. {c}</li>)}</ul>
             <details className="mt-1.5">
               <summary className="cursor-pointer text-xs font-semibold text-accent">Explanation, validation & references</summary>
               <div className="mt-1.5 space-y-1.5 text-xs text-muted">
@@ -263,7 +263,7 @@ function ReportView({ report }: { report: QcReport | null }) {
   const kv = (o: Record<string, number>) => Object.entries(o).map(([k, v]) => `${SUBJECT_MAP[k as SubjectId]?.short ?? k}: ${v}`).join(' · ');
   const short = report.topics.filter((t) => t.actual !== t.target);
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card>
         <p className="mb-3 text-sm text-muted">Built {formatDate(report.generatedAt, { dateStyle: 'medium', timeStyle: 'short' } as Intl.DateTimeFormatOptions)} by the content pipeline.</p>
         <table className="w-full text-left text-sm"><tbody>

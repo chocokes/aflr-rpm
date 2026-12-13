@@ -1,0 +1,247 @@
+# SUBJECT: assessment
+# TOPIC: Test Development and Item Analysis
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapter "Test Development"
+# REF: Embretson, S. E., & Reise, S. P., Item Response Theory for Psychologists (Erlbaum)
+
+::M | Item discrimination | Interpret an item-total correlation
+The point-biserial correlation between an item and the total test score is used as an index of:
++ item discrimination
+- item difficulty
+- test-retest reliability
+- the probability of guessing
+= A high positive item-total correlation shows that people who pass the item tend to obtain high total scores.
+~ Difficulty is p; test-retest reliability uses two occasions; guessing is estimated by other parameters.
+
+::D | Item indices | Identify the item-reliability index
+The item-reliability index is computed as the product of the item's standard deviation and its correlation with the:
++ total test score
+- external criterion
+- score on a parallel form
+- number of distractors
+= Items with high item-reliability indexes contribute to the internal consistency of the test.
+~ Correlation with an external criterion gives the item-validity index; parallel forms and distractor counts are not part of this index.
+
+::D | Item indices | Identify the item-validity index
+The item-validity index helps test developers:
++ identify items that contribute to the test's correlation with an external criterion
+- identify items that most examinees answer correctly
+- estimate the reliability of the test across time
+- detect items with too many distractors
+= It is the product of the item standard deviation and the item-criterion correlation; items with high values help the test predict the criterion.
+~ Ease, temporal stability and distractor counts are assessed with other statistics.
+
+::M | Distractor analysis | Identify a nonfunctioning distractor
+In distractor analysis, a distractor that no examinee chooses:
++ should be revised or replaced because it is not contributing to the item
+- is ideal and should be kept unchanged
+- shows that the item has negative discrimination
+- proves the key is incorrect
+= An option nobody selects is not plausible, so the item effectively has fewer alternatives and more chance success.
+~ Unchosen distractors are not ideal, do not show negative discrimination and do not prove a keying error.
+
+::D | Distractor analysis | Interpret a distractor chosen by high scorers
+A distractor is chosen more often by high scorers than by low scorers. The test developer should:
++ examine the item for ambiguity or a possible second correct answer
+- keep the item because the distractor is working well
+- remove the correct answer
+- conclude that high scorers are guessing
+= A good distractor attracts low scorers; attraction of high scorers suggests the option may be defensible or the stem misleading.
+~ Such a pattern is a warning, not evidence that the distractor works or that high scorers are guessing.
+
+::M | Guessing | Apply a correction for guessing
+On a test of 4-option multiple-choice items, an examinee answers 40 items correctly and 12 incorrectly and omits the rest. Using the formula R - W / (k - 1), the corrected score is:
++ 36
+- 28
+- 37
+- 40
+= Corrected score = 40 - 12 / (4 - 1) = 40 - 4 = 36.
+~ 28 subtracts all wrong answers; 37 divides by 4 instead of 3; 40 ignores the correction.
+
+::D | Guessing | Explain the logic of correction for guessing
+The correction-for-guessing formula assumes that:
++ wrong answers result from random guessing among all alternatives, so some correct answers were also lucky guesses
+- examinees never guess on multiple-choice tests
+- omitted items are always answered correctly
+- every distractor is equally implausible to informed examinees
+= If an examinee guesses blindly among k options, they will get about one right for every k - 1 wrong, so W / (k - 1) estimates lucky guesses.
+~ The formula exists because guessing occurs; omitted items earn no credit; the assumption concerns uninformed examinees guessing at random.
+
+::E | Item characteristic curves | Define an item characteristic curve
+An item characteristic curve (ICC) shows:
++ the probability of a correct response as a function of the examinee's level of the measured trait
+- the distribution of total scores in the norm sample
+- the correlation between two test forms
+- the number of examinees choosing each distractor
+= In IRT, the ICC is usually S-shaped: the probability of passing rises as ability increases.
+~ Total score distributions, form correlations and distractor counts are displayed differently.
+
+::M | Item response theory | Identify the parameters of the three-parameter model
+The three-parameter logistic IRT model describes each item with which parameters?
++ Difficulty, discrimination and pseudo-guessing
+- Mean, median and mode
+- Reliability, validity and utility
+- Speed, power and length
+= In the 3PL model, b is difficulty (location), a is discrimination (slope) and c is the lower asymptote reflecting guessing.
+~ The other options are descriptive statistics or general test qualities, not item parameters.
+
+::M | Item response theory | Identify the Rasch model
+The Rasch model is an IRT model that:
++ estimates only item difficulty, assuming equal discrimination and no guessing
+- estimates difficulty, discrimination and guessing for every item
+- is used only for personality inventories with essay answers
+- ignores the examinee's trait level
+= The Rasch (one-parameter) model allows items to differ only in difficulty.
+~ Three parameters define the 3PL model; Rasch models apply broadly to dichotomous items and depend on trait level.
+
+::D | Item response theory | Interpret the discrimination parameter
+In an item characteristic curve, a steeper slope at its point of inflection indicates that the item:
++ discriminates more sharply between examinees just below and just above its difficulty level
+- is more difficult than other items
+- has a higher chance of being guessed correctly
+- is less reliable than items with flat curves
+= The a parameter reflects slope; steep items change rapidly in probability of success over a narrow range of ability.
+~ Difficulty is the curve's location, guessing is its lower asymptote, and steep items provide more, not less, information.
+
+::D | Item response theory | Define the item information function
+In IRT, an item information function shows:
++ how precisely the item measures the trait at each level of ability
+- the content domain sampled by the item
+- the percentage of examinees who skip the item
+- the item's correlation with an external criterion
+= Information is highest near the item's difficulty level and greater for highly discriminating items; test information is the sum of item information.
+~ Content coverage, omission rates and criterion correlations are not information functions.
+
+::D | Item response theory | Explain an advantage of IRT for adaptive testing
+Why is IRT especially suitable for computerized adaptive testing?
++ Item and person parameters are on a common scale, so different examinees taking different items can be compared.
+- IRT requires every examinee to take every item.
+- IRT makes item difficulty depend on the particular sample tested.
+- IRT eliminates the need to pretest items.
+= Because ability estimates do not depend on which calibrated items were taken, a computer can select items tailored to each examinee.
+~ IRT allows different item sets, provides sample-invariant parameters (in principle) and requires calibration through pretesting.
+
+::E | Floor and ceiling effects | Identify a ceiling effect
+A test that is too easy for gifted students, so that many obtain the maximum score, shows a:
++ ceiling effect
+- floor effect
+- halo effect
+- practice effect
+= With a ceiling effect, the test cannot distinguish among examinees at the top of the ability range.
+~ Floor effects occur when a test is too hard; halo and practice effects are different sources of error.
+
+::M | Floor and ceiling effects | Identify a floor effect
+A memory test is so difficult for patients with moderate dementia that nearly all score zero. This is a:
++ floor effect
+- ceiling effect
+- restriction caused by a high selection ratio
+- carryover effect
+= Floor effects prevent a test from discriminating among examinees at the low end of the trait.
+~ Ceiling effects occur at the top; selection ratios and carryover effects are unrelated.
+
+::M | Qualitative item analysis | Identify the think-aloud technique
+Asking examinees to verbalize their thoughts as they answer each item, to discover how they interpret it, is called:
++ the think-aloud test administration
+- the Angoff procedure
+- item equating
+- cross-validation
+= Think-aloud protocols are a qualitative method for detecting misunderstood wording and unintended solution strategies.
+~ The Angoff method sets cut scores; equating links forms; cross-validation tests prediction on a new sample.
+
+::M | Qualitative item analysis | Identify a sensitivity review
+A panel examines test items for offensive language, stereotypes or content unfair to particular groups. This is a:
++ sensitivity review
+- factor analysis
+- reliability generalization study
+- test-retest study
+= Sensitivity reviews are part of qualitative item analysis and help ensure fairness before items are used.
+~ Factor analysis examines structure; reliability generalization synthesizes reliability studies; test-retest studies examine stability.
+
+::M | Test revision | Define cross-validation in test revision
+Cross-validation refers to:
++ revalidating a test on a sample other than the one on which it was originally found valid
+- validating two tests on the same sample at the same time
+- rewriting items in a second language
+- checking the scoring key with a second scorer
+= Because item selection capitalizes on chance, validity is expected to shrink when the test is applied to a new sample.
+~ Validating two tests together is co-validation; translation and scoring checks are different processes.
+
+::D | Test revision | Define co-validation
+Co-validation is the process of:
++ validating two or more tests using the same sample of test takers
+- validating a test on a new sample after item selection
+- comparing a test with its previous edition only
+- having two judges agree on a scoring rubric
+= When co-validation is combined with co-norming, it saves cost and allows direct comparisons among tests.
+~ Validation on a new sample is cross-validation; edition comparisons and scorer agreement are different activities.
+
+::D | Test revision | Identify scoring drift
+In tests scored by raters over a long period, a gradual departure from the original scoring standard is called:
++ scoring drift
+- validity shrinkage
+- the Flynn effect
+- item parameter drift caused by guessing
+= Anchor protocols, which are cases with known scores, help raters detect and correct scoring drift.
+~ Validity shrinkage concerns new samples; the Flynn effect concerns population gains; scoring drift is a rater problem, not guessing.
+
+::M | Test revision | Identify an anchor protocol
+In quality control of scoring, an anchor protocol is:
++ a test protocol scored by a highly authoritative scorer and used to check other scorers
+- a common set of items used to link two test forms
+- the first item of a test
+- a protocol that is excluded from scoring
+= Comparing raters' scores with an anchor protocol reveals scoring drift and disagreement.
+~ Common linking items form an anchor test; the first item and excluded protocols are unrelated.
+
+::D | Test construction | Compute how much a test must be lengthened
+A test has a reliability of .50. Using the Spearman-Brown formula, by what factor must it be lengthened with comparable items to reach a reliability of .80?
++ 4
+- 1.6
+- 2
+- 8
+= n = [r_desired (1 - r_original)] / [r_original (1 - r_desired)] = [.80 x .50] / [.50 x .20] = .40 / .10 = 4.
+~ 1.6 is .80 / .50; doubling the test would give only about .67; 8 overshoots the required length.
+
+::M | Test construction | Identify the purpose of reverse-keyed items
+Including some items worded so that disagreement indicates more of the trait helps reduce the effect of:
++ acquiescent response style
+- the Flynn effect
+- floor effects
+- restriction of range
+= When items are keyed in both directions, a tendency to agree with everything does not automatically raise the trait score.
+~ The Flynn effect, floor effects and range restriction are not addressed by balanced keying.
+
+::D | Test construction | Identify forced-choice items as a control for social desirability
+A test developer pairs statements of similar social desirability and asks examinees to choose the one more like them. The main purpose is to:
++ reduce the influence of socially desirable responding
+- increase the number of items
+- make the test easier to score by hand
+- ensure that scores are norm-referenced
+= Because both options are equally desirable, choosing the "better-looking" answer is less possible, as in the Edwards Personal Preference Schedule.
+~ Forced-choice pairs are not used to lengthen, simplify scoring or norm-reference the test.
+
+::M | Item formats | Identify a matching item
+An item in which examinees pair theorists in one column with theories in another is a:
++ matching item
+- completion item
+- essay item
+- true-false item
+= Matching items present premises and responses; they efficiently test associations but should include extra responses to limit elimination.
+~ Completion items require supplying a word; essays require extended answers; true-false items present single statements.
+
+::D | Item formats | Identify a problem with equal-length matching lists
+In a matching item with exactly as many responses as premises, each used once, the main weakness is that:
++ the last pairings can be made by elimination without knowledge
+- the item cannot be scored objectively
+- the item measures only essay-writing ability
+- the item becomes a constructed-response item
+= Adding extra responses, or allowing responses to be used more than once, reduces success by elimination.
+~ Matching items remain objective selected-response items; they do not measure writing.
+
+::M | Test construction | Identify a criterion-group approach to item selection
+Selecting items for a scale because they distinguish people with a diagnosed condition from people without it is called:
++ empirical criterion keying
+- rational (content-based) construction
+- the method of paired comparisons
+- equal-appearing intervals
+= In empirical keying, an item's content matters less than its ability to separate criterion groups.
+~ Rational construction relies on judged content; paired comparisons and equal-appearing intervals are scaling methods.

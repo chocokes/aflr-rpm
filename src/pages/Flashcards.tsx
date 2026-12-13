@@ -132,7 +132,7 @@ function Browse({ cards }: { cards: Flashcard[] }) {
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-faint" aria-hidden />
         <input className="input pl-9" placeholder="Search cards…" value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
-      <div className="grid gap-2 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
         {filtered.map((c) => {
           const conf = confidenceScore(c);
           return (
@@ -199,7 +199,7 @@ function Create() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card className="flex flex-col gap-3">
         <h2 className="section-title flex items-center gap-2"><Plus size={18} /> Custom card</h2>
         <div><label className="label" htmlFor="fc-front">Front (question / term)</label><textarea id="fc-front" className="textarea" rows={3} value={front} onChange={(e) => setFront(e.target.value)} maxLength={600} /></div>

@@ -73,12 +73,12 @@ export function BackupPanel() {
   return (
     <div>
       <p className="mb-3 text-sm text-muted">Your data lives only in this browser on this device. Back up regularly and use the file to move to another device. {settings.lastBackupAt ? `Last backup: ${formatDate(settings.lastBackupAt, { dateStyle: 'medium', timeStyle: 'short' } as Intl.DateTimeFormatOptions)}.` : 'No backup yet.'}</p>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="glass-soft p-3">
           <h3 className="mb-2 font-semibold">Export backup</h3>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-[var(--accent)]" checked={encrypt} onChange={(e) => setEncrypt(e.target.checked)} /><Lock size={14} /> Encrypt with a passphrase (AES-256)</label>
           {encrypt && (
-            <div className="mt-2 grid gap-2">
+            <div className="mt-2 grid grid-cols-1 gap-2">
               <input className="input" type="password" autoComplete="new-password" placeholder="Passphrase (8+ characters)" value={pass} onChange={(e) => setPass(e.target.value)} aria-label="Backup passphrase" />
               <input className="input" type="password" autoComplete="new-password" placeholder="Repeat passphrase" value={pass2} onChange={(e) => setPass2(e.target.value)} aria-label="Repeat backup passphrase" />
               <p className="text-xs text-warning">If you forget the passphrase, the backup cannot be opened.</p>

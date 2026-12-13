@@ -1,0 +1,229 @@
+# SUBJECT: assessment
+# TOPIC: Aptitude, Achievement and Educational Assessment
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapter "Assessment for Education"
+# REF: Miller, M. D., Linn, R. L., & Gronlund, N. E., Measurement and Assessment in Teaching (Pearson)
+
+::E | Aptitude vs achievement | Distinguish achievement from aptitude tests
+Achievement tests differ from aptitude tests chiefly in that achievement tests:
++ measure what a person has learned from a specific course of instruction
+- predict future performance without regard to past learning
+- measure personality traits
+- are always administered individually
+= Achievement tests assess learning that has taken place; aptitude tests are used mainly to predict future learning or performance.
+~ Prediction is the main purpose of aptitude tests; personality is a different domain; both kinds can be given to groups.
+
+::M | Aptitude vs achievement | Explain the overlap between aptitude and achievement tests
+Why do testing specialists say aptitude and achievement tests differ more in purpose than in content?
++ Both measure developed abilities; the difference is whether scores are used mainly to describe past learning or to predict future performance.
+- Aptitude tests contain no items related to school learning.
+- Achievement tests cannot predict anything.
+- Aptitude tests measure only innate ability unaffected by experience.
+= A reading test may serve as an achievement measure for this year and an aptitude measure for next year's coursework.
+~ Aptitude tests do draw on learning; achievement tests often predict well; no test measures purely innate ability.
+
+::E | Aptitude tests | Identify a readiness test
+A test given to preschoolers to estimate whether they have the skills needed to begin formal reading instruction is a:
++ readiness test
+- diagnostic personality test
+- vocational interest inventory
+- neuropsychological battery
+= Readiness tests are a type of aptitude test used to predict success in upcoming instruction.
+~ Personality, interest and neuropsychological measures serve other purposes.
+
+::M | Aptitude tests | Identify a multiple aptitude battery
+Which is an example of a multiple aptitude battery used for educational and vocational guidance?
++ Differential Aptitude Tests (DAT)
+- Rorschach Inkblot Test
+- Beck Depression Inventory-II
+- Bender Visual-Motor Gestalt Test
+= The DAT yields separate scores for abilities such as verbal reasoning, numerical ability and mechanical reasoning.
+~ The Rorschach is projective; the BDI-II measures depression; the Bender assesses visual-motor integration.
+
+::M | Aptitude tests | Identify the ASVAB
+The Armed Services Vocational Aptitude Battery (ASVAB) is used mainly to:
++ determine eligibility for military enlistment and guide assignment to military occupations
+- diagnose personality disorders in recruits
+- measure the vocational interests of college students
+- assess memory in older adults
+= Composite ASVAB scores are linked to training success in many military specialties.
+~ It is not a diagnostic personality test, an interest inventory or a memory test.
+
+::D | Aptitude tests | Identify the use of the GATB
+The General Aptitude Test Battery (GATB) was developed by the US Employment Service and became controversial mainly because of:
++ within-group score adjustments (race norming) used in reporting scores
+- its use of inkblots
+- the absence of any validity studies
+- being given only to children
+= The GATB had substantial validity research, but its practice of within-group percentile conversion was criticized and later prohibited for employment.
+~ It used no inkblots, had extensive validity evidence and was intended for adult job applicants.
+
+::E | Achievement tests | Identify a survey achievement battery
+A test battery that measures reading, language and mathematics achievement across many grade levels, mainly to evaluate overall progress, is a:
++ survey (general) achievement battery
+- diagnostic test of a single skill
+- projective technique
+- test of vocational interest
+= Survey batteries, such as the Stanford Achievement Test series, sample broad content to describe general achievement.
+~ Diagnostic tests analyze specific skill deficits in depth; projective and interest measures serve other purposes.
+
+::M | Achievement tests | Identify the purpose of a diagnostic test
+A reading test that breaks reading into subskills such as phonics, word recognition and comprehension, so that a teacher can plan remediation, is a:
++ diagnostic test
+- survey achievement test
+- readiness test
+- intelligence test
+= Diagnostic tests give detailed information about specific strengths and weaknesses within a skill area.
+~ Survey tests give broad scores; readiness tests predict readiness for instruction; intelligence tests assess general ability.
+
+::E | Classroom assessment | Distinguish formative from summative assessment
+A teacher gives short quizzes during a unit to adjust instruction while learning is still taking place. This is:
++ formative assessment
+- summative assessment
+- placement assessment
+- norm-referenced certification
+= Formative assessment provides ongoing feedback to improve learning and teaching.
+~ Summative assessment judges learning at the end of instruction; placement assessment occurs before instruction; certification is a summative use.
+
+::E | Classroom assessment | Identify summative assessment
+A final examination used to assign course grades is an example of:
++ summative assessment
+- formative assessment
+- diagnostic assessment during instruction
+- dynamic assessment
+= Summative assessment summarizes achievement after instruction is complete.
+~ Formative and diagnostic assessments guide ongoing learning; dynamic assessment includes intervention between tests.
+
+::M | Classroom assessment | Distinguish analytic from holistic rubrics
+An analytic scoring rubric differs from a holistic rubric in that it:
++ assigns separate scores to different criteria, such as organization and grammar
+- gives one overall score based on a general impression
+- is used only for multiple-choice tests
+- does not require any scoring criteria
+= Analytic rubrics give diagnostic feedback on each dimension; holistic rubrics are faster but less detailed.
+~ One overall score describes holistic scoring; rubrics are for constructed responses and always involve criteria.
+
+::M | Classroom assessment | Identify authentic assessment
+Asking nursing students to perform a patient assessment in a simulated ward, rather than answer questions about it, is an example of:
++ authentic (performance) assessment
+- a selected-response test
+- a norm-referenced aptitude test
+- a projective technique
+= Authentic assessment evaluates performance on tasks that resemble real-world demands.
+~ Selected-response items, aptitude tests and projective techniques do not require direct real-world performance.
+
+::D | Classroom assessment | Identify a challenge of performance assessment
+A common psychometric challenge with performance assessments is that:
++ few tasks can be administered, so scores may generalize poorly across tasks and raters
+- they cannot measure complex skills
+- they are scored entirely by machine with no judgment
+- they always produce higher reliability than multiple-choice tests
+= Performance tasks are time-consuming, which limits content sampling; rater training and multiple tasks are needed for dependable scores.
+~ Performance assessments are designed for complex skills, usually require human judgment, and often have lower reliability.
+
+::M | Curriculum-based measurement | Identify curriculum-based measurement
+Brief, frequent probes of oral reading fluency taken from the student's own curriculum, used to monitor progress over time, are an example of:
++ curriculum-based measurement
+- a projective technique
+- a once-a-year survey battery
+- an aptitude battery
+= CBM uses short, standardized probes repeated often to chart growth and evaluate instruction.
+~ CBM is not projective, not annual and not a multiple aptitude battery.
+
+::D | Learning disability identification | Identify response to intervention
+In a response-to-intervention (RTI) approach, a student may be considered for learning disability evaluation when:
++ the student fails to make adequate progress despite receiving high-quality, evidence-based instruction and targeted intervention
+- the student's IQ is above 130
+- the student obtains a low score on a single group achievement test
+- the student's parents request a personality test
+= RTI uses tiers of increasingly intensive instruction and progress monitoring to identify students who need further evaluation.
+~ High IQ, a single low score and a personality test request are not the RTI criterion.
+
+::D | Learning disability identification | Identify a criticism of the discrepancy model
+A major criticism of the IQ-achievement discrepancy model for identifying learning disabilities is that it:
++ may delay help until a large gap appears, acting as a "wait to fail" approach
+- uses no standardized tests
+- identifies only gifted students
+- depends entirely on teacher interviews
+= Young children may not show a large discrepancy until they have struggled for years, and difference scores are often unreliable.
+~ The discrepancy model uses standardized tests, targets learning difficulties rather than giftedness, and does not rely only on interviews.
+
+::M | Achievement tests | Identify an individually administered achievement test
+Which is an individually administered achievement test often used with intelligence tests in learning disability evaluations?
++ Wechsler Individual Achievement Test (WIAT)
+- Otis-Lennon School Ability Test
+- Strong Interest Inventory
+- Thematic Apperception Test
+= The WIAT is linked with the Wechsler intelligence scales, which supports comparisons between ability and achievement.
+~ The OLSAT is a group ability test; the Strong measures interests; the TAT is projective.
+
+::D | Admissions tests | Evaluate the predictive validity of college admissions tests
+Research on college admissions tests generally finds that they:
++ predict first-year grades moderately, and predict better when combined with high school grades
+- predict college grades perfectly
+- have no relationship to college performance
+- predict better than any other information, so grades should be ignored
+= Correlations with first-year grades are typically moderate; combining test scores and prior grades improves prediction.
+~ Prediction is neither perfect nor absent, and prior grades add useful information.
+
+::E | Admissions tests | Identify a graduate admissions test
+Which test is commonly used for admission to graduate programs?
++ Graduate Record Examinations (GRE)
+- Bayley Scales of Infant Development
+- WPPSI-IV
+- Peabody Picture Vocabulary Test
+= The GRE General Test measures verbal reasoning, quantitative reasoning and analytical writing.
+~ The Bayley and WPPSI-IV are for young children; the PPVT measures receptive vocabulary.
+
+::E | Philippine educational assessment | Identify a national achievement test in the Philippines
+The National Achievement Test (NAT) administered by the Department of Education in the Philippines is primarily a measure of:
++ students' achievement of learning competencies in the curriculum
+- students' personality traits
+- students' vocational interests only
+- students' neurological functioning
+= The NAT assesses mastery of curricular content and provides information for evaluating schools and the education system.
+~ It is not a personality, interest-only or neurological measure.
+
+::M | Educational testing issues | Identify teaching to the test
+When a school narrows instruction to practice items closely resembling a high-stakes test, test scores may rise without a matching increase in broader learning. This problem is called:
++ teaching to the test, which can inflate scores and weaken their validity
+- the Flynn effect
+- regression toward the mean
+- a floor effect
+= Score inflation occurs when gains reflect familiarity with test-specific content rather than mastery of the wider domain.
+~ The Flynn effect is a population trend; regression toward the mean concerns extreme scores; a floor effect is a too-difficult test.
+
+::D | Educational testing issues | Identify the meaning of high-stakes testing
+A test is described as high stakes when:
++ important consequences, such as graduation, promotion or licensure, depend on the results
+- it contains more than 100 items
+- it is administered by computer
+- it is used only for classroom feedback
+= High-stakes uses demand stronger evidence of reliability, validity and fairness because errors seriously affect people.
+~ Length, delivery mode and low-stakes feedback do not make a test high stakes.
+
+::M | Gifted assessment | Identify a principle in assessing giftedness
+Current best practice in identifying gifted students emphasizes:
++ using multiple sources of information, such as ability tests, achievement, creativity measures and teacher observations
+- relying only on a single group IQ test score
+- identifying giftedness only from grades in one subject
+- using projective tests as the main measure
+= Multiple measures reduce misclassification and capture talents that a single test may miss.
+~ Single scores or single subjects are too narrow, and projective tests are not designed for this purpose.
+
+::M | Aptitude tests | Identify prognostic use of tests
+A foreign-language aptitude test given before a language course, to predict who will learn the language quickly, serves a:
++ prognostic (predictive) purpose
+- summative purpose
+- diagnostic purpose for a disorder
+- certification purpose
+= Prognostic tests forecast future learning in a specific area.
+~ Summative tests judge completed learning; diagnosis of a disorder and certification are different purposes.
+
+::D | Educational testing issues | Identify the purpose of value-added models
+Value-added models in educational assessment attempt to:
++ estimate a teacher's or school's contribution to student learning by analyzing growth in scores while accounting for prior achievement
+- rank students only by their latest raw score
+- measure students' vocational interests
+- replace all achievement tests with teacher ratings
+= Value-added approaches focus on growth rather than status, but their estimates can be unstable and are debated for high-stakes use.
+~ Ranking by latest raw score ignores prior achievement; interests and ratings are not what value-added models estimate.

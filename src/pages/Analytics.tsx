@@ -49,7 +49,7 @@ export default function Analytics() {
       {attempts.length === 0 && answered === 0 ? (
         <EmptyState icon={<BarChart3 size={32} />} title="No data yet" body="Take an exam or review flashcards and your charts will appear here." />
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card>
             <h2 className="section-title mb-3">Exam scores over time</h2>
             <div className="h-64">

@@ -1,0 +1,71 @@
+{
+  "name": "KYLE",
+  "file": "kyle.glb",
+  "format": "glb",
+  "bytes": 1568844,
+  "sha256": "eab137a671bda3d41eea4e45963ba3017e651bfb0add919f79cfb5448327748a",
+  "triangles": 116060,
+  "compression": "EXT_meshopt_compression",
+  "rig": "humanoid",
+  "morphTargets": [
+    "blink",
+    "blinkLeft",
+    "blinkRight",
+    "eyeHappy",
+    "eyeWide",
+    "eyeSquint",
+    "lookLeft",
+    "lookRight",
+    "lookUp",
+    "lookDown",
+    "browUp",
+    "browInnerUp",
+    "browDown",
+    "browUpLeft",
+    "browUpRight",
+    "aa",
+    "ih",
+    "ou",
+    "ee",
+    "oh",
+    "mouthSmile",
+    "mouthGrin",
+    "mouthFrown",
+    "mouthO",
+    "mouthSmirk",
+    "blush",
+    "happy",
+    "surprised",
+    "concerned",
+    "thinking",
+    "encouraging",
+    "angry",
+    "relaxed"
+  ],
+  "clips": [
+    "Concerned",
+    "Idle",
+    "Present",
+    "Surprised",
+    "Talk",
+    "Think",
+    "ThumbsUp",
+    "Wave"
+  ],
+  "source": {
+    "file": "assets/original/Kyle_rig.glb",
+    "bytes": 4625700,
+    "sha256": "d41cefbc2d408a7e17ecf1407887574a74c3a7a575fd7ea112e7002acff418ac",
+    "generator": "Khronos glTF Blender I/O",
+    "also": [
+      "assets/original/Kyle_rig.blend"
+    ]
+  },
+  "status": "approved",
+  "approval": {
+    "approved": true,
+    "by": "Project owner",
+    "how": "Owner supplied the rigged model (Kyle_rig.blend / .fbx / .glb) with the instruction \"Use these\".",
+    "date": "2026-12-13"
+  }
+}

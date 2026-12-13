@@ -28,6 +28,21 @@ function localAiGateway(): Plugin {
       response.headers.forEach((v, k) => res.setHeader(k, v));
       res.end(Buffer.from(await response.arrayBuffer()));
     });
+    // KYLE's cloud voice (netlify/functions/tts.mts in production).
+    const { handleTtsRequest } = await import('./netlify/functions/lib/tts.ts');
+    server.middlewares.use('/api/kyle-tts', async (req: any, res: any) => {
+      const chunks: Buffer[] = [];
+      for await (const c of req) chunks.push(c as Buffer);
+      const request = new Request(`http://localhost${req.originalUrl ?? req.url}`, {
+        method: req.method,
+        headers: req.headers as Record<string, string>,
+        body: req.method === 'GET' || req.method === 'HEAD' ? undefined : Buffer.concat(chunks),
+      });
+      const response = await handleTtsRequest(request, { env, clientIp: req.socket?.remoteAddress ?? 'local' });
+      res.statusCode = response.status;
+      response.headers.forEach((v, k) => res.setHeader(k, v));
+      res.end(Buffer.from(await response.arrayBuffer()));
+    });
   };
   return {
     name: 'aflr-local-ai-gateway',
@@ -100,6 +115,18 @@ export default defineConfig({
         clientsClaim: false,
         skipWaiting: false,
         runtimeCaching: [
+          {
+            // KYLE's 3D model is not precached (it is downloaded only when allowed, never
+            // automatically on mobile data); once downloaded it is kept for offline use.
+            urlPattern: ({ url }) => url.pathname.startsWith('/kyle/model/') && url.pathname.endsWith('.glb'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'aflr-kyle-model', expiration: { maxEntries: 4 }, cacheableResponse: { statuses: [200] } },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname === '/kyle/model/manifest.json',
+            handler: 'NetworkFirst',
+            options: { cacheName: 'aflr-kyle-model-manifest', networkTimeoutSeconds: 4, cacheableResponse: { statuses: [200] } },
+          },
           {
             // Large on-demand engines (local AI runtime, OCR, PDF support data) cached on first use.
             urlPattern: ({ url }) => url.pathname.startsWith('/ort/') || url.pathname.startsWith('/tesseract/') || url.pathname.startsWith('/pdfjs/'),

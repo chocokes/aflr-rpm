@@ -1,0 +1,256 @@
+# SUBJECT: assessment
+# TOPIC: Test Development and Item Analysis
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapter "Test Development"
+# REF: Kaplan, R. M., & Saccuzzo, D. P., Psychological Testing: Principles, Applications, and Issues (Cengage), chapter on writing and evaluating items
+
+::E | Stages of test development | Order the stages of test development
+Which sequence best represents the stages of test development described by Cohen and Swerdlik?
++ Conceptualization, construction, tryout, item analysis, revision
+- Construction, revision, conceptualization, tryout, item analysis
+- Item analysis, tryout, construction, conceptualization, revision
+- Tryout, conceptualization, revision, construction, item analysis
+= A test begins as an idea, is built, tried out on a sample, analyzed item by item, and revised, often in repeated cycles.
+~ The other sequences place analysis or revision before the items exist or have been tried out.
+
+::E | Stages of test development | Identify pilot work
+Preliminary research to explore how best to measure a construct, such as interviews and trial item drafts before the final test is built, is called:
++ pilot work
+- cross-validation
+- equating
+- norming
+= Pilot work helps decide which items to include and how to word them before formal construction.
+~ Cross-validation and norming come after a test exists; equating links forms.
+
+::M | Stages of test development | Identify the purpose of a test tryout
+During a test tryout, the developer should administer the draft test to:
++ people similar to those for whom the test is intended, under conditions like the final administration
+- only the item writers who constructed the test
+- a small group of experts who will not take the test under standard conditions
+- any available group, regardless of its similarity to the target population
+= Tryout data are useful only if the sample and conditions resemble those of intended use; a common rule of thumb is at least 5 to 10 examinees per item.
+~ Item writers and experts are not representative test takers; unrepresentative samples give misleading item statistics.
+
+::E | Scaling methods | Identify a Likert scale
+An item asking respondents to indicate agreement on a five-point continuum from "strongly disagree" to "strongly agree" uses a:
++ Likert scale
+- Guttman scale
+- Thurstone scale
+- paired-comparison scale
+= Likert-type scales sum ratings of agreement across items, usually with five or seven alternatives.
+~ Guttman scales are cumulative; Thurstone scales use judged item values; paired comparisons present pairs of stimuli.
+
+::M | Scaling methods | Identify a Guttman scale
+In which type of scale does endorsing a stronger statement imply endorsement of all milder statements?
++ Guttman scale
+- Likert scale
+- Semantic differential
+- Method of paired comparisons
+= Guttman (cumulative) scales are ordered so that agreement with an item predicts agreement with all items lower on the continuum; scalogram analysis tests this pattern.
+~ Likert scales and semantic differentials sum independent ratings; paired comparisons ask for preferences between pairs.
+
+::D | Scaling methods | Identify Thurstone's method of equal-appearing intervals
+In Thurstone's method of equal-appearing intervals, scale values for attitude statements are obtained by:
++ having judges sort statements along a continuum and using the median judged position of each statement
+- summing the respondent's agreement ratings
+- factor analyzing the items
+- arranging items so that endorsing one implies endorsing all milder items
+= Statements with consistent judge placements receive scale values; a respondent's score is based on the values of the statements they endorse.
+~ Summing ratings is Likert's approach; factor analysis is a different method; the cumulative pattern describes Guttman scaling.
+
+::M | Scaling methods | Identify the method of paired comparisons
+A test taker is shown every possible pair of five job features and asked which of each pair is more important. This is the:
++ method of paired comparisons
+- Likert method
+- method of equal-appearing intervals
+- Guttman scalogram method
+= In paired comparisons, each stimulus is compared with every other, and scale values come from the frequency of preference.
+~ The other methods present single statements, not pairs.
+
+::M | Scaling methods | Distinguish comparative from categorical scaling
+Sorting cards describing behaviors into piles labeled "never justified", "sometimes justified" and "always justified" is an example of:
++ categorical scaling
+- comparative scaling
+- paired-comparison scaling
+- cumulative scaling
+= In categorical scaling, stimuli are placed into one of two or more alternative categories that differ quantitatively.
+~ Comparative scaling ranks stimuli against one another; paired comparisons present pairs; cumulative scaling is Guttman's approach.
+
+::D | Scaling methods | Identify the semantic differential
+Rating the concept "my job" on seven-point scales anchored by bipolar adjectives such as good–bad and strong–weak is the:
++ semantic differential technique
+- Thurstone scale
+- Guttman scale
+- forced-choice format
+= Developed by Osgood and colleagues, the semantic differential measures the connotative meaning of concepts, typically on evaluation, potency and activity dimensions.
+~ Thurstone and Guttman scales use statements; forced-choice formats require choosing between options of similar desirability.
+
+::E | Item formats | Distinguish selected-response from constructed-response items
+Which is an example of a constructed-response item?
++ An essay question
+- A multiple-choice item
+- A true-false item
+- A matching item
+= Constructed-response items require examinees to supply an answer; selected-response items require choosing from given alternatives.
+~ Multiple-choice, true-false and matching items are all selected-response formats.
+
+::M | Item formats | Identify parts of a multiple-choice item
+In a multiple-choice item, the incorrect alternatives are called:
++ distractors or foils
+- stems
+- keys
+- anchors
+= A multiple-choice item has a stem, a correct alternative (the key), and several incorrect alternatives called distractors or foils.
+~ The stem poses the problem; the key is the correct answer; anchors are linking items.
+
+::M | Item formats | Identify a weakness of true-false items
+A major disadvantage of true-false items is that:
++ examinees have a 50% chance of answering correctly by guessing
+- they cannot be scored objectively
+- they take longer to answer than essay items
+- they cannot sample a wide range of content
+= With only two alternatives, guessing strongly affects scores, which reduces reliability per item.
+~ True-false items are objectively scored, quick to answer and can sample content widely.
+
+::M | Item formats | Identify a strength of essay items
+Compared with multiple-choice items, essay items are better suited to measuring:
++ the ability to organize, integrate and express ideas
+- a wide range of content in a short time
+- knowledge that must be scored with perfect objectivity
+- recognition of correct definitions
+= Essays allow examinees to show organization and synthesis; however, they sample less content and are harder to score reliably.
+~ Broad sampling, objective scoring and recognition are strengths of selected-response formats.
+
+::M | Item writing | Identify a sound multiple-choice writing guideline
+Which is a recommended practice when writing multiple-choice items?
++ Make all distractors plausible and similar in length and grammar to the correct answer.
+- Make the correct answer noticeably longer than the distractors.
+- Use "all of the above" whenever possible.
+- Include clues in the stem that point to the correct option.
+= Plausible, parallel distractors keep the item measuring knowledge rather than test-wiseness.
+~ Longer keys, "all of the above" and grammatical clues allow test-wise examinees to answer without knowing the content.
+
+::D | Item writing | Identify the problem with double-barreled items
+The personality item "I enjoy parties and dislike working alone" is flawed mainly because it:
++ asks about two different things, so a single response cannot be interpreted clearly
+- uses a negative phrase that confuses respondents
+- is too short to be reliable
+- measures only aptitude rather than personality
+= Double-barreled items combine two ideas; a person who enjoys parties but also likes working alone cannot answer accurately.
+~ The main problem is not negation, length or the domain measured.
+
+::M | Item pools | Define an item pool
+An item pool is:
++ the reservoir of items from which the final version of a test will be drawn
+- the set of examinees used to try out the test
+- the scoring key of a test
+- the group of experts who review items
+= Developers typically write about twice as many items as needed so that weak items can be discarded after analysis.
+~ Examinees, scoring keys and reviewers are not the item pool.
+
+::D | Item pools | Distinguish an item bank
+An item bank differs from a simple item pool in that it usually:
++ is a large, organized collection of items with stored information on their content and statistical properties
+- contains only the items of one fixed test form
+- includes the answers of individual examinees
+- excludes items that have been used before
+= Item banks support assembling new forms and computerized adaptive tests because each item's parameters are known.
+~ Banks serve many forms, store item data rather than examinee answers, and keep used items with their statistics.
+
+::M | Scoring models | Identify cumulative scoring
+In a cumulative scoring model:
++ the higher the score, the more of the measured trait the examinee is presumed to have
+- examinees are placed into diagnostic categories without summing responses
+- scores on one scale are compared only with the same person's other scales
+- each examinee's score is the number of items skipped
+= Most ability tests and many personality scales sum item points so that more points indicate more of the trait.
+~ Category placement is class scoring; within-person comparison is ipsative scoring; skipped items are not the basis for scoring.
+
+::D | Scoring models | Identify ipsative scoring
+A forced-choice inventory in which each answer gives points to one need at the expense of another produces:
++ ipsative scores, which show the relative strength of traits within the person
+- cumulative scores that can be compared freely across people
+- class scores that assign people to diagnostic groups
+- criterion-referenced scores
+= Because total points are fixed, a high score on one scale forces lower scores on others; comparisons between people on a single scale are limited.
+~ Ipsative scores are not freely comparable across people; class scoring assigns categories; criterion referencing uses standards.
+
+::E | Item difficulty | Define the item-difficulty index
+The item-difficulty index (p) for an item is:
++ the proportion of examinees who answered the item correctly
+- the correlation between the item and the total score
+- the number of distractors in the item
+- the time required to answer the item
+= p ranges from 0 to 1; a higher p means an easier item, so the "difficulty" index is really an index of ease.
+~ The item-total correlation indexes discrimination; distractor count and time are not p.
+
+::M | Item difficulty | Compute an item-difficulty index
+Of 80 examinees, 60 answered an item correctly. The item-difficulty index is:
++ .75
+- .25
+- .60
+- 1.33
+= p = number correct / number of examinees = 60 / 80 = .75.
+~ .25 is the proportion incorrect; .60 confuses the count with a proportion; 1.33 inverts the ratio.
+
+::M | Item difficulty | Interpret a high p value
+An item answered correctly by 95% of examinees is:
++ a very easy item that contributes little to discriminating among examinees
+- a very difficult item
+- an item with high discrimination
+- an item with a negative discrimination index
+= When nearly everyone passes, few examinees differ on the item, so it cannot separate high and low scorers well.
+~ A p of .95 means the item is easy, not hard; its discrimination is necessarily limited; nothing indicates negative discrimination.
+
+::D | Item difficulty | Compute the optimal difficulty for a four-option item
+For a four-option multiple-choice item, the optimal average item difficulty, taking chance success into account, is approximately:
++ .63
+- .25
+- .50
+- .90
+= Optimal p is midway between chance success and 1.00: (1.00 + .25) / 2 = .625, or about .63.
+~ .25 is the chance level; .50 is optimal only when guessing is impossible; .90 is far too easy.
+
+::D | Item difficulty | Explain the optimal difficulty for maximum discrimination
+Why do test developers often aim for items of moderate difficulty when the goal is to differentiate among examinees?
++ Item variance, and the potential to discriminate, is greatest when about half of examinees pass an item (ignoring guessing).
+- Moderate items are always more valid than easy or hard items.
+- Moderate items eliminate measurement error.
+- Moderate items require less time to answer.
+= An item's variance is p(1 - p), which peaks at p = .50; items everyone passes or fails cannot separate examinees.
+~ Moderate difficulty does not guarantee validity, eliminate error or save time.
+
+::E | Item discrimination | Define item discrimination
+An item has good discrimination when:
++ examinees with high total scores answer it correctly more often than examinees with low total scores
+- most examinees answer it correctly
+- it contains many distractors
+- examinees take a long time to answer it
+= Discrimination reflects how well an item separates those who have more of the measured ability from those who have less.
+~ Ease, number of distractors and response time do not define discrimination.
+
+::M | Item discrimination | Compute an item-discrimination index
+In the upper group, 24 of 30 examinees answered an item correctly; in the lower group, 9 of 30 did. The discrimination index d is:
++ .50
+- .30
+- .80
+- .15
+= d = (U - L) / n = (24 - 9) / 30 = 15 / 30 = .50.
+~ .30 and .80 are the lower and upper proportions alone; .15 divides by 100 instead of the group size.
+
+::D | Item discrimination | Interpret a negative discrimination index
+An item has a discrimination index of -.30. The most likely explanation is that:
++ low scorers answered it correctly more often than high scorers, suggesting a flawed item or a wrong key
+- the item is excellent and should be kept
+- the item is too easy for everyone
+- the item measures the construct better than any other item
+= Negative discrimination is a red flag: the key may be wrong, the item ambiguous, or high scorers may be misled by a subtle flaw.
+~ A negative index is never desirable and says nothing directly about ease.
+
+::M | Item discrimination | Identify the recommended size of extreme groups
+In computing the discrimination index, many test developers use upper and lower groups each consisting of about what percentage of examinees?
++ 27%
+- 10%
+- 50%
+- 75%
+= Kelley showed that upper and lower 27% groups balance group size against the difference between groups when scores are normally distributed.
+~ 50% would include middle scorers in each group; 10% gives small, unstable groups; 75% overlaps the groups.

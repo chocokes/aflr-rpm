@@ -1,0 +1,185 @@
+# SUBJECT: assessment
+# TOPIC: Ethics, Law, Fairness and Filipino Assessment
+# REF: AERA, APA, & NCME, Standards for Educational and Psychological Testing (2014), chapter on fairness
+# REF: Enriquez, V. G., From Colonial to Liberation Psychology: The Philippine Experience (De La Salle University Press)
+# REF: Pe-Pua, R., & Protacio-Marcelino, E., Sikolohiyang Pilipino: A legacy of Virgilio G. Enriquez (Asian Journal of Social Psychology)
+
+::E | Fairness | Distinguish bias from fairness
+In testing, "bias" generally refers to:
++ systematic error that affects the scores of a group in a way unrelated to the construct
+- any difference in average scores between groups
+- the test developer's personal opinions
+- random error in individual scores
+= Group mean differences can reflect real differences; bias exists when the test measures or predicts differently for groups.
+~ Mean differences alone, personal opinions and random error are not the technical definition of bias.
+
+::M | Fairness | Identify intercept bias
+When a single regression line is used for two groups but one group's criterion performance is consistently underpredicted at every test score, the test shows:
++ intercept bias
+- slope bias
+- perfect fairness
+- a ceiling effect
+= Different intercepts mean the same score predicts different criterion performance for the groups.
+~ Slope bias involves different validity coefficients; underprediction is not fairness; a ceiling effect is a score limitation.
+
+::D | Fairness | Identify slope bias
+A test predicts job performance well for one group (r = .50) but poorly for another group (r = .10). This is an example of:
++ slope bias (differential validity)
+- intercept bias with equal slopes
+- adverse impact only
+- a floor effect
+= Different validity coefficients produce regression lines with different slopes, so the test is not equally useful for both groups.
+~ Intercept bias involves parallel lines at different heights; adverse impact concerns selection rates; a floor effect concerns very low scores.
+
+::M | Fairness | Apply the four-fifths rule
+A company hires 50% of applicants from Group A and 30% from Group B. According to the four-fifths rule, this indicates:
++ evidence of adverse impact, because 30% is less than 80% of 50%
+- no adverse impact, because both groups were hired
+- that the test is necessarily biased
+- that the company must hire all applicants
+= 80% of 50% is 40%; Group B's 30% rate falls below this threshold. Adverse impact then requires evidence that the test is job-related.
+~ Hiring some members does not rule out adverse impact; adverse impact is not proof of bias; hiring everyone is not required.
+
+::E | Fairness | Identify a testing accommodation
+Providing a large-print booklet to a test taker with low vision, so that the same construct can be measured, is an example of:
++ a testing accommodation
+- a scoring error
+- faking good
+- test equating
+= Accommodations change presentation or response conditions to remove barriers without changing the construct measured.
+~ The other options are unrelated to removing barriers for test takers with disabilities.
+
+::D | Fairness | Distinguish accommodations from modifications
+Reading a reading-comprehension test aloud to a student who cannot decode text is considered a modification rather than an accommodation because it:
++ changes the construct being measured, so scores are no longer comparable to standard scores
+- simply removes an irrelevant barrier
+- has no effect on the meaning of scores
+- is required for every student
+= On a reading test, decoding is part of the construct; reading aloud turns it into a listening comprehension task.
+~ The change is not irrelevant to the construct, does affect score meaning and is not universally required.
+
+::M | Fairness | Identify stereotype threat
+Steele and Aronson found that reminding test takers of a negative stereotype about their group before a difficult test can lower their performance. This is called:
++ stereotype threat
+- social desirability
+- the Flynn effect
+- acquiescence
+= Stereotype threat is a situational source of construct-irrelevant variance in ability test scores.
+~ Social desirability and acquiescence are response styles; the Flynn effect concerns generational gains.
+
+::D | Fairness | Identify construct-irrelevant variance
+A mathematics word-problem test requires very advanced English reading ability, so students with limited English score low even when their math skills are strong. This is an example of:
++ construct-irrelevant variance that threatens fairness and validity
+- construct underrepresentation that improves validity
+- a reliable measure of mathematics alone
+- a ceiling effect
+= Scores partly reflect an unintended ability (reading English), so they cannot be interpreted purely as math skill.
+~ Construct underrepresentation means missing parts of the construct; the scores are not pure math measures; this is not a ceiling effect.
+
+::E | Fairness | Identify universal design in testing
+Designing a test from the start so that it is accessible to the widest possible range of test takers is known as:
++ universal design
+- empirical keying
+- equating
+- cross-validation
+= Universal design reduces the need for later accommodations by removing unnecessary barriers.
+~ Empirical keying, equating and cross-validation are test development or statistical procedures.
+
+::M | Fairness | Identify acculturation as a factor in assessment
+Before interpreting a recently arrived immigrant's scores on a test normed in the host country, a psychologist should consider:
++ the person's level of acculturation and language proficiency
+- only the person's age
+- whether the person prefers paper or computer tests
+- the person's height
+= Acculturation affects familiarity with content, language and testing conventions, influencing whether norms are appropriate.
+~ Age alone, format preference and height do not address cultural and linguistic fit.
+
+::E | Sikolohiyang Pilipino | Identify the father of Filipino psychology
+Who is regarded as the father of Sikolohiyang Pilipino?
++ Virgilio G. Enriquez
+- Jaime Bulatao
+- Alfredo Lagmay
+- Sinforoso Padilla
+= Enriquez led the movement in the 1970s to develop a psychology grounded in Filipino culture and language.
+~ Bulatao, Lagmay and Padilla made important contributions to Philippine psychology but are not known by this title.
+
+::E | Sikolohiyang Pilipino | Identify kapwa
+In Sikolohiyang Pilipino, the core value referring to a shared identity in which the self is not separate from others is:
++ kapwa
+- hiya
+- utang na loob
+- bahala na
+= Enriquez considered kapwa the core concept of Filipino social psychology.
+~ Hiya, utang na loob and bahala na are surface or accommodative values in Enriquez's framework.
+
+::M | Sikolohiyang Pilipino | Identify pakikiramdam
+The pivotal Filipino interpersonal value that refers to heightened sensitivity to cues and feelings of others is:
++ pakikiramdam
+- pakikisama
+- utang na loob
+- amor propio
+= Enriquez described pakikiramdam as shared inner perception, a pivotal aspect of interacting with kapwa.
+~ Pakikisama is getting along; utang na loob is gratitude or reciprocity; amor propio is self-esteem.
+
+::D | Sikolohiyang Pilipino | Identify the levels of interaction
+In Enriquez's levels of interaction, which level belongs to the "hindi ibang-tao" (one of us) category rather than the "ibang-tao" (outsider) category?
++ Pakikipagpalagayang-loob
+- Pakikitungo
+- Pakikisalamuha
+- Pakikibagay
+= Ibang-tao levels include pakikitungo, pakikisalamuha, pakikilahok, pakikibagay and pakikisama; hindi ibang-tao levels include pakikipagpalagayang-loob, pakikisangkot and pakikiisa.
+~ The other three are outsider-level forms of interaction.
+
+::M | Indigenous research methods | Identify pagtatanong-tanong
+An indigenous research method in which the researcher gathers information through informal, casual asking, with the participant free to ask questions in return, is:
++ pagtatanong-tanong
+- the structured clinical interview
+- the Q-sort
+- the Thematic Apperception Test
+= Pagtatanong-tanong is participatory and adapts to the participant, consistent with the values of kapwa.
+~ Structured interviews, the Q-sort and the TAT are not indigenous Filipino methods.
+
+::D | Indigenous research methods | Identify pakapa-kapa
+In Sikolohiyang Pilipino research, pakapa-kapa refers to:
++ an exploratory "groping" approach of entering a field without fixed preconceptions and letting the data guide inquiry
+- a standardized true-false personality inventory
+- a statistical method for equating test forms
+- a structured interview with fixed questions
+= Pakapa-kapa emphasizes openness and immersion before imposing theoretical categories.
+~ It is not a test, a statistical method or a fixed-question interview.
+
+::M | Filipino personality tests | Identify the Panukat ng Ugali at Pagkatao
+The Panukat ng Ugali at Pagkatao (PUP) is significant because it is:
++ an indigenous Filipino personality inventory developed using concepts drawn from Filipino culture
+- a translation of the MMPI into Filipino
+- an intelligence test for preschool children
+- a projective inkblot test
+= The PUP, associated with Virgilio Enriquez and Ma. Angeles Guanzon, measures personality traits relevant to Filipino social life.
+~ It is not an MMPI translation, an intelligence test or an inkblot test.
+
+::D | Filipino personality tests | Identify the Panukat ng Pagkataong Pilipino
+The Panukat ng Pagkataong Pilipino (PPP), developed by Annadaisy Carlota, was designed to measure:
++ personality dimensions relevant to Filipinos, organized into intellectual, interpersonal and emotional domains
+- reading readiness in kindergarten children
+- vocational interests for military assignment
+- neuropsychological impairment after stroke
+= The PPP is an indigenous self-report inventory rather than an adaptation of a Western test.
+~ Reading readiness, military vocational interests and neuropsychological impairment are not its focus.
+
+::E | Filipino assessment | Identify a reason for indigenous tests
+A major reason for developing indigenous Filipino psychological tests is to:
++ measure constructs in ways that fit Filipino language, values and experience
+- avoid all statistical analysis
+- make tests impossible to translate
+- ensure that Western tests are never used
+= Indigenous tests reduce cultural mismatch and capture constructs that imported tests may miss.
+~ Indigenous tests still require psychometric analysis, and they do not forbid translation or the careful use of Western tests.
+
+::M | Filipino assessment | Identify the role of language in testing Filipinos
+When testing a client whose first language is Cebuano with a test available only in English, the psychometrician should:
++ consider whether limited English proficiency may lower scores and document this when interpreting results
+- assume English proficiency has no effect
+- translate items informally on the spot and use the English norms without comment
+- refuse to test any client whose first language is not English
+= Language proficiency is a source of construct-irrelevant variance; informal translation also departs from standardization.
+~ Ignoring language, informal translation with unchanged norms and refusing service are not appropriate.

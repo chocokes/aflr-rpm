@@ -1,0 +1,63 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { handleTtsRequest, resetTtsLimits } from './tts';
+
+const ORIGIN = 'https://aflr.example';
+const env = { URL: ORIGIN, GROQ_API_KEY: 'gsk_secret_value', GROQ_TTS_MODEL: 'canopylabs/orpheus-v1-english', GROQ_TTS_VOICE: 'test-voice' };
+const req = (body: unknown, init: RequestInit = {}) => new Request(`${ORIGIN}/api/kyle-tts`, { method: 'POST', headers: { origin: ORIGIN, 'content-type': 'application/json' }, body: JSON.stringify(body), ...init });
+
+beforeEach(() => resetTtsLimits());
+
+describe('cloud voice gateway', () => {
+  it('reports not configured without a model AND a voice (no voice name is assumed)', async () => {
+    const r = await handleTtsRequest(req({ text: 'Hi.' }), { env: { URL: ORIGIN, GROQ_API_KEY: 'k', GROQ_TTS_MODEL: 'm' } });
+    expect(r.status).toBe(503);
+    expect(((await r.json()) as { code: string }).code).toBe('NOT_CONFIGURED');
+    const s = await handleTtsRequest(new Request(`${ORIGIN}/api/kyle-tts/status`, { headers: { origin: ORIGIN } }), { env: { URL: ORIGIN } });
+    expect(await s.json()).toEqual({ ok: true, configured: false, providers: [] });
+  });
+
+  it('rejects other origins and invalid bodies', async () => {
+    expect((await handleTtsRequest(req({ text: 'Hi.' }, { headers: { origin: 'https://evil.example' } }), { env })).status).toBe(403);
+    expect((await handleTtsRequest(req({ nope: 1 }), { env })).status).toBe(400);
+    expect((await handleTtsRequest(req({ text: 'x'.repeat(601) }), { env })).status).toBe(400);
+  });
+
+  it('returns audio from the provider, with the key only in the upstream header', async () => {
+    const fetchImpl = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      expect((init!.headers as Record<string, string>).Authorization).toBe('Bearer gsk_secret_value');
+      expect(JSON.parse(String(init!.body))).toEqual({ model: 'canopylabs/orpheus-v1-english', voice: 'test-voice', input: 'Hello there.', response_format: 'wav' });
+      return new Response(new Uint8Array([82, 73, 70, 70]), { status: 200, headers: { 'content-type': 'audio/wav' } });
+    });
+    const r = await handleTtsRequest(req({ text: '  Hello   there. ' }), { env, fetchImpl: fetchImpl as unknown as typeof fetch });
+    expect(r.status).toBe(200);
+    expect(r.headers.get('content-type')).toBe('audio/wav');
+    expect([...new Uint8Array(await r.arrayBuffer())]).toEqual([82, 73, 70, 70]);
+    expect(fetchImpl).toHaveBeenCalledWith('https://api.groq.com/openai/v1/audio/speech', expect.anything());
+  });
+
+  it('explains Groq’s terms-acceptance error without leaking details or keys', async () => {
+    const fetchImpl = async () => new Response(JSON.stringify({ error: { code: 'model_terms_required', message: 'requires terms acceptance' } }), { status: 400 });
+    const r = await handleTtsRequest(req({ text: 'Hi.' }), { env, fetchImpl: fetchImpl as unknown as typeof fetch });
+    const body = (await r.json()) as { code: string };
+    expect(r.status).toBe(503);
+    expect(body.code).toBe('TERMS_REQUIRED');
+    expect(JSON.stringify(body)).not.toContain('gsk_');
+  });
+
+  it('falls through to the second provider', async () => {
+    const env2 = { ...env, OTHER_TTS_BASE_URL: 'https://tts.example/v1', OTHER_TTS_API_KEY: 'k2', OTHER_TTS_MODEL: 'm2', OTHER_TTS_VOICE: 'v2' };
+    const fetchImpl = vi.fn(async (url: string | URL | Request) => (String(url).includes('groq') ? new Response('{}', { status: 500 }) : new Response(new Uint8Array([1]), { status: 200, headers: { 'content-type': 'audio/mpeg' } })));
+    const r = await handleTtsRequest(req({ text: 'Hi.' }), { env: env2, fetchImpl: fetchImpl as unknown as typeof fetch });
+    expect(r.status).toBe(200);
+    expect(r.headers.get('x-kyle-voice-provider')).toBe('other');
+  });
+
+  it('rate-limits per client', async () => {
+    const fetchImpl = async () => new Response(new Uint8Array([1]), { status: 200 });
+    const e = { ...env, TTS_RATE_LIMIT_PER_MIN: '2' };
+    const ctx = { env: e, clientIp: '1.2.3.4', fetchImpl: fetchImpl as unknown as typeof fetch, now: () => 1_000_000 };
+    expect((await handleTtsRequest(req({ text: 'a.' }), ctx)).status).toBe(200);
+    expect((await handleTtsRequest(req({ text: 'b.' }), ctx)).status).toBe(200);
+    expect((await handleTtsRequest(req({ text: 'c.' }), ctx)).status).toBe(429);
+  });
+});

@@ -210,7 +210,7 @@ Wechsler subtest scaled scores use which metric?
 ~ Mean 50 and SD 10 is the T score; 100 and 15 is the composite metric; 5 and 2 is the stanine.
 
 ::D | Standard scores | Describe normalized standard scores
-Normalized standard scores are obtained by:
+In psychometrics, normalized standard scores (such as normalized T scores and stanines), unlike linear standard scores, are obtained by:
 + converting each raw score's percentile rank to the z score it would have in a normal distribution
 - applying a linear transformation that preserves the shape of the raw-score distribution
 - adding a constant to every raw score

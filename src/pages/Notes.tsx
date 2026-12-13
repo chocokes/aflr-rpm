@@ -59,7 +59,7 @@ function NotesTab() {
       {!notes ? null : filtered.length === 0 ? (
         <EmptyState icon={<NotebookPen size={30} />} title={notes.length ? 'No matching notes' : 'No notes yet'} body="Write notes here or from any lesson. They stay on this device and are included in backups." />
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((n) => (
             <Card key={n.id} as="article" className="flex flex-col">
               <button className="text-left" onClick={() => setEditing(n)}>

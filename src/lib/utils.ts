@@ -1,3 +1,4 @@
+import { useCallback, useSyncExternalStore } from 'react';
 export function uid(prefix = ''): string {
   const rnd = typeof crypto !== 'undefined' && 'randomUUID' in crypto
     ? crypto.randomUUID().replace(/-/g, '').slice(0, 16)
@@ -134,3 +135,14 @@ export function downloadBlob(blob: Blob, fileName: string): void {
 }
 
 export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/** Live result of a CSS media query (false during server rendering or without matchMedia). */
+export function useMediaQuery(query: string): boolean {
+  const subscribe = useCallback((cb: () => void) => {
+    const mq = typeof window !== 'undefined' ? window.matchMedia?.(query) : undefined;
+    mq?.addEventListener?.('change', cb);
+    return () => mq?.removeEventListener?.('change', cb);
+  }, [query]);
+  const get = useCallback(() => (typeof window !== 'undefined' ? !!window.matchMedia?.(query).matches : false), [query]);
+  return useSyncExternalStore(subscribe, get, () => false);
+}

@@ -93,7 +93,7 @@ export default function Planner() {
           <button className="btn btn-primary" onClick={() => setEditing({ date: today, kind: 'study' })}><Plus size={16} /> Add</button>
         </>} />
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card>
           <h2 className="section-title mb-3 flex items-center gap-2"><CalendarDays size={18} /> Board exam date</h2>
           <input type="date" className="input" value={profile.examDate ?? ''} min={today} onChange={(e) => updateProfile({ examDate: e.target.value || undefined })} aria-label="Board exam date" />
@@ -148,7 +148,7 @@ export default function Planner() {
           <button className="btn btn-primary" onClick={saveItem} disabled={!editing?.title?.trim()}>Save</button>
         </>}>
         {editing && (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="sm:col-span-2"><span className="label">What</span><input className="input" value={editing.title ?? ''} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="e.g. Review Erikson's stages" data-autofocus /></label>
             <label><span className="label">Date</span><input className="input" type="date" value={editing.date} onChange={(e) => setEditing({ ...editing, date: e.target.value })} /></label>
             <label><span className="label">Time (optional, for reminders)</span><input className="input" type="time" value={editing.time ?? ''} onChange={(e) => setEditing({ ...editing, time: e.target.value })} /></label>
@@ -168,7 +168,7 @@ export default function Planner() {
       <Dialog open={genOpen} onClose={() => setGenOpen(false)} title="Generate a study plan"
         footer={<><button className="btn" onClick={() => setGenOpen(false)}>Cancel</button><button className="btn btn-primary" onClick={runGenerate}><Sparkles size={16} /> Generate</button></>}>
         <p className="mb-3 text-sm text-muted">Subjects rotate by their PRC weight (Assessment 40%, the others 20% each), with extra time for subjects where your accuracy is lower. One rest day per week.</p>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <label><span className="label">Days</span><select className="select" value={gen.days} onChange={(e) => setGen({ ...gen, days: Number(e.target.value) })}>{[7, 14, 21, 28].map((d) => <option key={d} value={d}>{d} days</option>)}</select></label>
           <label><span className="label">Minutes per day</span><input className="input" type="number" min={20} max={600} value={gen.minutesPerDay} onChange={(e) => setGen({ ...gen, minutesPerDay: Math.max(20, Number(e.target.value) || 20) })} /></label>
           <label><span className="label">Rest day</span><select className="select" value={gen.restWeekday} onChange={(e) => setGen({ ...gen, restWeekday: Number(e.target.value) })}>{WEEKDAYS.map((w, i) => <option key={w} value={i}>{w}</option>)}</select></label>

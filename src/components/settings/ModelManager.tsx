@@ -106,7 +106,7 @@ export function ModelManager() {
             {caps.warnings.map((w) => <p key={w} className="mt-1.5 flex gap-1.5 text-xs text-warning"><AlertTriangle size={13} className="mt-0.5 shrink-0" />{w}</p>)}
             <label className="mt-2 flex flex-wrap items-center gap-2 text-xs">
               <span className="text-muted">Engine:</span>
-              <select className="select !min-h-9 !w-auto !py-1 text-sm" value={backend} onChange={(e) => setBackend(e.target.value as Backend)} aria-label="Inference engine">
+              <select className="select !min-h-9 !w-auto max-w-full !py-1 text-sm" value={backend} onChange={(e) => setBackend(e.target.value as Backend)} aria-label="Inference engine">
                 <option value="webgpu" disabled={!caps.webgpu}>WebGPU (graphics chip, faster){caps.webgpu ? '' : ' — not available'}</option>
                 <option value="wasm">CPU / WebAssembly (works everywhere, slower)</option>
               </select>

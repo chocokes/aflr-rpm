@@ -37,6 +37,13 @@ export function defaultSettings(): Settings {
     notifications: false,
     backupReminderDays: 7,
     includeUnreviewedImports: false,
+    voiceSource: 'device',
+    kyleAutoSpeak: false,
+    avatar3d: true,
+    avatarQuality: 'auto',
+    avatarAllowMetered: false,
+    avatarPreviewUnapproved: false,
+    kylePanelMinimized: false,
   };
 }
 

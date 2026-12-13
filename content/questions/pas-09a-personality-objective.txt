@@ -1,0 +1,274 @@
+# SUBJECT: assessment
+# TOPIC: Objective Personality Assessment
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapters on personality assessment
+# REF: Costa, P. T., & McCrae, R. R., NEO Personality Inventory-Revised Professional Manual (PAR)
+
+::E | Basic concepts | Define an objective personality test
+A personality test is called "objective" mainly because:
++ it has a fixed response format and standardized scoring that does not depend on the scorer's judgment
+- it measures only observable behavior
+- it cannot be faked by the test taker
+- it is free of any theoretical assumptions
+= Objective inventories, such as true-false or rating-scale questionnaires, are scored the same way by any trained scorer.
+~ Objective tests may assess inner experience, can be faked, and are often theory-based.
+
+::E | Basic concepts | Distinguish traits from types
+How does a personality type differ from a personality trait?
++ A type is a constellation of traits that places a person in a category; a trait is a dimension on which people vary in degree.
+- A type is temporary, whereas a trait lasts a lifetime.
+- A type is measured only by projective tests.
+- A trait can only be inherited, whereas a type is learned.
+= Typologies sort people into categories (as the MBTI does); trait measures locate people along continua (as the NEO does).
+~ Duration, test format and heredity are not the basis of the distinction.
+
+::M | Basic concepts | Identify the frame of reference in self-report
+In personality assessment, the frame of reference refers to:
++ the aspect of time or situation that the test taker is asked to consider when responding, such as "how you usually are" or "how you are at work"
+- the theoretical orientation of the test developer
+- the norm group used to interpret scores
+- the scoring template placed over the answer sheet
+= Instructions that change the frame of reference, such as "at work" versus "in general", can change responses and validity.
+~ Theory, norms and scoring templates are separate aspects of a test.
+
+::D | Basic concepts | Distinguish nomothetic from idiographic approaches
+An assessment that seeks to understand the unique combination of characteristics of one individual, rather than locating the person on traits common to everyone, follows a(n):
++ idiographic approach
+- nomothetic approach
+- actuarial approach
+- normative approach
+= Allport contrasted idiographic study of the individual with nomothetic study of general laws and common traits.
+~ Nomothetic, actuarial and normative approaches compare people on common dimensions.
+
+::E | Test construction strategies | Identify the rational approach
+Writing personality items whose content obviously reflects the trait to be measured, based on the developer's understanding of that trait, is the:
++ logical or content (rational) approach
+- empirical criterion-keying approach
+- factor-analytic approach
+- projective approach
+= Content-based items have face validity but can be easy to fake.
+~ Empirical keying selects items by group differences; factor analysis selects items by intercorrelations; projective tests use ambiguous stimuli.
+
+::M | Test construction strategies | Identify the factor-analytic approach
+The 16PF and the NEO Personality Inventory were developed mainly by which strategy?
++ Factor analysis
+- Empirical criterion keying against psychiatric groups
+- Projective storytelling
+- Behavioral observation
+= Both use factor analysis to identify clusters of correlated items representing underlying traits.
+~ Empirical keying describes the MMPI; projective storytelling and observation are other methods.
+
+::D | Test construction strategies | Identify a limitation of empirical criterion keying
+A frequently cited drawback of purely empirical criterion keying is that:
++ scales may contain heterogeneous items with no obvious relationship to the construct, making them hard to interpret
+- items must have obvious content related to the trait
+- the method cannot use any external criterion groups
+- it always produces scales with very high internal consistency
+= Because items are selected only for discriminating between groups, empirically keyed scales may mix unrelated content and generalize poorly.
+~ Obvious content is not required; the method depends on criterion groups; such scales often have modest internal consistency.
+
+::E | Trait models | Identify the Big Five dimensions
+Which list names the Big Five personality dimensions?
++ Openness, conscientiousness, extraversion, agreeableness, neuroticism
+- Extraversion, neuroticism, psychoticism, lie, impulsivity
+- Thinking, feeling, sensing, intuiting, judging
+- Dominance, influence, steadiness, compliance, sociability
+= The Five-Factor Model is often remembered with the acronym OCEAN.
+~ The second list mixes Eysenck's dimensions with other scales; the third lists Jungian functions; the fourth resembles DISC-type labels.
+
+::M | Trait models | Identify the lexical hypothesis
+The lexical hypothesis, which underlies much trait research, proposes that:
++ important individual differences become encoded as words in natural language
+- personality is determined by the unconscious meanings of words
+- people with large vocabularies have healthier personalities
+- only professionally trained psychologists can describe personality accurately
+= Allport and Odbert's list of English trait words was a starting point for Cattell's and later Big Five factor analyses.
+~ The hypothesis concerns language as a record of traits, not unconscious meanings, vocabulary size or expert-only description.
+
+::M | Trait models | Identify the NEO PI-R structure
+The NEO Personality Inventory-Revised measures the five domains, each with how many facet scales?
++ Six
+- Two
+- Ten
+- Sixteen
+= The NEO PI-R has 30 facets, six for each of the five domains.
+~ Two, ten and sixteen do not describe the NEO facet structure.
+
+::D | Trait models | Identify the sixth factor of the HEXACO model
+The HEXACO model adds which dimension to the five broad factors?
++ Honesty-Humility
+- Psychoticism
+- Intellect-Imagination
+- Social Desirability
+= Ashton and Lee's HEXACO model includes Honesty-Humility, reflecting sincerity, fairness and modesty.
+~ Psychoticism is Eysenck's; intellect-imagination is an alternate label for openness; social desirability is a response style.
+
+::E | Trait models | Identify Cattell's 16PF
+Raymond Cattell's Sixteen Personality Factor Questionnaire measures:
++ sixteen primary source traits identified through factor analysis
+- sixteen psychological types based on Jung's theory
+- sixteen psychiatric syndromes
+- sixteen vocational interests
+= Cattell distinguished surface traits from underlying source traits; the 16PF also yields global factors similar to the Big Five.
+~ Sixteen Jungian types describe the MBTI; the 16PF is not a psychiatric or interest measure.
+
+::D | Trait models | Recall the 16PF score metric
+The 16PF reports scores as stens, which have a mean of:
++ 5.5 and a standard deviation of 2
+- 50 and a standard deviation of 10
+- 100 and a standard deviation of 15
+- 5 and a standard deviation of 3
+= Sten means "standard ten"; scores range from 1 to 10.
+~ 50 and 10 are T scores; 100 and 15 are deviation IQs; the stanine has a mean of 5 and SD of about 2.
+
+::M | Trait models | Identify Eysenck's dimensions
+The Eysenck Personality Questionnaire measures which major dimensions?
++ Extraversion, neuroticism and psychoticism
+- Openness, agreeableness and conscientiousness
+- Dominance, sociability and self-control
+- Introversion, intuition and judging
+= Eysenck's PEN model also includes a Lie scale to detect socially desirable responding.
+~ The second list contains Big Five domains not in Eysenck's model; the third and fourth come from other systems.
+
+::E | Typologies | Identify the theoretical basis of the MBTI
+The Myers-Briggs Type Indicator is based on the theory of:
++ Carl Jung
+- Sigmund Freud
+- Henry Murray
+- Hans Eysenck
+= The MBTI sorts people into 16 types using Jung's attitudes and functions, with an added judging-perceiving dimension.
+~ Freud, Murray and Eysenck developed different theories.
+
+::D | Typologies | Evaluate a criticism of the MBTI
+A major psychometric criticism of the Myers-Briggs Type Indicator is that:
++ scores on its dimensions are continuous, yet the test forces people into categories, so many people change type on retesting
+- it has no items related to Jung's theory
+- it produces only one overall score
+- it can be scored only by psychiatrists
+= Dividing near-midpoint scores into opposite types causes unstable type assignments; the MBTI is not recommended for selection decisions.
+~ It is based on Jung, produces four dimension scores, and is scored routinely by trained users.
+
+::M | Needs-based inventories | Identify the EPPS
+The Edwards Personal Preference Schedule measures needs from Murray's theory and uses forced-choice items in order to:
++ reduce the effect of social desirability
+- make the test projective
+- produce normative scores that can be compared freely across people
+- measure intelligence at the same time
+= Pairing statements of similar desirability reduces faking, but the resulting scores are ipsative.
+~ It remains objective, its ipsative scores limit between-person comparison, and it does not measure intelligence.
+
+::E | Response styles | Define social desirability responding
+The tendency to answer personality items in a way that presents oneself favorably is called:
++ social desirability responding
+- acquiescence
+- random responding
+- deviation
+= Social desirability can be conscious impression management or self-deceptive enhancement.
+~ Acquiescence is agreeing regardless of content; random responding ignores content; deviation means giving unusual answers.
+
+::M | Response styles | Identify acquiescence
+A respondent who answers "true" to nearly every item regardless of content shows:
++ an acquiescent response style
+- social desirability
+- a central tendency response set
+- malingering
+= Acquiescence is detected by inconsistent answers to items keyed in opposite directions.
+~ Social desirability concerns favorable image; central tendency is a rating error; malingering is deliberate symptom exaggeration.
+
+::D | Response styles | Distinguish impression management from self-deception
+Paulhus distinguished two components of socially desirable responding. Self-deceptive enhancement refers to:
++ an honestly held but overly positive view of oneself
+- a deliberate attempt to create a favorable impression on others
+- random responding caused by carelessness
+- agreeing with items regardless of content
+= Impression management is conscious and audience-directed; self-deceptive enhancement reflects sincere but inflated self-beliefs.
+~ Deliberate image creation is impression management; carelessness and acquiescence are other response problems.
+
+::M | Response styles | Identify faking bad
+A defendant who exaggerates psychological symptoms on an inventory to appear unfit for trial is most likely:
++ faking bad (malingering)
+- faking good
+- responding acquiescently
+- responding defensively
+= Faking bad involves overreporting problems for an external incentive; validity scales help detect it.
+~ Faking good and defensiveness involve underreporting; acquiescence is a content-free tendency to agree.
+
+::E | Other self-report methods | Identify the Q-sort technique
+In the Q-sort technique, a person:
++ sorts cards with descriptive statements into piles from "least like me" to "most like me"
+- tells stories about ambiguous pictures
+- completes unfinished sentences
+- answers true-false questions about symptoms
+= Stephenson's Q-sort uses a forced distribution; Rogers used it to compare real-self and ideal-self descriptions.
+~ Storytelling and sentence completion are projective; true-false symptom items describe inventories such as the MMPI.
+
+::M | Other self-report methods | Identify an adjective checklist
+An instrument on which respondents mark every word, such as "anxious" or "friendly", that describes them is a(n):
++ adjective checklist
+- semantic differential
+- projective drawing
+- structured clinical interview
+= The Adjective Check List (Gough and Heilbrun) is a well-known example.
+~ Semantic differentials use bipolar scales; drawings are projective; structured interviews are administered orally.
+
+::D | Interpretation | Identify the Barnum effect
+Clients often accept vague, general personality descriptions (such as "you sometimes doubt whether you made the right decision") as accurate descriptions of themselves. This is called:
++ the Barnum effect
+- the halo effect
+- the Flynn effect
+- the Pygmalion effect
+= Meehl coined the term; Forer's classic demonstration showed people rating a generic description as highly accurate. It is a risk with vague computer-generated or clinical reports.
+~ The halo effect is a rating bias; the Flynn effect concerns rising IQ scores; the Pygmalion effect concerns expectations.
+
+::D | Interpretation | Compare clinical and actuarial prediction
+Meehl's review of clinical versus statistical (actuarial) prediction concluded that:
++ mechanical combination of data generally predicted outcomes as well as or better than clinicians' intuitive judgments
+- clinical judgment was always superior to statistical formulas
+- neither method predicts above chance
+- statistical prediction is unethical in clinical work
+= Later meta-analyses confirmed a modest but consistent advantage for actuarial methods.
+~ Clinicians did not outperform formulas, both methods predicted above chance, and actuarial methods are not unethical.
+
+::E | Self-report limitations | Identify a limitation of self-report inventories
+A basic limitation of self-report personality inventories is that:
++ results depend on the test taker's willingness and ability to report accurately about themselves
+- they cannot be scored objectively
+- they can only be given individually
+- they never have norms
+= Lack of insight, reading difficulties and deliberate distortion can all affect self-report; validity indicators help detect some of these problems.
+~ Inventories are objectively scored, can be group administered, and are normed.
+
+::M | Self-report limitations | Identify the value of informant reports
+Collecting personality ratings from people who know the examinee well, such as a spouse or close friend, is useful mainly because:
++ informants provide an additional perspective that can correct for limits in self-insight and self-presentation
+- informant ratings are always more accurate than self-reports
+- informant ratings remove the need for norms
+- informants know the examinee's test scores
+= Multi-informant assessment increases validity; self and informant reports each have unique strengths.
+~ Informants are not always more accurate, still need norms and do not see the test scores.
+
+::D | Validity of personality tests | Identify incremental validity in personality assessment
+A personality inventory adds useful prediction of job performance beyond what a cognitive ability test already provides. This demonstrates:
++ incremental validity
+- face validity
+- content validity only
+- test-retest reliability
+= Incremental validity is the gain in prediction from adding a measure to existing predictors.
+~ Face validity is appearance; content validity concerns domain coverage; test-retest reliability concerns stability.
+
+::M | Personality tests and culture | Identify a concern with cross-cultural personality testing
+Using a personality inventory developed in another country with Filipino test takers requires caution mainly because:
++ items, constructs and norms may not be equivalent across cultures
+- Filipino test takers cannot answer self-report items
+- personality traits do not exist outside Western countries
+- translation automatically makes the test valid
+= Measurement invariance, culturally relevant content and local norms should be examined before interpretation.
+~ Self-report is possible in any culture; traits are studied worldwide; translation alone does not establish validity.
+
+::E | Ethics of personality testing | Identify a principle on computer-generated reports
+A computer-generated personality report should be used by a qualified professional:
++ as one source of hypotheses, integrated with other information about the person
+- as a final diagnosis that needs no review
+- only if the client has never been interviewed
+- in place of any feedback to the client
+= Automated narratives are based on group data and may not fit the individual; the professional remains responsible for interpretation.
+~ Treating reports as final, skipping interviews or withholding feedback is inconsistent with professional standards.
