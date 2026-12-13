@@ -1,0 +1,310 @@
+# SUBJECT: assessment
+# TOPIC: Statistics for Measurement
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapter "Of Tests and Testing" and statistics refresher
+# REF: Gravetter, F. J., & Wallnau, L. B., Statistics for the Behavioral Sciences (Cengage)
+
+::E | Scales of measurement | Classify a ranking as a scale of measurement
+Ranking contestants as first, second and third places them on which scale of measurement?
++ Ordinal
+- Nominal
+- Interval
+- Ratio
+= Ranks show order but not equal distances between positions, which defines an ordinal scale.
+~ Nominal scales only label categories; interval and ratio scales require equal units.
+
+::E | Scales of measurement | Identify the scale with an absolute zero
+Which scale of measurement has a true zero point that indicates complete absence of the property measured?
++ Ratio
+- Interval
+- Ordinal
+- Nominal
+= Ratio scales, such as reaction time or weight, have an absolute zero, so ratios like "twice as much" are meaningful.
+~ Interval scales have arbitrary zeros; ordinal and nominal scales lack equal units altogether.
+
+::M | Scales of measurement | Recognize how test scores are usually treated
+Scores on most psychological tests, such as IQs, are usually treated as data on which level of measurement?
++ Interval
+- Ratio
+- Nominal
+- Dichotomous
+= Test scores are typically analyzed as if the units were equal, although there is no true zero; strictly they may be closer to ordinal.
+~ IQ has no absolute zero, so it is not ratio; it is not a set of categorical labels or a two-category variable.
+
+::E | Scales of measurement | Identify a nominal scale
+Assigning numbers to sports positions, such as 1 = goalkeeper and 2 = defender, is an example of:
++ nominal measurement
+- ordinal measurement
+- interval measurement
+- ratio measurement
+= The numbers serve only as labels for categories; they imply no order or quantity.
+~ Ordinal, interval and ratio scales all convey at least order.
+
+::M | Scales of measurement | Explain why ratio statements about IQ are invalid
+Why is it inappropriate to say that an IQ of 140 represents twice as much intelligence as an IQ of 70?
++ The IQ scale has no true zero point, so ratio statements are not meaningful.
+- IQ is measured on a nominal scale.
+- IQ tests are too unreliable to compare scores.
+- An IQ of 140 is beyond the range of most tests.
+= Without an absolute zero, a score of 140 is not twice 70 in any meaningful sense; only differences between scores can be interpreted.
+~ IQ is not nominal; reliability is not the issue here; 140 is within the range of major intelligence scales.
+
+::E | Central tendency | Identify the measure most affected by extreme scores
+Which measure of central tendency is most affected by extreme scores?
++ Mean
+- Median
+- Mode
+- All three are affected equally
+= The mean uses the value of every score, so one extreme value pulls it toward the tail.
+~ The median depends only on the middle position and the mode on the most frequent value, so both resist outliers.
+
+::E | Central tendency | Choose the best average for a skewed distribution
+For a distribution of family incomes that includes a few very high earners, the best measure of typical income is the:
++ median
+- mean
+- range
+- standard deviation
+= The median is not pulled upward by the few extreme incomes, so it better represents a typical family.
+~ The mean is inflated by extremes; the range and standard deviation measure spread, not typical value.
+
+::M | Skewness | Order the measures of central tendency in a positively skewed distribution
+In a positively skewed distribution, the usual order of the measures of central tendency from lowest to highest is:
++ mode, median, mean
+- mean, median, mode
+- median, mode, mean
+- all three are equal
+= The long tail of high scores pulls the mean up most, the median less, while the mode stays at the peak.
+~ Mean-median-mode from lowest to highest describes negative skew; equality holds only for symmetric distributions.
+
+::M | Skewness | Predict the shape of scores on a very easy test
+A very easy test on which most examinees score near the maximum produces a distribution that is:
++ negatively skewed
+- positively skewed
+- perfectly normal
+- rectangular
+= Scores pile up at the high end (a ceiling effect) and the tail extends toward low scores, which is negative skew.
+~ Positive skew results from a very difficult test; a ceiling effect distorts normality; a rectangular distribution has equal frequencies.
+
+::D | Skewness | Describe a floor effect
+A test that is far too difficult for a group produces a floor effect. The resulting distribution is one in which:
++ scores pile up at the low end and the tail extends toward high scores, a positive skew
+- scores pile up at the high end and the tail extends toward low scores, a negative skew
+- scores are spread evenly across the entire range
+- the mean, median and mode are all equal
+= With a floor effect most examinees score near the minimum, and only a few obtain higher scores, creating a tail to the right.
+~ The second option describes a ceiling effect; a floor effect produces neither a uniform nor a symmetric distribution.
+
+::E | Variability | Compute the range
+The range of the scores 4, 9, 12, 15 and 20 is:
++ 16
+- 20
+- 12
+- 4
+= Range = highest score minus lowest score = 20 - 4 = 16.
+~ 20 and 4 are the extreme scores themselves; 12 is the median.
+
+::M | Variability | Define the interquartile range
+The interquartile range is the distance between:
++ the 25th and 75th percentiles
+- the lowest and highest scores
+- the mean and the median
+- the 10th and 90th percentiles
+= The interquartile range covers the middle 50% of scores (Q3 - Q1) and is resistant to extreme values.
+~ Lowest to highest is the range; the mean-median distance reflects skew; the 10th to 90th span is a different interpercentile range.
+
+::M | Variability | Convert a variance to a standard deviation
+The variance of a set of scores is 36. The standard deviation is:
++ 6
+- 18
+- 1,296
+- 72
+= The standard deviation is the square root of the variance: the square root of 36 is 6.
+~ 18 halves the variance; 1,296 squares it; 72 doubles it.
+
+::D | Variability | Compute a population standard deviation
+For the scores 2, 4, 4, 4, 5, 5, 7 and 9, the population standard deviation (dividing by N) is:
++ 2.0
+- 4.0
+- 32.0
+- 5.0
+= The mean is 5. Squared deviations are 9, 1, 1, 1, 0, 0, 4 and 16, which sum to 32. The variance is 32 / 8 = 4, and the standard deviation is the square root of 4, which is 2.0.
+~ 4.0 is the variance; 32.0 is the sum of squared deviations; 5.0 is the mean.
+
+::E | Normal curve | Recall the proportion within one standard deviation
+In a normal distribution, approximately what percentage of scores falls within one standard deviation of the mean?
++ 68%
+- 95%
+- 99.7%
+- 50%
+= About 34% of cases lie between the mean and one SD on each side, so roughly 68% lie within plus or minus 1 SD.
+~ 95% lies within about 2 SD; 99.7% within 3 SD; 50% lies on either side of the mean.
+
+::E | Normal curve | Recall the proportion within two standard deviations
+Approximately what percentage of cases in a normal distribution lie between z = -2.00 and z = +2.00?
++ 95%
+- 68%
+- 99.7%
+- 34%
+= Roughly 95% (more precisely 95.44%) of a normal distribution falls within two standard deviations of the mean.
+~ 68% corresponds to plus or minus 1 SD; 99.7% to plus or minus 3 SD; 34% to the area between the mean and 1 SD.
+
+::M | Normal curve | Convert a z score to a percentile
+In a normal distribution, a z score of +1.00 corresponds to approximately which percentile?
++ 84th
+- 68th
+- 50th
+- 98th
+= Fifty percent of scores lie below the mean, plus about 34% between the mean and +1 SD, giving about the 84th percentile.
+~ 68% is the area within plus or minus 1 SD; the 50th percentile is z = 0; the 98th is about z = +2.
+
+::M | Normal curve | Convert a negative z score to a percentile
+A z score of -2.00 corresponds approximately to the:
++ 2nd percentile
+- 16th percentile
+- 5th percentile
+- 34th percentile
+= Only about 2.3% of a normal distribution lies below z = -2.00.
+~ The 16th percentile is about z = -1; the 5th percentile is about z = -1.65; 34% is the area between the mean and 1 SD.
+
+::E | Standard scores | Compute a z score
+A student scores 85 on a test with a mean of 70 and a standard deviation of 10. The student's z score is:
++ +1.50
+- +15.0
+- +0.85
+- -1.50
+= z = (X - mean) / SD = (85 - 70) / 10 = +1.50.
+~ 15 is the raw difference before dividing by the SD; 0.85 divides the score by 100; the sign is positive because the score is above the mean.
+
+::M | Standard scores | Convert a z score to a T score
+A z score of +1.50 converted to a T score (mean 50, SD 10) is:
++ 65
+- 51.5
+- 15
+- 35
+= T = 50 + 10z = 50 + 10(1.50) = 65.
+~ 51.5 adds z without multiplying by 10; 15 is 10z alone; 35 subtracts instead of adds.
+
+::M | Standard scores | Convert a T score to a deviation IQ
+On a test using deviation IQs (mean 100, SD 15), the score equivalent to a T score of 30 is:
++ 70
+- 85
+- 55
+- 30
+= T = 30 is 2 SD below the mean (z = -2), and an IQ 2 SD below the mean is 100 - 2(15) = 70.
+~ 85 is only 1 SD below; 55 is 3 SD below; 30 is simply the T score itself.
+
+::E | Standard scores | Recall the stanine scale
+Stanines have a mean of about ___ and a standard deviation of about ___.
++ 5 and 2
+- 50 and 10
+- 100 and 15
+- 0 and 1
+= Stanines ("standard nine") run from 1 to 9 with a mean of 5 and an SD of about 2.
+~ 50 and 10 are T scores; 100 and 15 are deviation IQs; 0 and 1 are z scores.
+
+::M | Standard scores | Recall the percentage in the middle stanine
+In the stanine system, approximately what percentage of a normal distribution falls in stanine 5?
++ 20%
+- 4%
+- 50%
+- 12%
+= Stanine percentages are 4, 7, 12, 17, 20, 17, 12, 7 and 4 for stanines 1 to 9, so stanine 5 holds about 20%.
+~ 4% is in each extreme stanine; 12% is in stanines 3 and 7; half the distribution is not concentrated in one stanine.
+
+::M | Percentiles | Interpret a percentile rank
+A percentile rank of 80 means that the examinee:
++ scored at or above about 80% of the people in the norm group
+- answered 80% of the items correctly
+- is ranked 80th in the norm group
+- obtained a z score of 0.80
+= A percentile rank refers to the percentage of the norm group scoring below (or at) a given score, not the percentage of items answered correctly.
+~ Percentage correct is a different, criterion-type score; a rank position and a z score are different metrics.
+
+::D | Percentiles | Explain the unequal units of percentile ranks
+Why can differences in percentile ranks be misleading near the middle of a normal distribution?
++ Percentile units are unequal, so a small raw-score difference near the mean produces a large change in percentile rank.
+- Percentile ranks form an interval scale with equal units.
+- Percentile ranks cannot be computed for scores near the mean.
+- Percentile ranks are identical to z scores.
+= Because most cases cluster near the mean, a few raw-score points there move a person past many others, exaggerating differences; near the tails the opposite occurs.
+~ Percentile ranks are ordinal with unequal units; they can be computed anywhere; they are a different metric from z scores.
+
+::E | Shape of distributions | Define a leptokurtic distribution
+A distribution that is more sharply peaked, with heavier tails, than the normal curve is described as:
++ leptokurtic
+- platykurtic
+- mesokurtic
+- bimodal
+= Kurtosis describes peakedness and tail weight; leptokurtic distributions are more peaked than normal.
+~ Platykurtic distributions are flatter; mesokurtic is the normal shape; bimodal means two peaks.
+
+::M | Shape of distributions | Recognize a bimodal distribution
+A distribution of test scores with two distinct peaks is described as:
++ bimodal
+- leptokurtic
+- negatively skewed
+- rectangular
+= Two modes often signal that two different groups, such as trained and untrained examinees, are mixed in one sample.
+~ Leptokurtic refers to peakedness; skewness to asymmetry; a rectangular distribution has no peak.
+
+::E | Correlation | Interpret a negative correlation
+A Pearson correlation of -.80 indicates:
++ a strong negative linear relationship
+- a weak negative linear relationship
+- no relationship between the variables
+- an error, because correlations cannot be negative
+= The sign shows direction (high scores on one variable go with low scores on the other) and the magnitude, .80, shows strength.
+~ .80 is strong, not weak or absent; correlations range from -1.00 to +1.00.
+
+::M | Correlation | Compare the strength of correlations
+Which correlation indicates the strongest relationship?
++ -.75
+- +.60
+- +.05
+- -.30
+= Strength depends on the absolute value; .75 is larger than .60, .30 and .05 regardless of sign.
+~ A positive sign does not make a correlation stronger.
+
+::M | Correlation | Compute a coefficient of determination
+The coefficient of determination for r = .70 is:
++ .49
+- .70
+- .30
+- .51
+= The coefficient of determination is r squared: .70 x .70 = .49, meaning 49% of the variance is shared.
+~ .70 is r itself; .30 is 1 - r; .51 is the unexplained variance, 1 - r squared.
+
+::M | Correlation | Choose a coefficient for ranked data
+To correlate two sets of ranks, the most appropriate coefficient is:
++ Spearman's rho
+- the Pearson product-moment correlation
+- the phi coefficient
+- the point-biserial correlation
+= Spearman's rank-order correlation is designed for ordinal (ranked) data.
+~ Pearson r assumes interval data; phi is for two dichotomies; the point-biserial is for one dichotomous and one continuous variable.
+
+::M | Correlation | Identify when to use the point-biserial correlation
+The point-biserial correlation is used when:
++ one variable is a true dichotomy and the other is continuous
+- both variables are artificial dichotomies
+- both variables are ranks
+- both variables are continuous and normally distributed
+= Item-total correlations for right/wrong items are a common example: item score (true dichotomy) with total score (continuous).
+~ Two artificial dichotomies call for the tetrachoric correlation; ranks call for rho; two continuous variables call for Pearson r.
+
+::D | Correlation | Distinguish the biserial from the point-biserial correlation
+The biserial correlation differs from the point-biserial correlation because the biserial correlation assumes that the dichotomous variable:
++ is an artificial dichotomy of an underlying, normally distributed continuous variable
+- is a true dichotomy such as biological sex
+- consists of ranks
+- has three or more categories
+= Biserial r estimates the correlation that would exist if the dichotomized variable, such as pass/fail on a cut score, were measured continuously.
+~ True dichotomies call for the point-biserial; ranks and multi-category variables need other coefficients.
+
+::D | Correlation | Identify when to use the phi coefficient
+The phi coefficient is appropriate when:
++ both variables are true dichotomies
+- both variables are artificial dichotomies of continuous variables
+- one variable is continuous and the other is dichotomous
+- both variables are ranked
+= Phi measures association between two genuinely two-category variables, for example correct/incorrect on two items.
+~ Two artificial dichotomies call for the tetrachoric correlation; one continuous variable calls for a biserial or point-biserial; ranks call for rho.

@@ -1,0 +1,125 @@
+import { defineConfig, loadEnv, type Plugin } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
+import { fileURLToPath, URL } from 'node:url';
+
+/**
+ * Dev/preview only: serves the Netlify AI gateway at /api/ai so the whole app can be exercised
+ * locally (`npm run dev` / `npm run preview`) without the Netlify CLI. Production uses
+ * netlify/functions/ai.mts, which wraps the exact same handler.
+ */
+function localAiGateway(): Plugin {
+  const mount = async (server: { config: { mode: string }; middlewares: { use: (path: string, fn: (req: any, res: any) => void) => void } }) => {
+    const { handleAiRequest } = await import('./netlify/functions/lib/gateway.ts');
+    // Server-only variables from .env (no VITE_ prefix, so they never reach the browser bundle).
+    const env = { ...loadEnv(server.config.mode, process.cwd(), ''), ...process.env };
+    server.middlewares.use('/api/ai', async (req: any, res: any) => {
+      const chunks: Buffer[] = [];
+      for await (const c of req) chunks.push(c as Buffer);
+      const url = `http://localhost${req.originalUrl ?? req.url}`;
+      const request = new Request(url, {
+        method: req.method,
+        headers: req.headers as Record<string, string>,
+        body: req.method === 'GET' || req.method === 'HEAD' ? undefined : Buffer.concat(chunks),
+      });
+      const response = await handleAiRequest(request, { env, clientIp: req.socket?.remoteAddress ?? 'local' });
+      res.statusCode = response.status;
+      response.headers.forEach((v, k) => res.setHeader(k, v));
+      res.end(Buffer.from(await response.arrayBuffer()));
+    });
+  };
+  return {
+    name: 'aflr-local-ai-gateway',
+    configureServer: (server) => { void mount(server); },
+    configurePreviewServer: (server) => { void mount(server); },
+  };
+}
+
+/**
+ * onnxruntime-web references its 27 MB WebAssembly binary via import.meta.url, so Vite would emit
+ * it into /assets. The app never loads that copy: the local-AI worker points ONNX Runtime at the
+ * verified, self-hosted files in /ort (see scripts/copy-runtime-assets.mjs). Drop the duplicate.
+ */
+function dropBundledOrtWasm(): Plugin {
+  return {
+    name: 'aflr-drop-bundled-ort-wasm',
+    apply: 'build',
+    generateBundle(_opts, bundle) {
+      for (const name of Object.keys(bundle)) if (/(^|\/)ort-wasm[^/]*\.wasm$/.test(name)) delete bundle[name];
+    },
+  };
+}
+
+export default defineConfig({
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  plugins: [
+    react(),
+    tailwindcss(),
+    localAiGateway(),
+    dropBundledOrtWasm(),
+    VitePWA({
+      registerType: 'prompt',
+      injectRegister: false,
+      includeAssets: ['icons/*.png', 'icons/*.svg', 'kyle/*', 'theme-init.js'],
+      manifest: {
+        id: '/',
+        name: 'AFLR RPm — The RPm Journey',
+        short_name: 'AFLR RPm',
+        description: 'Your journey to becoming a Registered Psychometrician. Local-first review with KYLE, your AI Psychology Study Companion.',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        display_override: ['window-controls-overlay', 'standalone'],
+        orientation: 'any',
+        background_color: '#060a1c',
+        theme_color: '#070b1f',
+        categories: ['education', 'productivity'],
+        lang: 'en-PH',
+        icons: [
+          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/icons/maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+          { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+        shortcuts: [
+          { name: 'Start an exam', url: '/exams', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Ask KYLE', url: '/kyle', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+        ],
+      },
+      workbox: {
+        // App shell + study content are precached so the core app works offline.
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,webp,ico,woff2}', 'data/*.json'],
+        globIgnores: ['ort/**', 'tesseract/**', 'pdfjs/**', '**/*.map', '**/*-ext-*.woff2', '**/*-cyrillic*.woff2', '**/*-greek*.woff2', '**/*-vietnamese*.woff2'],
+        // Content files are requested as /data/x.json?v=<version>; match them to the precache.
+        ignoreURLParametersMatching: [/^v$/, /^utm_/, /^fbclid$/],
+        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        navigateFallback: '/index.html',
+        navigateFallbackDenylist: [/^\/api\//, /^\/\.netlify\//],
+        cleanupOutdatedCaches: true,
+        clientsClaim: false,
+        skipWaiting: false,
+        runtimeCaching: [
+          {
+            // Large on-demand engines (local AI runtime, OCR, PDF support data) cached on first use.
+            urlPattern: ({ url }) => url.pathname.startsWith('/ort/') || url.pathname.startsWith('/tesseract/') || url.pathname.startsWith('/pdfjs/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'aflr-engines', expiration: { maxEntries: 400 }, cacheableResponse: { statuses: [200] } },
+          },
+        ],
+      },
+      devOptions: { enabled: false },
+    }),
+  ],
+  build: {
+    target: 'es2022',
+    chunkSizeWarningLimit: 2500,
+    sourcemap: false,
+  },
+  worker: { format: 'es' },
+  optimizeDeps: { exclude: ['@huggingface/transformers'] },
+  // Cross-origin isolation enables multi-threaded WebAssembly for the offline AI model.
+  // Production sends the same headers from netlify.toml.
+  server: { port: 5173, headers: { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' } },
+  preview: { port: 4173, headers: { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' } },
+});

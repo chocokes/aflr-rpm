@@ -1,0 +1,274 @@
+# SUBJECT: assessment
+# TOPIC: Reliability
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapter on reliability
+
+::E | Classical test theory | State the classical test theory model of an observed score
+In classical test theory, an observed score is conceptualized as the sum of which two components?
++ True score and error
+- True score and the standard error of measurement
+- Raw score and standard score
+- Systematic variance and criterion variance
+= Classical test theory models every observed score as X = T + E: a person's true score plus random measurement error.
+~ The SEM summarizes the spread of errors, not a component of one score; raw and standard scores are score metrics; criterion variance belongs to validity.
+@ Kaplan, R. M., & Saccuzzo, D. P., Psychological Testing: Principles, Applications, and Issues (Cengage)
+
+::E | Reliability coefficient | Interpret a reliability coefficient as a ratio of variances
+A reliability coefficient of .85 means that, of the total variance in observed scores, approximately what proportion is attributable to true-score variance?
++ 85%
+- 15%
+- 72%
+- 92%
+= The reliability coefficient itself estimates the ratio of true-score variance to observed-score variance, so .85 means about 85% true variance and 15% error variance. A reliability coefficient is not squared.
+~ 15% is the error proportion; 72% comes from wrongly squaring .85; 92% is the square root of .85 (the index of reliability).
+
+::E | Test-retest reliability | Identify the error source assessed by test-retest reliability
+Test-retest reliability primarily evaluates measurement error associated with:
++ time sampling
+- content sampling
+- heterogeneity of item content
+- differences between scorers
+= Administering the same test on two occasions estimates stability over time, so the error source is time sampling.
+~ Content sampling is addressed by alternate forms and split-half methods; item heterogeneity by internal consistency; scorer differences by inter-scorer reliability.
+
+::M | Test-retest reliability | Recognize carryover effects in short retest intervals
+A psychometrician retests examinees on a reasoning test only two days after the first administration. The most likely threat to the resulting test-retest coefficient is:
++ carryover effects such as remembering items, which can inflate the coefficient
+- regression toward the mean, which always lowers the coefficient to zero
+- attenuation of score variance because the interval was too long
+- genuine maturation in the ability being measured
+= With very short intervals, practice and memory (carryover) effects can make the two sets of scores spuriously similar and overestimate stability.
+~ Regression toward the mean does not reduce a coefficient to zero; two days is a short, not long, interval; maturation is a concern only with long intervals.
+
+::E | Parallel and alternate forms | Distinguish parallel forms from alternate forms
+Two forms of a test whose observed-score means and variances are equal, and which correlate equally with other measures, are best described as:
++ parallel forms
+- alternate forms that do not meet strict equivalence
+- split halves of a single form
+- homogeneous scales
+= Parallel forms meet the strict requirements of equal means and variances and equal correlations with other variables; alternate forms are simply different versions built to be similar.
+~ Alternate forms are the looser concept; split halves are parts of one test; homogeneity concerns internal consistency.
+
+::M | Parallel and alternate forms | Identify error sources in delayed alternate-forms reliability
+When alternate forms of a test are administered on different occasions, the resulting coefficient reflects error due to:
++ both time sampling and content sampling
+- content sampling only
+- time sampling only
+- scorer differences only
+= Delayed alternate-forms reliability combines change across occasions with differences between the item samples on the two forms.
+~ Immediate alternate forms reflect content sampling only; test-retest reflects time sampling only; scorer differences are irrelevant for objectively scored forms.
+
+::E | Split-half reliability | Name the correction applied to split-half coefficients
+Which formula is used to estimate the reliability of a full-length test from the correlation between its two halves?
++ Spearman-Brown formula
+- Kuder-Richardson formula 20
+- Pearson product-moment formula
+- Standard error of the difference formula
+= Because each half is only half as long as the test, the half-test correlation underestimates full-test reliability; the Spearman-Brown prophecy formula adjusts it upward.
+~ KR-20 estimates internal consistency from item statistics; the Pearson formula computes the half-test correlation but does not correct it; the standard error of the difference compares two scores.
+
+::M | Split-half reliability | Compute a Spearman-Brown corrected coefficient
+The correlation between the odd-numbered and even-numbered items of a test is .60. Using the Spearman-Brown formula, the estimated reliability of the whole test is:
++ .75
+- .60
+- .80
+- .36
+= r(full) = 2r / (1 + r) = 2(.60) / (1 + .60) = 1.20 / 1.60 = .75.
+~ .60 is the uncorrected half-test value; .36 squares .60; .80 is an arithmetic error.
+
+::D | Split-half reliability | Apply the Spearman-Brown formula to lengthening a test
+A 20-item test has a reliability of .50. According to the Spearman-Brown formula, what is the estimated reliability if the test is lengthened to 60 comparable items?
++ .75
+- .60
+- .90
+- 1.00
+= The test is lengthened by a factor of n = 3: r = n r / [1 + (n - 1) r] = 3(.50) / [1 + 2(.50)] = 1.50 / 2.00 = .75.
+~ .60 and .90 are miscalculations; lengthening approaches but never reaches perfect reliability.
+
+::M | Internal consistency | Choose KR-20 for dichotomous items
+KR-20 is the appropriate index of internal consistency for a test whose items are:
++ scored dichotomously, such as right or wrong
+- rated on a five-point Likert scale
+- scored by two independent raters
+- administered on two separate occasions
+= KR-20 applies to dichotomously scored items; coefficient alpha generalizes it to items with more than two score values.
+~ Likert-type items call for coefficient alpha; rater agreement needs inter-scorer indices; two occasions describes test-retest reliability.
+
+::M | Internal consistency | State the assumption of KR-21
+KR-21 differs from KR-20 mainly because KR-21 assumes that:
++ all items are of equal difficulty
+- items are scored on a continuous scale
+- the test is highly speeded
+- the two halves of the test have equal variances
+= KR-21 is a simplified formula that assumes every item has the same difficulty; when difficulties vary it gives a lower estimate than KR-20.
+~ Continuous scoring calls for alpha; speeded tests are inappropriate for internal-consistency methods; equal-variance halves relate to split-half assumptions.
+
+::E | Internal consistency | Identify the developer of coefficient alpha
+Coefficient alpha, the most widely used index of internal consistency for items with several score points, was introduced by:
++ Lee J. Cronbach
+- Charles Spearman
+- G. Frederic Kuder
+- Lewis Terman
+= Cronbach (1951) introduced coefficient alpha as a general form of KR-20 that can be used with items having more than two score values.
+~ Spearman is linked with the Spearman-Brown correction; Kuder and Richardson developed the KR formulas; Terman revised the Binet scales.
+
+::M | Internal consistency | Interpret an extremely high alpha on a short scale
+A 10-item scale yields coefficient alpha = .97. The test developer should consider the possibility that:
++ the items are highly redundant and measure a very narrow facet of the construct
+- the scale has demonstrated strong predictive validity
+- the scale is clearly multidimensional
+- the scale has excellent test-retest stability
+= An extremely high alpha in a short scale often signals redundant, near-duplicate items and narrow content coverage. Alpha says nothing about predictive validity or stability over time.
+~ Alpha is not evidence of predictive validity or temporal stability; a very high alpha points away from, not toward, multidimensionality.
+
+::D | Internal consistency | Recognize that alpha does not establish unidimensionality
+Which statement about coefficient alpha is accurate?
++ A high alpha does not by itself prove that a test measures a single dimension.
+- Alpha is an appropriate reliability estimate for highly speeded tests.
+- Alpha always equals the test-retest coefficient of the same test.
+- Alpha decreases as comparable items are added to a test.
+= Alpha depends on both the average inter-item correlation and the number of items, so a long multidimensional test can still yield a high alpha; dimensionality must be examined with methods such as factor analysis.
+~ Speeded tests spuriously inflate internal consistency; alpha and test-retest coefficients reflect different error sources; adding comparable items raises alpha.
+
+::E | Inter-scorer reliability | Identify a chance-corrected agreement statistic
+Which statistic is commonly used to measure agreement between two raters who classify responses into nominal categories, correcting for chance agreement?
++ Cohen's kappa
+- Coefficient alpha
+- KR-20
+- Spearman-Brown coefficient
+= Kappa adjusts the observed proportion of agreement for the agreement expected by chance and is used for categorical judgments.
+~ Alpha and KR-20 are internal-consistency indices; the Spearman-Brown formula corrects for test length.
+
+::M | Inter-scorer reliability | Recognize when inter-scorer reliability matters most
+Inter-scorer reliability is most important to establish for which instrument?
++ A projective test scored by clinicians using a coding system
+- A machine-scored multiple-choice achievement test
+- A timed clerical speed test scored with an answer key
+- A computerized adaptive test with keyed items
+= When scoring requires judgment, as with projective coding or essay scoring, different scorers may disagree, so agreement among scorers must be demonstrated.
+~ Objective, keyed or machine scoring leaves little room for scorer disagreement.
+
+::E | Standard error of measurement | Define the standard error of measurement
+The standard error of measurement (SEM) is best defined as:
++ the standard deviation of a person's hypothetical distribution of observed scores around the true score
+- the standard deviation of true scores in a population
+- the difference between a person's highest and lowest obtained scores
+- the standard deviation of criterion scores predicted from a test
+= The SEM estimates how much observed scores would vary around a person's true score over repeated testing; it is the standard deviation of measurement errors.
+~ True-score SD is a different quantity; a range is not the SEM; the last option describes the standard error of estimate.
+
+::M | Standard error of measurement | Compute the standard error of measurement
+A test has a standard deviation of 15 and a reliability coefficient of .91. What is the standard error of measurement?
++ 4.5
+- 1.35
+- 13.65
+- 3.0
+= SEM = SD x square root of (1 - r) = 15 x square root of .09 = 15 x .30 = 4.5.
+~ 1.35 multiplies 15 by .09 without taking the square root; 13.65 multiplies 15 by .91; 3.0 is an arithmetic slip.
+
+::M | Standard error of measurement | Construct a 95% confidence interval for a true score
+An examinee obtains an IQ of 110 on a test whose SEM is 3. The 95% confidence interval for the examinee's true score is approximately:
++ 104 to 116
+- 107 to 113
+- 101 to 119
+- 105 to 115
+= A 95% interval is the observed score plus or minus 1.96 SEM: 110 plus or minus 5.88, or about 104 to 116.
+~ 107 to 113 is the 68% band (plus or minus 1 SEM); 101 to 119 is plus or minus 3 SEM (about 99.7%); 105 to 115 matches no standard multiple of the SEM.
+
+::M | Standard error of measurement | Relate perfect reliability to the SEM
+If a test's reliability coefficient were 1.00, its standard error of measurement would be:
++ zero
+- equal to the test's standard deviation
+- equal to 1.00
+- impossible to determine
+= SEM = SD x square root of (1 - r); when r = 1.00 the square root of zero is zero, meaning no measurement error.
+~ The SEM equals the SD only when reliability is zero; it is not fixed at 1.00 and can be computed directly from the formula.
+
+::D | Standard error of the difference | Compute the standard error of the difference between two scores
+Two subtests are on the same scale with SD = 10; their reliabilities are .84 and .91. The standard error of the difference between an examinee's two subtest scores is:
++ 5.0
+- 3.5
+- 7.0
+- 2.5
+= SEdiff = SD x square root of (2 - r1 - r2) = 10 x square root of (2 - .84 - .91) = 10 x square root of .25 = 5.0.
+~ The other values come from omitting the square root, adding the reliabilities incorrectly, or using only one subtest's reliability.
+
+::M | Factors affecting reliability | Explain the effect of restricted range on reliability
+Reliability coefficients computed on a sample with a restricted range of ability, such as honor students only, tend to be:
++ lower than those computed on a heterogeneous sample
+- higher than those computed on a heterogeneous sample
+- unchanged, because reliability is a fixed property of the test
+- negative in sign
+= Restricting the range reduces true-score variance, so correlation-based reliability estimates drop.
+~ Reliability describes scores in a particular group rather than a fixed property of the test; restriction does not raise the coefficient or make it negative.
+
+::D | Factors affecting reliability | Explain why odd-even reliability is inappropriate for speed tests
+Why is an odd-even split-half coefficient from a single timed session inappropriate for a pure speed test?
++ Because nearly every attempted item is answered correctly, the odd and even halves agree almost perfectly and spuriously inflate the estimate
+- Because pure speed tests contain no true-score variance at all
+- Because a speed test cannot be divided into two halves
+- Because the Spearman-Brown formula cannot be applied to timed tests
+= In a pure speed test, score differences come from how many items an examinee reaches, so odd and even scores are nearly identical. Test-retest or separately timed half-tests are recommended instead.
+~ Speed tests do have true variance in speed; they can be split, and the Spearman-Brown formula can be used when the halves are timed separately.
+
+::E | Factors affecting reliability | Predict the effect of test length on reliability
+Other things being equal, adding more items of comparable quality to a test will generally:
++ increase its reliability
+- decrease its reliability
+- have no effect on its reliability
+- make internal consistency impossible to compute
+= A longer test samples the content domain more adequately so random errors tend to cancel out; the Spearman-Brown formula predicts the gain.
+~ Comparable added items do not lower reliability or leave it unchanged, and internal consistency can still be computed.
+
+::M | Generalizability theory | Explain how generalizability theory extends classical test theory
+Generalizability theory differs from classical test theory chiefly because it:
++ estimates several sources of error, called facets, simultaneously within one analysis
+- assumes that all measurement error comes from time sampling
+- ignores the conditions under which a test is administered
+- can be used only with dichotomously scored items
+= Generalizability theory, developed by Cronbach and colleagues, uses analysis of variance to partition error into facets such as raters, occasions and items, and then estimates how well scores generalize across a universe of conditions.
+~ Classical test theory lumps error together; generalizability theory explicitly models testing conditions and works with any item type.
+
+::D | Generalizability theory | Distinguish a G study from a D study
+In generalizability theory, a decision (D) study is conducted to:
++ examine how changing facets, such as the number of raters or occasions, would affect generalizability for a particular use of the scores
+- estimate the variance components for the first time from collected data
+- identify the factor structure of the test
+- set the cut score for a licensure decision
+= A G study estimates the variance components; a D study uses those components to compare measurement designs for a specific decision context.
+~ Estimating variance components is the purpose of the G study; factor structure and cut scores are separate procedures.
+
+::D | Item response theory and reliability | Describe precision of measurement in item response theory
+In item response theory, the precision of measurement:
++ varies across levels of the trait and is described by the test information function
+- is a single value that is the same for every examinee
+- depends only on the number of items in the test
+- is equal to the test-retest correlation
+= IRT replaces a single reliability coefficient with information and a conditional standard error that vary with the trait level; a test is most precise where its items are concentrated.
+~ A single SEM for everyone is a classical test theory assumption; item parameters and their locations matter, not only item count; test-retest correlation is a classical concept.
+
+::M | Choosing a reliability estimate | Match a research question to a reliability method
+A researcher wants to know whether scores on a measure of a stable personality trait remain consistent over six months. The most appropriate reliability estimate is:
++ test-retest reliability
+- inter-scorer reliability
+- KR-20
+- split-half reliability
+= Stability over time for a trait expected to remain stable is assessed by correlating scores from two administrations separated by the interval of interest.
+~ Inter-scorer reliability concerns raters; KR-20 and split-half address internal consistency within one administration.
+
+::D | Choosing a reliability estimate | Explain limits of test-retest reliability for dynamic traits
+For a measure of a dynamic characteristic such as state anxiety, test-retest reliability is less meaningful because:
++ genuine changes in the characteristic between occasions are expected and would be counted as error
+- internal consistency cannot be computed for anxiety measures
+- state measures cannot be standardized
+- such measures always have reliability above .90
+= When the construct itself fluctuates, low test-retest correlations may reflect real change rather than measurement error, so internal consistency is more informative.
+~ Internal consistency can be computed for state measures; they can be standardized; no measure is guaranteed a high reliability.
+
+::M | Interpreting reliability | Recall recommended reliability levels for high-stakes decisions
+According to commonly cited guidelines, reliability coefficients for tests used to make important decisions about individuals should ideally be around:
++ .90 or higher
+- .50
+- .60
+- exactly 1.00
+= Many authors recommend coefficients in the .90s for high-stakes decisions about individuals; values around .70 to .80 may be acceptable for research or group comparisons.
+~ Coefficients of .50 to .60 are too low for individual decisions; perfect reliability is unattainable.

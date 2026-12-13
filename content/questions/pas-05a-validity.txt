@@ -1,0 +1,257 @@
+# SUBJECT: assessment
+# TOPIC: Validity and Test Utility
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapters on validity and utility
+# REF: AERA, APA, & NCME, Standards for Educational and Psychological Testing (2014)
+
+::E | Content validity | Identify how content validity is established
+Content validity is primarily established by:
++ systematic judgments of experts that the items adequately sample the content domain
+- correlating test scores with a criterion measured later
+- factor analyzing item intercorrelations
+- administering the test twice to the same group
+= Content validity evidence comes from comparing the items with a defined domain or test blueprint, usually through expert review.
+~ Criterion correlations are criterion-related evidence; factor analysis gives internal-structure evidence; repeated administration estimates reliability.
+@ AERA, APA, & NCME, Standards for Educational and Psychological Testing (2014)
+
+::E | Face validity | Define face validity
+Face validity refers to:
++ whether a test appears, to test takers and other lay observers, to measure what it claims to measure
+- the statistical relationship between test scores and a criterion
+- expert judgment of item coverage using a table of specifications
+- the stability of scores across occasions
+= Face validity concerns surface appearance. It can affect test takers' cooperation but is not technical evidence that the test measures the construct.
+~ Criterion relationships, expert blueprint review and score stability are criterion-related evidence, content validity and reliability respectively.
+
+::M | Content validity | Describe the basis of Lawshe's content validity ratio
+Lawshe's content validity ratio (CVR) for an item is based on:
++ the number of expert panelists who rate the item as essential
+- the correlation between the item and the total score
+- the proportion of examinees who answer the item correctly
+- the item's loading on the first factor
+= The CVR compares the number of panelists rating an item essential with half the panel size: CVR = (ne - N/2) / (N/2).
+~ Item-total correlation, item difficulty and factor loadings are empirical item statistics, not expert content judgments.
+
+::D | Content validity | Compute Lawshe's content validity ratio
+Ten experts rate a test item, and 8 of them judge it essential. Using Lawshe's formula, the content validity ratio is:
++ .60
+- .80
+- .30
+- 1.60
+= CVR = (ne - N/2) / (N/2) = (8 - 5) / 5 = .60.
+~ .80 is simply 8 of 10; .30 divides by N instead of N/2; 1.60 divides 8 by 5.
+
+::E | Criterion-related validity | Define concurrent validity
+Concurrent validity is demonstrated when test scores are related to:
++ criterion measures obtained at about the same time
+- criterion measures obtained at a later time
+- expert judgments of item relevance
+- scores on the same test given again later
+= Concurrent validity uses criterion data collected at roughly the same time as the test, such as a current diagnosis.
+~ A later criterion defines predictive validity; expert judgments are content evidence; retesting estimates reliability.
+
+::E | Criterion-related validity | Identify predictive validity evidence
+A college admission test's scores correlate .45 with students' first-year grade point average obtained a year later. This is evidence of:
++ predictive validity
+- concurrent validity
+- content validity
+- face validity
+= The criterion, first-year grades, is measured after a time interval, so the correlation is predictive validity evidence.
+~ Concurrent validity requires a criterion measured at the same time; content and face validity do not involve a criterion.
+
+::M | Validity coefficient | Interpret a validity coefficient as explained variance
+A validity coefficient of .50 indicates that the proportion of criterion variance accounted for by the test is:
++ 25%
+- 50%
+- 75%
+- 5%
+= Squaring the validity coefficient gives the coefficient of determination: .50 squared is .25, or 25% of criterion variance.
+~ 50% treats r as a proportion of variance; 75% is the unexplained variance; 5% is an arithmetic error.
+
+::M | Standard error of estimate | Compute the standard error of estimate
+The criterion has a standard deviation of 10, and a test's validity coefficient is .60. The standard error of estimate is:
++ 8.0
+- 6.0
+- 4.0
+- 6.4
+= SEest = SDy x square root of (1 - r squared) = 10 x square root of (1 - .36) = 10 x .80 = 8.0.
+~ 6.0 multiplies the SD by r; 4.0 multiplies by (1 - r); 6.4 multiplies by 1 - r squared without the square root.
+
+::M | Criterion contamination | Define criterion contamination
+Criterion contamination occurs when:
++ the criterion measure is influenced by knowledge of the predictor scores
+- the predictor has low reliability
+- the validation sample has a restricted range
+- the test contains too few items
+= If supervisors who rate job performance already know employees' test scores, the ratings partly reflect the scores themselves, inflating the validity coefficient.
+~ Low reliability, restricted range and short length lower validity estimates but are not contamination of the criterion.
+
+::M | Incremental validity | Define incremental validity
+Incremental validity refers to the degree to which a measure:
++ improves prediction of a criterion beyond what other available measures already provide
+- becomes more valid as more items are added
+- becomes more reliable over repeated administrations
+- remains valid across different age groups
+= Incremental validity asks whether a new predictor adds unique explained variance, for example over interviews or existing tests.
+~ Effects of test length, stability over time and generalization across ages are separate issues.
+
+::E | Construct validity | Define construct validity
+Construct validity is best described as:
++ the extent to which a test measures a theoretical trait, supported by accumulating many kinds of evidence
+- the extent to which items represent a syllabus
+- a single correlation between a test and an outside criterion
+- the extent to which a test looks appropriate to examinees
+= Constructs are unobservable traits such as intelligence or anxiety, so construct validation integrates convergent, discriminant, developmental, group-difference and internal-structure evidence.
+~ Syllabus coverage is content validity; a single criterion correlation is criterion-related evidence; appearance is face validity.
+
+::M | Convergent and discriminant evidence | Interpret convergent and discriminant correlations
+A new anxiety scale correlates .70 with an established anxiety measure and .10 with a test of verbal ability. These findings support:
++ convergent and discriminant evidence of construct validity
+- content validity only
+- test-retest reliability
+- predictive validity
+= A high correlation with a measure of the same construct is convergent evidence; a low correlation with an unrelated construct is discriminant evidence.
+~ No expert content review, retesting or future criterion is involved.
+
+::D | Multitrait-multimethod matrix | Identify the condition supporting discriminant validity in an MTMM matrix
+In Campbell and Fiske's multitrait-multimethod matrix, discriminant validity is supported when:
++ correlations between different traits measured by the same method are lower than correlations between the same trait measured by different methods
+- correlations between different traits measured by the same method are the largest values in the matrix
+- correlations between the same trait measured by different methods are near zero
+- the reliability diagonal contains the lowest values in the matrix
+= Same-trait, different-method correlations should exceed different-trait, same-method correlations; otherwise shared method variance, not the trait, drives the scores.
+~ High heterotrait-monomethod correlations signal method variance; near-zero monotrait-heteromethod values mean no convergence; reliabilities should be the highest values.
+
+::D | Multitrait-multimethod matrix | Name the convergent validity values in an MTMM matrix
+In a multitrait-multimethod matrix, the correlations between measures of the same trait obtained by different methods form the:
++ validity diagonal, which provides convergent evidence
+- reliability diagonal
+- heterotrait-heteromethod triangles
+- heterotrait-monomethod triangles
+= Monotrait-heteromethod correlations make up the validity diagonal; they should be substantial if different methods converge on the same trait.
+~ The reliability diagonal holds monotrait-monomethod values; the triangles hold correlations between different traits.
+
+::M | Factor analysis | Distinguish confirmatory from exploratory factor analysis
+Confirmatory factor analysis differs from exploratory factor analysis in that confirmatory factor analysis:
++ tests how well a factor structure specified in advance fits the data
+- identifies factors without any prior hypothesis
+- can be used only with dichotomous items
+- estimates test-retest reliability
+= Confirmatory factor analysis specifies which items load on which factors and evaluates model fit; exploratory analysis lets the data suggest the structure.
+~ The second option describes exploratory analysis; CFA works with many item types and does not estimate test-retest reliability.
+
+::M | Factor analysis | Define a factor loading
+In factor analysis, a factor loading is:
++ the correlation or weight linking a test or item with an underlying factor
+- the number of factors extracted
+- the eigenvalue of the first factor
+- the total variance of a test
+= Loadings show how strongly each variable is associated with each factor and guide how factors are named.
+~ The number of factors, eigenvalues and total variance are other parts of the analysis.
+
+::D | Construct validity | Identify developmental change as construct evidence
+Evidence that scores on a test of reasoning increase with age in the pattern theory predicts is an example of:
++ construct validity evidence based on developmental changes
+- content validity evidence
+- inter-rater reliability
+- face validity
+= If a construct is expected to grow with age, age-related score increases consistent with theory support the construct interpretation.
+~ Content validity concerns item coverage; inter-rater reliability concerns scorers; face validity concerns appearance.
+
+::M | Construct validity | Identify contrasted-groups evidence
+Showing that patients hospitalized for depression score much higher than a nonclinical sample on a depression inventory provides:
++ validity evidence from distinct (contrasted) groups
+- test-retest reliability evidence
+- content validity evidence
+- evidence of criterion contamination
+= When groups known to differ on the construct score differently in the predicted direction, the test's construct interpretation is supported.
+~ No retesting, expert content review or contaminated criterion is involved.
+
+::E | Validity concept | State the definition of validity in the Standards
+According to the Standards for Educational and Psychological Testing (2014), validity refers to:
++ the degree to which evidence and theory support the interpretations of test scores for proposed uses
+- the consistency of scores across occasions and forms
+- the professional appearance of the test materials
+- a fixed property that a test either has or lacks
+= The Standards treat validity as a unitary concept about the interpretation and use of scores, not a property of the test itself.
+~ Consistency is reliability; appearance is face validity; validity is a matter of degree for particular uses.
+
+::D | Validity concept | Recognize Messick's consequential basis of validity
+Samuel Messick's unified view of validity is notable for including:
++ the social consequences of test use as an aspect of validity
+- the elimination of construct validity
+- the view that content validity alone is sufficient
+- the claim that reliability and validity are identical
+= Messick argued that construct validity is the unifying concept and that the value implications and social consequences of score use are part of validation.
+~ Messick placed construct validity at the center, did not treat content validity as sufficient, and kept reliability distinct.
+
+::M | Validity generalization | Describe the conclusion of validity generalization research
+Validity generalization research, which uses meta-analysis of many validation studies, has shown that:
++ much of the variation in validity coefficients across studies is due to statistical artifacts such as small samples and range restriction
+- validity must be established anew in every organization and job
+- validity coefficients are identical across all jobs
+- reliability has no effect on observed validity coefficients
+= Schmidt and Hunter showed that sampling error, unreliability and range restriction explain much of the apparent situational specificity of validity, so validity often generalizes.
+~ Situational specificity was the view being challenged; coefficients still vary; reliability does affect observed validity.
+
+::M | Range restriction | Predict the effect of range restriction on validity
+Validating a selection test only on employees who were hired because they scored high on that test will most likely:
++ underestimate the test's validity because of restriction of range
+- overestimate the test's validity
+- have no effect on the validity coefficient
+- make the validity coefficient negative
+= Only high scorers are in the sample, so predictor variance is reduced and the observed correlation with performance is lowered.
+~ Range restriction depresses rather than inflates correlations and does not reverse their sign.
+
+::D | Cross-validation | Name the decline in validity on a new sample
+When a regression equation developed on one sample is applied to a new sample, the validity coefficient usually declines. This decline is called:
++ shrinkage
+- attenuation
+- criterion contamination
+- range restriction
+= Weights fitted to one sample capitalize on chance; cross-validation on a new sample reveals the shrinkage.
+~ Attenuation is caused by unreliability; contamination involves the criterion; range restriction involves reduced variance.
+
+::M | Moderator variables | Define a moderator variable
+A variable that changes the strength of the relationship between a predictor and a criterion is a:
++ moderator variable
+- suppressor variable
+- mediator variable
+- criterion variable
+= A moderator alters how strongly or in what direction a predictor relates to a criterion, for example a test predicting better for one group than another.
+~ A suppressor removes irrelevant variance from another predictor; a mediator explains the mechanism between variables; the criterion is the outcome itself.
+
+::M | Sources of validity evidence | Identify evidence based on response processes
+Asking examinees to think aloud while answering items, to check that they use the intended cognitive processes, provides validity evidence based on:
++ response processes
+- internal structure
+- consequences of testing
+- relations to other variables
+= The Standards list response processes as a source of evidence: analyses of how test takers actually arrive at answers.
+~ Internal structure concerns relationships among items; consequences concern outcomes of use; relations to other variables include criterion correlations.
+
+::E | Reliability and validity | Relate reliability and validity
+Which statement about reliability and validity is correct?
++ A test can be reliable without being valid.
+- A test can be highly valid without being reliable.
+- Reliability and validity are the same property.
+- High validity requires low reliability.
+= Scores can be consistent yet measure the wrong thing, but unreliable scores cannot correlate strongly with anything, so reliability is necessary but not sufficient for validity.
+~ Validity is limited by reliability; the two are distinct; low reliability lowers validity.
+
+::D | Suppressor variables | Identify a suppressor variable
+A predictor that correlates little with the criterion but improves prediction when added to a battery, because it removes irrelevant variance from another predictor, is called a:
++ suppressor variable
+- moderator variable
+- criterion variable
+- mediator variable
+= A suppressor correlates with the irrelevant part of another predictor's variance; including it lets the useful variance predict more cleanly.
+~ Moderators change predictor-criterion relationships; the criterion is the outcome; mediators carry the effect of one variable to another.
+
+::M | Content validity | Identify the main validity evidence for achievement tests
+For a teacher-made achievement test, the most important type of validity evidence is usually:
++ content validity based on a table of specifications
+- predictive validity against future job performance
+- discriminant validity against personality scales
+- factorial validity from a large norm sample
+= Achievement tests are judged by how well items represent the instructional objectives, typically checked against a test blueprint.
+~ Job-performance prediction, discriminant correlations and factor analysis are less central for a classroom achievement test.

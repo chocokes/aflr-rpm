@@ -1,0 +1,28 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { HardDriveDownload, X } from 'lucide-react';
+import { db } from '@/db/db';
+import { useApp } from '@/state/AppState';
+
+/** Browser storage can be evicted; nudge the user to export a backup regularly. */
+export function BackupReminder() {
+  const { settings } = useApp();
+  const [hidden, setHidden] = useState(() => sessionStorage.getItem('aflr-backup-nag') === '1');
+  const activity = useLiveQuery(async () => (await db.attempts.count()) + (await db.notes.count()), [], 0);
+  if (hidden || !activity) return null;
+  const last = settings.lastBackupAt ? new Date(settings.lastBackupAt).getTime() : 0;
+  const due = Date.now() - last > settings.backupReminderDays * 86_400_000;
+  if (!due) return null;
+  return (
+    <div className="glass mb-4 flex items-center gap-3 p-3 text-sm" role="note">
+      <HardDriveDownload size={18} className="shrink-0 text-warning" aria-hidden />
+      <div className="flex-1">
+        {settings.lastBackupAt ? `Your last backup was over ${settings.backupReminderDays} days ago.` : "You haven't backed up your progress yet."}{' '}
+        Your data lives only on this device and browsers can clear it.
+      </div>
+      <Link className="btn btn-sm btn-primary" to="/settings#backup">Back up</Link>
+      <button className="btn btn-sm btn-ghost btn-icon" aria-label="Dismiss for now" onClick={() => { sessionStorage.setItem('aflr-backup-nag', '1'); setHidden(true); }}><X size={16} /></button>
+    </div>
+  );
+}

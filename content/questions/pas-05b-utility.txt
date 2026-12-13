@@ -1,0 +1,246 @@
+# SUBJECT: assessment
+# TOPIC: Validity and Test Utility
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapter on utility
+
+::E | Base rate | Define the base rate in selection
+In personnel selection, the base rate refers to:
++ the proportion of people who would succeed on the criterion if they were selected without using the test
+- the proportion of applicants who are hired
+- the test's validity coefficient
+- the number of items on the selection test
+= The base rate is the existing rate of success (or of a condition) in the population; tests are judged by how much they improve on it.
+~ The proportion hired is the selection ratio; the validity coefficient and test length are separate concepts.
+
+::E | Selection ratio | Define the selection ratio
+The selection ratio is:
++ the number of people to be hired divided by the number of applicants
+- the number of successful employees divided by the number hired
+- the correlation between test scores and job performance
+- the proportion of applicants who pass the cut score by chance
+= A selection ratio of .10 means one of every ten applicants is chosen; a low ratio lets an organization be selective.
+~ Successful divided by hired is the success ratio; the correlation is the validity coefficient; chance passing is not a defined term.
+
+::M | Taylor-Russell tables | Describe what Taylor-Russell tables estimate
+Taylor-Russell tables estimate:
++ the expected proportion of selected people who will be successful, given the test's validity, the selection ratio and the base rate
+- the dollar value gained by using a test
+- the increase in average criterion performance of those selected
+- the reliability of selection decisions
+= Taylor-Russell tables show how much a test of a given validity improves the success ratio over the base rate.
+~ Dollar value is estimated by utility formulas; average performance gains come from Naylor-Shine tables; reliability is unrelated.
+
+::M | Naylor-Shine tables | Distinguish Naylor-Shine from Taylor-Russell tables
+Unlike Taylor-Russell tables, Naylor-Shine tables estimate:
++ the increase in the average criterion performance (mean standard score) of those selected
+- the proportion of selected people classified as successful
+- the monetary utility of a selection program
+- the extent of adverse impact against a protected group
+= Naylor-Shine tables do not require a success/failure split; they estimate the gain in mean criterion score for given validity and selection ratio.
+~ The success proportion is Taylor-Russell; monetary value is Brogden-Cronbach-Gleser; adverse impact uses selection-rate comparisons.
+
+::D | Utility analysis | Identify the Brogden-Cronbach-Gleser formula
+The Brogden-Cronbach-Gleser formula is used to estimate:
++ the monetary gain from using a test for selection, considering validity, the dollar value of performance differences and testing costs
+- the minimum number of items needed for adequate reliability
+- the proportion of variance explained by a test
+- the point where two score distributions intersect
+= Utility analysis converts improved prediction into money using the number selected, tenure, validity, the SD of performance in pesos or dollars, the mean standard predictor score of those selected and testing costs.
+~ Item numbers relate to reliability; explained variance is r squared; intersecting distributions describe a cut-score method.
+
+::M | Selection ratio | Relate the selection ratio to a test's usefulness
+Holding validity constant, a test contributes most to the success of selection decisions when the selection ratio is:
++ low, so that few people are chosen from many applicants
+- high, so that nearly all applicants are chosen
+- exactly 1.00
+- unrelated to the usefulness of the test
+= When an organization can be selective, choosing only top scorers on a valid test greatly raises the success ratio; when nearly everyone is hired, the test makes little difference.
+~ High or 1.00 selection ratios leave little room for the test to improve decisions.
+
+::D | Base rate | Relate the base rate to a test's usefulness
+Tests generally produce the greatest improvement in selection accuracy when the base rate is:
++ moderate, near .50
+- very high, near .95
+- very low, near .05
+- exactly 1.00
+= When success is either almost certain or very rare, it is hard for a test to beat simply predicting the most common outcome; gains are largest at moderate base rates.
+~ Extreme base rates leave little room for improvement; a base rate of 1.00 means everyone succeeds without a test.
+
+::E | Decision outcomes | Define a false positive in selection
+In a selection decision, a false positive occurs when a person:
++ is selected because the test predicts success but then fails on the criterion
+- is rejected by the test but would have succeeded
+- is selected and succeeds as predicted
+- is rejected and would have failed as predicted
+= A false positive is a positive prediction that turns out wrong: the test says "will succeed," but the person does not.
+~ The second option is a false negative; the last two are correct decisions (true positive and true negative).
+
+::E | Decision outcomes | Define a false negative in selection
+Rejecting an applicant who would actually have performed well on the job is a:
++ false negative
+- false positive
+- true negative
+- true positive
+= The test predicted failure (negative), but the outcome would have been success, so the decision is a false negative.
+~ A false positive predicts success wrongly; true negatives and true positives are correct decisions.
+
+::M | Diagnostic accuracy | Define sensitivity
+In diagnostic testing, sensitivity refers to the:
++ proportion of people who have the condition whom the test correctly identifies as positive
+- proportion of people without the condition whom the test correctly identifies as negative
+- proportion of positive test results that are correct
+- overall proportion of correct classifications
+= Sensitivity is the true-positive rate among people who actually have the condition.
+~ The second option is specificity; the third is positive predictive value; the fourth is the hit rate.
+
+::M | Diagnostic accuracy | Compute specificity
+A screening test correctly classifies 180 of 200 people who do NOT have a disorder as negative. Its specificity is:
++ .90
+- .10
+- .20
+- .80
+= Specificity = true negatives / all people without the condition = 180 / 200 = .90.
+~ .10 is the false-positive rate; .20 and .80 are arithmetic errors.
+
+::D | Decision outcomes | Compute a hit rate
+A test classifies 100 applicants as follows: 40 true positives, 35 true negatives, 15 false positives and 10 false negatives. The hit rate is:
++ .75
+- .40
+- .55
+- .25
+= The hit rate is the proportion of correct decisions: (40 + 35) / 100 = .75.
+~ .40 counts true positives only; .55 adds true positives and false positives; .25 is the error rate.
+
+::D | Diagnostic accuracy | Explain the effect of a low base rate on predictive value
+When a disorder is rare in a population, even a test with high sensitivity and specificity will tend to have:
++ a low positive predictive value, so many people who test positive do not have the disorder
+- a very high positive predictive value
+- no false negatives at all
+- a sensitivity of exactly 1.00
+= With a low base rate, the many people without the disorder generate more false positives than the few people with it generate true positives.
+~ Low base rates lower, not raise, positive predictive value; a rare condition does not remove false negatives or change sensitivity.
+
+::M | Cut scores | Predict the effect of raising a cut score
+Raising the cutoff score on a selection test will generally:
++ reduce false positives but increase false negatives
+- increase false positives and reduce false negatives
+- eliminate classification errors
+- have no effect on classification errors
+= A stricter cutoff admits fewer people who would fail but also rejects more people who would have succeeded.
+~ The second option describes lowering the cutoff; no cut score eliminates errors when validity is imperfect.
+
+::M | Cut scores | Describe the Angoff method
+In the Angoff method of setting cut scores, expert judges:
++ estimate, for each item, the probability that a minimally competent examinee would answer it correctly
+- rank examinees from best to worst
+- place a bookmark in a booklet of items ordered by difficulty
+- compare the score distributions of known masters and nonmasters
+= The judged probabilities are summed across items and averaged across judges to give the passing score.
+~ Bookmark placement and contrasting groups are different standard-setting methods; ranking examinees is not part of the Angoff procedure.
+
+::M | Cut scores | Describe the bookmark method
+The bookmark method of setting cut scores asks judges to:
++ review items ordered by difficulty from an IRT analysis and mark the point where a minimally competent examinee would no longer be likely to answer correctly
+- estimate an answer probability for every item independently
+- compare two groups of examinees known to differ in competence
+- choose a fixed percentage of examinees to pass
+= Judges work through an ordered item booklet; the bookmark location is translated into a cut score on the ability scale.
+~ Independent item probabilities describe Angoff; group comparison describes contrasting groups; a fixed pass percentage is a norm-referenced approach.
+
+::M | Cut scores | Identify the known-groups method
+Setting a cut score where the score distributions of a group known to have mastered a skill and a group known not to have mastered it intersect is the:
++ known-groups (contrasting groups) method
+- Angoff method
+- bookmark method
+- fixed-quota method
+= The known-groups method uses actual performance of contrasting groups and places the cut where classification errors are balanced or minimized.
+~ Angoff and bookmark rely on judgments about items; a fixed quota passes a set percentage regardless of mastery.
+
+::E | Utility | Define test utility
+Test utility refers to:
++ the practical value of using a test, including its costs and benefits in aiding decisions
+- the consistency of test scores
+- whether the test looks relevant to test takers
+- the average difficulty of the test items
+= Utility asks whether using a test improves decisions enough to justify its financial and other costs.
+~ Consistency is reliability; appearance is face validity; item difficulty is an item statistic.
+
+::D | Test bias | Define slope bias
+Test bias in the form of differential validity, or slope bias, exists when:
++ the test's validity coefficient or regression slope for predicting the criterion differs between groups
+- the groups have different mean test scores
+- the test is too difficult for most examinees
+- the test items are long and wordy
+= If the regression lines for two groups have different slopes, the test predicts the criterion with different accuracy for each group.
+~ Mean differences alone do not show bias; difficulty and item length are not definitions of slope bias.
+
+::D | Test bias | Identify intercept bias
+A single regression line consistently overpredicts criterion performance for one group and underpredicts it for another, although the slopes for the two groups are equal. The test shows:
++ intercept bias
+- slope bias
+- no bias of any kind
+- only a reliability problem
+= Equal slopes with different intercepts mean that using one common equation produces systematic prediction errors for each group.
+~ Slope bias requires different slopes; systematic over- and underprediction is a form of bias, not merely unreliability.
+
+::M | Test bias | Distinguish mean differences from test bias
+Which statement best reflects the psychometric view of test bias?
++ Group differences in mean scores alone do not establish that a test is biased.
+- Any difference between group means proves that a test is biased.
+- Bias can be demonstrated only by inspecting face validity.
+- Test bias is the same thing as low reliability.
+= Bias is a systematic error in prediction or measurement for a group, examined through methods such as differential prediction and differential item functioning, not mean differences alone.
+~ Mean differences may reflect real differences; face validity is not a statistical test of bias; unreliability is random, not systematic, error.
+
+::M | Test bias | Describe differential item functioning
+Differential item functioning (DIF) analysis examines whether:
++ examinees from different groups with the same level of the measured ability have different probabilities of answering an item correctly
+- groups differ in their average total test scores
+- items are too easy for the whole sample
+- the test's reliability differs between administrations
+= DIF compares groups matched on ability; an item showing DIF may be measuring something other than the intended construct for one group.
+~ Mean total-score differences, overall item ease and reliability across administrations are different questions.
+
+::M | Expectancy data | Describe an expectancy table
+An expectancy table shows:
++ the likelihood that people scoring within particular score ranges will reach various levels of criterion performance
+- the difficulty index of each test item
+- age norms for converting raw scores
+- reliability coefficients for different samples
+= Expectancy tables present criterion outcomes, such as the percentage earning high grades, for each band of test scores.
+~ Item difficulty, age norms and reliability tables are different kinds of reports.
+
+::D | Validity coefficient | Recall typical magnitudes of validity coefficients
+In personnel and educational prediction, validity coefficients for single predictors typically:
++ rarely exceed about .50 to .60
+- are usually above .90
+- are almost always near zero
+- exceed the predictor's reliability coefficient
+= Because criteria are complex and imperfectly measured, single tests seldom correlate above about .60 with them, yet modest coefficients can still be useful.
+~ Coefficients above .90 are rare even for reliability; useful predictors are not near zero; validity cannot exceed the square root of reliability.
+
+::M | Criterion measures | Identify qualities of a good criterion
+A good criterion measure for a validation study should be:
++ relevant, reliable and free from contamination by the predictor
+- identical in content to the predictor test
+- easy to obtain even if unrelated to the purpose of the test
+- based on the test developer's own scores
+= Criteria must reflect the outcome of interest, be measured consistently and be judged without knowledge of predictor scores.
+~ A criterion identical to the predictor, irrelevant, or produced by the test developer would make validity evidence meaningless.
+
+::E | Criterion-related validity | Identify a concurrent validation design
+A new short depression screener is validated by correlating it with clinicians' diagnoses made the same week. This is an example of:
++ concurrent validity
+- predictive validity
+- content validity
+- face validity
+= The criterion (clinical diagnosis) is obtained at about the same time as the test scores, which defines concurrent validity.
+~ Predictive validity requires a later criterion; content and face validity do not use a criterion.
+
+::D | Internal structure | Identify homogeneity evidence for construct validity
+Correlating each item with the total test score and keeping only items that correlate substantially provides construct validity evidence of:
++ homogeneity of the test's internal structure
+- predictive validity
+- discriminant validity
+- test utility
+= Item-total analysis shows whether items measure a single construct in common, which is evidence about internal structure.
+~ Predictive and discriminant evidence require outside measures; utility concerns costs and benefits of decisions.

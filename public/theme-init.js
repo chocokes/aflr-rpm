@@ -1,0 +1,11 @@
+// Runs synchronously before React to prevent a flash of the wrong theme.
+(function () {
+  try {
+    var pref = localStorage.getItem('aflr-theme') || 'system';
+    var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var root = document.documentElement;
+    root.classList.toggle('dark', dark);
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    if (localStorage.getItem('aflr-reduce-motion') === '1') root.classList.add('reduce-motion');
+  } catch (e) { document.documentElement.classList.add('dark'); }
+})();

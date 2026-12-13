@@ -1,0 +1,149 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Bot, CheckCircle2, Download, Layers, MinusCircle, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { db } from '@/db/db';
+import { getQuestionsByIds } from '@/db/content';
+import { SUBJECT_MAP } from '@/data/subjects';
+import { Card, KyleAvatar, PageHeader, ProgressBar, StatusBadge, Tabs, useToast } from '@/components/ui';
+import { createAttemptFromIds } from '@/lib/exam/service';
+import { newCard } from '@/lib/srs';
+import { cx, formatDate, formatDuration, LETTERS } from '@/lib/utils';
+import type { Question, SubjectId } from '@/types';
+import NotFound from '../NotFound';
+
+type Filter = 'all' | 'incorrect' | 'correct' | 'marked' | 'unanswered';
+
+export default function ExamResults() {
+  const { attemptId = '' } = useParams();
+  const navigate = useNavigate();
+  const toast = useToast();
+  const attempt = useLiveQuery(() => db.attempts.get(attemptId), [attemptId]);
+  const [questions, setQuestions] = useState<Map<string, Question>>(new Map());
+  const [filter, setFilter] = useState<Filter>('all');
+
+  useEffect(() => {
+    if (attempt) void getQuestionsByIds(attempt.questionIds).then((qs) => setQuestions(new Map(qs.map((q) => [q.id, q]))));
+  }, [attempt?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const rows = useMemo(() => {
+    if (!attempt) return [];
+    return attempt.questionIds.map((id, i) => {
+      const q = questions.get(id);
+      const a = attempt.answers[i];
+      return { i, q, a, order: attempt.choiceOrder[i], marked: attempt.marked[i], ok: q ? a === q.answer : false };
+    }).filter((r) => r.q);
+  }, [attempt, questions]);
+
+  if (attempt === undefined) return null;
+  if (!attempt || !attempt.result) return <NotFound />;
+  const r = attempt.result;
+  const shown = rows.filter((x) => filter === 'all' || (filter === 'incorrect' && x.a != null && !x.ok) || (filter === 'correct' && x.ok) || (filter === 'marked' && x.marked) || (filter === 'unanswered' && x.a == null));
+  const missedIds = rows.filter((x) => !x.ok).map((x) => x.q!.id);
+  const headline = r.weightedAverage ?? r.percent;
+
+  async function retakeMissed() {
+    const a = await createAttemptFromIds(missedIds, { ...attempt!.config, mode: 'custom', title: `Retake: ${attempt!.config.title}`, timeLimitMinutes: Math.max(5, Math.ceil(missedIds.length * 1.2)), instantFeedback: true });
+    if (a) navigate(`/exams/take/${a.id}`);
+  }
+
+  async function addMissedToFlashcards() {
+    const cards = rows.filter((x) => !x.ok).map((x) => newCard({
+      id: `q-${x.q!.id}`, front: x.q!.stem, back: `${x.q!.choices[x.q!.answer]}\n\n${x.q!.explanation}`, source: 'custom', subject: x.q!.subject, topic: x.q!.topic,
+    }));
+    await db.flashcards.bulkPut(cards);
+    toast(`${cards.length} flashcards added from your mistakes`, 'success');
+  }
+
+  async function downloadPdf() {
+    const { downloadExamReport } = await import('@/lib/reports');
+    const profile = await db.profile.get('me');
+    await downloadExamReport(attempt!, [...questions.values()], profile?.fullName ?? '');
+  }
+
+  return (
+    <div className="mx-auto flex max-w-5xl flex-col gap-4">
+      <PageHeader eyebrow="Examination results" title={attempt.config.title} subtitle={`Submitted ${formatDate(attempt.submittedAt, { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })} · ${formatDuration(r.durationMs)}`}
+        actions={<><button className="btn" onClick={downloadPdf}><Download size={16} /> PDF report</button><Link className="btn btn-primary" to="/exams">New exam</Link></>} />
+
+      <Card className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand opacity-20 blur-3xl" aria-hidden />
+        <div className="relative flex flex-col gap-5 md:flex-row md:items-center">
+          <div className={cx('grid h-28 w-28 shrink-0 place-items-center rounded-full border-4 text-center', r.passed ? 'border-success' : 'border-danger')}>
+            <div><div className="text-3xl font-extrabold">{Math.round(headline)}%</div><div className="text-[0.65rem] font-semibold uppercase text-muted">{r.weightedAverage != null ? 'weighted avg' : 'score'}</div></div>
+          </div>
+          <div className="flex-1">
+            <div className={cx('flex items-center gap-2 text-lg font-bold', r.passed ? 'text-success' : 'text-danger')}>
+              {r.passed ? <Trophy size={20} /> : <XCircle size={20} />} {r.passed ? 'Passed' : 'Not yet passing'}
+            </div>
+            <div className="text-sm text-muted">{r.correct} of {r.total} correct · {r.answered} answered · Rule: {r.passRule}</div>
+            {r.failedSubjects.length > 0 && <div className="mt-1 text-sm text-danger">Below the 60% subject floor: {r.failedSubjects.map((s) => SUBJECT_MAP[s].short).join(', ')}</div>}
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {(Object.entries(r.bySubject) as [SubjectId, { correct: number; total: number; percent: number }][]).map(([s, v]) => (
+                <div key={s}>
+                  <div className="mb-1 flex justify-between text-xs"><span className="font-semibold">{SUBJECT_MAP[s].short}</span><span className="text-muted">{v.correct}/{v.total} · {Math.round(v.percent)}%</span></div>
+                  <ProgressBar value={v.percent} label={`${SUBJECT_MAP[s].name} score`} />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="flex items-start gap-3 md:w-64">
+            <KyleAvatar size={44} />
+            <p className="glass-soft p-3 text-sm">
+              {r.passed ? 'Great job! Review the items you missed so they stick.' : "Every mistake is a lesson. Let's review the explanations together — you've got this!"}
+            </p>
+          </div>
+        </div>
+        <div className="relative mt-4 flex flex-wrap gap-2">
+          {missedIds.length > 0 && <button className="btn btn-sm" onClick={retakeMissed}><RotateCcw size={15} /> Retake {missedIds.length} missed</button>}
+          {missedIds.length > 0 && <button className="btn btn-sm" onClick={addMissedToFlashcards}><Layers size={15} /> Mistakes → flashcards</button>}
+          <Link className="btn btn-sm" to="/weakness">See weak topics</Link>
+        </div>
+      </Card>
+
+      <Tabs label="Filter answers" value={filter} onChange={setFilter} tabs={[
+        { id: 'all', label: `All (${rows.length})` },
+        { id: 'incorrect', label: `Incorrect (${rows.filter((x) => x.a != null && !x.ok).length})` },
+        { id: 'correct', label: `Correct (${rows.filter((x) => x.ok).length})` },
+        { id: 'marked', label: `Marked (${rows.filter((x) => x.marked).length})` },
+        { id: 'unanswered', label: `Unanswered (${rows.filter((x) => x.a == null).length})` },
+      ]} />
+
+      <ol className="flex flex-col gap-3">
+        {shown.map(({ i, q, a, order, ok, marked }) => (
+          <li key={q!.id}>
+            <Card as="article" className="flex flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className={cx('chip', ok ? 'chip-success' : a == null ? 'chip-muted' : 'chip-danger')}>
+                  {ok ? <CheckCircle2 size={13} /> : a == null ? <MinusCircle size={13} /> : <XCircle size={13} />} Q{i + 1}
+                </span>
+                <span className="chip chip-muted">{SUBJECT_MAP[q!.subject].short} · {q!.topic}</span>
+                {marked && <span className="chip chip-warning">Marked</span>}
+                <StatusBadge status={q!.status} />
+              </div>
+              <p className="font-semibold leading-relaxed">{q!.stem}</p>
+              <ul className="flex flex-col gap-1.5 text-sm">
+                {order.map((orig, pos) => (
+                  <li key={orig} className={cx('flex gap-2 rounded-xl px-3 py-2', orig === q!.answer ? 'bg-success-soft' : orig === a ? 'bg-danger-soft' : 'bg-surface-soft')}>
+                    <b className="w-5 shrink-0">{LETTERS[pos]}.</b><span>{q!.choices[orig]}</span>
+                    {orig === q!.answer && <span className="ml-auto shrink-0 text-xs font-semibold text-success">Correct</span>}
+                    {orig === a && orig !== q!.answer && <span className="ml-auto shrink-0 text-xs font-semibold text-danger">Your answer</span>}
+                  </li>
+                ))}
+              </ul>
+              <div className="glass-soft p-3 text-sm">
+                <div className="mb-1 font-semibold">Explanation</div>
+                <p>{q!.explanation}</p>
+                {q!.distractorRationale && <p className="mt-2 text-muted"><b>Why not the others:</b> {q!.distractorRationale}</p>}
+                <p className="mt-2 text-xs text-faint">Reference: {q!.references.join('; ')}</p>
+              </div>
+              <div>
+                <Link className="btn btn-sm" to={`/kyle?question=${q!.id}${a != null ? `&chosen=${a}` : ''}`}><Bot size={15} /> Ask KYLE to explain</Link>
+              </div>
+            </Card>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

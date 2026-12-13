@@ -1,0 +1,300 @@
+#!/usr/bin/env node
+// Compiles content/ into public/data/*.json and writes the question-bank QC report.
+//   node scripts/build-content.mjs            -> compile (fails on hard QC errors)
+//   node scripts/build-content.mjs --report   -> compile + print the QC summary
+//   AFLR_STRICT_COUNT=1                        -> also fail unless exactly 1,500 valid questions
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  contentHash, jaccard, loadLessonSources, loadQuestionSources, normalize, questionId, sha, shingles,
+} from './lib/content-format.mjs';
+
+const TAXONOMY = JSON.parse(readFileSync(new URL('./taxonomy.json', import.meta.url), 'utf8'));
+const SUBJECTS = Object.keys(TAXONOMY);
+const BANNED_OPTIONS = [/^all of the above$/, /^none of the above$/, /^both [a-d] and [a-d]$/, /^[a-d] and [a-d]( only)?$/, /^all of these$/, /^none of these$/];
+const NEAR_DUP_FAIL = 0.72;
+const NEAR_DUP_FLAG = 0.5;
+const TOTAL_TARGET = 1500;
+
+const args = new Set(process.argv.slice(2));
+const hardErrors = [];
+const warnings = [];
+
+/* ---------------- Lessons ---------------- */
+const { lessons, errors: lessonErrors } = loadLessonSources();
+hardErrors.push(...lessonErrors);
+const lessonIds = new Set();
+for (const l of lessons) {
+  if (lessonIds.has(l.id)) hardErrors.push(`Duplicate lesson id ${l.id}`);
+  lessonIds.add(l.id);
+  if (!SUBJECTS.includes(l.subject)) hardErrors.push(`Lesson ${l.id}: unknown subject ${l.subject}`);
+  for (const t of l.topics) if (!TAXONOMY[l.subject]?.topics[t]) hardErrors.push(`Lesson ${l.id}: unknown topic "${t}"`);
+  if (!l.title || !l.summary || !l.sections.length) hardErrors.push(`Lesson ${l.id}: missing title/summary/sections`);
+}
+lessons.sort((a, b) => SUBJECTS.indexOf(a.subject) - SUBJECTS.indexOf(b.subject) || a.order - b.order);
+
+/* ---------------- Questions ---------------- */
+const { items, errors: parseErrors, files } = loadQuestionSources();
+hardErrors.push(...parseErrors);
+
+const crossPath = 'content/validation/crosscheck.json';
+const cross = existsSync(crossPath) ? JSON.parse(readFileSync(crossPath, 'utf8')) : {};
+const reviewPath = 'content/validation/human-review.json';
+const human = existsSync(reviewPath) ? JSON.parse(readFileSync(reviewPath, 'utf8')) : {};
+
+const rejected = []; // { id, reason }
+const structural = [];
+for (const it of items) {
+  const where = `${it.file}:${it.line}`;
+  const problems = [];
+  if (!SUBJECTS.includes(it.subject)) problems.push(`unknown subject "${it.subject}"`);
+  else if (!TAXONOMY[it.subject].topics[it.topic]) problems.push(`unknown topic "${it.topic}" for ${it.subject}`);
+  if (!it.difficulty) problems.push('missing difficulty');
+  if (it.stem.length < 15) problems.push('stem too short');
+  if (it.choices.length !== 4) problems.push(`expected 4 choices, found ${it.choices.length}`);
+  if (it.answerIdx.length !== 1) problems.push(`expected exactly 1 correct answer, found ${it.answerIdx.length}`);
+  // Signs and decimal points matter in numeric choices (+1.50 vs -1.50), so keep them here.
+  const normChoices = it.choices.map((c) => c.toLowerCase().normalize('NFKD').replace(/[^a-z0-9+\-.\s]/g, ' ').replace(/\s+/g, ' ').trim());
+  if (new Set(normChoices).size !== normChoices.length) problems.push('duplicate answer choices');
+  if (normChoices.some((c) => !c)) problems.push('empty answer choice');
+  if (normChoices.some((c) => BANNED_OPTIONS.some((re) => re.test(c)))) problems.push('uses an all/none/combination option (not allowed: choices are shuffled)');
+  if (it.explanation.length < 25) problems.push('explanation missing or too short');
+  if (!it.references.length) problems.push('missing reference metadata');
+  if (/\b(which of the following is not|except)\b/i.test(it.stem) && !/\b(NOT|EXCEPT)\b/.test(it.stem)) problems.push('negative stem must capitalize NOT/EXCEPT');
+  if (problems.length) hardErrors.push(`${where}: ${problems.join('; ')}`);
+  structural.push({ it, ok: problems.length === 0 });
+}
+
+// Exact duplicates (normalized stem within a subject) and near-duplicates (stem+answer shingles).
+const valid = structural.filter((s) => s.ok).map((s) => s.it);
+const seen = new Map();
+const unique = [];
+for (const it of valid) {
+  const id = questionId(it);
+  it.id = id;
+  if (seen.has(id)) {
+    rejected.push({ id, reason: `exact duplicate of ${seen.get(id).file}:${seen.get(id).line}`, where: `${it.file}:${it.line}` });
+    hardErrors.push(`${it.file}:${it.line}: exact duplicate stem of ${seen.get(id).file}:${seen.get(id).line}`);
+    continue;
+  }
+  seen.set(id, it);
+  unique.push(it);
+}
+const sh = unique.map((it) => shingles(`${it.stem} ${it.choices[it.answerIdx[0]]}`));
+const nearPairs = [];
+for (let i = 0; i < unique.length; i++) {
+  for (let j = i + 1; j < unique.length; j++) {
+    if (unique[i].subject !== unique[j].subject) continue;
+    const s = jaccard(sh[i], sh[j]);
+    if (s >= NEAR_DUP_FLAG) nearPairs.push({ a: unique[i], b: unique[j], s });
+  }
+}
+for (const p of nearPairs) {
+  const msg = `${p.b.file}:${p.b.line} ~ ${p.a.file}:${p.a.line} (similarity ${p.s.toFixed(2)})`;
+  if (p.s >= NEAR_DUP_FAIL) hardErrors.push(`near-duplicate: ${msg}`);
+  else warnings.push(`possible near-duplicate (review): ${msg}`);
+}
+
+/* ---------------- Choice ordering (balanced answer positions) ---------------- */
+function seeded(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const counters = Object.fromEntries(SUBJECTS.map((s) => [s, 0]));
+const POSITIONS = [[0, 1, 2, 3], [2, 0, 3, 1], [1, 3, 0, 2], [3, 2, 1, 0]];
+
+const now = new Date().toISOString();
+const questions = unique.map((it) => {
+  const k = counters[it.subject]++;
+  const target = POSITIONS[Math.floor(k / 4) % 4][k % 4];
+  const rand = seeded(parseInt(sha(it.id, 8), 16));
+  const correct = it.choices[it.answerIdx[0]];
+  const distractors = it.choices.filter((_, i) => i !== it.answerIdx[0]);
+  for (let i = distractors.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [distractors[i], distractors[j]] = [distractors[j], distractors[i]]; }
+  const choices = [...distractors];
+  choices.splice(target, 0, correct);
+
+  const hash = contentHash(it);
+  const cc = cross[it.id];
+  const flags = [...it.flags];
+  let crossCheck;
+  if (cc && cc.contentHash === hash && cc.agreement) {
+    crossCheck = { models: cc.models, answers: cc.answers.map((t) => (t == null ? null : choices.findIndex((c) => normalize(c) === normalize(t)))), agreement: cc.agreement, checkedAt: cc.checkedAt };
+  } else if (cc && cc.contentHash === hash) {
+    flags.push('cross-check incomplete');
+  } else if (cc) {
+    flags.push('cross-check stale (item edited after check)');
+  } else {
+    flags.push('not yet cross-checked');
+  }
+  let hr = human[it.id];
+  if (hr && hr.contentHash && hr.contentHash !== hash) {
+    flags.push('human review stale (item edited after review)');
+    hr = undefined;
+  }
+  let status;
+  if (hr?.status) status = hr.status;
+  else if (flags.length || !crossCheck || crossCheck.agreement !== 'full') status = 'REVIEW_REQUIRED';
+  else status = 'AI_GENERATED';
+  if (crossCheck && crossCheck.agreement !== 'full') flags.push(`cross-check ${crossCheck.agreement} agreement`);
+  return {
+    id: it.id,
+    subject: it.subject,
+    topic: it.topic,
+    subtopic: it.subtopic,
+    objective: it.objective,
+    difficulty: it.difficulty,
+    stem: it.stem,
+    choices,
+    answer: target,
+    explanation: it.explanation,
+    distractorRationale: it.distractorRationale || undefined,
+    references: it.references,
+    status,
+    source: 'bank',
+    validation: { structural: true, crossCheck, humanReviewed: !!hr, flags: flags.length ? flags : undefined },
+    createdAt: cc?.authoredAt ?? now,
+    reviewedAt: hr?.reviewedAt ?? cc?.checkedAt,
+    contentHash: hash,
+  };
+});
+
+/* ---------------- Counts & report ---------------- */
+const by = (arr, f) => arr.reduce((m, x) => ((m[f(x)] = (m[f(x)] ?? 0) + 1), m), {});
+const bySubject = by(questions, (q) => q.subject);
+const byStatus = by(questions, (q) => q.status);
+const byDifficulty = by(questions, (q) => q.difficulty);
+const byAnswerPos = by(questions, (q) => 'ABCD'[q.answer]);
+const examReady = questions.filter((q) => q.status === 'AI_GENERATED' || q.status === 'VERIFIED');
+const topicRows = [];
+for (const s of SUBJECTS) {
+  for (const [t, target] of Object.entries(TAXONOMY[s].topics)) {
+    const n = questions.filter((q) => q.subject === s && q.topic === t).length;
+    topicRows.push({ subject: s, topic: t, target, actual: n });
+    if (n !== target) warnings.push(`topic count ${s} / ${t}: ${n} of ${target}`);
+  }
+}
+for (const s of SUBJECTS) if ((bySubject[s] ?? 0) !== TAXONOMY[s].target) warnings.push(`subject count ${s}: ${bySubject[s] ?? 0} of ${TAXONOMY[s].target}`);
+
+const report = {
+  generatedAt: now,
+  totalAuthored: items.length,
+  totalValid: questions.length,
+  target: TOTAL_TARGET,
+  examReady: examReady.length,
+  bySubject,
+  byDifficulty,
+  byStatus,
+  answerPositions: byAnswerPos,
+  exactDuplicatesRejected: rejected.length,
+  structuralFailures: structural.filter((s) => !s.ok).length,
+  nearDuplicatePairsFlagged: nearPairs.filter((p) => p.s < NEAR_DUP_FAIL).length,
+  awaitingReview: questions.filter((q) => q.status === 'REVIEW_REQUIRED').length,
+  humanVerified: questions.filter((q) => q.status === 'VERIFIED').length,
+  crossCheck: {
+    full: questions.filter((q) => q.validation.crossCheck?.agreement === 'full').length,
+    partial: questions.filter((q) => q.validation.crossCheck?.agreement === 'partial').length,
+    none: questions.filter((q) => q.validation.crossCheck?.agreement === 'none').length,
+    missingOrStale: questions.filter((q) => !q.validation.crossCheck).length,
+    models: [...new Set(Object.values(cross).flatMap((c) => c.models ?? []))],
+  },
+  topics: topicRows,
+  unresolved: questions.filter((q) => q.validation.flags?.length).map((q) => ({ id: q.id, subject: q.subject, topic: q.topic, flags: q.validation.flags })),
+  warnings,
+  sourceFiles: files.length,
+};
+
+// Version = content only (timestamps excluded) so rebuilding unchanged content doesn't force a re-seed.
+const version = sha(JSON.stringify([questions.map(({ createdAt, reviewedAt, ...q }) => q), lessons]), 12);
+mkdirSync('public/data', { recursive: true });
+writeFileSync('public/data/questions.json', JSON.stringify(questions));
+writeFileSync('public/data/lessons.json', JSON.stringify(lessons));
+writeFileSync('public/data/qc-report.json', JSON.stringify(report, null, 1));
+writeFileSync('public/data/manifest.json', JSON.stringify({
+  version,
+  generatedAt: now,
+  questions: `/data/questions.json?v=${version}`,
+  lessons: `/data/lessons.json?v=${version}`,
+  counts: { questions: questions.length, lessons: lessons.length, bySubject },
+}, null, 1));
+writeFileSync('docs/QC_REPORT.md', renderMarkdown(report));
+
+function renderMarkdown(r) {
+  const row = (cells) => `| ${cells.join(' | ')} |`;
+  const lines = [
+    '# Question Bank Quality-Control Report',
+    '',
+    `Generated: ${r.generatedAt} (regenerated by \`npm run qc\` on every build)`,
+    '',
+    '## Summary',
+    '',
+    row(['Metric', 'Value']), row(['---', '---']),
+    row(['Questions authored', r.totalAuthored]),
+    row(['Valid unique questions', `${r.totalValid} / ${r.target}`]),
+    row(['Exam-ready (validated)', r.examReady]),
+    row(['Human-verified (VERIFIED)', r.humanVerified]),
+    row(['Awaiting human review (REVIEW_REQUIRED)', r.awaitingReview]),
+    row(['Structural failures', r.structuralFailures]),
+    row(['Exact duplicates rejected', r.exactDuplicatesRejected]),
+    row(['Near-duplicate pairs flagged for review', r.nearDuplicatePairsFlagged]),
+    row(['Independent cross-check: full agreement', r.crossCheck.full]),
+    row(['Independent cross-check: partial agreement', r.crossCheck.partial]),
+    row(['Independent cross-check: disagreement', r.crossCheck.none]),
+    row(['Not cross-checked / stale', r.crossCheck.missingOrStale]),
+    row(['Cross-check models', r.crossCheck.models.join(', ') || '—']),
+    '',
+    '## Subject distribution',
+    '',
+    row(['Subject', 'Questions', 'Target']), row(['---', '---', '---']),
+    ...SUBJECTS.map((s) => row([TAXONOMY[s].name, r.bySubject[s] ?? 0, TAXONOMY[s].target])),
+    '',
+    '## Difficulty distribution',
+    '',
+    row(['Difficulty', 'Questions']), row(['---', '---']),
+    ...['easy', 'moderate', 'difficult'].map((d) => row([d, r.byDifficulty[d] ?? 0])),
+    '',
+    '## Correct-answer position balance',
+    '',
+    row(['Position', 'Count']), row(['---', '---']),
+    ...['A', 'B', 'C', 'D'].map((p) => row([p, r.answerPositions[p] ?? 0])),
+    '',
+    '## Topic coverage',
+    '',
+    row(['Subject', 'Topic', 'Actual', 'Target']), row(['---', '---', '---', '---']),
+    ...r.topics.map((t) => row([TAXONOMY[t.subject].name, t.topic, t.actual, t.target])),
+    '',
+    '## Validation method',
+    '',
+    '1. **Structural validation**: exactly four distinct options, exactly one key, non-trivial stem and explanation, reference metadata, no "all/none of the above" options, capitalised NOT/EXCEPT in negative stems.',
+    '2. **Duplicate detection**: exact duplicates by normalised stem; near-duplicates by Jaccard similarity of word 3-gram shingles of stem + key (≥ 0.72 fails the build; 0.50–0.72 is listed for review).',
+    '3. **Independent answer-key cross-check**: each item is answered *blind* (no key, no explanation) by independent models from different families than the author. Only items whose key every checker matches are marked exam-ready. The authoring model never verifies its own key.',
+    '4. **Human review**: the in-app Content Review tool lets a qualified reviewer mark items VERIFIED or REJECTED; decisions can be exported to `content/validation/human-review.json`.',
+    '',
+    '> Items are original and AI-authored. None has been reviewed by a licensed psychometrician or psychologist unless marked VERIFIED. Treat AI-authored items as practice material, not official PRC content.',
+    '',
+    '## Unresolved items',
+    '',
+    r.unresolved.length ? r.unresolved.map((u) => `- \`${u.id}\` (${u.subject} / ${u.topic}): ${u.flags.join('; ')}`).join('\n') : 'None.',
+    '',
+    '## Warnings',
+    '',
+    r.warnings.length ? r.warnings.map((w) => `- ${w}`).join('\n') : 'None.',
+    '',
+  ];
+  return lines.join('\n');
+}
+
+const summary = `Content ${version}: ${questions.length} valid questions (${examReady.length} exam-ready), ${lessons.length} lessons. ` +
+  `Subjects ${JSON.stringify(bySubject)}. Hard errors: ${hardErrors.length}. Warnings: ${warnings.length}.`;
+console.log(summary);
+if (args.has('--report')) {
+  console.log(JSON.stringify({ byDifficulty, byStatus, answerPositions: byAnswerPos, crossCheck: report.crossCheck }, null, 1));
+  warnings.slice(0, 80).forEach((w) => console.log('WARN', w));
+}
+if (hardErrors.length) {
+  hardErrors.slice(0, 100).forEach((e) => console.error('ERROR', e));
+  process.exit(1);
+}
+if (process.env.AFLR_STRICT_COUNT === '1' && examReady.length !== TOTAL_TARGET) {
+  console.error(`ERROR expected exactly ${TOTAL_TARGET} exam-ready questions, have ${examReady.length}`);
+  process.exit(1);
+}

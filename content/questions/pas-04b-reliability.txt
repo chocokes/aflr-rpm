@@ -1,0 +1,228 @@
+# SUBJECT: assessment
+# TOPIC: Reliability
+# REF: Kaplan, R. M., & Saccuzzo, D. P., Psychological Testing: Principles, Applications, and Issues (Cengage), chapter on reliability
+
+::E | Classical test theory | State the assumption about measurement error in classical test theory
+In classical test theory, measurement errors are assumed to be:
++ random, averaging to zero over many repeated measurements
+- systematic and constant for every examinee
+- positively correlated with true scores
+- largest for examinees with high true scores
+= Classical test theory assumes errors are random and uncorrelated with true scores, so over infinitely many testings they average out to zero.
+~ Systematic, constant error is bias, not random error; correlated or score-dependent errors violate the model's assumptions.
+
+::E | Coefficient names | Name the coefficient produced by test-retest reliability
+The correlation between scores from two administrations of the same test to the same people is called the coefficient of:
++ stability
+- equivalence
+- internal consistency
+- determination
+= A test-retest correlation shows how stable scores are over time, so it is called a coefficient of stability.
+~ The coefficient of equivalence comes from alternate forms; internal consistency comes from one administration; the coefficient of determination is a squared correlation.
+
+::E | Coefficient names | Name the coefficient produced by immediate alternate-forms reliability
+The correlation between scores on two equivalent forms given in the same session is called the coefficient of:
++ equivalence
+- stability
+- generalizability
+- alienation
+= Alternate or parallel forms given at about the same time estimate how equivalent the two item samples are, hence a coefficient of equivalence.
+~ Stability requires two occasions; generalizability coefficients come from G theory; the coefficient of alienation expresses lack of relationship.
+
+::M | Split-half reliability | Identify a split-half method that needs no Spearman-Brown correction
+Which split-half approach estimates reliability from the variance of the differences between examinees' two half-test scores, without a separate Spearman-Brown correction?
++ Rulon's formula
+- KR-21
+- Cohen's kappa
+- the Pearson correlation between the halves
+= Rulon's formula computes reliability as 1 minus the ratio of the variance of half-score differences to the variance of total scores, which directly estimates full-test reliability.
+~ KR-21 uses item difficulty; kappa measures rater agreement; the Pearson correlation between halves still requires the Spearman-Brown correction.
+
+::M | Split-half reliability | Explain why a first-half versus second-half split is discouraged
+Splitting a test into its first half and second half to estimate reliability is generally discouraged because:
++ fatigue, warm-up, practice and increasing item difficulty can make the two halves non-equivalent
+- the first half of a test always contains more items
+- the Spearman-Brown formula cannot be applied to such halves
+- the method produces coefficients greater than 1.00
+= Items early and late in a test differ in difficulty and in the examinee's state, so the halves are not comparable; odd-even or matched random splits are preferred.
+~ The halves can have equal numbers of items; Spearman-Brown can be applied; reliability coefficients never exceed 1.00.
+
+::D | Reliability of difference scores | Identify when difference scores are unreliable
+The reliability of a difference score between two tests tends to be low when:
++ the two tests are highly correlated with each other
+- both tests are highly reliable and uncorrelated
+- the tests have different means
+- the tests have different numbers of items
+= The reliability of a difference equals the average reliability of the two tests minus their intercorrelation, divided by 1 minus the intercorrelation; a high intercorrelation leaves little reliable variance in the difference.
+~ Highly reliable, uncorrelated tests produce reliable differences; different means or lengths do not by themselves lower the reliability of the difference.
+
+::D | Correction for attenuation | Explain the purpose of the correction for attenuation
+The correction for attenuation estimates:
++ the correlation between two measures if both were perfectly reliable
+- the reliability of a test after it is lengthened
+- a validity coefficient after correcting for restriction of range
+- the standard error of the difference between two scores
+= The observed correlation is divided by the square root of the product of the two reliabilities to estimate the correlation between true scores.
+~ Lengthening is handled by Spearman-Brown; range restriction has its own correction; the standard error of the difference is a separate formula.
+
+::D | Correction for attenuation | Compute a correlation corrected for attenuation
+Two tests correlate .40. Their reliabilities are .64 and .81. The correlation corrected for attenuation in both measures is approximately:
++ .56
+- .29
+- .72
+- .44
+= Corrected r = .40 / square root of (.64 x .81) = .40 / (.80 x .90) = .40 / .72, which is about .56.
+~ .29 multiplies instead of divides; .72 is the denominator itself; .44 corrects for only one test's unreliability.
+
+::M | Sources of error variance | Identify error variance arising from test administration
+Which is an example of error variance arising from test administration?
++ A noisy room and an examiner who departs from the standardized instructions
+- Differences in the content sampled by two forms of a test
+- Disagreement between two scorers of essay answers
+- Variation in item difficulty across the content domain
+= Administration error comes from the testing environment, the examiner's behavior and the examinee's state during testing.
+~ Content differences between forms are content-sampling error; scorer disagreement is scoring error; item-difficulty variation reflects test construction.
+
+::E | Domain sampling model | Describe the domain sampling model
+The domain sampling model views a test as:
++ a sample of items drawn from a larger universe of possible items measuring the same construct
+- a complete list of every possible item measuring a construct
+- a random sample of examinees drawn from a population
+- a set of items selected only to maximize difficulty
+= Because a test contains only some of the items that could measure a construct, reliability reflects how well scores on this sample would agree with scores on other samples from the same domain.
+~ No test exhausts its domain; the model concerns items, not examinees; maximizing difficulty is not its rationale.
+
+::M | Reliability of criterion-referenced tests | Explain why correlational reliability can mislead for mastery tests
+Traditional correlation-based reliability coefficients can be misleading for mastery tests because:
++ when nearly everyone masters the material, score variability is small, which depresses correlations
+- mastery tests usually contain projective items
+- mastery tests cannot be scored objectively
+- mastery tests do not use cut scores
+= Correlations depend on score variance; when almost all examinees score near the top, variability shrinks and coefficients fall even if classification decisions are consistent.
+~ Mastery tests are typically objective, use cut scores and seldom include projective items.
+
+::M | Interpreting the SEM | Compare tests with different standard errors of measurement
+Two tests report scores on the same scale with the same standard deviation. Test A has an SEM of 2 and Test B has an SEM of 6. Compared with Test A, Test B:
++ produces wider confidence bands around obtained scores and is less reliable
+- produces narrower confidence bands around obtained scores
+- is necessarily more valid
+- has a smaller standard deviation
+= With equal SDs, a larger SEM means lower reliability and wider intervals around each obtained score.
+~ Larger SEM gives wider, not narrower, bands; reliability information alone says nothing about superior validity; the SDs were stated to be equal.
+
+::D | SEM versus standard error of estimate | Distinguish the SEM from the standard error of estimate
+Which statement correctly distinguishes the standard error of measurement from the standard error of estimate?
++ The SEM concerns error in an individual's obtained test score; the standard error of estimate concerns error in predicting a criterion score from a test score.
+- The two terms are interchangeable names for the same statistic.
+- The SEM is used in validity studies, whereas the standard error of estimate is used only in reliability studies.
+- The SEM is computed from the validity coefficient of a test.
+= The SEM is derived from reliability and describes precision of the test score; the standard error of estimate is derived from the validity (regression) relationship and describes prediction error.
+~ The statistics are different; the roles are reversed in the third option; the SEM uses reliability, not validity.
+
+::M | Reliable change | Describe the purpose of the Reliable Change Index
+The Reliable Change Index of Jacobson and Truax is used to determine whether:
++ the difference between a client's pre-treatment and post-treatment scores exceeds what measurement error alone would produce
+- a test measures the construct it claims to measure
+- two raters agree beyond chance
+- a test's items are homogeneous
+= The RCI divides the observed change by the standard error of the difference; values beyond about 1.96 suggest change that is unlikely to be due to measurement error.
+~ Construct measurement is validity; rater agreement uses kappa or ICC; item homogeneity is internal consistency.
+
+::M | Inter-scorer reliability | Identify the weakness of percentage agreement
+Simple percentage agreement between two raters is limited mainly because it:
++ does not account for agreement expected by chance
+- cannot be computed for only two raters
+- always underestimates true agreement
+- requires interval-level data
+= When some categories are very common, raters can agree often purely by chance; chance-corrected indices such as kappa address this.
+~ Percentage agreement is easy to compute for two raters, tends to overestimate rather than underestimate agreement, and works with categorical data.
+
+::D | Inter-scorer reliability | Choose an index for several raters giving continuous ratings
+When three or more raters assign continuous ratings to the same examinees, a commonly used index of inter-rater reliability is the:
++ intraclass correlation coefficient
+- point-biserial correlation
+- KR-20 coefficient
+- phi coefficient
+= The intraclass correlation (ICC) uses analysis of variance to estimate the proportion of rating variance due to true differences among the people rated, and it handles more than two raters.
+~ The point-biserial and phi coefficients relate two variables, at least one dichotomous; KR-20 is an internal-consistency index for dichotomous items.
+
+::E | Factors affecting reliability | Identify a practice that improves reliability
+Which practice would most likely improve a test's reliability?
++ Revising or removing items that have low item-total correlations
+- Cutting the test to half its length
+- Making the administration directions less standardized
+- Norming the test only on a group with a narrow range of ability
+= Items that correlate poorly with the total add mostly error; revising them raises internal consistency.
+~ Shortening, inconsistent administration and restricted range all tend to lower reliability.
+
+::M | Power and speed tests | Classify a test by its time limit and item difficulty
+A test whose items increase in difficulty and whose generous time limit lets nearly every examinee attempt every item is a:
++ power test
+- speed test
+- situational test
+- projective test
+= Power tests measure the level of difficulty a person can handle, so time limits are long enough for almost everyone to try every item.
+~ Speed tests use easy items with tight time limits; situational and projective tests are defined by format, not by time limits.
+
+::M | Homogeneity | Predict internal consistency for heterogeneous content
+A test designed to measure several distinct abilities would be expected to have:
++ lower internal consistency than a test measuring one narrow ability
+- higher internal consistency than a test measuring one narrow ability
+- no reliability that can be estimated
+- identical test-retest and internal-consistency coefficients
+= Internal consistency reflects how strongly items intercorrelate; items tapping different abilities correlate less, lowering coefficients such as alpha.
+~ Heterogeneous content lowers rather than raises internal consistency; reliability can still be estimated with other methods; the two kinds of coefficient address different error sources.
+
+::D | Reliability and validity | State the ceiling that reliability places on validity
+A test's validity coefficient cannot exceed:
++ the square root of the test's reliability coefficient
+- the square of the test's reliability coefficient
+- .50
+- the square of the criterion's reliability
+= Because only true-score variance can correlate with a criterion, the maximum possible correlation of a test with any criterion is the square root of its reliability.
+~ The squared reliability and a fixed value of .50 are not the limit; the criterion's reliability matters through its square root, not its square.
+
+::M | Behavioral observation | Recognize observer drift
+In behavioral observation, the gradual shift of observers away from the original scoring definitions over time is called:
++ observer drift
+- halo effect
+- leniency error
+- central tendency error
+= Observers trained together may slowly redefine categories as observation continues, reducing accuracy; periodic retraining and recalibration counteract drift.
+~ Halo, leniency and central tendency are rating errors, not gradual departures from scoring definitions.
+
+::M | Behavioral observation | Recognize reactivity in reliability checks
+Observers record behavior more accurately when they know their work is being checked than when they believe it is not. This phenomenon is called:
++ reactivity
+- observer drift
+- expectancy bias
+- regression toward the mean
+= Reactivity refers to the improvement in observer reliability that occurs when observers know they are being monitored, so reliability estimates from announced checks may be inflated.
+~ Drift is a gradual change in definitions; expectancy bias arises from knowing the hypothesis; regression toward the mean is a statistical artifact.
+
+::E | Classical test theory | Relate repeated testing to the true score
+According to classical test theory, as the number of independent testings of a person approaches infinity, the mean of the person's observed scores approaches the:
++ true score
+- standard error of measurement
+- criterion score
+- percentile rank
+= Because random errors average to zero, the mean of infinitely many observed scores equals the true score.
+~ The SEM is the spread of those scores, not their mean; criterion scores and percentile ranks are unrelated quantities.
+
+::D | Item response theory and reliability | Describe sample invariance of IRT item parameters
+When an item response theory model fits the data, item parameters such as difficulty are, in principle:
++ invariant across different samples of examinees
+- dependent on the ability level of the particular sample tested
+- identical to classical p values
+- unrelated to examinees' ability estimates
+= A key advantage of IRT is that item parameters are placed on the same scale as ability and, if the model fits, do not depend on the particular group tested.
+~ Sample-dependent difficulty is a limitation of classical p values; IRT difficulty and p values are different metrics; item parameters are central to estimating ability.
+
+::M | Reliability of composites | Predict the effect of averaging several raters
+Averaging the ratings of several independent judges, rather than relying on one judge, generally:
++ increases the reliability of the resulting score
+- decreases the reliability of the resulting score
+- has no effect on reliability
+- removes the need for standardized rating criteria
+= Like adding items to a test, combining independent ratings lets random errors cancel; the Spearman-Brown formula estimates the gain.
+~ Averaging raters raises rather than lowers reliability, and clear criteria are still needed for valid ratings.

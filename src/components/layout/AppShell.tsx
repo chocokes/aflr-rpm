@@ -1,0 +1,179 @@
+import { useState, type ReactNode } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Menu, Moon, Sun, Monitor, WifiOff, Wifi } from 'lucide-react';
+import { NAV, MOBILE_PRIMARY, type NavItem } from './nav';
+import { useApp } from '@/state/AppState';
+import { Dialog, KyleAvatar } from '@/components/ui';
+import { KYLE_MODE_LABEL, useKyleStatus } from '@/ai/status';
+import { APP } from '@/db/defaults';
+import { cx } from '@/lib/utils';
+import type { ThemePref } from '@/types';
+
+function Brand({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <img src="/icons/favicon.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-xl shadow-[var(--shadow-glow)]" />
+      {!compact && (
+        <div className="min-w-0 leading-tight">
+          <div className="font-display text-[1.05rem] font-extrabold tracking-tight">{APP.name}</div>
+          <div className="truncate text-[0.7rem] font-medium text-muted">{APP.subtitle}</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SideLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {
+  const Icon = item.icon;
+  return (
+    <NavLink
+      to={item.to}
+      end={item.to === '/'}
+      onClick={onNavigate}
+      data-tour={item.tour}
+      className={({ isActive }) => cx(
+        'group flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
+        isActive ? 'bg-brand text-white shadow-[var(--shadow-glow)]' : 'text-muted hover:bg-accent-soft hover:text-ink',
+      )}
+    >
+      <Icon size={18} aria-hidden className="shrink-0" />
+      <span className="truncate">{item.label}</span>
+    </NavLink>
+  );
+}
+
+function ThemeToggle() {
+  const { settings, updateSettings } = useApp();
+  const order: ThemePref[] = ['system', 'dark', 'light'];
+  const next = order[(order.indexOf(settings.theme) + 1) % order.length];
+  const Icon = settings.theme === 'dark' ? Moon : settings.theme === 'light' ? Sun : Monitor;
+  return (
+    <button className="btn btn-ghost btn-icon" onClick={() => updateSettings({ theme: next })} aria-label={`Theme: ${settings.theme}. Switch to ${next}`} title={`Theme: ${settings.theme}`} data-tour="theme-toggle">
+      <Icon size={18} />
+    </button>
+  );
+}
+
+export function KyleStatusChip({ compact = false }: { compact?: boolean }) {
+  const st = useKyleStatus();
+  const { settings } = useApp();
+  const tone = st.mode.startsWith('online') ? 'chip-success' : st.mode === 'offline-local' ? '' : st.mode === 'idle' ? 'chip-muted' : 'chip-warning';
+  const label = st.mode === 'idle' ? (settings.aiMode === 'local-only' ? 'KYLE · Local AI Only' : 'KYLE · Auto Hybrid') : KYLE_MODE_LABEL[st.mode];
+  return (
+    <span className={cx('chip', tone)} title={st.detail ?? label} aria-live="polite">
+      <span className={cx('h-1.5 w-1.5 rounded-full bg-current', st.mode === 'switching' && 'animate-pulse')} aria-hidden />
+      {compact ? label.replace('KYLE ', '') : label}
+    </span>
+  );
+}
+
+function OnlineChip() {
+  const { online } = useApp();
+  return online ? (
+    <span className="chip chip-muted hidden sm:inline-flex"><Wifi size={12} aria-hidden /> Online</span>
+  ) : (
+    <span className="chip chip-warning"><WifiOff size={12} aria-hidden /> Offline</span>
+  );
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const [moreOpen, setMoreOpen] = useState(false);
+  const { profile } = useApp();
+  const location = useLocation();
+  const groups: { id: NavItem['group']; label: string }[] = [
+    { id: 'main', label: 'Study' },
+    { id: 'tools', label: 'Tools' },
+    { id: 'system', label: 'You' },
+  ];
+  const current = NAV.find((n) => (n.to === '/' ? location.pathname === '/' : location.pathname.startsWith(n.to)));
+  const inExam = location.pathname.startsWith('/exams/take/');
+
+  return (
+    <div className="min-h-dvh">
+      <a href="#main" className="sr-only-focusable btn btn-primary fixed left-3 top-3 z-[100]">Skip to content</a>
+
+      {/* Desktop sidebar (>=1024px) */}
+      <aside className="glass fixed inset-y-3 left-3 z-40 hidden w-64 flex-col rounded-[1.4rem] p-3 lg:flex" aria-label="Primary">
+        <div className="px-2 pb-4 pt-2"><Brand /></div>
+        <nav className="scrollbar-thin -mx-1 flex-1 overflow-y-auto px-1">
+          {groups.map((g) => (
+            <div key={g.id} className="mb-3">
+              <div className="px-3 pb-1 text-[0.68rem] font-bold uppercase tracking-wider text-faint">{g.label}</div>
+              <div className="flex flex-col gap-0.5">{NAV.filter((n) => n.group === g.id).map((n) => <SideLink key={n.to} item={n} />)}</div>
+            </div>
+          ))}
+        </nav>
+        <NavLink to="/settings" className="glass-soft mt-2 flex items-center gap-3 p-2.5 hover:bg-accent-soft">
+          <KyleAvatar size={36} ring={false} />
+          <div className="min-w-0 text-xs">
+            <div className="truncate font-semibold">{profile.nickname || profile.fullName}</div>
+            <div className="truncate text-muted">Future RPm · with KYLE</div>
+          </div>
+        </NavLink>
+      </aside>
+
+      {/* Tablet rail (768–1023px) */}
+      <aside className="glass fixed inset-y-3 left-3 z-40 hidden w-[5.25rem] flex-col items-center gap-1 rounded-[1.4rem] py-3 md:flex lg:hidden" aria-label="Primary">
+        <div className="mb-2"><Brand compact /></div>
+        {NAV.filter((n) => n.group === 'main').map((n) => {
+          const Icon = n.icon;
+          return (
+            <NavLink key={n.to} to={n.to} end={n.to === '/'} data-tour={n.tour}
+              className={({ isActive }) => cx('flex w-[4.25rem] flex-col items-center gap-1 rounded-xl px-1 py-2 text-[0.68rem] font-semibold', isActive ? 'bg-brand text-white' : 'text-muted hover:bg-accent-soft')}>
+              <Icon size={20} aria-hidden />{n.short}
+            </NavLink>
+          );
+        })}
+        <button className="mt-auto flex w-[4.25rem] flex-col items-center gap-1 rounded-xl px-1 py-2 text-[0.68rem] font-semibold text-muted hover:bg-accent-soft" onClick={() => setMoreOpen(true)} data-tour="nav-more">
+          <Menu size={20} aria-hidden />More
+        </button>
+      </aside>
+
+      <div className="md:pl-[6.25rem] lg:pl-[17.5rem]">
+        {/* Top bar */}
+        <header className="safe-top sticky top-0 z-30 px-3 pt-3 sm:px-5 lg:pr-6">
+          <div className="glass flex min-h-14 items-center justify-between gap-2 px-3 py-2 sm:px-4">
+            <div className="flex min-w-0 items-center gap-2">
+              <div className="md:hidden"><Brand compact /></div>
+              <div className="min-w-0 truncate text-sm font-semibold">{current?.label ?? APP.name}</div>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <OnlineChip />
+              <span className="hidden sm:inline-flex" data-tour="kyle-status"><KyleStatusChip /></span>
+              <ThemeToggle />
+            </div>
+          </div>
+        </header>
+
+        <main id="main" className={cx('mx-auto w-full max-w-[1400px] px-3 pb-28 pt-4 sm:px-5 md:pb-10 lg:pr-6')} tabIndex={-1}>
+          {children}
+        </main>
+      </div>
+
+      {/* Mobile bottom nav (<768px) */}
+      {!inExam && (
+        <nav className="glass-strong safe-bottom fixed inset-x-2 bottom-2 z-40 flex items-stretch justify-around rounded-[1.25rem] px-1 pt-1 md:hidden" aria-label="Primary">
+          {NAV.filter((n) => MOBILE_PRIMARY.includes(n.to)).map((n) => {
+            const Icon = n.icon;
+            return (
+              <NavLink key={n.to} to={n.to} end={n.to === '/'} data-tour={n.tour}
+                className={({ isActive }) => cx('flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[0.68rem] font-semibold', isActive ? 'text-accent' : 'text-muted')}>
+                {({ isActive }) => (<><span className={cx('grid h-7 w-11 place-items-center rounded-full', isActive && 'bg-accent-soft')}><Icon size={19} aria-hidden /></span>{n.short}</>)}
+              </NavLink>
+            );
+          })}
+          <button className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[0.68rem] font-semibold text-muted" onClick={() => setMoreOpen(true)} data-tour="nav-more" aria-haspopup="dialog">
+            <span className="grid h-7 w-11 place-items-center rounded-full"><Menu size={19} aria-hidden /></span>More
+          </button>
+        </nav>
+      )}
+
+      <Dialog open={moreOpen} onClose={() => setMoreOpen(false)} title="All sections">
+        <div className="mb-3 sm:hidden"><KyleStatusChip /></div>
+        <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+          {NAV.map((n) => <SideLink key={n.to} item={n} onNavigate={() => setMoreOpen(false)} />)}
+        </div>
+      </Dialog>
+    </div>
+  );
+}

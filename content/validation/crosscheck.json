@@ -1,0 +1,2362 @@
+{
+ "PAS-019e809a69": {
+  "contentHash": "d28ff55835eaa73d",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "is selected because the test predicts success but then fails on the criterion",
+    "checkedAt": "2026-12-13T15:07:43.651Z"
+   }
+  }
+ },
+ "PAS-01bb21a436": {
+  "contentHash": "9411a45804bd5a32",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "criterion measures obtained at about the same time",
+    "checkedAt": "2026-12-13T15:07:25.831Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "criterion measures obtained at about the same time",
+    "checkedAt": "2026-12-13T15:09:07.278Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "criterion measures obtained at about the same time",
+   "criterion measures obtained at about the same time"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:09:07.278Z"
+ },
+ "PAS-01f34346a2": {
+  "contentHash": "c13da355e6a7ddbf",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "when nearly everyone masters the material, score variability is small, which depresses correlations",
+    "checkedAt": "2026-12-13T15:07:24.333Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "when nearly everyone masters the material, score variability is small, which depresses correlations",
+    "checkedAt": "2026-12-13T15:08:59.156Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "when nearly everyone masters the material, score variability is small, which depresses correlations",
+   "when nearly everyone masters the material, score variability is small, which depresses correlations"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:08:59.156Z"
+ },
+ "PAS-03d28f998b": {
+  "contentHash": "7fecc1c957eca91c",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "estimate, for each item, the probability that a minimally competent examinee would answer it correctly",
+    "checkedAt": "2026-12-13T15:07:43.651Z"
+   }
+  }
+ },
+ "PAS-05fd98fc26": {
+  "contentHash": "7c68ac292e015065",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "concurrent validity",
+    "checkedAt": "2026-12-13T15:07:51.282Z"
+   }
+  }
+ },
+ "PAS-0777469c73": {
+  "contentHash": "1310b16f6efab3d1",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "A projective test scored by clinicians using a coding system",
+    "checkedAt": "2026-12-13T15:02:37.740Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "A projective test scored by clinicians using a coding system",
+    "checkedAt": "2026-12-13T15:02:46.327Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "A projective test scored by clinicians using a coding system",
+   "A projective test scored by clinicians using a coding system"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:46.327Z"
+ },
+ "PAS-07dbbc52ac": {
+  "contentHash": "5a436a82cc273fee",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the test's validity coefficient or regression slope for predicting the criterion differs between groups",
+    "checkedAt": "2026-12-13T15:07:51.282Z"
+   }
+  }
+ },
+ "PAS-08bfc8fecc": {
+  "contentHash": "7f4e55a08b0303f9",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "85%",
+    "checkedAt": "2026-12-13T15:02:36.304Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "85%",
+    "checkedAt": "2026-12-13T15:02:37.481Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "85%",
+   "85%"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:37.481Z"
+ },
+ "PAS-1073cb10e7": {
+  "contentHash": "25291743c569fe40",
+  "authoredAt": "2026-12-13T15:07:20.906Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "stability",
+    "checkedAt": "2026-12-13T15:07:22.772Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "stability",
+    "checkedAt": "2026-12-13T15:07:24.585Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "stability",
+   "stability"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:07:24.585Z"
+ },
+ "PAS-11eb15d922": {
+  "contentHash": "ca274e8407acc6ec",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "low, so that few people are chosen from many applicants",
+    "checkedAt": "2026-12-13T15:07:31.657Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "low, so that few people are chosen from many applicants",
+    "checkedAt": "2026-12-13T15:12:53.311Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "low, so that few people are chosen from many applicants",
+   "low, so that few people are chosen from many applicants"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:12:53.311Z"
+ },
+ "PAS-1458d32d5d": {
+  "contentHash": "4623cc652afcc999",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "relevant, reliable and free from contamination by the predictor",
+    "checkedAt": "2026-12-13T15:07:51.282Z"
+   }
+  }
+ },
+ "PAS-1481b5e863": {
+  "contentHash": "85a8ef91a3da0090",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "systematic judgments of experts that the items adequately sample the content domain",
+    "checkedAt": "2026-12-13T15:07:25.831Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "systematic judgments of experts that the items adequately sample the content domain",
+    "checkedAt": "2026-12-13T15:09:07.278Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "systematic judgments of experts that the items adequately sample the content domain",
+   "systematic judgments of experts that the items adequately sample the content domain"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:09:07.278Z"
+ },
+ "PAS-14a389c9c9": {
+  "contentHash": "07f69194c07de1a9",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the extent to which a test measures a theoretical trait, supported by accumulating many kinds of evidence",
+    "checkedAt": "2026-12-13T15:07:27.745Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the extent to which a test measures a theoretical trait, supported by accumulating many kinds of evidence",
+    "checkedAt": "2026-12-13T15:10:03.262Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the extent to which a test measures a theoretical trait, supported by accumulating many kinds of evidence",
+   "the extent to which a test measures a theoretical trait, supported by accumulating many kinds of evidence"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:03.262Z"
+ },
+ "PAS-1781c4fa96": {
+  "contentHash": "c6fbea3c3a9acc44",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "predictive validity",
+    "checkedAt": "2026-12-13T15:07:27.745Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "predictive validity",
+    "checkedAt": "2026-12-13T15:10:03.262Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "predictive validity",
+   "predictive validity"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:03.262Z"
+ },
+ "PAS-180066f22f": {
+  "contentHash": "c0031b788a6c108c",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "25%",
+    "checkedAt": "2026-12-13T15:07:27.745Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "25%",
+    "checkedAt": "2026-12-13T15:10:03.262Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "25%",
+   "25%"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:03.262Z"
+ },
+ "PAS-1adf7aec83": {
+  "contentHash": "a9a49082a82b6193",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "correlations between different traits measured by the same method are lower than correlations between the same trait measured by different methods",
+    "checkedAt": "2026-12-13T15:07:27.745Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "correlations between different traits measured by the same method are lower than correlations between the same trait measured by different methods",
+    "checkedAt": "2026-12-13T15:10:03.262Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "correlations between different traits measured by the same method are lower than correlations between the same trait measured by different methods",
+   "correlations between different traits measured by the same method are lower than correlations between the same trait measured by different methods"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:03.262Z"
+ },
+ "PAS-1b65f2b8bc": {
+  "contentHash": "d5b01737523fc9cb",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the proportion of people who would succeed on the criterion if they were selected without using the test",
+    "checkedAt": "2026-12-13T15:07:31.657Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the proportion of people who would succeed on the criterion if they were selected without using the test",
+    "checkedAt": "2026-12-13T15:12:53.311Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the proportion of people who would succeed on the criterion if they were selected without using the test",
+   "the proportion of people who would succeed on the criterion if they were selected without using the test"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:12:53.311Z"
+ },
+ "PAS-1bbeb578b1": {
+  "contentHash": "e3eba7695d752f19",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "estimates several sources of error, called facets, simultaneously within one analysis",
+    "checkedAt": "2026-12-13T15:02:39.930Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "estimates several sources of error, called facets, simultaneously within one analysis",
+    "checkedAt": "2026-12-13T15:03:39.905Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "estimates several sources of error, called facets, simultaneously within one analysis",
+   "estimates several sources of error, called facets, simultaneously within one analysis"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:03:39.905Z"
+ },
+ "PAS-1c3a1fbd77": {
+  "contentHash": "d54599d39c4ac7dc",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "increases the reliability of the resulting score",
+    "checkedAt": "2026-12-13T15:07:25.831Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "increases the reliability of the resulting score",
+    "checkedAt": "2026-12-13T15:09:07.278Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "increases the reliability of the resulting score",
+   "increases the reliability of the resulting score"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:09:07.278Z"
+ },
+ "PAS-210b3ca066": {
+  "contentHash": "ec9d82f9f5ca09d9",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "tests how well a factor structure specified in advance fits the data",
+    "checkedAt": "2026-12-13T15:07:27.745Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "tests how well a factor structure specified in advance fits the data",
+    "checkedAt": "2026-12-13T15:10:03.262Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "tests how well a factor structure specified in advance fits the data",
+   "tests how well a factor structure specified in advance fits the data"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:03.262Z"
+ },
+ "PAS-2238304fe2": {
+  "contentHash": "e13d0634e32db8b1",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the social consequences of test use as an aspect of validity",
+    "checkedAt": "2026-12-13T15:07:30.094Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the social consequences of test use as an aspect of validity",
+    "checkedAt": "2026-12-13T15:10:36.913Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the social consequences of test use as an aspect of validity",
+   "the social consequences of test use as an aspect of validity"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:36.913Z"
+ },
+ "PAS-255acfd252": {
+  "contentHash": "5ac80800b298e062",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "Lee J. Cronbach",
+    "checkedAt": "2026-12-13T15:02:37.740Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "Lee J. Cronbach",
+    "checkedAt": "2026-12-13T15:02:46.327Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "Lee J. Cronbach",
+   "Lee J. Cronbach"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:46.327Z"
+ },
+ "PAS-2a62ca8c48": {
+  "contentHash": "dd1fc738a2511ba8",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "validity diagonal, which provides convergent evidence",
+    "checkedAt": "2026-12-13T15:07:27.745Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "validity diagonal, which provides convergent evidence",
+    "checkedAt": "2026-12-13T15:10:03.262Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "validity diagonal, which provides convergent evidence",
+   "validity diagonal, which provides convergent evidence"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:03.262Z"
+ },
+ "PAS-2bac7f7cf9": {
+  "contentHash": "a7ae764a2083dbcd",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "Revising or removing items that have low item-total correlations",
+    "checkedAt": "2026-12-13T15:07:24.333Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "Revising or removing items that have low item-total correlations",
+    "checkedAt": "2026-12-13T15:08:59.156Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "Revising or removing items that have low item-total correlations",
+   "Revising or removing items that have low item-total correlations"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:08:59.156Z"
+ },
+ "PAS-2c4d88f6f2": {
+  "contentHash": "89131f7c882460ef",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "genuine changes in the characteristic between occasions are expected and would be counted as error",
+    "checkedAt": "2026-12-13T15:02:39.930Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "genuine changes in the characteristic between occasions are expected and would be counted as error",
+    "checkedAt": "2026-12-13T15:03:39.905Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "genuine changes in the characteristic between occasions are expected and would be counted as error",
+   "genuine changes in the characteristic between occasions are expected and would be counted as error"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:03:39.905Z"
+ },
+ "PAS-2c5fccfa0c": {
+  "contentHash": "a520d71d79dc2326",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "time sampling",
+    "checkedAt": "2026-12-13T15:02:36.304Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "time sampling",
+    "checkedAt": "2026-12-13T15:02:37.481Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "time sampling",
+   "time sampling"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:37.481Z"
+ },
+ "PAS-382e986d86": {
+  "contentHash": "609345234a38a85c",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "examinees from different groups with the same level of the measured ability have different probabilities of answering an item correctly",
+    "checkedAt": "2026-12-13T15:07:51.282Z"
+   }
+  }
+ },
+ "PAS-3b140be85f": {
+  "contentHash": "09c5754ac39987b0",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the items are highly redundant and measure a very narrow facet of the construct",
+    "checkedAt": "2026-12-13T15:02:37.740Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the items are highly redundant and measure a very narrow facet of the construct",
+    "checkedAt": "2026-12-13T15:02:46.327Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the items are highly redundant and measure a very narrow facet of the construct",
+   "the items are highly redundant and measure a very narrow facet of the construct"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:46.327Z"
+ },
+ "PAS-3dfd6a3a78": {
+  "contentHash": "0f2d01f209a69221",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "Spearman-Brown formula",
+    "checkedAt": "2026-12-13T15:02:36.304Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "Spearman-Brown formula",
+    "checkedAt": "2026-12-13T15:02:37.481Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "Spearman-Brown formula",
+   "Spearman-Brown formula"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:37.481Z"
+ },
+ "PAS-3e9621f428": {
+  "contentHash": "6b9dcd3acf15aa56",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "lower internal consistency than a test measuring one narrow ability",
+    "checkedAt": "2026-12-13T15:07:24.333Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "lower internal consistency than a test measuring one narrow ability",
+    "checkedAt": "2026-12-13T15:08:59.156Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "lower internal consistency than a test measuring one narrow ability",
+   "lower internal consistency than a test measuring one narrow ability"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:08:59.156Z"
+ },
+ "PAS-3f475e9cfb": {
+  "contentHash": "7bdf76e85f60787c",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "intercept bias",
+    "checkedAt": "2026-12-13T15:07:51.282Z"
+   }
+  }
+ },
+ "PAS-4111dd1415": {
+  "contentHash": "ca84e9187222f701",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the degree to which evidence and theory support the interpretations of test scores for proposed uses",
+    "checkedAt": "2026-12-13T15:07:30.094Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the degree to which evidence and theory support the interpretations of test scores for proposed uses",
+    "checkedAt": "2026-12-13T15:10:36.913Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the degree to which evidence and theory support the interpretations of test scores for proposed uses",
+   "the degree to which evidence and theory support the interpretations of test scores for proposed uses"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:36.913Z"
+ },
+ "PAS-4378b529a2": {
+  "contentHash": "8d099112082bc391",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the number of people to be hired divided by the number of applicants",
+    "checkedAt": "2026-12-13T15:07:31.657Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the number of people to be hired divided by the number of applicants",
+    "checkedAt": "2026-12-13T15:12:53.311Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the number of people to be hired divided by the number of applicants",
+   "the number of people to be hired divided by the number of applicants"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:12:53.311Z"
+ },
+ "PAS-4a416a31c5": {
+  "contentHash": "f88503656b89fe56",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "a low positive predictive value, so many people who test positive do not have the disorder",
+    "checkedAt": "2026-12-13T15:07:43.651Z"
+   }
+  }
+ },
+ "PAS-4c9df52aff": {
+  "contentHash": "7aa2ad6110c5dddc",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "shrinkage",
+    "checkedAt": "2026-12-13T15:07:30.094Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "shrinkage",
+    "checkedAt": "2026-12-13T15:10:36.913Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "shrinkage",
+   "shrinkage"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:36.913Z"
+ },
+ "PAS-4ce09d02b5": {
+  "contentHash": "b8acd77af4468da3",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the standard deviation of a person's hypothetical distribution of observed scores around the true score",
+    "checkedAt": "2026-12-13T15:02:37.740Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the standard deviation of a person's hypothetical distribution of observed scores around the true score",
+    "checkedAt": "2026-12-13T15:02:46.327Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the standard deviation of a person's hypothetical distribution of observed scores around the true score",
+   "the standard deviation of a person's hypothetical distribution of observed scores around the true score"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:46.327Z"
+ },
+ "PAS-4ed21cde5e": {
+  "contentHash": "b9f7a6279c3dca25",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "does not account for agreement expected by chance",
+    "checkedAt": "2026-12-13T15:07:24.333Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "does not account for agreement expected by chance",
+    "checkedAt": "2026-12-13T15:08:59.156Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "does not account for agreement expected by chance",
+   "does not account for agreement expected by chance"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:08:59.156Z"
+ },
+ "PAS-4efccab6be": {
+  "contentHash": "d0036583aa439b6c",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "power test",
+    "checkedAt": "2026-12-13T15:07:24.333Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "power test",
+    "checkedAt": "2026-12-13T15:08:59.156Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "power test",
+   "power test"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:08:59.156Z"
+ },
+ "PAS-52bf951bf5": {
+  "contentHash": "50526d2987104653",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "construct validity evidence based on developmental changes",
+    "checkedAt": "2026-12-13T15:07:30.094Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "construct validity evidence based on developmental changes",
+    "checkedAt": "2026-12-13T15:10:36.913Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "construct validity evidence based on developmental changes",
+   "construct validity evidence based on developmental changes"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:36.913Z"
+ },
+ "PAS-52d7b18835": {
+  "contentHash": "59401e828db4c4f8",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "both time sampling and content sampling",
+    "checkedAt": "2026-12-13T15:02:36.304Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "both time sampling and content sampling",
+    "checkedAt": "2026-12-13T15:02:37.481Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "both time sampling and content sampling",
+   "both time sampling and content sampling"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:37.481Z"
+ },
+ "PAS-541b7e876b": {
+  "contentHash": "b66ed38d7f855515",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "observer drift",
+    "checkedAt": "2026-12-13T15:07:25.831Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "observer drift",
+    "checkedAt": "2026-12-13T15:09:07.278Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "observer drift",
+   "observer drift"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:09:07.278Z"
+ },
+ "PAS-59290c5faa": {
+  "contentHash": "39b632c5fc298455",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "convergent and discriminant evidence of construct validity",
+    "checkedAt": "2026-12-13T15:07:27.745Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "convergent and discriminant evidence of construct validity",
+    "checkedAt": "2026-12-13T15:10:03.262Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "convergent and discriminant evidence of construct validity",
+   "convergent and discriminant evidence of construct validity"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:03.262Z"
+ },
+ "PAS-6223c15730": {
+  "contentHash": "da09e6c6407fe23b",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": ".56",
+    "checkedAt": "2026-12-13T15:07:22.772Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": ".56",
+    "checkedAt": "2026-12-13T15:07:24.585Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   ".56",
+   ".56"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:07:24.585Z"
+ },
+ "PAS-6306bc537e": {
+  "contentHash": "cdb1a18d09c6a95b",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the correlation or weight linking a test or item with an underlying factor",
+    "checkedAt": "2026-12-13T15:07:30.094Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the correlation or weight linking a test or item with an underlying factor",
+    "checkedAt": "2026-12-13T15:10:36.913Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the correlation or weight linking a test or item with an underlying factor",
+   "the correlation or weight linking a test or item with an underlying factor"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:36.913Z"
+ },
+ "PAS-6a3aee92cd": {
+  "contentHash": "13b3aba19173faaf",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "8.0",
+    "checkedAt": "2026-12-13T15:07:27.745Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "8.0",
+    "checkedAt": "2026-12-13T15:10:03.262Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "8.0",
+   "8.0"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:03.262Z"
+ },
+ "PAS-6c7ee8bfc6": {
+  "contentHash": "951b2a3b951ce66f",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the likelihood that people scoring within particular score ranges will reach various levels of criterion performance",
+    "checkedAt": "2026-12-13T15:07:51.282Z"
+   }
+  }
+ },
+ "PAS-6cd23cb6ae": {
+  "contentHash": "0414aadaf0789d5f",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "increase its reliability",
+    "checkedAt": "2026-12-13T15:02:39.930Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "increase its reliability",
+    "checkedAt": "2026-12-13T15:03:39.905Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "increase its reliability",
+   "increase its reliability"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:03:39.905Z"
+ },
+ "PAS-6dbc6e4644": {
+  "contentHash": "03d0b13c9b1438f1",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "improves prediction of a criterion beyond what other available measures already provide",
+    "checkedAt": "2026-12-13T15:07:27.745Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "improves prediction of a criterion beyond what other available measures already provide",
+    "checkedAt": "2026-12-13T15:10:03.262Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "improves prediction of a criterion beyond what other available measures already provide",
+   "improves prediction of a criterion beyond what other available measures already provide"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:03.262Z"
+ },
+ "PAS-6f3eb8e6f3": {
+  "contentHash": "9d636b1565e7137f",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "104 to 116",
+    "checkedAt": "2026-12-13T15:02:37.740Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "104 to 116",
+    "checkedAt": "2026-12-13T15:02:46.327Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "104 to 116",
+   "104 to 116"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:46.327Z"
+ },
+ "PAS-71ae6e24a9": {
+  "contentHash": "23f85f3d839b50fe",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "review items ordered by difficulty from an IRT analysis and mark the point where a minimally competent examinee would no longer be likely to answer correctly",
+    "checkedAt": "2026-12-13T15:07:43.651Z"
+   }
+  }
+ },
+ "PAS-74b89a7cb8": {
+  "contentHash": "4c062243b003d056",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the monetary gain from using a test for selection, considering validity, the dollar value of performance differences and testing costs",
+    "checkedAt": "2026-12-13T15:07:31.657Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the monetary gain from using a test for selection, considering validity, the dollar value of performance differences and testing costs",
+    "checkedAt": "2026-12-13T15:12:53.311Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the monetary gain from using a test for selection, considering validity, the dollar value of performance differences and testing costs",
+   "the monetary gain from using a test for selection, considering validity, the dollar value of performance differences and testing costs"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:12:53.311Z"
+ },
+ "PAS-74ffe00b3b": {
+  "contentHash": "f997b3877f9c0ca7",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the criterion measure is influenced by knowledge of the predictor scores",
+    "checkedAt": "2026-12-13T15:07:27.745Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the criterion measure is influenced by knowledge of the predictor scores",
+    "checkedAt": "2026-12-13T15:10:03.262Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the criterion measure is influenced by knowledge of the predictor scores",
+   "the criterion measure is influenced by knowledge of the predictor scores"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:03.262Z"
+ },
+ "PAS-7599e03142": {
+  "contentHash": "a516fe16aedee70e",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "produces wider confidence bands around obtained scores and is less reliable",
+    "checkedAt": "2026-12-13T15:07:24.333Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "produces wider confidence bands around obtained scores and is less reliable",
+    "checkedAt": "2026-12-13T15:08:59.156Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "produces wider confidence bands around obtained scores and is less reliable",
+   "produces wider confidence bands around obtained scores and is less reliable"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:08:59.156Z"
+ },
+ "PAS-77eb86216f": {
+  "contentHash": "9d14910e3745f13e",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": ".60",
+    "checkedAt": "2026-12-13T15:07:25.831Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": ".60",
+    "checkedAt": "2026-12-13T15:09:07.278Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   ".60",
+   ".60"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:09:07.278Z"
+ },
+ "PAS-790117e6b9": {
+  "contentHash": "69ac98a16869c630",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "test-retest reliability",
+    "checkedAt": "2026-12-13T15:02:39.930Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "test-retest reliability",
+    "checkedAt": "2026-12-13T15:03:39.905Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "test-retest reliability",
+   "test-retest reliability"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:03:39.905Z"
+ },
+ "PAS-79919089d3": {
+  "contentHash": "e35d333377a62846",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the number of expert panelists who rate the item as essential",
+    "checkedAt": "2026-12-13T15:07:25.831Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the number of expert panelists who rate the item as essential",
+    "checkedAt": "2026-12-13T15:09:07.278Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the number of expert panelists who rate the item as essential",
+   "the number of expert panelists who rate the item as essential"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:09:07.278Z"
+ },
+ "PAS-7f1af819bd": {
+  "contentHash": "60b612e95a158577",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the expected proportion of selected people who will be successful, given the test's validity, the selection ratio and the base rate",
+    "checkedAt": "2026-12-13T15:07:31.657Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the expected proportion of selected people who will be successful, given the test's validity, the selection ratio and the base rate",
+    "checkedAt": "2026-12-13T15:12:53.311Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the expected proportion of selected people who will be successful, given the test's validity, the selection ratio and the base rate",
+   "the expected proportion of selected people who will be successful, given the test's validity, the selection ratio and the base rate"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:12:53.311Z"
+ },
+ "PAS-7f76f138c0": {
+  "contentHash": "d85471ea0642eb73",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "response processes",
+    "checkedAt": "2026-12-13T15:07:30.094Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "response processes",
+    "checkedAt": "2026-12-13T15:10:36.913Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "response processes",
+   "response processes"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:36.913Z"
+ },
+ "PAS-802906451e": {
+  "contentHash": "7ae802a227611d51",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": ".90 or higher",
+    "checkedAt": "2026-12-13T15:02:39.930Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": ".90 or higher",
+    "checkedAt": "2026-12-13T15:03:39.905Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   ".90 or higher",
+   ".90 or higher"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:03:39.905Z"
+ },
+ "PAS-855ff675da": {
+  "contentHash": "ed91ab3455090ce5",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "intraclass correlation coefficient",
+    "checkedAt": "2026-12-13T15:07:24.333Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "intraclass correlation coefficient",
+    "checkedAt": "2026-12-13T15:08:59.156Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "intraclass correlation coefficient",
+   "intraclass correlation coefficient"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:08:59.156Z"
+ },
+ "PAS-8696405c67": {
+  "contentHash": "0911ceae86793015",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "The SEM concerns error in an individual's obtained test score; the standard error of estimate concerns error in predicting a criterion score from a test score.",
+    "checkedAt": "2026-12-13T15:07:24.333Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "The SEM concerns error in an individual's obtained test score; the standard error of estimate concerns error in predicting a criterion score from a test score.",
+    "checkedAt": "2026-12-13T15:08:59.156Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "The SEM concerns error in an individual's obtained test score; the standard error of estimate concerns error in predicting a criterion score from a test score.",
+   "The SEM concerns error in an individual's obtained test score; the standard error of estimate concerns error in predicting a criterion score from a test score."
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:08:59.156Z"
+ },
+ "PAS-89c4947e5a": {
+  "contentHash": "22ed8192987b0485",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "invariant across different samples of examinees",
+    "checkedAt": "2026-12-13T15:07:25.831Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "invariant across different samples of examinees",
+    "checkedAt": "2026-12-13T15:09:07.278Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "invariant across different samples of examinees",
+   "invariant across different samples of examinees"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:09:07.278Z"
+ },
+ "PAS-8b142c24e4": {
+  "contentHash": "5505677f89729201",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "rarely exceed about .50 to .60",
+    "checkedAt": "2026-12-13T15:07:51.282Z"
+   }
+  }
+ },
+ "PAS-8b18d08bd0": {
+  "contentHash": "bc6136d058b3d65b",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the practical value of using a test, including its costs and benefits in aiding decisions",
+    "checkedAt": "2026-12-13T15:07:51.282Z"
+   }
+  }
+ },
+ "PAS-8daee75cd1": {
+  "contentHash": "b9bbb18805fa7487",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "Because nearly every attempted item is answered correctly, the odd and even halves agree almost perfectly and spuriously inflate the estimate",
+    "checkedAt": "2026-12-13T15:02:39.930Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "Because nearly every attempted item is answered correctly, the odd and even halves agree almost perfectly and spuriously inflate the estimate",
+    "checkedAt": "2026-12-13T15:03:39.905Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "Because nearly every attempted item is answered correctly, the odd and even halves agree almost perfectly and spuriously inflate the estimate",
+   "Because nearly every attempted item is answered correctly, the odd and even halves agree almost perfectly and spuriously inflate the estimate"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:03:39.905Z"
+ },
+ "PAS-8e44828dec": {
+  "contentHash": "1c97dba5d54ef0f7",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "false negative",
+    "checkedAt": "2026-12-13T15:07:43.651Z"
+   }
+  }
+ },
+ "PAS-916d255cfc": {
+  "contentHash": "6329926ea3aa4262",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the difference between a client's pre-treatment and post-treatment scores exceeds what measurement error alone would produce",
+    "checkedAt": "2026-12-13T15:07:24.333Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the difference between a client's pre-treatment and post-treatment scores exceeds what measurement error alone would produce",
+    "checkedAt": "2026-12-13T15:08:59.156Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the difference between a client's pre-treatment and post-treatment scores exceeds what measurement error alone would produce",
+   "the difference between a client's pre-treatment and post-treatment scores exceeds what measurement error alone would produce"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:08:59.156Z"
+ },
+ "PAS-92ea90ed1d": {
+  "contentHash": "e761d15b82d023f5",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "A high alpha does not by itself prove that a test measures a single dimension.",
+    "checkedAt": "2026-12-13T15:02:37.740Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "A high alpha does not by itself prove that a test measures a single dimension.",
+    "checkedAt": "2026-12-13T15:02:46.327Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "A high alpha does not by itself prove that a test measures a single dimension.",
+   "A high alpha does not by itself prove that a test measures a single dimension."
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:46.327Z"
+ },
+ "PAS-92ffd49fe6": {
+  "contentHash": "14892cb1fa026ec8",
+  "authoredAt": "2026-12-13T15:07:20.906Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "equivalence",
+    "checkedAt": "2026-12-13T15:07:22.772Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "equivalence",
+    "checkedAt": "2026-12-13T15:07:24.585Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "equivalence",
+   "equivalence"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:07:24.585Z"
+ },
+ "PAS-93c03f2f8f": {
+  "contentHash": "bd743659b4cc7b31",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "underestimate the test's validity because of restriction of range",
+    "checkedAt": "2026-12-13T15:07:30.094Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "underestimate the test's validity because of restriction of range",
+    "checkedAt": "2026-12-13T15:10:36.913Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "underestimate the test's validity because of restriction of range",
+   "underestimate the test's validity because of restriction of range"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:36.913Z"
+ },
+ "PAS-97f540cd9f": {
+  "contentHash": "4c6d7cd0f9670444",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "homogeneity of the test's internal structure",
+    "checkedAt": "2026-12-13T15:07:51.282Z"
+   }
+  }
+ },
+ "PAS-9a4afac6be": {
+  "contentHash": "bf90e8d3b1f584fb",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "varies across levels of the trait and is described by the test information function",
+    "checkedAt": "2026-12-13T15:02:39.930Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "varies across levels of the trait and is described by the test information function",
+    "checkedAt": "2026-12-13T15:03:39.905Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "varies across levels of the trait and is described by the test information function",
+   "varies across levels of the trait and is described by the test information function"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:03:39.905Z"
+ },
+ "PAS-9b8051b0f9": {
+  "contentHash": "f70eb5e6847ed1a2",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": ".75",
+    "checkedAt": "2026-12-13T15:07:43.651Z"
+   }
+  }
+ },
+ "PAS-9b8e679e8a": {
+  "contentHash": "e03e7d45696a2ffc",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "very low, near .05",
+    "checkedAt": "2026-12-13T15:07:31.657Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "moderate, near .50",
+    "checkedAt": "2026-12-13T15:12:53.311Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "very low, near .05",
+   "moderate, near .50"
+  ],
+  "agreement": "partial",
+  "checkedAt": "2026-12-13T15:12:53.311Z"
+ },
+ "PAS-9cafa3bd37": {
+  "contentHash": "42955f69f215f1a5",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "validity evidence from distinct (contrasted) groups",
+    "checkedAt": "2026-12-13T15:07:30.094Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "validity evidence from distinct (contrasted) groups",
+    "checkedAt": "2026-12-13T15:10:36.913Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "validity evidence from distinct (contrasted) groups",
+   "validity evidence from distinct (contrasted) groups"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:36.913Z"
+ },
+ "PAS-a193c03009": {
+  "contentHash": "2ef4039d378d7dfd",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "A test can be reliable without being valid.",
+    "checkedAt": "2026-12-13T15:07:31.657Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "A test can be reliable without being valid.",
+    "checkedAt": "2026-12-13T15:12:53.311Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "A test can be reliable without being valid.",
+   "A test can be reliable without being valid."
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:12:53.311Z"
+ },
+ "PAS-a31ab990b1": {
+  "contentHash": "64912e47b36c5f9f",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "proportion of people who have the condition whom the test correctly identifies as positive",
+    "checkedAt": "2026-12-13T15:07:43.651Z"
+   }
+  }
+ },
+ "PAS-a4ef6fcf4e": {
+  "contentHash": "d9840a7fb7731d19",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "moderator variable",
+    "checkedAt": "2026-12-13T15:07:30.094Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "moderator variable",
+    "checkedAt": "2026-12-13T15:10:36.913Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "moderator variable",
+   "moderator variable"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:36.913Z"
+ },
+ "PAS-a539d27610": {
+  "contentHash": "07c33b4b02ba8988",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the two tests are highly correlated with each other",
+    "checkedAt": "2026-12-13T15:07:22.772Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the two tests are highly correlated with each other",
+    "checkedAt": "2026-12-13T15:07:24.585Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the two tests are highly correlated with each other",
+   "the two tests are highly correlated with each other"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:07:24.585Z"
+ },
+ "PAS-a7ab04425c": {
+  "contentHash": "68ab751fa1ae1c86",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "Cohen's kappa",
+    "checkedAt": "2026-12-13T15:02:37.740Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "Cohen's kappa",
+    "checkedAt": "2026-12-13T15:02:46.327Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "Cohen's kappa",
+   "Cohen's kappa"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:46.327Z"
+ },
+ "PAS-acd365c734": {
+  "contentHash": "57192a54ba629512",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": ".75",
+    "checkedAt": "2026-12-13T15:02:36.304Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": ".75",
+    "checkedAt": "2026-12-13T15:02:37.481Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   ".75",
+   ".75"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:37.481Z"
+ },
+ "PAS-b0c1580d5f": {
+  "contentHash": "67c42bdcdc6b1688",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "suppressor variable",
+    "checkedAt": "2026-12-13T15:07:31.657Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "suppressor variable",
+    "checkedAt": "2026-12-13T15:12:53.311Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "suppressor variable",
+   "suppressor variable"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:12:53.311Z"
+ },
+ "PAS-b168f18031": {
+  "contentHash": "259c60655906324c",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "lower than those computed on a heterogeneous sample",
+    "checkedAt": "2026-12-13T15:02:39.930Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "lower than those computed on a heterogeneous sample",
+    "checkedAt": "2026-12-13T15:03:39.905Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "lower than those computed on a heterogeneous sample",
+   "lower than those computed on a heterogeneous sample"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:03:39.905Z"
+ },
+ "PAS-b5770629fa": {
+  "contentHash": "8d03fdc29bab6eba",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the monetary utility of a selection program",
+    "checkedAt": "2026-12-13T15:07:31.657Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the increase in the average criterion performance (mean standard score) of those selected",
+    "checkedAt": "2026-12-13T15:12:53.311Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the monetary utility of a selection program",
+   "the increase in the average criterion performance (mean standard score) of those selected"
+  ],
+  "agreement": "partial",
+  "checkedAt": "2026-12-13T15:12:53.311Z"
+ },
+ "PAS-b8e0baafb1": {
+  "contentHash": "a78e4f2259725a31",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": ".75",
+    "checkedAt": "2026-12-13T15:02:36.304Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": ".75",
+    "checkedAt": "2026-12-13T15:02:37.481Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   ".75",
+   ".75"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:37.481Z"
+ },
+ "PAS-b8eb30a19e": {
+  "contentHash": "8325432c86055f1a",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "carryover effects such as remembering items, which can inflate the coefficient",
+    "checkedAt": "2026-12-13T15:02:36.304Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "carryover effects such as remembering items, which can inflate the coefficient",
+    "checkedAt": "2026-12-13T15:02:37.481Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "carryover effects such as remembering items, which can inflate the coefficient",
+   "carryover effects such as remembering items, which can inflate the coefficient"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:37.481Z"
+ },
+ "PAS-bb3464a714": {
+  "contentHash": "39f1fabdbd422119",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "5.0",
+    "checkedAt": "2026-12-13T15:02:39.930Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "5.0",
+    "checkedAt": "2026-12-13T15:03:39.905Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "5.0",
+   "5.0"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:03:39.905Z"
+ },
+ "PAS-bc7639157a": {
+  "contentHash": "52326b78872d56f8",
+  "authoredAt": "2026-12-13T15:07:20.906Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "Rulon's formula",
+    "checkedAt": "2026-12-13T15:07:22.772Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "Rulon's formula",
+    "checkedAt": "2026-12-13T15:07:24.585Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "Rulon's formula",
+   "Rulon's formula"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:07:24.585Z"
+ },
+ "PAS-bd62069b00": {
+  "contentHash": "b0dcdb330b47cdce",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "known-groups (contrasting groups) method",
+    "checkedAt": "2026-12-13T15:07:43.651Z"
+   }
+  }
+ },
+ "PAS-bed57c448e": {
+  "contentHash": "0264ab764b0d0c74",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "reactivity",
+    "checkedAt": "2026-12-13T15:07:25.831Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "reactivity",
+    "checkedAt": "2026-12-13T15:09:07.278Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "reactivity",
+   "reactivity"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:09:07.278Z"
+ },
+ "PAS-bf1882f570": {
+  "contentHash": "073c8b33014f2887",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "A noisy room and an examiner who departs from the standardized instructions",
+    "checkedAt": "2026-12-13T15:07:22.772Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "A noisy room and an examiner who departs from the standardized instructions",
+    "checkedAt": "2026-12-13T15:07:24.585Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "A noisy room and an examiner who departs from the standardized instructions",
+   "A noisy room and an examiner who departs from the standardized instructions"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:07:24.585Z"
+ },
+ "PAS-c48034fb70": {
+  "contentHash": "8b41bad1959106ae",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the square root of the test's reliability coefficient",
+    "checkedAt": "2026-12-13T15:07:24.333Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the square root of the test's reliability coefficient",
+    "checkedAt": "2026-12-13T15:08:59.156Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the square root of the test's reliability coefficient",
+   "the square root of the test's reliability coefficient"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:08:59.156Z"
+ },
+ "PAS-c7797567b1": {
+  "contentHash": "7f797954d4ce19c1",
+  "authoredAt": "2026-12-13T15:07:20.906Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "random, averaging to zero over many repeated measurements",
+    "checkedAt": "2026-12-13T15:07:22.772Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "random, averaging to zero over many repeated measurements",
+    "checkedAt": "2026-12-13T15:07:24.585Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "random, averaging to zero over many repeated measurements",
+   "random, averaging to zero over many repeated measurements"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:07:24.585Z"
+ },
+ "PAS-c78a5d5e21": {
+  "contentHash": "824a91e018c55688",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "parallel forms",
+    "checkedAt": "2026-12-13T15:02:36.304Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "parallel forms",
+    "checkedAt": "2026-12-13T15:02:37.481Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "parallel forms",
+   "parallel forms"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:37.481Z"
+ },
+ "PAS-c93b29b7ee": {
+  "contentHash": "2950f42728198069",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "true score",
+    "checkedAt": "2026-12-13T15:07:25.831Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "true score",
+    "checkedAt": "2026-12-13T15:09:07.278Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "true score",
+   "true score"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:09:07.278Z"
+ },
+ "PAS-cc8bc8c6d9": {
+  "contentHash": "3d3e9e8e10d75475",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "reduce false positives but increase false negatives",
+    "checkedAt": "2026-12-13T15:07:43.651Z"
+   }
+  }
+ },
+ "PAS-d258c419ae": {
+  "contentHash": "2ed55187950a508d",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "all items are of equal difficulty",
+    "checkedAt": "2026-12-13T15:02:37.740Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "all items are of equal difficulty",
+    "checkedAt": "2026-12-13T15:02:46.327Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "all items are of equal difficulty",
+   "all items are of equal difficulty"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:46.327Z"
+ },
+ "PAS-d26a89ce23": {
+  "contentHash": "ebcfc222bfac25b3",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "much of the variation in validity coefficients across studies is due to statistical artifacts such as small samples and range restriction",
+    "checkedAt": "2026-12-13T15:07:30.094Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "much of the variation in validity coefficients across studies is due to statistical artifacts such as small samples and range restriction",
+    "checkedAt": "2026-12-13T15:10:36.913Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "much of the variation in validity coefficients across studies is due to statistical artifacts such as small samples and range restriction",
+   "much of the variation in validity coefficients across studies is due to statistical artifacts such as small samples and range restriction"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:10:36.913Z"
+ },
+ "PAS-d79052cf89": {
+  "contentHash": "317ee127e2112e11",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "a sample of items drawn from a larger universe of possible items measuring the same construct",
+    "checkedAt": "2026-12-13T15:07:22.772Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "a sample of items drawn from a larger universe of possible items measuring the same construct",
+    "checkedAt": "2026-12-13T15:07:24.585Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "a sample of items drawn from a larger universe of possible items measuring the same construct",
+   "a sample of items drawn from a larger universe of possible items measuring the same construct"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:07:24.585Z"
+ },
+ "PAS-d86b0c655f": {
+  "contentHash": "fb6d90094bd76de2",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "zero",
+    "checkedAt": "2026-12-13T15:02:37.740Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "zero",
+    "checkedAt": "2026-12-13T15:02:46.327Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "zero",
+   "zero"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:46.327Z"
+ },
+ "PAS-df44537322": {
+  "contentHash": "0cc385216a4c8191",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "the correlation between two measures if both were perfectly reliable",
+    "checkedAt": "2026-12-13T15:07:22.772Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "the correlation between two measures if both were perfectly reliable",
+    "checkedAt": "2026-12-13T15:07:24.585Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "the correlation between two measures if both were perfectly reliable",
+   "the correlation between two measures if both were perfectly reliable"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:07:24.585Z"
+ },
+ "PAS-e59a94870a": {
+  "contentHash": "39ff5c0d2d756df9",
+  "authoredAt": "2026-12-13T15:02:00.085Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "True score and error",
+    "checkedAt": "2026-12-13T15:02:36.304Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "True score and error",
+    "checkedAt": "2026-12-13T15:02:37.481Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "True score and error",
+   "True score and error"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:37.481Z"
+ },
+ "PAS-e5bd742db1": {
+  "contentHash": "d2c6ed35ffd4d4d5",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": ".90",
+    "checkedAt": "2026-12-13T15:07:43.651Z"
+   }
+  }
+ },
+ "PAS-e8b0ac6830": {
+  "contentHash": "21b01aa6bac60cd2",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "fatigue, warm-up, practice and increasing item difficulty can make the two halves non-equivalent",
+    "checkedAt": "2026-12-13T15:07:22.772Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "fatigue, warm-up, practice and increasing item difficulty can make the two halves non-equivalent",
+    "checkedAt": "2026-12-13T15:07:24.585Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "fatigue, warm-up, practice and increasing item difficulty can make the two halves non-equivalent",
+   "fatigue, warm-up, practice and increasing item difficulty can make the two halves non-equivalent"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:07:24.585Z"
+ },
+ "PAS-e9003f7ced": {
+  "contentHash": "763e0d5a67a5cd7f",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "Group differences in mean scores alone do not establish that a test is biased.",
+    "checkedAt": "2026-12-13T15:07:51.282Z"
+   }
+  }
+ },
+ "PAS-f178bea58a": {
+  "contentHash": "70cffd5b588c0db9",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "examine how changing facets, such as the number of raters or occasions, would affect generalizability for a particular use of the scores",
+    "checkedAt": "2026-12-13T15:02:39.930Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "examine how changing facets, such as the number of raters or occasions, would affect generalizability for a particular use of the scores",
+    "checkedAt": "2026-12-13T15:03:39.905Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "examine how changing facets, such as the number of raters or occasions, would affect generalizability for a particular use of the scores",
+   "examine how changing facets, such as the number of raters or occasions, would affect generalizability for a particular use of the scores"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:03:39.905Z"
+ },
+ "PAS-f527c2e653": {
+  "contentHash": "24c72c39c40f978c",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "whether a test appears, to test takers and other lay observers, to measure what it claims to measure",
+    "checkedAt": "2026-12-13T15:07:25.831Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "whether a test appears, to test takers and other lay observers, to measure what it claims to measure",
+    "checkedAt": "2026-12-13T15:09:07.278Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "whether a test appears, to test takers and other lay observers, to measure what it claims to measure",
+   "whether a test appears, to test takers and other lay observers, to measure what it claims to measure"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:09:07.278Z"
+ },
+ "PAS-f7bacf7413": {
+  "contentHash": "882f9d2c3e20be0d",
+  "authoredAt": "2026-12-13T15:07:20.907Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "content validity based on a table of specifications",
+    "checkedAt": "2026-12-13T15:07:31.657Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "content validity based on a table of specifications",
+    "checkedAt": "2026-12-13T15:12:53.311Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "content validity based on a table of specifications",
+   "content validity based on a table of specifications"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:12:53.311Z"
+ },
+ "PAS-f7ca8e61ad": {
+  "contentHash": "c9eb12a6d41a0275",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "scored dichotomously, such as right or wrong",
+    "checkedAt": "2026-12-13T15:02:36.304Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "scored dichotomously, such as right or wrong",
+    "checkedAt": "2026-12-13T15:02:37.481Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "scored dichotomously, such as right or wrong",
+   "scored dichotomously, such as right or wrong"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:37.481Z"
+ },
+ "PAS-f8e66e4612": {
+  "contentHash": "95405a97b34896e4",
+  "authoredAt": "2026-12-13T15:02:00.086Z",
+  "byModel": {
+   "openai/gpt-oss-120b": {
+    "answer": "4.5",
+    "checkedAt": "2026-12-13T15:02:37.740Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "answer": "4.5",
+    "checkedAt": "2026-12-13T15:02:46.327Z"
+   }
+  },
+  "models": [
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b"
+  ],
+  "answers": [
+   "4.5",
+   "4.5"
+  ],
+  "agreement": "full",
+  "checkedAt": "2026-12-13T15:02:46.327Z"
+ }
+}

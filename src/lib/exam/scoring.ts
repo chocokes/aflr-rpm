@@ -1,0 +1,56 @@
+import { PRC_PASSING, SUBJECT_MAP } from '@/data/subjects';
+import type { ExamAttempt, ExamResult, Question, SubjectId } from '@/types';
+
+/**
+ * Scores an attempt entirely on-device. Unanswered items count as incorrect (as on the board exam).
+ * Multi-subject exams also get a PRC-style weighted general average using the official weights.
+ */
+export function scoreAttempt(attempt: Pick<ExamAttempt, 'questionIds' | 'answers' | 'config' | 'elapsedMs'>, questions: Map<string, Question>): ExamResult {
+  let correct = 0;
+  let answered = 0;
+  let total = 0;
+  const bySubject: ExamResult['bySubject'] = {};
+  const byTopic: ExamResult['byTopic'] = {};
+
+  attempt.questionIds.forEach((id, i) => {
+    const q = questions.get(id);
+    if (!q) return; // question removed from bank since the attempt started
+    total++;
+    const a = attempt.answers[i];
+    const ok = a != null && a === q.answer;
+    if (a != null) answered++;
+    if (ok) correct++;
+    const s = (bySubject[q.subject] ??= { correct: 0, total: 0, percent: 0 });
+    s.total++;
+    if (ok) s.correct++;
+    const t = (byTopic[`${q.subject}::${q.topic}`] ??= { subject: q.subject, correct: 0, total: 0 });
+    t.total++;
+    if (ok) t.correct++;
+  });
+
+  for (const s of Object.values(bySubject)) s!.percent = s!.total ? round2((s!.correct / s!.total) * 100) : 0;
+  const percent = total ? round2((correct / total) * 100) : 0;
+  const subjects = Object.keys(bySubject) as SubjectId[];
+
+  let weightedAverage: number | undefined;
+  if (subjects.length > 1) {
+    const wSum = subjects.reduce((n, s) => n + SUBJECT_MAP[s].prcWeight, 0);
+    weightedAverage = round2(subjects.reduce((n, s) => n + SUBJECT_MAP[s].prcWeight * bySubject[s]!.percent, 0) / wSum);
+  }
+
+  let passed: boolean;
+  let passRule: string;
+  let failedSubjects: SubjectId[] = [];
+  if (attempt.config.mode === 'mock-board') {
+    failedSubjects = subjects.filter((s) => bySubject[s]!.percent < PRC_PASSING.subjectFloor);
+    passed = (weightedAverage ?? percent) >= PRC_PASSING.weightedAverage && failedSubjects.length === 0;
+    passRule = `RA 10029 §18: weighted general average ≥ ${PRC_PASSING.weightedAverage}% with no subject below ${PRC_PASSING.subjectFloor}%`;
+  } else {
+    passed = percent >= attempt.config.passingPercent;
+    passRule = `Score ≥ ${attempt.config.passingPercent}%`;
+  }
+
+  return { correct, total, answered, percent, bySubject, byTopic, weightedAverage, passed, passRule, failedSubjects, durationMs: attempt.elapsedMs };
+}
+
+const round2 = (n: number) => Math.round(n * 100) / 100;

@@ -1,0 +1,282 @@
+# SUBJECT: assessment
+# TOPIC: Statistics for Measurement
+# REF: Gravetter, F. J., & Wallnau, L. B., Statistics for the Behavioral Sciences (Cengage)
+
+::D | Correlation | Identify when to use the tetrachoric correlation
+The tetrachoric correlation is used when:
++ both variables are artificial dichotomies of underlying continuous, normally distributed variables
+- both variables are true dichotomies
+- one variable is continuous and the other is a true dichotomy
+- both variables are measured on interval scales
+= Tetrachoric r estimates the correlation between two continuous variables that have each been split into two categories, such as pass/fail on two tests.
+~ True dichotomies call for phi; a continuous-dichotomous pair calls for the point-biserial; interval data call for Pearson r.
+
+::M | Correlation | Distinguish correlation from causation
+A study finds a correlation of .60 between hours of television watched and aggressive behavior in children. The most accurate conclusion is that:
++ the two variables are related, but the correlation alone cannot show that television causes aggression
+- watching television causes aggressive behavior
+- aggressive behavior causes children to watch more television
+- 60% of aggressive behavior is caused by television
+= Correlation shows association; the direction of influence or a third variable, such as parental supervision, could explain it.
+~ Causal claims require experimental control; r = .60 corresponds to 36% shared variance, not 60% causation.
+
+::D | Correlation | Explain the effect of a curvilinear relationship on Pearson r
+If the relationship between arousal and performance is an inverted U, the Pearson correlation computed on the data is likely to:
++ underestimate the strength of the relationship
+- overestimate the strength of the relationship
+- accurately reflect the strength of the relationship
+- equal exactly 1.00
+= Pearson r measures only linear association; a strong curvilinear relationship may produce r near zero. The correlation ratio (eta) is more appropriate.
+~ A curved relationship is not captured, let alone overestimated, by a linear index; perfect correlation requires a perfect straight line.
+
+::M | Correlation | Predict the effect of restricted range on a correlation
+Correlating admission test scores with grades only among students at a highly selective university will most likely produce a correlation that is:
++ lower than the correlation in the full applicant population
+- higher than the correlation in the full applicant population
+- the same as in the full applicant population
+- always negative
+= Admitted students have a narrow range of test scores, and reduced variability lowers the observed correlation.
+~ Restriction of range attenuates rather than inflates or preserves correlations and does not reverse their sign.
+
+::M | Regression | Interpret the slope in a regression equation
+In the regression equation Y' = a + bX, b represents the:
++ slope, the predicted change in Y for each one-unit change in X
+- intercept, the predicted Y when X equals zero
+- standard error of estimate
+- coefficient of determination
+= The regression coefficient b tells how much the predicted criterion score changes per unit of the predictor.
+~ a is the intercept; the standard error of estimate and r squared are separate statistics.
+
+::M | Regression | Compute a predicted score from a regression equation
+Given the regression equation Y' = 20 + 3X, the predicted Y for a person with X = 10 is:
++ 50
+- 33
+- 230
+- 60
+= Y' = 20 + 3(10) = 20 + 30 = 50.
+~ 33 adds 3 and 10 to 20; 230 multiplies 23 by 10; 60 is an arithmetic error.
+
+::D | Regression | Recognize regression toward the mean
+Students who score extremely high on a first test tend, on average, to score closer to the mean on a parallel retest. This phenomenon is called:
++ regression toward the mean
+- a practice effect
+- a ceiling effect
+- the halo effect
+= Because extreme scores partly reflect favorable random error, scores on a second imperfectly correlated measure tend to be less extreme.
+~ Practice effects raise retest scores; a ceiling effect limits high scores; the halo effect is a rating error.
+
+::M | Regression | Identify the use of multiple regression
+Multiple regression is used to:
++ predict a criterion from two or more predictors
+- compare the means of three or more groups
+- reduce many items to a few underlying factors
+- test whether observed frequencies differ from expected frequencies
+= Multiple regression weights several predictors to maximize prediction of one criterion, for example combining tests and interviews to predict performance.
+~ Comparing group means is ANOVA; reducing items is factor analysis; testing frequencies is chi-square.
+
+::E | Inferential tests | Choose a test for two independent group means
+To compare the means of two independent groups on a continuous variable, the most appropriate test is the:
++ independent-samples t test
+- chi-square test
+- Pearson correlation
+- paired-samples t test
+= The independent-samples t test compares two separate groups' means relative to the variability within them.
+~ Chi-square analyzes frequencies; Pearson r measures association; the paired t test is for related scores from the same people.
+
+::M | Inferential tests | Choose a test for three or more group means
+To compare the means of three or more groups on one independent variable, the appropriate analysis is:
++ one-way analysis of variance (ANOVA)
+- several independent t tests run without adjustment
+- the chi-square test
+- Spearman's rank-order correlation
+= ANOVA tests all group means at once and controls the overall Type I error rate.
+~ Multiple unadjusted t tests inflate Type I error; chi-square is for frequencies; Spearman rho is a correlation.
+
+::M | Inferential tests | Choose a test for categorical frequencies
+Testing whether male and female respondents differ in the frequencies with which they choose three career options calls for:
++ a chi-square test of independence
+- an independent-samples t test
+- one-way ANOVA
+- Pearson correlation
+= Both variables are categorical, and the question concerns whether frequencies depend on group membership.
+~ t tests and ANOVA compare means of continuous variables; Pearson r requires continuous data.
+
+::M | Hypothesis testing | Define a Type I error
+A Type I error occurs when a researcher:
++ rejects a null hypothesis that is actually true
+- fails to reject a null hypothesis that is actually false
+- correctly rejects a false null hypothesis
+- uses a test with low reliability
+= A Type I error is a false alarm; its probability equals the chosen alpha level.
+~ The second option is a Type II error; the third is a correct decision (power); test reliability is unrelated to the definition.
+
+::M | Hypothesis testing | Define a Type II error
+A Type II error occurs when a researcher:
++ fails to reject a null hypothesis that is actually false
+- rejects a null hypothesis that is actually true
+- correctly retains a true null hypothesis
+- reports a result as significant at the .05 level
+= A Type II error is a miss: a real effect goes undetected. Its probability is beta, and power equals 1 - beta.
+~ Rejecting a true null is a Type I error; retaining a true null is correct; reporting significance is not an error in itself.
+
+::D | Hypothesis testing | Identify a way to increase statistical power
+Which change would increase the statistical power of a study, other things being equal?
++ Increasing the sample size
+- Lowering alpha from .05 to .01
+- Using measures with more error variance
+- Studying a smaller effect
+= Larger samples reduce the standard error, making real effects easier to detect.
+~ A stricter alpha, noisier measures and smaller effects all reduce power.
+
+::M | Effect size | Interpret Cohen's d
+Cohen's d expresses:
++ the difference between two means in standard deviation units
+- the proportion of variance explained by a correlation
+- the probability of making a Type I error
+- the sample size needed for a study
+= d = (M1 - M2) / pooled SD; values of about .2, .5 and .8 are conventionally called small, medium and large.
+~ Explained variance is r squared or eta squared; alpha is the Type I error probability; sample size is planned with power analysis.
+
+::D | Sampling | State the central limit theorem
+The central limit theorem states that as sample size increases, the sampling distribution of the mean:
++ approaches a normal distribution regardless of the shape of the population distribution
+- becomes increasingly skewed
+- has a standard deviation that grows larger
+- becomes identical to the population distribution
+= With sufficiently large samples, sample means are approximately normally distributed around the population mean with a standard error of sigma divided by the square root of n.
+~ The sampling distribution becomes less, not more, skewed and narrower, not wider; it differs from the population distribution.
+
+::M | Sampling | Identify what decreases the standard error of the mean
+The standard error of the mean decreases when:
++ the sample size increases
+- the population standard deviation increases
+- the sample size decreases
+- the population mean increases
+= The standard error equals the population SD divided by the square root of n, so larger samples give more precise estimates.
+~ A larger SD or a smaller sample increases the standard error; the size of the mean does not affect it.
+
+::M | Sampling | Compute the standard error of the mean
+The population standard deviation is 20 and the sample size is 100. The standard error of the mean is:
++ 2
+- 0.2
+- 20
+- 200
+= SE = SD / square root of n = 20 / 10 = 2.
+~ 0.2 divides by n; 20 is the SD itself; 200 multiplies instead of dividing.
+
+::M | Inferential tests | Choose a test for repeated measures on the same people
+Comparing the same participants' anxiety scores before and after an intervention calls for a:
++ dependent (paired-samples) t test
+- independent-samples t test
+- chi-square test
+- between-groups one-way ANOVA
+= Pre-test and post-test scores come from the same people, so the analysis must account for the pairing.
+~ An independent t test and between-groups ANOVA assume separate groups; chi-square is for frequencies.
+
+::E | Descriptive and inferential statistics | Distinguish inferential statistics
+Statistics used to draw conclusions about a population on the basis of a sample are called:
++ inferential statistics
+- descriptive statistics
+- nominal statistics
+- frequency statistics
+= Inferential statistics, such as t tests and confidence intervals, generalize from samples to populations.
+~ Descriptive statistics summarize the data at hand; "nominal" and "frequency" statistics are not this category.
+
+::E | Graphing data | Identify a histogram
+A graph in which the frequency of scores in each class interval is shown by the height of adjoining vertical bars is a:
++ histogram
+- scatterplot
+- pie chart
+- line graph of a regression equation
+= Histograms display frequency distributions of continuous data with touching bars.
+~ Scatterplots show two variables per person; pie charts show proportions of categories; a regression line is not a frequency display.
+
+::M | Graphing data | Identify the purpose of a scatterplot
+A scatterplot is used to display:
++ the relationship between two variables measured on the same individuals
+- the frequency of scores on a single variable
+- changes in a group mean over time only
+- percentile ranks for a norm group
+= Each point represents one person's pair of scores; the pattern shows direction, form and strength of the relationship.
+~ Single-variable frequencies use histograms; group means over time use line graphs; percentiles appear in norm tables.
+
+::M | Standard scores | Recall the scaled-score metric of Wechsler subtests
+Wechsler subtest scaled scores use which metric?
++ Mean of 10 and standard deviation of 3
+- Mean of 50 and standard deviation of 10
+- Mean of 100 and standard deviation of 15
+- Mean of 5 and standard deviation of 2
+= Wechsler subtests are reported as scaled scores with mean 10 and SD 3; composite indexes use mean 100 and SD 15.
+~ Mean 50 and SD 10 is the T score; 100 and 15 is the composite metric; 5 and 2 is the stanine.
+
+::D | Standard scores | Describe normalized standard scores
+Normalized standard scores are obtained by:
++ converting each raw score's percentile rank to the z score it would have in a normal distribution
+- applying a linear transformation that preserves the shape of the raw-score distribution
+- adding a constant to every raw score
+- dividing each raw score by the maximum possible score
+= Normalizing forces a non-normal raw distribution into a normal shape through area (percentile) transformations; stanines and many T scores are normalized.
+~ Linear transformations keep the original shape; adding a constant or dividing by the maximum does not normalize.
+
+::M | Standard scores | State the effect of a linear transformation
+Converting raw scores to z scores with a linear transformation:
++ preserves the shape of the original distribution
+- always produces a normal distribution
+- changes the rank order of examinees
+- increases the variance of the scores
+= A linear transformation (subtract the mean, divide by the SD) changes the units but not the shape or rank order of scores.
+~ Shape is preserved, not normalized; rank order is unchanged; z scores have a variance of 1.
+
+::E | Central tendency | Compute a mean
+The mean of the scores 3, 5, 7, 9 and 11 is:
++ 7
+- 5
+- 35
+- 9
+= The sum is 35, and 35 / 5 = 7.
+~ 35 is the sum; 5 and 9 are individual scores.
+
+::D | Central tendency | Compute a median for an even number of scores
+The median of the scores 2, 8, 3, 10, 6 and 4 is:
++ 5
+- 5.5
+- 6
+- 4
+= Ordered, the scores are 2, 3, 4, 6, 8 and 10. With an even number of scores, the median is the average of the two middle values: (4 + 6) / 2 = 5.
+~ 5.5 is the mean (33 / 6); 4 and 6 are the two middle scores, not their average.
+
+::E | Normal curve | Identify the z score at the median of a normal distribution
+An examinee at the 50th percentile of a normal distribution has a z score of:
++ 0
+- 0.50
+- 1.00
+- 50
+= In a normal distribution, the mean, median and 50th percentile coincide at z = 0.
+~ 0.50 and 1.00 are above the mean; 50 is the percentile, not a z score.
+
+::D | Correlation | Define partial correlation
+Partial correlation is used to:
++ measure the relationship between two variables while statistically removing the influence of a third variable
+- combine several predictors into one prediction equation
+- correlate a part of a test with the whole test
+- estimate reliability from two halves of a test
+= For example, the correlation between vocabulary and reading speed can be examined with age held constant.
+~ Combining predictors is multiple regression; part-whole correlation is item or subtest analysis; split-half estimates reliability.
+
+::M | Correlation | Describe the effect of an outlier on Pearson r
+An extreme outlier in a scatterplot can:
++ strongly distort the value of a Pearson correlation
+- never affect the value of a Pearson correlation
+- always increase a test's reliability
+- convert a Pearson correlation into Spearman's rho
+= Pearson r is sensitive to extreme pairs of scores, which can create or hide an apparent relationship, especially in small samples.
+~ Outliers can affect r substantially; they do not raise reliability or change the type of coefficient.
+
+::D | Skewness | Relate the mean and median in a negatively skewed distribution
+In a negatively skewed distribution, the mean is typically:
++ lower than the median
+- higher than the median
+- equal to the median
+- higher than both the median and the mode
+= The long tail of low scores pulls the mean down below the median, which in turn is below the mode.
+~ A mean above the median indicates positive skew; equality indicates symmetry.

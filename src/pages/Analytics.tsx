@@ -1,0 +1,135 @@
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, PolarAngleAxis, PolarGrid, Radar, RadarChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { BarChart3, Clock, Flame, ListChecks } from 'lucide-react';
+import { db } from '@/db/db';
+import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
+import { Card, EmptyState, PageHeader, Stat } from '@/components/ui';
+import { activeDatesFrom, lastNDays, minutesByDate, studyStreak, subjectPerformance, topicPerformance } from '@/lib/analytics';
+import { formatDate } from '@/lib/utils';
+
+const tooltipStyle = { background: 'var(--surface-strong)', border: '1px solid var(--border-strong)', borderRadius: 12, color: 'var(--text)', fontSize: 12 };
+const axis = { stroke: 'var(--text-faint)', fontSize: 11 };
+
+export default function Analytics() {
+  const data = useLiveQuery(async () => ({
+    attempts: (await db.attempts.where('status').equals('submitted').toArray()).sort((a, b) => (a.submittedAt ?? '').localeCompare(b.submittedAt ?? '')),
+    stats: await db.questionStats.toArray(),
+    log: await db.studyLog.toArray(),
+  }), []);
+  if (!data) return null;
+  const { attempts, stats, log } = data;
+  const totalMinutes = Math.round(log.reduce((n, l) => n + l.minutes, 0));
+  const answered = stats.reduce((n, s) => n + s.seen, 0);
+  const streak = studyStreak(activeDatesFrom(log, attempts));
+  const best = attempts.reduce((m, a) => Math.max(m, a.result!.weightedAverage ?? a.result!.percent), 0);
+
+  const scoreSeries = attempts.map((a, i) => ({ n: i + 1, label: formatDate(a.submittedAt, { month: 'short', day: 'numeric' }), score: Math.round(a.result!.weightedAverage ?? a.result!.percent), title: a.config.title }));
+  const mins = minutesByDate(log);
+  const days = lastNDays(30).map((d) => ({ d: formatDate(d, { month: 'short', day: 'numeric' }), minutes: Math.round(mins.get(d) ?? 0) }));
+  const perf = subjectPerformance(stats).map((s) => ({ subject: s.name, accuracy: Math.round(s.accuracy * 100), coverage: Math.round(s.coverage * 100) }));
+  const topics = topicPerformance(stats).filter((t) => t.total >= 3).sort((a, b) => a.accuracy - b.accuracy);
+
+  // Per-subject trend across exams that included the subject.
+  const subjectTrend = attempts.map((a, i) => {
+    const row: Record<string, number | string> = { n: i + 1 };
+    for (const s of SUBJECTS) { const v = a.result!.bySubject[s.id]; if (v) row[s.id] = Math.round(v.percent); }
+    return row;
+  });
+
+  return (
+    <>
+      <PageHeader eyebrow="Your performance" title="Analytics" subtitle="Everything here is calculated from data stored on this device." />
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="Exams taken" value={attempts.length} hint={best ? `Best: ${Math.round(best)}%` : undefined} icon={<BarChart3 size={18} />} />
+        <Stat label="Questions answered" value={answered} hint={`${stats.length} unique`} icon={<ListChecks size={18} />} tone="success" />
+        <Stat label="Measured study time" value={`${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`} hint="Active time on study screens" icon={<Clock size={18} />} tone="warning" />
+        <Stat label="Current streak" value={`${streak} days`} icon={<Flame size={18} />} tone="danger" />
+      </div>
+
+      {attempts.length === 0 && answered === 0 ? (
+        <EmptyState icon={<BarChart3 size={32} />} title="No data yet" body="Take an exam or review flashcards and your charts will appear here." />
+      ) : (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card>
+            <h2 className="section-title mb-3">Exam scores over time</h2>
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={scoreSeries} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
+                  <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--accent)" stopOpacity={0.5} /><stop offset="1" stopColor="var(--accent)" stopOpacity={0} /></linearGradient></defs>
+                  <CartesianGrid stroke="var(--border)" vertical={false} />
+                  <XAxis dataKey="n" {...axis} />
+                  <YAxis domain={[0, 100]} {...axis} />
+                  <Tooltip contentStyle={tooltipStyle} labelFormatter={(n) => scoreSeries[Number(n) - 1]?.title ?? ''} />
+                  <ReferenceLine y={75} stroke="var(--success)" strokeDasharray="4 4" label={{ value: '75%', fill: 'var(--success)', fontSize: 11, position: 'insideTopRight' }} />
+                  <Area type="monotone" dataKey="score" stroke="var(--accent)" strokeWidth={2.5} fill="url(#sg)" name="Score %" />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+          <Card>
+            <h2 className="section-title mb-3">Subject accuracy & coverage</h2>
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <RadarChart data={perf} outerRadius="72%">
+                  <PolarGrid stroke="var(--border-strong)" />
+                  <PolarAngleAxis dataKey="subject" tick={{ fill: 'var(--text-muted)', fontSize: 11 }} />
+                  <Radar name="Accuracy %" dataKey="accuracy" stroke="var(--accent)" fill="var(--accent)" fillOpacity={0.35} />
+                  <Radar name="Bank seen %" dataKey="coverage" stroke="var(--accent-2)" fill="var(--accent-2)" fillOpacity={0.15} />
+                  <Tooltip contentStyle={tooltipStyle} />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+          <Card>
+            <h2 className="section-title mb-3">Study minutes (last 30 days)</h2>
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={days} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
+                  <CartesianGrid stroke="var(--border)" vertical={false} />
+                  <XAxis dataKey="d" {...axis} interval={6} />
+                  <YAxis {...axis} />
+                  <Tooltip contentStyle={tooltipStyle} />
+                  <Bar dataKey="minutes" fill="var(--accent-2)" radius={[6, 6, 0, 0]} name="Minutes" />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+          <Card>
+            <h2 className="section-title mb-3">Improvement by subject</h2>
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={subjectTrend} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
+                  <CartesianGrid stroke="var(--border)" vertical={false} />
+                  <XAxis dataKey="n" {...axis} />
+                  <YAxis domain={[0, 100]} {...axis} />
+                  <Tooltip contentStyle={tooltipStyle} />
+                  {SUBJECTS.map((s) => <Line key={s.id} type="monotone" dataKey={s.id} name={s.short} stroke={s.color} strokeWidth={2} dot={false} connectNulls />)}
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+          <Card className="lg:col-span-2">
+            <h2 className="section-title mb-3">Topic performance</h2>
+            {topics.length === 0 ? <p className="text-sm text-muted">Topics appear after 3+ answers each.</p> : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[32rem] text-left text-sm">
+                  <thead className="text-xs text-muted"><tr><th className="py-2 pr-3">Topic</th><th className="pr-3">Subject</th><th className="pr-3">Answers</th><th className="pr-3">Accuracy</th></tr></thead>
+                  <tbody>
+                    {topics.map((t) => (
+                      <tr key={t.subject + t.topic} className="border-t border-line">
+                        <td className="py-2 pr-3">{t.topic}</td>
+                        <td className="pr-3 text-muted">{SUBJECT_MAP[t.subject].short}</td>
+                        <td className="pr-3">{t.total}</td>
+                        <td className="pr-3"><span className={t.accuracy >= 0.75 ? 'chip chip-success' : t.accuracy >= 0.6 ? 'chip chip-warning' : 'chip chip-danger'}>{Math.round(t.accuracy * 100)}%</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </Card>
+        </div>
+      )}
+    </>
+  );
+}

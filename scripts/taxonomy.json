@@ -1,0 +1,73 @@
+{
+  "developmental": {
+    "name": "Developmental Psychology",
+    "target": 300,
+    "topics": {
+      "Foundations and Research Methods": 30,
+      "Heredity, Prenatal Development and Birth": 30,
+      "Physical and Motor Development": 25,
+      "Cognitive Development": 45,
+      "Language Development": 20,
+      "Psychosexual and Psychosocial Theories": 35,
+      "Moral Development": 25,
+      "Attachment, Emotion and Temperament": 30,
+      "Family, Peers and Socialization": 30,
+      "Adolescence and Emerging Adulthood": 15,
+      "Adulthood, Aging and End of Life": 15
+    }
+  },
+  "abnormal": {
+    "name": "Abnormal Psychology",
+    "target": 300,
+    "topics": {
+      "Foundations and Models of Psychopathology": 30,
+      "Classification, Diagnosis and Clinical Assessment": 20,
+      "Anxiety, Obsessive-Compulsive and Related Disorders": 35,
+      "Trauma-, Stressor-Related and Dissociative Disorders": 25,
+      "Somatic Symptom, Feeding and Eating Disorders": 25,
+      "Depressive and Bipolar Disorders": 35,
+      "Schizophrenia Spectrum and Psychotic Disorders": 30,
+      "Personality Disorders": 30,
+      "Neurodevelopmental Disorders": 30,
+      "Substance-Related and Addictive Disorders": 20,
+      "Neurocognitive Disorders": 10,
+      "Other Disorders, Ethics and Mental Health Law": 10
+    }
+  },
+  "industrial": {
+    "name": "Industrial-Organizational Psychology",
+    "target": 300,
+    "topics": {
+      "Foundations and History of I-O Psychology": 20,
+      "Job Analysis and Competency Modeling": 25,
+      "Recruitment, Selection and Placement": 40,
+      "Performance Appraisal and Management": 30,
+      "Training and Development": 25,
+      "Work Motivation": 40,
+      "Job Attitudes and Work Behavior": 25,
+      "Leadership": 35,
+      "Groups, Teams, Communication and Power": 25,
+      "Organizational Culture, Development and Change": 20,
+      "Occupational Health, Stress and Human Factors": 15
+    }
+  },
+  "assessment": {
+    "name": "Psychological Assessment",
+    "target": 600,
+    "topics": {
+      "Foundations and History of Testing": 40,
+      "Statistics for Measurement": 65,
+      "Norms and Standardization": 35,
+      "Reliability": 55,
+      "Validity and Test Utility": 55,
+      "Test Development and Item Analysis": 55,
+      "Intelligence: Theories and Tests": 60,
+      "Aptitude, Achievement and Educational Assessment": 25,
+      "Objective Personality Assessment": 60,
+      "Projective Techniques": 40,
+      "Clinical, Neuropsychological and Behavioral Assessment": 40,
+      "Ethics, Law, Fairness and Filipino Assessment": 45,
+      "Career, Interest and Workplace Assessment": 25
+    }
+  }
+}

@@ -1,0 +1,186 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { motion } from 'framer-motion';
+import { BookOpen, Bot, CalendarClock, ClipboardCheck, Flame, Layers, PlayCircle, Target, Timer, Trophy, Zap } from 'lucide-react';
+import { db } from '@/db/db';
+import { useApp } from '@/state/AppState';
+import { APP, dashboardHeadline } from '@/db/defaults';
+import { SUBJECTS } from '@/data/subjects';
+import { Card, KyleAvatar, ProgressBar, Stat, useToast } from '@/components/ui';
+import { activeDatesFrom, studyStreak, subjectPerformance, weakTopics } from '@/lib/analytics';
+import { daysBetween, formatDate, localDate, parseLocalDate, pct } from '@/lib/utils';
+import { createAttempt } from '@/lib/exam/service';
+import { defaultConfig } from '@/lib/exam/generator';
+import { isDue } from '@/lib/srs';
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+}
+
+export default function Dashboard() {
+  const { profile, settings } = useApp();
+  const navigate = useNavigate();
+  const toast = useToast();
+  const today = localDate();
+
+  const data = useLiveQuery(async () => {
+    const [attempts, stats, log, lessons, progress, cards] = await Promise.all([
+      db.attempts.toArray(), db.questionStats.toArray(), db.studyLog.toArray(), db.lessons.toArray(),
+      db.lessonProgress.toArray(), db.flashcards.toArray(),
+    ]);
+    return { attempts, stats, log, lessons, progress, cards };
+  }, []);
+
+  if (!data) return null;
+  const { attempts, stats, log, lessons, progress, cards } = data;
+  const submitted = attempts.filter((a) => a.status === 'submitted' && a.result).sort((a, b) => (b.submittedAt ?? '').localeCompare(a.submittedAt ?? ''));
+  const inProgress = attempts.filter((a) => a.status === 'in-progress').sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
+  const todayLog = log.filter((l) => l.date === today);
+  const todayQuestions = todayLog.reduce((n, l) => n + (l.questions ?? 0), 0);
+  const todayMinutes = Math.round(todayLog.reduce((n, l) => n + l.minutes, 0));
+  const streak = studyStreak(activeDatesFrom(log, attempts));
+  const avgScore = submitted.length ? Math.round(submitted.slice(0, 10).reduce((n, a) => n + a.result!.percent, 0) / Math.min(10, submitted.length)) : null;
+  const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonId));
+  const perf = subjectPerformance(stats);
+  const weak = weakTopics(stats, 4, 3);
+  const dueCards = cards.filter((c) => isDue(c)).length;
+  const daysLeft = profile.examDate ? daysBetween(new Date(), parseLocalDate(profile.examDate)) : null;
+
+  // Recommended lesson: first incomplete lesson in the weakest subject (or the next in order).
+  const weakestSubject = weak[0]?.subject ?? [...perf].filter((p) => p.total > 0).sort((a, b) => a.lower - b.lower)[0]?.subject;
+  const ordered = [...lessons].sort((a, b) => (a.subject === weakestSubject ? -1 : 0) - (b.subject === weakestSubject ? -1 : 0) || a.order - b.order);
+  const recommended = ordered.find((l) => !completed.has(l.id) && (weak[0] ? l.topics.includes(weak[0].topic) : true)) ?? ordered.find((l) => !completed.has(l.id));
+
+  async function quickExam(mode: 'random' | 'mock-board' | 'weakness') {
+    const cfg = mode === 'random' ? { ...defaultConfig('random'), count: 20, timeLimitMinutes: 25, title: 'Quick 20' } : defaultConfig(mode);
+    const { attempt, warnings } = await createAttempt({ ...cfg, shuffleChoices: settings.shuffleChoices, includeImported: settings.includeUnreviewedImports });
+    warnings.forEach((w) => toast(w));
+    if (attempt) navigate(`/exams/take/${attempt.id}`);
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="glass relative overflow-hidden p-5 sm:p-7" data-tour="dashboard-hero">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand opacity-25 blur-3xl" aria-hidden />
+        <div className="relative flex flex-col gap-5 md:flex-row md:items-center">
+          <KyleAvatar size={84} className="hidden sm:block" />
+          <div className="min-w-0 flex-1">
+            <div className="text-sm font-medium text-muted">{greeting()}, {profile.nickname || 'there'} 👋</div>
+            <h1 className="mt-1 font-display text-[clamp(1.25rem,0.9rem+2vw,2.35rem)] font-extrabold leading-tight tracking-tight text-gradient break-words">
+              {dashboardHeadline(profile.fullName)}
+            </h1>
+            <p className="mt-1 text-sm text-muted">{APP.tagline}</p>
+          </div>
+          <Link to="/planner" className="glass-soft flex items-center gap-3 px-4 py-3 hover:bg-accent-soft" data-tour="countdown">
+            <CalendarClock className="text-accent" aria-hidden />
+            <div>
+              {daysLeft != null ? (
+                <>
+                  <div className="text-2xl font-extrabold leading-none">{Math.max(0, daysLeft)}<span className="ml-1 text-sm font-semibold text-muted">days</span></div>
+                  <div className="text-xs text-muted">until board exam · {formatDate(profile.examDate)}</div>
+                </>
+              ) : (
+                <>
+                  <div className="text-sm font-bold">Set your exam date</div>
+                  <div className="text-xs text-muted">Start the countdown</div>
+                </>
+              )}
+            </div>
+          </Link>
+        </div>
+      </motion.section>
+
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-tour="dashboard-stats">
+        <Stat label="Today's questions" value={`${todayQuestions}/${settings.dailyGoalQuestions}`} hint={<ProgressBar value={pct(todayQuestions, settings.dailyGoalQuestions)} label="Daily question goal" className="mt-1.5 w-28" />} icon={<Target size={18} />} />
+        <Stat label="Study time today" value={`${todayMinutes} min`} hint={`Goal: ${settings.dailyGoalMinutes} min`} icon={<Timer size={18} />} tone="success" />
+        <Stat label="Study streak" value={`${streak} day${streak === 1 ? '' : 's'}`} hint={streak ? 'Keep it going!' : 'Study today to start one'} icon={<Flame size={18} />} tone="warning" />
+        <Stat label="Recent average" value={avgScore == null ? '—' : `${avgScore}%`} hint={`${submitted.length} exam${submitted.length === 1 ? '' : 's'} taken`} icon={<Trophy size={18} />} />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="section-title">Subject progress</h2>
+            <Link to="/subjects" className="text-sm font-semibold text-accent">All subjects</Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {SUBJECTS.map((s) => {
+              const total = lessons.filter((l) => l.subject === s.id).length;
+              const done = lessons.filter((l) => l.subject === s.id && completed.has(l.id)).length;
+              const p = perf.find((x) => x.subject === s.id)!;
+              return (
+                <Link key={s.id} to={`/subjects/${s.id}`} className="glass-soft block p-4 hover:bg-accent-soft">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0 truncate font-semibold">{s.name}</div>
+                    <span className="chip chip-muted">{s.prcWeight}%</span>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between text-xs text-muted"><span>Lessons</span><span>{done}/{total}</span></div>
+                  <ProgressBar value={pct(done, total)} label={`${s.name} lessons completed`} className="mt-1" />
+                  <div className="mt-2 flex items-center justify-between text-xs text-muted">
+                    <span>Questions seen {Math.round(p.coverage * 100)}%</span>
+                    <span>Accuracy {p.total ? `${Math.round(p.accuracy * 100)}%` : '—'}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </Card>
+
+        <div className="flex flex-col gap-4">
+          <Card data-tour="quick-actions">
+            <h2 className="section-title mb-3">Quick actions</h2>
+            <div className="grid grid-cols-2 gap-2">
+              {inProgress && (
+                <Link to={`/exams/take/${inProgress.id}`} className="btn btn-primary col-span-2"><PlayCircle size={18} /> Resume exam</Link>
+              )}
+              <button className="btn" onClick={() => quickExam('random')}><Zap size={16} /> Quick 20</button>
+              <button className="btn" onClick={() => quickExam('mock-board')}><ClipboardCheck size={16} /> Mock board</button>
+              <Link className="btn" to="/flashcards"><Layers size={16} /> Cards{dueCards ? ` (${dueCards})` : ''}</Link>
+              <Link className="btn" to="/kyle"><Bot size={16} /> Ask KYLE</Link>
+            </div>
+          </Card>
+          <Card>
+            <h2 className="section-title mb-2">Recommended next</h2>
+            {recommended ? (
+              <Link to={`/lessons/${recommended.id}`} className="glass-soft flex items-start gap-3 p-3 hover:bg-accent-soft">
+                <BookOpen size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+                <div className="min-w-0">
+                  <div className="font-semibold">{recommended.title}</div>
+                  <div className="text-xs text-muted">{SUBJECTS.find((s) => s.id === recommended.subject)?.short} · {recommended.readingMinutes} min read{weak[0] ? ` · targets your weak topic "${weak[0].topic}"` : ''}</div>
+                </div>
+              </Link>
+            ) : <p className="text-sm text-muted">You've completed every lesson — amazing! Keep practising with mock exams.</p>}
+            {weak.length > 0 && (
+              <button className="btn btn-sm mt-3 w-full" onClick={() => quickExam('weakness')}><Target size={15} /> Practice my weak topics</button>
+            )}
+          </Card>
+        </div>
+      </div>
+
+      <Card>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="section-title">Recent activity</h2>
+          <Link to="/analytics" className="text-sm font-semibold text-accent">Analytics</Link>
+        </div>
+        {submitted.length === 0 && completed.size === 0 ? (
+          <p className="text-sm text-muted">Nothing yet. Start with a lesson or a quick 20-question exam — KYLE will track your progress here.</p>
+        ) : (
+          <ul className="divide-y divide-[var(--border)]">
+            {submitted.slice(0, 5).map((a) => (
+              <li key={a.id}>
+                <Link to={`/exams/results/${a.id}`} className="flex items-center justify-between gap-3 py-2.5 hover:text-accent">
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-semibold">{a.config.title}</div>
+                    <div className="text-xs text-muted">{formatDate(a.submittedAt, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} · {a.result!.total} items</div>
+                  </div>
+                  <span className={a.result!.passed ? 'chip chip-success' : 'chip chip-danger'}>{Math.round(a.result!.weightedAverage ?? a.result!.percent)}%</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    </div>
+  );
+}
