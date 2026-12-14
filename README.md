@@ -1,0 +1,95 @@
+# AFLR RPm — The RPm Journey
+
+A local-first study app for the **Philippine Psychometrician Licensure Examination (RPm)**, with **HIMMEL**, an AI psychology study companion created by Kyle Pontipedra.
+
+It is a progressive web app (PWA). One codebase runs in the browser on iPhone, iPad, Android and Windows, can be installed to the home screen or desktop, and keeps working offline. There is no login and no cloud database: study records stay on the device.
+
+**Production URL:** not deployed yet. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md); add the real Netlify URL here after the first successful deploy.
+
+## What's inside
+
+| Area | What it does |
+|---|---|
+| **Question bank** | 1,500 original questions: Developmental 300, Abnormal 300, Industrial-Organizational 300, Psychological Assessment 600. Each has a topic, difficulty, explanation and references. 1,491 are exam-ready; 9 with a disputed answer key stay out of exams until a person reviews them ([QC report](docs/QC_REPORT.md)). None are official PRC questions. |
+| **Lessons** | 47 lessons across the four subjects, each showing its review status. |
+| **Examinations** | 8 modes: Random, Sequential, Subject, Topic, Weakness-Based, Difficult Questions, Custom, and Full Mock Board (PRC subject weights). Timer, autosave and resume, practice feedback, results with explanations. |
+| **Flashcards** | Spaced repetition (SM-2), glossary decks, your own cards, and AI-drafted cards (labelled). |
+| **HIMMEL** | AI tutor in English, Filipino or Taglish. It searches the app's lessons and questions first and lists its sources. Optional voice with subtitles and a 3D avatar. |
+| **Reviewer import** | PDF, DOCX, PPTX, TXT and images, with on-device OCR (Tesseract). Finds questions, summarizes, and makes flashcards. Imported text is treated as untrusted data. |
+| **Planner, analytics, weakness analysis** | Study plan to exam day, progress by subject and topic, and the weakest areas. |
+| **Notes and bookmarks, PDF reports** | Notes on any lesson or question; printable progress and exam reports. |
+| **Backup and restore** | Export or import everything as a file (optionally encrypted), with backup reminders. |
+
+The default profile is set up for **Anne Francine Lovenario Rodanillo** ("FUTURE ANNE FRANCINE LOVENARIO RODANILLO, RPm."). It can be changed in Profile & Settings.
+
+## HIMMEL's AI routing
+
+```
+Groq ──► Gemini ──► other OpenAI-compatible provider ──► offline model on the device
+```
+
+- The online providers are reached only through the Netlify Function `/api/ai`. API keys exist only in Netlify environment variables, never in the browser.
+- On a 429, timeout, outage or invalid credentials, HIMMEL moves to the next provider. Retries are bounded, use backoff, and use circuit breakers and cooldowns. The status chip names the provider in use ("HIMMEL Online — Groq", "HIMMEL Offline — Local AI", …).
+- **Offline model**: a real language model running in the browser (Transformers.js + ONNX Runtime Web, WebGPU or WebAssembly). The visitor chooses to download it: SmolLM2 360M (about 365 MB) or Qwen2.5 0.5B (recommended, about 500 MB). Each file is checked with SHA-256 and stored on the device.
+- **Local AI Only** mode never contacts a cloud provider.
+- HIMMEL's identity and personality are defined once, in `src/ai/persona.ts`, and used for every provider, so they stay the same after a failover or offline ([docs/HIMMEL_PERSONA.md](docs/HIMMEL_PERSONA.md)).
+
+## Running it locally
+
+Requirements: Node.js 20.19+ (Netlify builds with Node 22).
+
+```bash
+npm install
+npm run dev            # app at http://localhost:5173 (AI gateway not included)
+npm run build          # content build + type-check + production bundle in dist/
+npm run preview        # serve dist/ at http://localhost:4173 with the production headers
+```
+
+To use the online AI gateway locally, copy `.env.example` to `.env`, add a key, and run `netlify dev` (Netlify CLI). Without it, HIMMEL uses the offline model if one is installed.
+
+| Script | Purpose |
+|---|---|
+| `npm test` | Unit and integration tests (Vitest) |
+| `npm run test:e2e` | End-to-end tests (Playwright) against the production build; run `npm run build` first |
+| `npm run typecheck` | TypeScript only |
+| `npm run qc` | Rebuild the question bank and write the QC report |
+| `npm run crosscheck` | Independent answer-key check of the question bank with other AI models (needs `GROQ_API_KEY`) |
+| `npm run kyle:model` | Rebuild HIMMEL's web 3D model from the original asset |
+
+## Project layout
+
+```
+src/
+  pages/            screens (dashboard, subjects, lessons, exams, flashcards, HIMMEL, …)
+  components/       shared UI, layout, onboarding, settings
+  ai/               provider router, prompts, persona, retrieval (RAG), offline model (local/)
+  kyle/             HIMMEL's avatar, speech, lip sync and expressions (internal folder name kept)
+  db/               Dexie database, migrations, content loading
+  lib/              exam engine, SRS, planner, analytics, import, backup, reports
+content/            question and lesson sources, compiled at build time
+netlify/functions/  AI gateway and cloud voice (server side)
+scripts/            content build, QC, cross-check, icon and model preparation
+tests/e2e/          Playwright specs
+docs/               deployment, environment, rollback, testing report, limitations, QC report
+```
+
+## Documentation
+
+- [Deployment guide](docs/DEPLOYMENT.md): GitHub → Netlify, verification checklist, costs
+- [Environment variables](docs/ENVIRONMENT.md)
+- [Rollback guide](docs/ROLLBACK.md)
+- [Testing report](docs/TESTING_REPORT.md): what was tested and the results
+- [Known limitations and blockers](docs/KNOWN_LIMITATIONS.md)
+- [Question bank QC report](docs/QC_REPORT.md)
+- [HIMMEL persona](docs/HIMMEL_PERSONA.md) and [3D avatar](docs/HIMMEL_AVATAR.md)
+
+## Privacy and safety
+
+- Study records stay in the browser on each device. Nothing syncs, and there are no analytics or trackers.
+- Questions asked to HIMMEL online go to the configured AI provider through the gateway. Use Local AI Only to keep them on the device.
+- AI answers can be wrong and are labelled. AI-generated questions are never treated as verified until a person approves them in Content Review.
+- HIMMEL is a study companion, not a counselor. The Help page lists the NCMH crisis hotline.
+
+## Credits
+
+Created by **Kyle Pontipedra**. HIMMEL's name and personality are inspired by Himmel from *Frieren: Beyond Journey's End*. HIMMEL is an AI and has no affiliation with the anime or its creators.
