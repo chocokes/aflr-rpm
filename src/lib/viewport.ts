@@ -1,10 +1,7 @@
 /**
- * Viewport measurements for full-height pages (HIMMEL chat), published as CSS variables on
- * <html> so layouts never rely on guessed pixel heights:
+ * The visible viewport for full-height pages (HIMMEL's chat), published as CSS on <html> so
+ * layouts never rely on guessed pixel heights:
  *
- *   --top-bar-h          height of the sticky top bar (includes the safe-area top inset)
- *   --bottom-nav-space   room taken by the mobile bottom navigation (0.75rem when there is none;
- *                        not reserved while the keyboard is open, when the navigation is hidden)
  *   --app-h              visible viewport height while the on-screen keyboard is open
  *                        (otherwise the CSS default, 100dvh)
  *   html[data-keyboard="open"]  while the on-screen keyboard is open
@@ -28,30 +25,7 @@ function editableFocused(): boolean {
   return false;
 }
 
-export function useAppViewport(topBar: React.RefObject<HTMLElement | null>, bottomNav: React.RefObject<HTMLElement | null>, navShown: boolean) {
-  // Top bar and bottom navigation heights.
-  useEffect(() => {
-    const root = document.documentElement.style;
-    const update = () => {
-      const top = topBar.current?.getBoundingClientRect().height ?? 0;
-      root.setProperty('--top-bar-h', `${Math.round(top)}px`);
-      const nav = navShown ? bottomNav.current : null;
-      if (!nav) { root.setProperty('--bottom-nav-space', '0.75rem'); return; }
-      const rect = nav.getBoundingClientRect();
-      // Hidden while the keyboard is open (CSS stops reserving its room then): keep the last
-      // height, so the layout is right the moment the keyboard closes.
-      if (rect.height === 0 || getComputedStyle(nav).display === 'none') return;
-      // The nav floats 0.5rem above the bottom edge; keep a 0.5rem gap above it.
-      root.setProperty('--bottom-nav-space', `${Math.round(rect.height + 16)}px`);
-    };
-    update();
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
-    if (topBar.current) ro?.observe(topBar.current);
-    if (navShown && bottomNav.current) ro?.observe(bottomNav.current);
-    window.addEventListener('resize', update);
-    return () => { ro?.disconnect(); window.removeEventListener('resize', update); };
-  }, [topBar, bottomNav, navShown]);
-
+export function useAppViewport() {
   // On-screen keyboard.
   useEffect(() => {
     const html = document.documentElement;

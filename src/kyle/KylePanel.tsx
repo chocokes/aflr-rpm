@@ -128,7 +128,11 @@ export function KyleVoiceControls({ snap, subtitles, onSubtitles, size = 'md', c
 
 /* ------------------------------ Status line ------------------------------ */
 
-export function KyleSpeechStatus({ snap, avatar, className, compact = false }: { snap: SpeechSnapshot; avatar?: AvatarStatus | null; className?: string; compact?: boolean }) {
+export function KyleSpeechStatus({ snap, avatar, className, compact = false, stateOnly = false }: {
+  snap: SpeechSnapshot; avatar?: AvatarStatus | null; className?: string; compact?: boolean;
+  /** Only the state chip (and any error or notice): for one slim row next to a subtitle line. */
+  stateOnly?: boolean;
+}) {
   const speakingish = isActive(snap.state) || snap.state === 'paused';
   const stateLabel = snap.state === 'speaking' && snap.engine === 'text' ? 'Subtitles only (voice off)' : SPEECH_STATE_LABEL[snap.state];
   const lip = speakingish && snap.lipSync !== 'none' ? LIP_SYNC_LABEL[snap.lipSync] : null;
@@ -138,9 +142,9 @@ export function KyleSpeechStatus({ snap, avatar, className, compact = false }: {
         <span className={cx('inline-block h-1.5 w-1.5 rounded-full', snap.state === 'speaking' ? 'animate-pulse bg-current' : 'bg-current opacity-60')} aria-hidden />
         {stateLabel}
       </span>
-      {speakingish && <span className="text-faint">{EXPRESSION_LABEL[snap.expression]}</span>}
-      {lip && (compact ? <span className="sr-only" data-testid="kyle-lipsync">{lip}</span> : <span className="text-faint" data-testid="kyle-lipsync">{lip}</span>)}
-      {avatar?.mode === '2d' && avatar.code !== 'off' && <span className="text-faint">2D portrait: {avatar.reason}</span>}
+      {speakingish && !stateOnly && <span className="text-faint">{EXPRESSION_LABEL[snap.expression]}</span>}
+      {lip && (compact || stateOnly ? <span className="sr-only" data-testid="kyle-lipsync">{lip}</span> : <span className="text-faint" data-testid="kyle-lipsync">{lip}</span>)}
+      {!stateOnly && avatar?.mode === '2d' && avatar.code !== 'off' && <span className="text-faint">2D portrait: {avatar.reason}</span>}
       {snap.error && <span className="text-danger" role="alert">{snap.error}</span>}
       {snap.notice && <span className="text-warning">{snap.notice}</span>}
     </div>
@@ -150,7 +154,9 @@ export function KyleSpeechStatus({ snap, avatar, className, compact = false }: {
 /* --------------------------------- Panel --------------------------------- */
 
 export interface KylePanelProps {
-  variant?: 'large' | 'compact';
+  /** large: avatar above the controls (side column); compact/dense: one row; stage: HIMMEL's
+   *  presentation view in the chat (avatar beside the controls, or above them in a side column). */
+  variant?: 'large' | 'compact' | 'stage';
   /** Resting expression while HIMMEL is silent. */
   expression?: Expression;
   title?: ReactNode;
@@ -161,9 +167,11 @@ export interface KylePanelProps {
   debugId?: string;
   /** Compact variant as a single slim row (phones): smaller avatar, one subtitle line, essential controls. */
   dense?: boolean;
+  /** Extra buttons in the panel's title row (stage variant), e.g. a close button. */
+  actions?: ReactNode;
 }
 
-export function KylePanel({ variant = 'compact', expression, title, minimizable = false, className, hint, debugId, dense = false }: KylePanelProps) {
+export function KylePanel({ variant = 'compact', expression, title, minimizable = false, className, hint, debugId, dense = false, actions }: KylePanelProps) {
   const snap = useKyleSpeech();
   const { settings, updateSettings } = useApp();
   const [subs, setSubs] = useSubtitlesPref();
@@ -191,6 +199,25 @@ export function KylePanel({ variant = 'compact', expression, title, minimizable 
         </div>
         {!minimized && <KyleVoiceControls snap={snap} size="sm" minimal className="shrink-0 flex-nowrap !gap-0" />}
         {toggleMin}
+      </section>
+    );
+  }
+
+  if (variant === 'stage') {
+    return (
+      <section className={cx('chat-stage', className)} aria-label="HIMMEL" data-testid="kyle-panel" data-variant="stage">
+        <div className="chat-stage__avatar">
+          <KyleAvatar3D size="fill" round={false} framing="upper" bindSpeech expression={expression} allowConsentPrompt onStatus={setAvatar} debugId={debugId} />
+        </div>
+        <div className="chat-stage__side">
+          <div className="flex items-start justify-between gap-2">
+            <KyleSpeechStatus snap={snap} avatar={avatar} />
+            {actions}
+          </div>
+          {subs && <KyleSubtitles snap={snap} lines={3} />}
+          {nothingYet && hint && <div className="text-xs text-muted">{hint}</div>}
+          <KyleVoiceControls snap={snap} subtitles={subs} onSubtitles={setSubs} size="sm" className="mt-auto" />
+        </div>
       </section>
     );
   }

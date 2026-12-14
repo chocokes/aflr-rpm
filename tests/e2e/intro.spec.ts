@@ -238,7 +238,8 @@ test.describe('HIMMEL’s official introduction', () => {
 
     // It is kept in the chat history like any other message.
     await page.reload();
-    await page.getByRole('button', { name: 'Introduce yourself', exact: true }).click();
+    await page.getByRole('button', { name: 'Chat history', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Your chats' }).getByRole('button', { name: 'Introduce yourself', exact: true }).click();
     await expect(page.getByTestId('chat-official-intro')).toBeVisible();
   });
 });

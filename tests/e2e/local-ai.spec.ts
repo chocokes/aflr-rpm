@@ -46,7 +46,7 @@ test('offline: HIMMEL answers with the installed on-device model and makes no cl
   console.log('LOCAL ANSWER:', reply.slice(0, 400));
   expect(reply).not.toMatch(/could not answer|unavailable/i);
   expect(reply.replace('In one sentence, what is test-retest reliability?', '')).toMatch(/reliab|consisten|repeat|same (test|results|people)/i);
-  await expect(page.getByRole('banner')).toContainText('Offline — Local AI');
+  await expect(page.getByTestId('chat-header')).toContainText('Offline — Local AI');
   expect(cloud).toEqual([]);
 
   await context.setOffline(false);

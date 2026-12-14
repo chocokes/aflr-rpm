@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookMarked, Cpu, Download, History, MessageSquarePlus, Pause, Play, Send, ShieldCheck, SlidersHorizontal, Square, Trash2, Volume2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, BookMarked, Cpu, Download, History, Maximize2, MessageSquarePlus, Minimize2, Pause, Play, Send, Settings2, ShieldCheck, SlidersHorizontal, Square, Trash2, Volume2 } from 'lucide-react';
 import { db } from '@/db/db';
 import { useApp } from '@/state/AppState';
 import { Dialog, KyleAvatar, Spinner, Toggle, useConfirm } from '@/components/ui';
@@ -14,7 +14,8 @@ import { cx, LETTERS, nowIso, uid, useMediaQuery } from '@/lib/utils';
 import { kyleSpeech } from '@/kyle/speech/controller';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { markdownToSpeech } from '@/kyle/speech/plainText';
-import { KylePanel } from '@/kyle/KylePanel';
+import { KylePanel, KyleSpeechStatus, KyleSubtitles, KyleVoiceControls, useSubtitlesPref } from '@/kyle/KylePanel';
+import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
 import { VerseNotes } from '@/components/chat/VerseNotes';
 import { introCue, introParagraphs, introText, isIntroReplayRequest, isVerseParagraph } from '@/components/onboarding/introText';
 import type { ChatMessage, TutorLanguage } from '@/types';
@@ -28,11 +29,26 @@ const QUICK = [
   'Ipaliwanag ang Herzberg two-factor theory sa Taglish.',
 ];
 
+/** HIMMEL's presentation view (large 3D avatar): remembered on this device. */
+const STAGE_KEY = 'aflr-himmel-stage';
+/** Within this many pixels of the end, the conversation counts as "at the latest message". */
+const NEAR_END_PX = 96;
+
 interface UiMessage extends ChatMessage { streaming?: boolean; errorCode?: string; sourceHits?: Hit[] }
 
+function readStagePref(): boolean | null {
+  try { const v = localStorage.getItem(STAGE_KEY); return v === '1' ? true : v === '0' ? false : null; } catch { return null; }
+}
+
+/**
+ * Ask HIMMEL: a full-screen chat. The app's top bar and phone navigation step aside on this page
+ * (AppShell), so the conversation gets the screen: one compact header, the messages (the only
+ * part that scrolls), and the composer at the bottom, above the on-screen keyboard.
+ */
 export default function Kyle() {
   const { settings, profile, updateSettings, online } = useApp();
   const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
   const { confirm, confirmNode } = useConfirm();
   const [threadId, setThreadId] = useState<string | null>(null);
   const [messages, setMessages] = useState<UiMessage[]>([]);
@@ -46,14 +62,29 @@ export default function Kyle() {
   const isPhone = useMediaQuery('(max-width: 639px)');
   // On touch keyboards Enter makes a new line; the Send button sends.
   const isTouch = useMediaQuery('(pointer: coarse)');
+  // Where the presentation view goes: beside the conversation on wide or short (landscape)
+  // screens, above it otherwise.
+  const stageBeside = useMediaQuery('(min-width: 1024px), (orientation: landscape) and (max-height: 600px)');
+  const wide = useMediaQuery('(min-width: 1280px)');
+  const historyBeside = useMediaQuery('(min-width: 1536px)');
+  const [stagePref, setStagePref] = useState(readStagePref);
+  const stageOpen = stagePref ?? wide;
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const threads = useLiveQuery(() => db.chats.orderBy('updatedAt').reverse().limit(50).toArray(), [], []);
-  const wide = useMediaQuery('(min-width: 1280px)');
   const speech = useKyleSpeech();
+  const [subs] = useSubtitlesPref();
+  // Follow new messages only while the reader is at the latest one.
+  const followRef = useRef(true);
+  const [atEnd, setAtEnd] = useState(true);
 
   // HIMMEL thinks (pose and face) while a reply is being prepared.
   useEffect(() => { kyleSpeech.setIdleExpression(busy ? 'thinking' : 'friendly'); }, [busy]);
   useEffect(() => () => kyleSpeech.setIdleExpression('friendly'), []);
+
+  function setStage(open: boolean) {
+    setStagePref(open);
+    try { localStorage.setItem(STAGE_KEY, open ? '1' : '0'); } catch { /* private mode: not remembered */ }
+  }
 
   function listen(m: UiMessage) {
     // The official introduction is read exactly as written, with its hand-set face and gesture cues.
@@ -87,8 +118,35 @@ export default function Kyle() {
     })();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Keep the newest message in view. Scrolls the message list only, never the page.
-  useEffect(() => { const el = listRef.current; if (el && messages.length) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); }, [messages]);
+  /* ---------------- Scrolling: follow the conversation, never fight the reader ---------------- */
+  const toEnd = useCallback((smooth = false) => {
+    const el = listRef.current;
+    if (!el) return;
+    followRef.current = true;
+    setAtEnd(true);
+    el.scrollTo({ top: el.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+  }, []);
+  function onListScroll() {
+    const el = listRef.current;
+    if (!el) return;
+    const near = el.scrollHeight - el.scrollTop - el.clientHeight <= NEAR_END_PX;
+    followRef.current = near;
+    setAtEnd(near);
+  }
+  // New messages and streamed words: stay at the latest message if the reader is there.
+  useLayoutEffect(() => {
+    const el = listRef.current;
+    if (el && followRef.current) el.scrollTop = el.scrollHeight;
+  }, [messages]);
+  // The list changes size (keyboard, a status row, the presentation view): keep the place.
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => { if (followRef.current) el.scrollTop = el.scrollHeight; });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   // The composer grows with its text, up to about a quarter of the screen, then scrolls.
   useLayoutEffect(() => {
     const el = inputRef.current;
@@ -101,6 +159,7 @@ export default function Kyle() {
 
   async function openThread(id: string) {
     const msgs = await db.chatMessages.where('threadId').equals(id).sortBy('createdAt');
+    followRef.current = true;
     setThreadId(id);
     setMessages(msgs);
     setHistoryOpen(false);
@@ -108,10 +167,18 @@ export default function Kyle() {
 
   function newChat() {
     abortRef.current?.abort();
+    followRef.current = true;
     setThreadId(null);
     setMessages([]);
     setExtra(undefined);
     setHistoryOpen(false);
+  }
+
+  function goBack() {
+    // Back where the student came from (a lesson, a result); the dashboard if they opened HIMMEL directly.
+    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (idx > 0) navigate(-1);
+    else navigate('/');
   }
 
   async function persist(msg: ChatMessage, title: string) {
@@ -130,6 +197,9 @@ export default function Kyle() {
     if (!text || busy) return;
     const tid = threadId ?? uid('chat');
     if (!threadId) setThreadId(tid);
+    // Sending always brings the conversation to the newest message.
+    followRef.current = true;
+    setAtEnd(true);
     const userMsg: UiMessage = { id: uid('m'), threadId: tid, role: 'user', content: text, createdAt: nowIso() };
     // "Introduce yourself": answered with the official introduction itself, the same with every
     // provider and offline, never with a version written by a model.
@@ -175,6 +245,9 @@ export default function Kyle() {
 
   const empty = messages.length === 0;
   const langLabel: Record<TutorLanguage, string> = { en: 'English', fil: 'Filipino', taglish: 'Taglish' };
+  const localOnly = settings.aiMode === 'local-only';
+  const talking = speech.state === 'speaking' || speech.state === 'preparing' || speech.state === 'resuming' || speech.state === 'paused';
+  const nickname = profile.nickname || 'there';
 
   const ThreadList = (
     <div className="flex flex-col gap-1">
@@ -193,152 +266,199 @@ export default function Kyle() {
     </div>
   );
 
-  const localOnly = settings.aiMode === 'local-only';
+  const langSelect = (
+    <>
+      <label className="sr-only" htmlFor="kyle-lang">Reply language</label>
+      <select id="kyle-lang" className="select !min-h-8 !w-auto !py-0.5 !pl-2.5 text-sm" value={settings.language} onChange={(e) => updateSettings({ language: e.target.value as TutorLanguage })}>
+        {(['en', 'fil', 'taglish'] as TutorLanguage[]).map((l) => <option key={l} value={l}>{langLabel[l]}</option>)}
+      </select>
+    </>
+  );
+  // HIMMEL's status, shown once: it says "Local AI Only" itself when that mode is on.
+  const status = <KyleStatusChip compact />;
+
+  const stage = stageOpen && (
+    <KylePanel variant="stage" debugId="chat"
+      hint="Press Listen under any answer to hear it, or turn on “Read replies aloud” in chat settings."
+      actions={<button className="btn btn-ghost btn-icon btn-sm shrink-0" onClick={() => setStage(false)} aria-label="Close HIMMEL’s 3D view" title="Close the 3D view" data-testid="chat-stage-close"><Minimize2 size={15} /></button>} />
+  );
+
   return (
-    <div className="page-fill grid gap-4 lg:grid-cols-[16rem_1fr] xl:grid-cols-[15rem_1fr_17rem]" data-testid="chat-page">
+    <div className="chat-screen" data-testid="chat-page" data-stage={stageOpen ? (stageBeside ? 'beside' : 'above') : undefined}>
       <h1 className="sr-only">Ask HIMMEL</h1>
-      <aside className="glass hidden min-h-0 flex-col overflow-y-auto p-3 lg:flex" aria-label="Chat history">{ThreadList}</aside>
 
-      <section className="glass flex min-h-0 min-w-0 flex-col overflow-hidden" aria-label="Chat with HIMMEL">
-        {/* Header: name and subtitle on one row; status, language and actions on a second row on phones. */}
-        <header className="shrink-0 border-b border-line px-3 py-2 sm:px-4" data-testid="chat-header">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <div className="flex min-w-0 flex-1 basis-48 items-center gap-2.5">
-              <KyleAvatar size={isPhone ? 34 : 40} />
-              <div className="min-w-0">
-                <div className="font-display font-bold leading-tight">HIMMEL</div>
-                <div className="truncate text-xs text-muted" title="Your Personal AI Psychology Study Companion · AI created by Kyle Pontipedra">Your Personal AI Psychology Study Companion · AI created by Kyle Pontipedra</div>
-              </div>
-            </div>
-            <div className="flex min-w-0 items-center gap-1.5 max-sm:w-full">
-              <KyleStatusChip compact />
-              {localOnly && <span className="chip chip-muted shrink-0 max-sm:hidden" data-testid="chat-local-only">Local AI Only</span>}
-              <label className="sr-only" htmlFor="kyle-lang">Reply language</label>
-              <select id="kyle-lang" className="select !min-h-9 !w-auto !py-1 text-sm max-sm:ml-auto" value={settings.language} onChange={(e) => updateSettings({ language: e.target.value as TutorLanguage })}>
-                {(['en', 'fil', 'taglish'] as TutorLanguage[]).map((l) => <option key={l} value={l}>{langLabel[l]}</option>)}
-              </select>
-              <button className={cx('btn btn-sm btn-icon !min-h-9 !w-9', optionsOpen && 'bg-accent-soft')} onClick={() => setOptionsOpen((o) => !o)}
-                aria-expanded={optionsOpen} aria-controls="chat-options" aria-label="Chat options" title="Chat options" data-testid="chat-options-toggle"><SlidersHorizontal size={15} /></button>
-              <button className="btn btn-sm btn-icon !min-h-9 !w-9 lg:hidden" onClick={() => setHistoryOpen(true)} aria-label="Chat history" title="Chat history"><History size={15} /></button>
-            </div>
+      {/* ---------------- Header: one compact bar (two short rows on phones) ---------------- */}
+      <header className="chat-bar chat-head shrink-0" data-testid="chat-header">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <button className="btn btn-ghost btn-icon !min-h-10 !w-10 shrink-0 md:hidden" onClick={goBack} aria-label="Back" title="Back" data-testid="chat-back"><ArrowLeft size={19} /></button>
+          {/* The small avatar opens HIMMEL's 3D presentation view. */}
+          <button className="chat-head__avatar" onClick={() => setStage(!stageOpen)} aria-pressed={stageOpen}
+            aria-label={stageOpen ? 'Close HIMMEL’s 3D view' : 'Show HIMMEL in 3D'} title={stageOpen ? 'Close the 3D view' : 'Show HIMMEL in 3D'} data-testid="chat-stage-toggle">
+            {stageOpen ? <KyleAvatar size={40} ring={false} /> : <KyleAvatar3D size={40} framing="portrait" bindSpeech debugId="chat-compact" />}
+            <span className="chat-head__badge" aria-hidden>{stageOpen ? <Minimize2 size={9} /> : <Maximize2 size={9} />}</span>
+          </button>
+          <div className="min-w-0 flex-1">
+            <div className="font-display text-[1.02rem] font-bold leading-tight">HIMMEL</div>
+            <div className="truncate text-xs text-muted" title="Your Personal AI Psychology Study Companion · AI created by Kyle Pontipedra">Your Personal AI Psychology Study Companion</div>
           </div>
-        </header>
+          {!isPhone && <div className="flex min-w-0 shrink items-center gap-1.5">{status}{langSelect}</div>}
+          {!historyBeside && (
+            <button className="btn btn-ghost btn-icon !min-h-10 !w-10 shrink-0" onClick={() => setHistoryOpen(true)} aria-label="Chat history" title="Chat history" data-testid="chat-history-toggle"><History size={18} /></button>
+          )}
+          <button className={cx('btn btn-ghost btn-icon !min-h-10 !w-10 shrink-0', optionsOpen && 'bg-accent-soft')} onClick={() => setOptionsOpen((o) => !o)}
+            aria-expanded={optionsOpen} aria-controls="chat-options" aria-label="Chat settings" title="Chat settings" data-testid="chat-options-toggle"><SlidersHorizontal size={18} /></button>
+        </div>
+        {isPhone && <div className="mt-1 flex min-w-0 items-center gap-1.5 pl-1">{status}<span className="ml-auto" />{langSelect}</div>}
+      </header>
 
-        {/* Options: collapsible so the conversation keeps the room on small screens. */}
-        {optionsOpen && (
-          <div id="chat-options" className="hide-with-keyboard max-h-[45%] shrink-0 overflow-y-auto border-b border-line px-3 py-1 sm:px-4" data-testid="chat-options">
+      {/* ---------------- Chat settings (collapsible) ---------------- */}
+      {optionsOpen && (
+        <div id="chat-options" className="chat-bar chat-options hide-with-keyboard shrink-0 overflow-y-auto" data-testid="chat-options">
+          <div className="mx-auto w-full max-w-3xl">
             <div className="grid gap-x-6 sm:grid-cols-2">
               <Toggle label="Local AI Only" description={localOnly ? 'Nothing leaves this device.' : 'Auto: Groq → Gemini → other → offline model.'}
                 checked={localOnly} onChange={(v) => updateSettings({ aiMode: v ? 'local-only' : 'auto' })} />
               <Toggle label="Read replies aloud" description={settings.voiceEnabled ? 'HIMMEL speaks each new answer.' : 'Voice is off — subtitles only.'}
                 checked={!!settings.kyleAutoSpeak} onChange={(v) => updateSettings({ kyleAutoSpeak: v })} />
             </div>
+            <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+              <span className="font-semibold text-ink">Voice</span>
+              <KyleVoiceControls snap={speech} size="sm" />
+            </div>
             <div className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-line px-3 py-2 text-xs" data-testid="chat-offline-model">
               <Cpu size={14} className="shrink-0 text-accent" />
               <span className="min-w-0 flex-1">{installed ? 'Offline AI model installed — HIMMEL can answer without internet.' : 'No offline AI model yet. HIMMEL needs internet until you download one.'}</span>
               <Link className="btn btn-sm !min-h-8" to="/settings#kyle-ai">{installed ? 'Manage' : <><Download size={13} /> Download</>}</Link>
             </div>
-          </div>
-        )}
-
-        {!wide && (
-          <div className="hide-with-keyboard hide-when-short shrink-0 border-b border-line px-2 py-1.5 sm:px-3">
-            <KylePanel variant="compact" dense={isPhone} minimizable debugId="chat-compact" hint={isPhone ? 'Tap Listen on any answer' : 'Press Listen under an answer to hear it.'} />
-          </div>
-        )}
-
-        <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-5 sm:py-4" aria-live="polite" data-testid="chat-messages">
-          {empty ? (
-            <div className="mx-auto flex max-w-xl flex-col items-center gap-3 py-2 text-center sm:gap-4 sm:py-6">
-              <KyleAvatar size={isPhone ? 56 : 96} />
-              <div>
-                <div className="font-display text-lg font-bold sm:text-xl">Hi {profile.nickname || 'there'}! What shall we study today?</div>
-                <p className="mt-1 text-sm text-muted">I'll use your built-in lessons and question bank first, and tell you when I'm going beyond them.</p>
-              </div>
-              {!online && !installed && (
-                <div className="glass-soft flex items-start gap-2 p-3 text-left text-sm"><Download size={16} className="mt-0.5 shrink-0 text-warning" />
-                  <span>You're offline and no offline model is installed. <Link className="font-semibold text-accent" to="/settings#kyle-ai">Download one</Link> to chat without internet.</span></div>
-              )}
-              <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
-                {QUICK.map((q) => <button key={q} className="glass-soft px-3 py-2 text-left text-sm hover:bg-accent-soft sm:py-2.5" onClick={() => send(q)}>{q}</button>)}
-              </div>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+              <span>HIMMEL is an AI tutor created by Kyle Pontipedra — not a real person.</span>
+              <Link className="font-semibold text-accent" to="/settings#kyle-ai"><Settings2 size={12} className="mr-1 inline" />All HIMMEL settings</Link>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ---------------- Speaking / thinking: one slim row (the 3D view shows it instead) ---------------- */}
+      {!stageOpen && (talking || busy || speech.state === 'error') && (
+        <div className="chat-bar chat-speaking shrink-0" data-testid="chat-speaking">
+          {talking || speech.state === 'error' ? (
+            <>
+              <KyleSpeechStatus snap={speech} stateOnly className={cx('min-w-0', talking ? 'shrink-0 flex-nowrap' : 'flex-1')} />
+              {subs && talking ? <KyleSubtitles snap={speech} lines={1} className="min-w-0 flex-1 !text-[0.82rem]" /> : talking && <span className="flex-1" />}
+              <KyleVoiceControls snap={speech} size="sm" minimal className="shrink-0 flex-nowrap !gap-0" />
+            </>
           ) : (
-            <ol className="mx-auto flex max-w-3xl flex-col gap-4">
-              {messages.map((m) => (
-                <li key={m.id} className={cx('flex gap-2.5', m.role === 'user' && 'flex-row-reverse')}>
-                  {m.role === 'assistant' && <KyleAvatar size={32} ring={false} className="mt-1" />}
-                  <div className={cx('min-w-0 max-w-[85%] rounded-2xl px-4 py-3 text-[0.95rem]', m.role === 'user' ? 'bg-brand text-white' : m.error ? 'bg-danger-soft' : 'glass-soft')}>
-                    {m.role === 'user' ? <div className="whitespace-pre-wrap break-words">{m.content}</div> : m.streaming && !m.content ? (
-                      <div className="flex items-center gap-2 text-sm text-muted"><Spinner size={14} /> HIMMEL is thinking…</div>
-                    ) : (
-                      <>
-                        {m.official === 'intro' ? (
-                          <div className="space-y-3 leading-relaxed" data-testid="chat-official-intro">
-                            {introParagraphs(m.content).map((p, i, all) => (
-                              <p key={i} className={cx(isVerseParagraph(p) && 'border-l-[3px] border-[var(--accent)] pl-3 font-semibold', i === all.length - 1 && p.startsWith('—') && 'text-right font-display font-bold')}>{p}</p>
-                            ))}
-                          </div>
-                        ) : <Markdown text={m.content} />}
-                        {!m.error && !m.streaming && !m.official && <VerseNotes text={m.content} />}
-                        {m.errorCode === 'LOCAL_MODEL_REQUIRED' && <Link className="btn btn-sm mt-2" to="/settings#kyle-ai"><Download size={14} /> Get the offline model</Link>}
-                        {!m.error && !m.streaming && (m.provider || m.official) && (
-                          <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2 text-[0.7rem] text-muted">
-                            <ListenButton m={m} speechSource={speech.sourceId} speechState={speech.state} onListen={() => listen(m)} />
-                            {m.official ? (
-                              <span className="chip chip-muted" data-testid="chat-official-chip">HIMMEL’s official introduction · fixed text, not AI-generated</span>
-                            ) : (
-                              <>
-                                <span className="chip chip-muted">{m.provider === 'local' ? <Cpu size={11} /> : null}{m.provider === 'local' ? 'On-device' : `Online · ${m.provider}`}{m.model ? ` · ${m.model}` : ''}</span>
-                                <span>AI-generated — double-check important facts.</span>
-                              </>
-                            )}
-                          </div>
-                        )}
-                        {!!m.sources?.length && !m.streaming && (
-                          <details className="mt-2 text-xs">
-                            <summary className="cursor-pointer font-semibold text-accent"><BookMarked size={12} className="mr-1 inline" />Sources used ({m.sources.length})</summary>
-                            <ol className="mt-1.5 flex flex-col gap-1">
-                              {m.sources.map((s, i) => (
-                                <li key={s.id} className="flex items-start gap-1.5">
-                                  <span className="font-semibold">[{i + 1}]</span>
-                                  <span className="min-w-0 flex-1">{s.title} <span className="text-faint">· {KIND_LABEL[s.kind as keyof typeof KIND_LABEL] ?? s.kind}</span></span>
-                                  {s.verified ? <span className="chip chip-success shrink-0"><ShieldCheck size={10} /> App content</span> : <span className="chip chip-warning shrink-0">Unverified</span>}
-                                </li>
-                              ))}
-                            </ol>
-                          </details>
-                        )}
-                      </>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <span className="chip chip-muted" data-testid="chat-thinking"><Spinner size={12} /> Thinking…</span>
           )}
         </div>
-
-        <form className="shrink-0 border-t border-line px-3 pb-3 pt-2.5 md:pb-[max(0.75rem,env(safe-area-inset-bottom))]" onSubmit={(e) => { e.preventDefault(); void send(); }} data-testid="chat-composer">
-          {extra && <div className="mb-2 text-xs text-muted">Context attached: <b>{extra[0]?.title}</b> <button type="button" className="text-accent" onClick={() => setExtra(undefined)}>remove</button></div>}
-          <div className="flex items-end gap-2">
-            <label className="sr-only" htmlFor="kyle-input">Message HIMMEL</label>
-            <textarea id="kyle-input" ref={inputRef} className="textarea !min-h-11 min-w-0 flex-1 resize-none !py-2.5 leading-snug" rows={1} value={input} maxLength={4000}
-              placeholder="Ask HIMMEL anything about psychology…" onChange={(e) => setInput(e.target.value)}
-              onFocus={() => setTimeout(() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight }), 350)}
-              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !isTouch) { e.preventDefault(); void send(); } }} />
-            {busy
-              ? <button type="button" className="btn btn-danger btn-icon shrink-0" onClick={() => abortRef.current?.abort()} aria-label="Stop generating"><Square size={18} /></button>
-              : <button type="submit" className="btn btn-primary btn-icon shrink-0" disabled={!input.trim()} aria-label="Send message"><Send size={18} /></button>}
-          </div>
-        </form>
-      </section>
-
-      {wide && (
-        <aside className="flex min-h-0 flex-col gap-3 overflow-y-auto" aria-label="HIMMEL">
-          <KylePanel variant="large" title="HIMMEL" debugId="chat"
-            hint="Press Listen under any answer to hear it, or turn on “Read replies aloud”." />
-        </aside>
       )}
+
+      {/* ---------------- 3D presentation view above the conversation (phones, portrait tablets) ---------------- */}
+      {stageOpen && !stageBeside && <div className="chat-stage-wrap hide-with-keyboard shrink-0">{stage}</div>}
+
+      <div className="chat-body">
+        {historyBeside && <aside className="chat-history scrollbar-thin" aria-label="Chat history">{ThreadList}</aside>}
+
+        <section className="chat-main" aria-label="Chat with HIMMEL">
+          <div className="chat-scroll-wrap">
+          <div ref={listRef} onScroll={onListScroll} className="chat-scroll scrollbar-thin" aria-live="polite" aria-busy={busy} data-testid="chat-messages">
+            {empty ? (
+              <div className="mx-auto flex max-w-xl flex-col items-center gap-3 px-3 py-4 text-center sm:gap-4 sm:py-8">
+                <KyleAvatar size={isPhone ? 56 : 88} />
+                <div>
+                  <div className="font-display text-lg font-bold sm:text-xl">Hi {nickname}! What shall we study today?</div>
+                  <p className="mt-1 text-sm text-muted">I'll use your built-in lessons and question bank first, and tell you when I'm going beyond them.</p>
+                  <p className="mt-1 text-xs text-faint">HIMMEL is an AI created by Kyle Pontipedra.</p>
+                </div>
+                {!online && !installed && (
+                  <div className="glass-soft flex items-start gap-2 p-3 text-left text-sm"><Download size={16} className="mt-0.5 shrink-0 text-warning" />
+                    <span>You're offline and no offline model is installed. <Link className="font-semibold text-accent" to="/settings#kyle-ai">Download one</Link> to chat without internet.</span></div>
+                )}
+                <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+                  {QUICK.map((q) => <button key={q} className="glass-soft px-3 py-2 text-left text-sm hover:bg-accent-soft sm:py-2.5" onClick={() => send(q)}>{q}</button>)}
+                </div>
+              </div>
+            ) : (
+              <ol className="chat-thread">
+                {messages.map((m) => (
+                  <li key={m.id} className={cx('chat-row', m.role === 'user' && 'chat-row--user')}>
+                    {m.role === 'assistant' && <KyleAvatar size={28} ring={false} className="chat-row__avatar" />}
+                    <div className={cx('chat-bubble', m.role === 'user' ? 'chat-bubble--user bg-brand text-white' : m.error ? 'chat-bubble--assistant bg-danger-soft' : 'chat-bubble--assistant glass-soft')}>
+                      {m.role === 'user' ? <div className="whitespace-pre-wrap">{m.content}</div> : m.streaming && !m.content ? (
+                        <div className="flex items-center gap-2 text-sm text-muted"><Spinner size={14} /> HIMMEL is thinking…</div>
+                      ) : (
+                        <>
+                          {m.official === 'intro' ? (
+                            <div className="space-y-3 leading-relaxed" data-testid="chat-official-intro">
+                              {introParagraphs(m.content).map((p, i, all) => (
+                                <p key={i} className={cx(isVerseParagraph(p) && 'border-l-[3px] border-[var(--accent)] pl-3 font-semibold', i === all.length - 1 && p.startsWith('—') && 'text-right font-display font-bold')}>{p}</p>
+                              ))}
+                            </div>
+                          ) : <Markdown text={m.content} />}
+                          {!m.error && !m.streaming && !m.official && <VerseNotes text={m.content} />}
+                          {m.errorCode === 'LOCAL_MODEL_REQUIRED' && <Link className="btn btn-sm mt-2" to="/settings#kyle-ai"><Download size={14} /> Get the offline model</Link>}
+                          {!m.error && !m.streaming && (m.provider || m.official) && (
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2 text-[0.7rem] text-muted">
+                              <ListenButton m={m} speechSource={speech.sourceId} speechState={speech.state} onListen={() => listen(m)} />
+                              {m.official ? (
+                                <span className="chip chip-muted" data-testid="chat-official-chip">HIMMEL’s official introduction · fixed text, not AI-generated</span>
+                              ) : (
+                                <>
+                                  <span className="chip chip-muted">{m.provider === 'local' ? <Cpu size={11} /> : null}{m.provider === 'local' ? 'On-device' : `Online · ${m.provider}`}{m.model ? ` · ${m.model}` : ''}</span>
+                                  <span>AI-generated — double-check important facts.</span>
+                                </>
+                              )}
+                            </div>
+                          )}
+                          {!!m.sources?.length && !m.streaming && (
+                            <details className="mt-2 text-xs">
+                              <summary className="cursor-pointer font-semibold text-accent"><BookMarked size={12} className="mr-1 inline" />Sources used ({m.sources.length})</summary>
+                              <ol className="mt-1.5 flex flex-col gap-1">
+                                {m.sources.map((s, i) => (
+                                  <li key={s.id} className="flex items-start gap-1.5">
+                                    <span className="font-semibold">[{i + 1}]</span>
+                                    <span className="min-w-0 flex-1">{s.title} <span className="text-faint">· {KIND_LABEL[s.kind as keyof typeof KIND_LABEL] ?? s.kind}</span></span>
+                                    {s.verified ? <span className="chip chip-success shrink-0"><ShieldCheck size={10} /> App content</span> : <span className="chip chip-warning shrink-0">Unverified</span>}
+                                  </li>
+                                ))}
+                              </ol>
+                            </details>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+
+          {!atEnd && !empty && (
+            <button className="chat-jump btn btn-sm" onClick={() => toEnd(true)} data-testid="chat-jump"><ArrowDown size={14} /> Latest</button>
+          )}
+          </div>
+
+          {/* ---------------- Composer ---------------- */}
+          <form className="chat-bar chat-composer shrink-0" onSubmit={(e) => { e.preventDefault(); void send(); }} data-testid="chat-composer">
+            <div className="mx-auto w-full max-w-3xl">
+              {extra && <div className="mb-2 text-xs text-muted">Context attached: <b>{extra[0]?.title}</b> <button type="button" className="text-accent" onClick={() => setExtra(undefined)}>remove</button></div>}
+              <div className="flex items-end gap-2">
+                <label className="sr-only" htmlFor="kyle-input">Message HIMMEL</label>
+                <textarea id="kyle-input" ref={inputRef} className="textarea !min-h-11 min-w-0 flex-1 resize-none !py-2.5 leading-snug" rows={1} value={input} maxLength={4000}
+                  placeholder="Ask HIMMEL anything about psychology…" onChange={(e) => setInput(e.target.value)}
+                  onFocus={() => setTimeout(() => { if (followRef.current) toEnd(); }, 350)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !isTouch) { e.preventDefault(); void send(); } }} />
+                {busy
+                  ? <button type="button" className="btn btn-danger btn-icon shrink-0" onClick={() => abortRef.current?.abort()} aria-label="Stop generating"><Square size={18} /></button>
+                  : <button type="submit" className="btn btn-primary btn-icon shrink-0" disabled={!input.trim()} aria-label="Send message"><Send size={18} /></button>}
+              </div>
+            </div>
+          </form>
+        </section>
+
+        {/* ---------------- 3D presentation view beside the conversation (desktop, landscape) ---------------- */}
+        {stageOpen && stageBeside && <aside className="chat-stage-side scrollbar-thin" aria-label="HIMMEL">{stage}</aside>}
+      </div>
 
       <Dialog open={historyOpen} onClose={() => setHistoryOpen(false)} title="Your chats">{ThreadList}</Dialog>
       {confirmNode}

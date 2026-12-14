@@ -336,16 +336,6 @@ body::after {
 
   .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
 
-  /*
-   * Full-height pages (HIMMEL chat): exactly the space between the top bar and the bottom
-   * navigation, from measured values (src/lib/viewport.ts), so nothing is clipped on any phone.
-   * main has 1rem top padding (pt-4).
-   */
-  .page-fill {
-    height: calc(var(--app-h) - var(--top-bar-h, 4.5rem) - 1rem - var(--bottom-nav-space, 0.75rem));
-    min-height: 16rem;
-  }
-
   .safe-top { padding-top: env(safe-area-inset-top); }
   .scrollbar-thin { scrollbar-width: thin; }
 
@@ -391,9 +381,6 @@ body::after {
 /* While the on-screen keyboard is open the bottom navigation steps aside for the composer. */
 html[data-keyboard='open'] .mobile-bottom-nav,
 html[data-keyboard='open'] .hide-with-keyboard { display: none; }
-/* The navigation is hidden while the keyboard is open, so its room is not reserved. When the
-   keyboard closes this rule stops applying at once: nothing has to be measured again first. */
-html[data-keyboard='open'] .page-fill { height: calc(var(--app-h) - var(--top-bar-h, 4.5rem) - 1.75rem); }
 /* Very short screens (landscape phones): keep the conversation visible. */
 @media (max-height: 520px) { .hide-when-short { display: none; } }
 
@@ -420,3 +407,124 @@ html[data-keyboard='open'] .page-fill { height: calc(var(--app-h) - var(--top-ba
 /* Compact playback controls on phones: 40px buttons so the whole row fits a 360px screen. */
 .intro-controls .btn-icon { min-height: 2.5rem; min-width: 2.5rem; padding: 0.35rem; }
 
+
+/* ---- HIMMEL chat: the full screen is the conversation ----
+   AppShell hides the top bar and the phone navigation on /himmel. Phones: edge to edge, glass
+   bars for the header and composer. Tablets and desktop: one tall glass panel beside the
+   navigation rail or sidebar, with the conversation at a readable width in the middle. */
+/* Its own formatting context, so the panel's margins stay inside <main> instead of pushing the
+   whole page down (margin collapsing), which would make the page scroll. */
+main[data-chat] { display: flow-root; }
+.chat-screen { position: relative; display: flex; flex-direction: column; height: var(--app-h); min-height: 0; overflow: hidden; }
+@media (min-width: 768px) {
+  .chat-screen {
+    height: calc(var(--app-h) - 1.5rem);
+    margin: 0.75rem 0.75rem 0.75rem 0.5rem;
+    border-radius: 1.6rem;
+    border: 1px solid var(--glass-border);
+    background:
+      radial-gradient(120% 90% at 0% 0%, var(--glass-sheen), transparent 46%),
+      linear-gradient(150deg, var(--glass-fill), var(--glass-fill-2)),
+      var(--glass-tint);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+  }
+}
+@media (min-width: 1024px) { .chat-screen { margin-left: 0; } }
+
+/* Header, status row, settings and composer: frosted bars on phones; inside the panel on larger
+   screens (no second blur). */
+.chat-bar {
+  background: var(--glass-strong-fill);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(170%);
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(170%);
+}
+@media (min-width: 768px) { .chat-bar { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.chat-head {
+  border-bottom: 1px solid var(--glass-border-soft);
+  padding: calc(env(safe-area-inset-top) + 0.375rem) max(0.5rem, env(safe-area-inset-right)) 0.375rem max(0.375rem, env(safe-area-inset-left));
+}
+@media (min-width: 640px) { .chat-head { padding: calc(env(safe-area-inset-top) + 0.5rem) max(1rem, env(safe-area-inset-right)) 0.5rem max(1rem, env(safe-area-inset-left)); } }
+.chat-head__avatar { position: relative; flex-shrink: 0; width: 40px; height: 40px; border-radius: 9999px; }
+.chat-head__avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chat-head__badge {
+  position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 17px; height: 17px;
+  border-radius: 9999px; background: var(--brand-grad); color: #fff; box-shadow: 0 0 0 2px var(--glass-strong-fill);
+}
+.chat-options {
+  max-height: 50%; border-bottom: 1px solid var(--glass-border-soft);
+  padding: 0.25rem max(0.75rem, env(safe-area-inset-right)) 0.25rem max(0.75rem, env(safe-area-inset-left));
+}
+.chat-speaking {
+  display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; border-bottom: 1px solid var(--glass-border-soft);
+  padding: 0.125rem max(0.75rem, env(safe-area-inset-right)) 0.125rem max(0.75rem, env(safe-area-inset-left));
+}
+
+.chat-speaking .btn-icon { min-height: 2.5rem; min-width: 2.5rem; padding: 0.35rem; }
+
+/* The conversation: the only part that scrolls. */
+.chat-body { position: relative; display: flex; flex: 1 1 0%; min-height: 0; }
+.chat-main { display: flex; flex: 1 1 0%; flex-direction: column; min-width: 0; min-height: 0; }
+.chat-scroll-wrap { position: relative; display: flex; flex: 1 1 0%; flex-direction: column; min-height: 0; }
+.chat-scroll { flex: 1 1 0%; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.chat-thread {
+  margin: 0 auto; display: flex; width: 100%; max-width: 48rem; flex-direction: column; gap: 1rem;
+  padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) 1rem max(0.75rem, env(safe-area-inset-left));
+}
+@media (min-width: 640px) { .chat-thread { padding: 1rem 1.25rem 1.25rem; } }
+.chat-row { display: flex; min-width: 0; gap: 0.5rem; }
+.chat-row--user { flex-direction: row-reverse; }
+.chat-row__avatar { flex-shrink: 0; margin-top: 0.25rem; }
+@media (max-width: 399px) { .chat-row__avatar { display: none; } }
+.chat-bubble { min-width: 0; border-radius: 1rem; padding: 0.7rem 0.9rem; font-size: 0.95rem; overflow-wrap: anywhere; }
+.chat-bubble--user { max-width: 85%; }
+.chat-bubble--assistant { flex: 1 1 auto; max-width: 100%; }
+@media (min-width: 640px) {
+  .chat-bubble { padding: 0.75rem 1rem; }
+  .chat-bubble--assistant { flex: 0 1 auto; max-width: 92%; }
+}
+.chat-jump {
+  position: absolute; bottom: 0.75rem; left: 50%; z-index: 5; transform: translateX(-50%);
+  border-radius: 9999px; background: var(--glass-strong-fill); box-shadow: var(--glass-shadow);
+}
+.chat-composer {
+  border-top: 1px solid var(--glass-border-soft);
+  padding: 0.5rem max(0.75rem, env(safe-area-inset-right)) max(0.625rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+}
+/* The keyboard covers the home-indicator area: no need to keep clear of it. */
+html[data-keyboard='open'] .chat-composer { padding-bottom: 0.5rem; }
+
+/* HIMMEL's 3D presentation view: above the conversation (phones, portrait tablets) or beside it. */
+.chat-stage-wrap { height: min(34dvh, 17rem); padding: 0.5rem max(0.5rem, env(safe-area-inset-right)) 0 max(0.5rem, env(safe-area-inset-left)); }
+.chat-stage-side { width: clamp(14rem, 26vw, 20rem); flex-shrink: 0; overflow-y: auto; border-left: 1px solid var(--glass-border-soft); padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) 0.75rem 0.75rem; }
+.chat-history { width: 15rem; flex-shrink: 0; overflow-y: auto; border-right: 1px solid var(--glass-border-soft); padding: 0.75rem; }
+.chat-stage {
+  display: flex; height: 100%; min-height: 0; gap: 0.75rem; padding: 0.5rem;
+  border-radius: 1.05rem; border: 1px solid var(--glass-border-soft); background: var(--glass-soft-fill);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+}
+.chat-stage__avatar {
+  position: relative; flex-shrink: 0; height: 100%; aspect-ratio: 4 / 5; max-width: 46%; overflow: hidden;
+  border-radius: 0.85rem; background: radial-gradient(circle at 50% 35%, var(--accent-soft), transparent 70%);
+}
+.chat-stage__side { display: flex; min-width: 0; min-height: 0; flex: 1 1 0%; flex-direction: column; gap: 0.4rem; overflow-y: auto; }
+.chat-stage-side .chat-stage { flex-direction: column; height: auto; }
+.chat-stage-side .chat-stage__avatar { width: 100%; max-width: none; height: auto; }
+@media (max-height: 600px) { .chat-stage-side .chat-stage__avatar { aspect-ratio: auto; height: 40dvh; } }
+
+/* Markdown in replies and lessons: wide tables and code scroll sideways in their own box. */
+.md-table { margin: 0.6rem 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--border); border-radius: 0.75rem; }
+.md-table:focus-visible, .md-pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.md-table table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.45; text-align: left; }
+.md-table th, .md-table td { padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.md-table tbody tr:last-child td { border-bottom: 0; }
+.md-table th { font-weight: 600; background: var(--accent-soft); }
+.md-cell { display: block; min-width: 5.5rem; max-width: 17rem; overflow-wrap: break-word; }
+.md-pre {
+  margin: 0.6rem 0; max-width: 100%; overflow-x: auto; padding: 0.7rem 0.85rem; border-radius: 0.75rem;
+  border: 1px solid var(--border); background: var(--accent-soft); font-size: 0.82rem; line-height: 1.5;
+  white-space: pre; overflow-wrap: normal;
+}
+.prose-lesson blockquote { margin: 0.6rem 0; padding-left: 0.8rem; border-left: 3px solid var(--accent); }
+.prose-lesson hr { margin: 1rem 0; border: 0; border-top: 1px solid var(--border); }

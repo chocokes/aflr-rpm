@@ -62,7 +62,14 @@ test.describe('responsive layout', () => {
         });
         if (o) overflow.push(`${path}: ${o}`);
         const nav = page.getByRole('navigation', { name: 'Primary' }).filter({ visible: true });
-        await expect(nav, `primary navigation on ${path}`).toHaveCount(1);
+        if (path === '/himmel' && size.width < 768) {
+          // HIMMEL's chat is full screen on phones: the navigation steps aside and the chat's
+          // Back button leads out (chat-layout.spec checks that the navigation comes back).
+          await expect(nav, 'navigation steps aside on the phone chat').toHaveCount(0);
+          await expect(page.getByTestId('chat-back')).toBeVisible();
+        } else {
+          await expect(nav, `primary navigation on ${path}`).toHaveCount(1);
+        }
       }
       expect(overflow).toEqual([]);
       expect(noH1, 'pages without exactly one h1').toEqual([]);

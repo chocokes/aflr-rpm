@@ -21,9 +21,9 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Suite | Result |
 |---|---|
 | Type-check (`tsc -b`) | Pass |
-| Unit and integration (`npm test`, Vitest) | **28 files, 238 tests, all passing** |
-| End-to-end (`npm run test:e2e`, Playwright) | Full run: **103 passed, 1 failed, 82 skipped** (skipped: duplicates on the phone project, and the opt-in offline-AI test). The failure was a test assertion written before a prompt fix (see Faith persona); after correcting it, `faith.spec` was rerun: **7 passed**. |
-| Offline AI end-to-end (opt-in, real 363 MB model download) | **1 passed** |
+| Unit and integration (`npm test`, Vitest) | **30 files, 275 tests passing** (1 file of opt-in live tests skipped) |
+| End-to-end (`npm run test:e2e`, Playwright) | Full run on the full-screen chat: **119 passed, 1 failed, 96 skipped** (skipped: duplicates on the phone project, and the opt-in offline-AI test). The failure was a test written for the old layout (it clicked the chat history column, now behind the header's history button); after updating it, the test was rerun: **passed**. The release before (the introduction alone): **113 passed, 0 failed**. |
+| Offline AI end-to-end (opt-in, real 363 MB model download) | **1 passed** in an earlier release. Not rerun for the full-screen chat: its last check now reads HIMMEL's status from the chat header (the top bar is hidden there). |
 | Production build (`npm run build`) | Pass. Content: 1,500 valid questions, 1,491 exam-ready, 0 structural errors. |
 | Live AI gateway → Groq | **Pass** (chat and JSON mode) |
 | Live faith persona → Groq | **Pass on `gpt-oss-20b`, 11 of 11 scenarios, in two runs** (the second with `npm run faith:live`); on `gpt-oss-120b` (the default model) 6 scenarios ran before the daily token limit was reached, which found two problems that were fixed (see Faith persona) |
@@ -35,7 +35,7 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 
 | Feature | How it was tested | Result |
 |---|---|---|
-| Navigation | `responsive.spec`: every page reachable at 12 sizes; `himmel.spec`: 16 pages; sidebar, rail and bottom navigation | Pass |
+| Navigation | `responsive.spec`: every page reachable at 12 sizes (on phones the chat has a Back button instead of the bottom navigation); `himmel.spec`: 16 pages; sidebar, rail and bottom navigation; `chat-layout.spec`: navigation returns after the chat | Pass |
 | Dashboard | `offline.spec`, `glass.spec`, `app-icon.spec` (headline, stats, quick actions) | Pass |
 | Database persistence | Exam resume after reload (`exams.spec`), flashcards after reload, notes after reload (`study-tools.spec`), exam service against IndexedDB (unit) | Pass |
 | Database migrations | v1 → v2 upgrade keeps data and back-fills fields (`db.test`) | Pass |
@@ -106,22 +106,31 @@ Gateway checks run live: foreign origin refused (403); unconfigured provider rep
 
 Screenshots were also checked at 360×640, 640×360, on a 768×1024 tablet and on desktop. Real phones were **not** used.
 
-## HIMMEL chat layout (phones, tablets, keyboards)
+## HIMMEL full-screen chat (phones, tablets, desktop, keyboards)
 
-`chat-layout.spec` (desktop Chromium with phone emulation: touch and mobile viewport). The chat page
-now fills exactly the visible height (`100dvh` minus the measured top bar and bottom navigation);
-only the message list scrolls.
+`chat-layout.spec` (desktop Chromium with phone emulation: touch and mobile viewport) and
+`Markdown.test` (unit). On `/himmel` the app's top bar and the phone navigation step aside; the
+chat fills the visible height (`100dvh`, or the visual viewport while an iOS keyboard is open):
+one compact header, the conversation (the only part that scrolls) and the composer.
 
 | What | Sizes | Result |
 |---|---|---|
-| Composer and Send button fully visible and clickable, never under the bottom navigation; the page itself never scrolls; after three long answers the message list scrolls and keeps at least 28 % of the screen | 360×740, 412×915, 375×667, 390×844, 768×1024, 1024×768, 1366×768 | Pass |
-| Multi-line input grows up to a quarter of the screen (at most 160 px), stays clear of the navigation, and is sent with its line breaks | same 7 sizes | Pass |
-| Android keyboard (page resizes, simulated by shrinking the viewport to 440 px): navigation steps aside, composer above the keyboard, Enter makes a new line on touch keyboards, layout restored when the keyboard closes | 360×740 | Pass |
-| iOS keyboard (only the visual viewport shrinks, simulated with a stand-in `visualViewport`): same checks | 390×844 | Pass |
-| Compact header (≤ 100 px) keeps name, subtitle, avatar, language and AI status; the avatar is a one-row strip (≤ 64 px) on phones; Local AI Only, read-aloud and the offline-model card (with its Download link) are in a collapsible options panel; nothing is lost | 360×740 | Pass |
+| No top bar or bottom navigation on the chat; on phones the chat runs edge to edge with no gap where the navigation was; the page never scrolls, up or sideways; the composer and Send button are fully visible and clickable at the bottom | 360×740, 412×915, 375×667, 390×844, 740×360 (landscape), 768×1024, 1024×768, 1366×768 | Pass |
+| The conversation is the largest area (taller than header and composer together, and at least half the screen; 40 % in landscape); after three long answers the newest one's last paragraph is in view and unclipped; scrolling up works, and a "Latest" button leads back | same 8 sizes | Pass |
+| Multi-line input grows up to a quarter of the screen (at most 160 px) and is sent with its line breaks | same 8 sizes | Pass |
+| Wide tables (6 columns): the table scrolls sideways inside its own box (also with the keyboard: it is a focusable region); the reply and the page keep their width; cells wrap at about 17 rem; the text after the table is shown | 360×740, 1366×768 | Pass |
+| Android keyboard (page resizes, simulated by shrinking the viewport to 440 px): composer right above the keyboard, conversation still visible (> 150 px), Enter makes a new line on touch keyboards, layout restored when the keyboard closes | 360×740 | Pass |
+| iOS keyboard (only the visual viewport shrinks, simulated with a stand-in `visualViewport`): composer right above the keyboard; restored when it closes | 390×844 | Pass |
+| Leaving the chat: the navigation and top bar come back; Back returns to the page the student came from (the dashboard when the chat was opened directly) | 360×740 | Pass |
+| Header ≤ 100 px with name, subtitle, language, history, settings and HIMMEL's status (shown once); settings panel with Local AI Only, read aloud, voice controls and the offline model (Download link); history dialog | 360×740 | Pass |
+| HIMMEL's 3D view on request (tap the small avatar): above the conversation on phones (≤ 36 % of the height, conversation keeps > 30 %), beside it on desktop and in landscape; remembered after a reload; closes again | 360×740, 1366×768 | Pass |
+| Speaking and thinking: one slim row (≤ 48 px) shows "Thinking…", then the speaking state, the current subtitle line and pause/stop/mute; the header's small 3D avatar moves its mouth while HIMMEL speaks and closes it on Stop | 1366×768 | Pass (software WebGL) |
+| Desktop: the sidebar stays; the conversation is a centred column at most 48 rem wide | 1366×768 | Pass |
+| Markdown: tables (header row, padded rows), fenced code blocks (shown as text, scroll sideways), block quotes, rules, lists, no HTML injection, no hang on a malformed table line | unit | Pass |
 
-Screenshots were also checked at 360 px (light and dark, keyboard open, options open) and on a
-768 px tablet. Real phones were **not** used: see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+Screenshots were also checked at 360×740 (empty, table, 3D view, settings in dark mode, keyboard
+open, speaking), 740×360 landscape, a 768×1024 tablet and 1366×768 desktop (light and dark).
+Real phones were **not** used: see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
 ## Faith persona testing (Christ-centered HIMMEL)
 
@@ -182,6 +191,10 @@ None were available, so none are marked as passed. Fill in this table when testi
 | `intro.spec` | Closing the walkthrough right after the introduction, then reloading at once, could reopen the walkthrough: the save had not finished. | The test waits for the save, as a person reloading seconds later would. |
 | Live faith run on `gpt-oss-120b` | **Unasked verses in study answers, and a remembered verse labelled with the wrong translation.** The persona said "only when the guidance allows", but when a message had no guidance the model added a verse from memory. | Every message now carries explicit guidance; with no checked verse offered, the model is told to quote none, even from memory, and never to label remembered words "(WEB)". |
 | Live faith run | Models write verse ranges with a non-breaking hyphen ("4:6‑7"), which the reference reader did not accept. | Accepted; unit test added. |
+| `chat-layout.spec` (full-screen chat) | On tablets and desktop the page scrolled by 12 px: the chat panel's top margin "collapsed" through its parents and pushed the whole page down. | `main` is its own formatting context on the chat page. |
+| `chat-layout.spec` | "Local AI Only" was shown twice in the chat header (the status already says it). | One status chip. |
+| Speaking-row screenshot | On a 360 px phone the subtitle in the speaking row was squeezed to one word by the expression label. | The row shows only the state, the subtitle and the controls. |
+| Writing the table tests | A Markdown line starting with `|` but not ending with one could make the renderer loop forever. | Fixed; unit test added. |
 | `chat-layout.spec` | **The bottom navigation stayed on screen above the keyboard.** The rule hiding it was in the components layer, which Tailwind's `flex` utility overrides. | The keyboard rules are unlayered CSS. |
 | `chat-layout.spec` (full run) | When the iOS keyboard closed, the chat kept the keyboard-time height for a frame because the navigation was re-measured only after it reappeared, so the composer briefly sat under the navigation. | While the keyboard is open the layout ignores the navigation in CSS, and the last measured navigation height is kept, so nothing waits for a measurement. |
 | Gateway review while writing this report | **Online AI would not have worked on Netlify.** Browsers send no `Origin` header on same-origin GET requests, so the gateway refused the app's own status check (403), and HIMMEL concluded no provider was configured. Same for the voice status. | Status routes accept a missing `Origin` (they reveal no keys); a foreign origin and all provider calls still need an allowed origin. Regression tests added. |
