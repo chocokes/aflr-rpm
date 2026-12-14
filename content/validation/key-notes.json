@@ -1,0 +1,12 @@
+{
+  "_about": "Author's notes on items whose answer key the independent checkers did not fully agree with. These notes help a human reviewer; they never change an item's status, because the authoring model must not verify its own keys. Keys are by item id and are dropped from the report automatically if the item changes.",
+  "DEV-aac242da81": "Key re-checked: using a strategy when prompted but not spontaneously is a production deficiency (Flavell). A control deficiency is producing the strategy but applying it inconsistently. Checker chose control deficiency.",
+  "IOP-80371f5227": "Key re-checked: in the DOT worker-function hierarchy, lower codes are more complex (Data 0 = synthesizing; People 0 = mentoring; Things 0 = setting up). Both checkers chose the reverse.",
+  "IOP-7515253dd9": "Key re-checked: RA 10524 (2013), sec. 1, amending RA 7277 sec. 5 - at least 1% of all positions in government agencies, offices or corporations are reserved for persons with disability.",
+  "IOP-b6e600948d": "Key re-checked: Jawahar and Williams (1997, Personnel Psychology) - ratings for administrative purposes were about a third of a standard deviation more lenient than research or developmental ratings.",
+  "IOP-70ee88f66d": "Key re-checked: in BARS development (Smith and Kendall, 1963), the step where a second SME group re-sorts incidents into dimensions and low-agreement incidents are dropped is retranslation.",
+  "IOP-cb1602149d": "Key re-checked: path-goal theory (House, 1971; 1996) - supportive leadership raises satisfaction on boring, stressful, structured tasks; directive leadership helps on ambiguous tasks.",
+  "PAS-f19127eb59": "Key re-checked: in Sternberg's (1985) triarchic theory, the experiential subtheory covers coping with novelty and automatization; the componential subtheory covers mental processes.",
+  "PAS-c13a8d354c": "Key re-checked: SB5 (Roid, 2003) reports FSIQ with mean 100 and SD 15; the SB4 used SD 16.",
+  "PAS-f948cd7ffe": "Key re-checked: in Enriquez's levels, pakikipagpalagayang-loob, pakikisangkot and pakikiisa are hindi ibang-tao; pakikitungo, pakikisalamuha, pakikilahok, pakikibagay and pakikisama are ibang-tao."
+}
