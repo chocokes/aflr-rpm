@@ -42,7 +42,7 @@ export default function ImportPage() {
                       <FileText size={20} className="shrink-0 text-accent" />
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-semibold">{h.fileName}</div>
-                        <div className="text-xs text-muted">{formatDate(h.createdAt)} · {h.candidates} questions found · {h.approved} saved{h.usedOcr ? ' · OCR' : ''}{h.useInKnowledge ? ' · used by KYLE' : ''}</div>
+                        <div className="text-xs text-muted">{formatDate(h.createdAt)} · {h.candidates} questions found · {h.approved} saved{h.usedOcr ? ' · OCR' : ''}{h.useInKnowledge ? ' · used by HIMMEL' : ''}</div>
                       </div>
                     </button>
                   </li>
@@ -233,7 +233,7 @@ function ImportReview({ record }: { record: ImportRecord }) {
       await db.imports.update(record.id, { summary: r.content });
       setTab('summary');
     } catch (e) {
-      toast(e instanceof AiError ? e.message : 'KYLE could not summarise this right now.', 'error');
+      toast(e instanceof AiError ? e.message : 'HIMMEL could not summarise this right now.', 'error');
     } finally { setBusy(null); }
   }
   async function makeCards() {
@@ -245,7 +245,7 @@ function ImportReview({ record }: { record: ImportRecord }) {
       await db.flashcards.bulkPut(r.cards.map((c, i) => newCard({ id: `ai-${now}-${i}`, front: c.front, back: c.back, source: 'ai' })));
       toast(`${r.cards.length} AI flashcards added. They are AI-generated — double-check them.`, 'success');
     } catch (e) {
-      toast(e instanceof AiError ? e.message : 'KYLE could not create flashcards right now.', 'error');
+      toast(e instanceof AiError ? e.message : 'HIMMEL could not create flashcards right now.', 'error');
     } finally { setBusy(null); }
   }
 
@@ -261,9 +261,9 @@ function ImportReview({ record }: { record: ImportRecord }) {
       <Card className="mb-4">
         <div className="flex flex-wrap items-center gap-3">
           <Toggle checked={record.useInKnowledge} onChange={async (v) => { await db.imports.update(record.id, { useInKnowledge: v }); invalidateKnowledge(); }}
-            label="Let KYLE use this reviewer when answering" description="Passages are labelled “unverified” in KYLE's sources. When KYLE is online, relevant passages are sent to the AI provider with your question." />
+            label="Let HIMMEL use this reviewer when answering" description="Passages are labelled “unverified” in HIMMEL's sources. When HIMMEL is online, relevant passages are sent to the AI provider with your question." />
           <div className="ml-auto flex flex-wrap gap-2">
-            <button className="btn" onClick={summarize} disabled={!!busy} title={cloudNote}>{busy === 'summary' ? <Spinner size={16} /> : <Bot size={16} />} Summarize with KYLE</button>
+            <button className="btn" onClick={summarize} disabled={!!busy} title={cloudNote}>{busy === 'summary' ? <Spinner size={16} /> : <Bot size={16} />} Summarize with HIMMEL</button>
             <button className="btn" onClick={makeCards} disabled={!!busy} title={cloudNote}>{busy === 'cards' ? <Spinner size={16} /> : <Layers size={16} />} Flashcards</button>
             <button className="btn btn-danger" onClick={removeImport}><Trash2 size={16} /> Delete</button>
           </div>
@@ -288,12 +288,12 @@ function ImportReview({ record }: { record: ImportRecord }) {
       {tab === 'summary' && (
         <Card>
           {record.summary ? (<><div className="mb-2 chip chip-warning">AI-generated summary — double-check against the source</div><Markdown text={record.summary} /></>)
-            : <EmptyState icon={<Bot size={28} />} title="No summary yet" body="Ask KYLE to summarise the key concepts in this reviewer." action={<button className="btn btn-primary" onClick={summarize} disabled={!!busy}>Summarize</button>} />}
+            : <EmptyState icon={<Bot size={28} />} title="No summary yet" body="Ask HIMMEL to summarise the key concepts in this reviewer." action={<button className="btn btn-primary" onClick={summarize} disabled={!!busy}>Summarize</button>} />}
         </Card>
       )}
       {tab === 'questions' && (
         list.length === 0 ? (
-          <EmptyState icon={<FileText size={28} />} title="No multiple-choice questions detected" body="The text is still saved — you can let KYLE use it, summarise it, or check the Extracted text tab. Numbered questions with lettered choices (A–D) are detected best." />
+          <EmptyState icon={<FileText size={28} />} title="No multiple-choice questions detected" body="The text is still saved — you can let HIMMEL use it, summarise it, or check the Extracted text tab. Numbered questions with lettered choices (A–D) are detected best." />
         ) : (
           <>
             <div className="mb-3 flex flex-wrap items-center gap-2">

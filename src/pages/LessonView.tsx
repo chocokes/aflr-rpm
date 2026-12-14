@@ -85,7 +85,7 @@ export default function LessonView() {
             {bookmarked ? <BookmarkCheck size={16} className="text-accent" /> : <Bookmark size={16} />} {bookmarked ? 'Bookmarked' : 'Bookmark'}
           </button>
           <button className="btn" onClick={() => setNoteOpen(true)}><NotebookPen size={16} /> Add note</button>
-          <Link className="btn" to={`/kyle?lesson=${lesson.id}`}><Bot size={16} /> Ask KYLE</Link>
+          <Link className="btn" to={`/himmel?lesson=${lesson.id}`}><Bot size={16} /> Ask HIMMEL</Link>
           <button className="btn" onClick={practice}><ClipboardCheck size={16} /> Practice</button>
         </div>
       </header>

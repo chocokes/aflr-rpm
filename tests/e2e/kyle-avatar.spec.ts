@@ -1,12 +1,12 @@
 import { expect, test } from './fixtures';
 import { avatarState, maxMouth, openApp, skipOnboarding, speechState } from './helpers';
 
-test.describe('KYLE 3D avatar', () => {
+test.describe('HIMMEL 3D avatar', () => {
   test('intro: mouth follows speech, stops on pause/stop, resumes on resume', async ({ page, isMobile }) => {
     await openApp(page);
     await expect(page.getByTestId('kyle-intro')).toBeVisible();
     // Phones ask before downloading the model (mobile data cannot be ruled out).
-    if (isMobile) await page.getByRole('button', { name: /Load 3D KYLE/ }).click();
+    if (isMobile) await page.getByRole('button', { name: /Load 3D HIMMEL/ }).click();
     await page.locator('[data-testid=kyle-intro] [data-avatar-mode="3d"]').waitFor({ timeout: 60_000 });
 
     expect((await avatarState(page, 'intro')).mouth).toBe(0);

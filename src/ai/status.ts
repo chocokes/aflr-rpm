@@ -18,15 +18,15 @@ export interface KyleStatus {
   updatedAt: number;
 }
 
-export const KYLE_MODE_LABEL: Record<KyleMode, string> = {
-  idle: 'KYLE Ready',
-  'online-groq': 'KYLE Online — Groq',
-  'online-gemini': 'KYLE Online — Gemini',
-  'online-other': 'KYLE Online — Other Provider',
-  'offline-local': 'KYLE Offline — Local AI',
-  switching: 'KYLE Switching Provider',
-  'download-required': 'KYLE Model Download Required',
-  unavailable: 'KYLE AI Temporarily Unavailable',
+export const TUTOR_MODE_LABEL: Record<KyleMode, string> = {
+  idle: 'HIMMEL Ready',
+  'online-groq': 'HIMMEL Online — Groq',
+  'online-gemini': 'HIMMEL Online — Gemini',
+  'online-other': 'HIMMEL Online — Other Provider',
+  'offline-local': 'HIMMEL Offline — Local AI',
+  switching: 'HIMMEL Switching Provider',
+  'download-required': 'HIMMEL Model Download Required',
+  unavailable: 'HIMMEL AI Temporarily Unavailable',
 };
 
 let status: KyleStatus = { mode: 'idle', updatedAt: Date.now() };

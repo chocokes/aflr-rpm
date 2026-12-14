@@ -3,7 +3,7 @@ import { useApp } from '@/state/AppState';
 import { loadVoices, pickKyleVoice, speechSupported } from '@/lib/voice';
 import { kyleSpeech, type SpeechSnapshot } from './controller';
 
-/** The live state of KYLE's speech (state, subtitles, word, expression…). */
+/** The live state of HIMMEL's speech (state, subtitles, word, expression…). */
 export function useKyleSpeech(): SpeechSnapshot {
   return useSyncExternalStore(kyleSpeech.subscribe, kyleSpeech.getSnapshot, kyleSpeech.getSnapshot);
 }
@@ -34,7 +34,7 @@ export function useKyleSpeechSettings() {
     return () => { alive = false; };
   }, [voiceURI, voiceRate, voicePitch, voiceEnabled, voiceSource, aiMode, online]);
 
-  // Leaving the page or hiding the app stops speech, so KYLE never talks to an empty room.
+  // Leaving the page or hiding the app stops speech, so HIMMEL never talks to an empty room.
   useEffect(() => {
     const onHide = () => { if (document.visibilityState === 'hidden' && kyleSpeech.getSnapshot().state === 'speaking') kyleSpeech.pause(); };
     document.addEventListener('visibilitychange', onHide);

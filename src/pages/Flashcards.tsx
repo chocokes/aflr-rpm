@@ -86,7 +86,7 @@ function ReviewSession({ due }: { due: Flashcard[] }) {
   });
 
   if (!card) {
-    return <EmptyState icon={<Sparkles size={32} />} title={done ? `Session complete — ${done} reviews!` : 'No cards due right now'} body="Come back later, or create new cards from lessons, your mistakes, or with KYLE." />;
+    return <EmptyState icon={<Sparkles size={32} />} title={done ? `Session complete — ${done} reviews!` : 'No cards due right now'} body="Come back later, or create new cards from lessons, your mistakes, or with HIMMEL." />;
   }
   const conf = confidenceScore(card);
   return (
@@ -183,7 +183,7 @@ function Create() {
       const res = await generateFlashcards(aiTopic, subject || undefined);
       setAiCards(res.cards.map((c) => ({ ...c, keep: true })));
       setAiMeta(`${res.provider}${res.model ? ` · ${res.model}` : ''}`);
-      if (!res.cards.length) toast('KYLE could not produce usable cards for that topic. Try rephrasing.', 'error');
+      if (!res.cards.length) toast('HIMMEL could not produce usable cards for that topic. Try rephrasing.', 'error');
     } catch (e) {
       toast(e instanceof Error ? e.message : String(e), 'error');
     } finally {
@@ -210,8 +210,8 @@ function Create() {
         <button className="btn btn-primary" disabled={!front.trim() || !back.trim()} onClick={addCustom}>Add card</button>
       </Card>
       <Card className="flex flex-col gap-3">
-        <h2 className="section-title flex items-center gap-2"><Sparkles size={18} className="text-accent" /> Generate with KYLE</h2>
-        <p className="text-sm text-muted">KYLE drafts cards from your verified lessons. AI-generated cards are labelled and should be checked against your materials.</p>
+        <h2 className="section-title flex items-center gap-2"><Sparkles size={18} className="text-accent" /> Generate with HIMMEL</h2>
+        <p className="text-sm text-muted">HIMMEL drafts cards from your verified lessons. AI-generated cards are labelled and should be checked against your materials.</p>
         <div><label className="label" htmlFor="fc-ai">Topic</label><input id="fc-ai" className="input" value={aiTopic} onChange={(e) => setAiTopic(e.target.value)} placeholder="e.g. Types of reliability" maxLength={120} /></div>
         <button className="btn btn-primary" disabled={!aiTopic.trim() || aiBusy} onClick={generate}>{aiBusy ? <><Spinner /> Generating…</> : 'Generate cards'}</button>
         {aiCards.length > 0 && (

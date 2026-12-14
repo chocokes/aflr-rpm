@@ -1,5 +1,5 @@
 /**
- * KYLE's voice uses the device's built-in speech synthesis (Web Speech API).
+ * HIMMEL's voice uses the device's built-in speech synthesis (Web Speech API).
  * Voices differ by platform and browser; we prefer a natural-sounding young male English voice
  * when one exists, but we never promise an identical voice everywhere. Speech is spoken one
  * sentence at a time, which keeps subtitles in sync and avoids the Chrome bug where long
@@ -50,10 +50,14 @@ export function pickKyleVoice(voices: SpeechSynthesisVoice[], preferredURI?: str
   return [...voices].sort((a, b) => scoreVoice(b) - scoreVoice(a)).find((v) => scoreVoice(v) > -50);
 }
 
-/** Text that should be shown but not read aloud (emoji, decorative dashes). */
+/**
+ * What is actually spoken for a piece of on-screen text: emoji and decorative dashes are dropped,
+ * and the all-caps name HIMMEL is read as the name "Himmel" (some voices spell capitals out).
+ */
 export function speakable(text: string): string {
   return text
     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/\bHIMMEL\b/g, 'Himmel')
     .replace(/^[—–-]\s*/, '')
     .replace(/\s+/g, ' ')
     .trim();

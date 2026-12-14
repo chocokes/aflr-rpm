@@ -1,4 +1,4 @@
-// Generates web-optimised derivatives of the ORIGINAL KYLE avatar.
+// Generates web-optimised derivatives of the ORIGINAL HIMMEL avatar.
 // The original file in assets/original/ is never modified: we only resize it
 // (square source -> square outputs, so proportions are preserved exactly).
 import sharp from 'sharp';

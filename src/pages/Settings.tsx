@@ -5,7 +5,7 @@ import { AlertTriangle, Bot, Box, Database, HardDrive, Monitor, Moon, Palette, P
 import { db } from '@/db/db';
 import { dashboardHeadline } from '@/db/defaults';
 import { getRouter } from '@/ai/router';
-import { KYLE_MODE_LABEL, useKyleStatus } from '@/ai/status';
+import { TUTOR_MODE_LABEL, useKyleStatus } from '@/ai/status';
 import { Card, Dialog, PageHeader, ProgressBar, Toggle, useConfirm, useToast } from '@/components/ui';
 import { ModelManager } from '@/components/settings/ModelManager';
 import { BackupPanel } from '@/components/settings/BackupPanel';
@@ -70,14 +70,14 @@ function ProfileSection() {
     <Section id="profile" icon={<User size={18} />} title="Examinee profile" description="Anyone preparing for the exam can use AFLR RPm — just change the name. The profile stays on this device.">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label><span className="label">Full name</span><input className="input" value={form.fullName} maxLength={80} onChange={(e) => setForm({ ...form, fullName: e.target.value })} autoComplete="name" /></label>
-        <label><span className="label">What KYLE calls you</span><input className="input" value={form.nickname} maxLength={30} onChange={(e) => setForm({ ...form, nickname: e.target.value })} /></label>
+        <label><span className="label">What HIMMEL calls you</span><input className="input" value={form.nickname} maxLength={30} onChange={(e) => setForm({ ...form, nickname: e.target.value })} /></label>
         <label><span className="label">School (optional)</span><input className="input" value={form.school ?? ''} maxLength={120} onChange={(e) => setForm({ ...form, school: e.target.value || undefined })} /></label>
         <label><span className="label">Board exam date (optional)</span><input className="input" type="date" value={form.examDate ?? ''} onChange={(e) => setForm({ ...form, examDate: e.target.value || undefined })} /></label>
       </div>
       <p className="mt-3 text-xs text-muted">Dashboard headline: <b className="text-gradient">{dashboardHeadline(form.fullName)}</b></p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button className="btn btn-primary" disabled={!dirty || !form.fullName.trim()} onClick={async () => { await updateProfile({ fullName: form.fullName.trim(), nickname: form.nickname.trim() || form.fullName.trim().split(' ')[0], school: form.school?.trim() || undefined, examDate: form.examDate }); toast('Profile saved.', 'success'); }}>Save profile</button>
-        <button className="btn" onClick={replayIntro}><PlayCircle size={16} /> Replay KYLE’s introduction</button>
+        <button className="btn" onClick={replayIntro}><PlayCircle size={16} /> Replay HIMMEL’s introduction</button>
         <button className="btn" onClick={replayTour}><RouteIcon size={16} /> Replay walkthrough</button>
       </div>
     </Section>
@@ -139,12 +139,12 @@ function VoiceSection() {
   const auto = pickKyleVoice(voices);
   const localOnly = settings.aiMode === 'local-only';
   function test() {
-    kyleSpeech.load(`Hi ${profile.nickname || 'there'}! I'm Kyle, your AI study companion. Ready to review?`, { sourceId: 'settings-test', intent: 'greeting', autoplay: true });
+    kyleSpeech.load(`Hi ${profile.nickname || 'there'}! I'm Himmel, your AI study companion. Ready to review?`, { sourceId: 'settings-test', intent: 'greeting', autoplay: true });
   }
   return (
-    <Section id="voice" icon={<Volume2 size={18} />} title="KYLE's voice" description="By default KYLE uses the voices built into your device (works offline). Voices sound different on each device and some need internet.">
+    <Section id="voice" icon={<Volume2 size={18} />} title="HIMMEL's voice" description="By default HIMMEL uses the voices built into your device (works offline). Voices sound different on each device and some need internet.">
       <div className="flex flex-col gap-3">
-        <Toggle checked={settings.voiceEnabled} onChange={(v) => updateSettings({ voiceEnabled: v })} label="KYLE speaks aloud" description="When off, KYLE shows subtitles only and his mouth stays still." />
+        <Toggle checked={settings.voiceEnabled} onChange={(v) => updateSettings({ voiceEnabled: v })} label="HIMMEL speaks aloud" description="When off, HIMMEL shows subtitles only and his mouth stays still." />
         <Toggle checked={!!settings.kyleAutoSpeak} onChange={(v) => updateSettings({ kyleAutoSpeak: v })} label="Read chat replies aloud automatically" />
         <fieldset>
           <legend className="label">Voice source</legend>
@@ -155,11 +155,11 @@ function VoiceSection() {
           <p className="mt-1 text-xs text-muted">
             {localOnly ? 'Local AI Only mode is on, so the cloud voice is never used.'
               : cloud === 'checking' ? 'Checking whether this site has a cloud voice…'
-              : cloud === 'available' ? 'Cloud voice: sentences are sent to the site’s server to be voiced. If it fails, KYLE switches to the device voice.'
+              : cloud === 'available' ? 'Cloud voice: sentences are sent to the site’s server to be voiced. If it fails, HIMMEL switches to the device voice.'
               : 'No cloud voice is configured on this site’s server (or you are offline), so the device voice is used.'}
           </p>
         </fieldset>
-        {!supported ? <p className="text-sm text-muted">This browser has no built-in speech engine. KYLE shows subtitles instead{cloud === 'available' && !localOnly ? ' unless the cloud voice is selected' : ''}.</p> : (
+        {!supported ? <p className="text-sm text-muted">This browser has no built-in speech engine. HIMMEL shows subtitles instead{cloud === 'available' && !localOnly ? ' unless the cloud voice is selected' : ''}.</p> : (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <label className="sm:col-span-3"><span className="label">Device voice</span>
               <select className="select" value={settings.voiceURI ?? ''} onChange={(e) => updateSettings({ voiceURI: e.target.value || undefined })}>
@@ -185,7 +185,7 @@ function AvatarSection() {
   useEffect(() => { void fetchAvatarManifest().then(setManifest); }, []);
   const approved = isApproved(manifest ?? null);
   return (
-    <Section id="avatar" icon={<Box size={18} />} title="KYLE in 3D" description="KYLE's animated 3D avatar moves his mouth only while he is actually speaking. Turn it off to save battery; the 2D portrait is used instead.">
+    <Section id="avatar" icon={<Box size={18} />} title="HIMMEL in 3D" description="HIMMEL's animated 3D avatar moves his mouth only while he is actually speaking. Turn it off to save battery; the 2D portrait is used instead.">
       <div className="flex flex-col gap-4 sm:flex-row">
         <div className="flex shrink-0 flex-col items-center gap-2">
           <KyleAvatar3D size={132} bindSpeech allowConsentPrompt onStatus={setStatus} debugId="settings" />
@@ -194,7 +194,7 @@ function AvatarSection() {
           </span>
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <Toggle checked={settings.avatar3d !== false} onChange={(v) => updateSettings({ avatar3d: v })} label="Show KYLE in 3D" description="Needs WebGL. Never shown during exams." />
+          <Toggle checked={settings.avatar3d !== false} onChange={(v) => updateSettings({ avatar3d: v })} label="Show HIMMEL in 3D" description="Needs WebGL. Never shown during exams." />
           <label><span className="label">Quality</span>
             <select className="select max-w-full sm:max-w-xs" value={settings.avatarQuality ?? 'auto'} onChange={(e) => updateSettings({ avatarQuality: e.target.value as 'auto' | 'low' | 'high' })}>
               <option value="auto">Automatic (adjusts to this device)</option>
@@ -204,7 +204,7 @@ function AvatarSection() {
           </label>
           <Toggle checked={!!settings.avatarAllowMetered} onChange={(v) => updateSettings({ avatarAllowMetered: v })}
             label="Allow downloading the 3D model on mobile data"
-            description={`Off by default: on mobile data (or when your browser cannot tell), KYLE asks first.${manifest ? ` The model is ${formatMB(manifest.bytes)} and is kept for offline use after the first download.` : ''}`} />
+            description={`Off by default: on mobile data (or when your browser cannot tell), HIMMEL asks first.${manifest ? ` The model is ${formatMB(manifest.bytes)} and is kept for offline use after the first download.` : ''}`} />
           {status?.mode === '2d' && status.code !== 'off' && <p className="text-xs text-warning">{status.reason}</p>}
           <p className="text-xs text-muted">{LIP_SYNC_NOTE}</p>
           {manifest && (
@@ -237,26 +237,26 @@ function AiSection() {
   const chatCount = useLiveQuery(() => db.chatMessages.count(), []);
   useEffect(() => { if (online && settings.aiMode !== 'local-only') getRouter().configuredProviders(true).then(setProviders); }, [online, settings.aiMode]);
   return (
-    <Section id="kyle-ai" icon={<Bot size={18} />} title="KYLE AI">
+    <Section id="kyle-ai" icon={<Bot size={18} />} title="HIMMEL AI">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label><span className="label">KYLE's language</span>
+        <label><span className="label">HIMMEL's language</span>
           <select className="select" value={settings.language} onChange={(e) => updateSettings({ language: e.target.value as TutorLanguage })}>
             <option value="en">English</option><option value="fil">Filipino</option><option value="taglish">Taglish</option>
           </select></label>
-        <div><span className="label">Status</span><div className="glass-soft px-3 py-2.5 text-sm">{KYLE_MODE_LABEL[status.mode]}{status.model ? ` · ${status.model}` : ''}</div></div>
+        <div><span className="label">Status</span><div className="glass-soft px-3 py-2.5 text-sm">{TUTOR_MODE_LABEL[status.mode]}{status.model ? ` · ${status.model}` : ''}</div></div>
       </div>
       <Toggle checked={settings.aiMode === 'local-only'} onChange={(v) => updateSettings({ aiMode: v ? 'local-only' : 'auto' })} label="Local AI Only"
-        description="KYLE never contacts online AI services. Questions and imported text stay on this device. Requires the offline model below." />
+        description="HIMMEL never contacts online AI services. Questions and imported text stay on this device. Requires the offline model below." />
       {settings.aiMode !== 'local-only' && (
         <p className="mb-2 text-xs text-muted">
-          Online order: Groq → Gemini → other configured provider → offline model. {providers == null ? (online ? 'Checking server…' : 'You are offline.') : providers.length ? `Configured on this server: ${providers.join(', ')}.` : 'No online AI provider is reachable from this site right now; KYLE will use the offline model if installed.'}
+          Online order: Groq → Gemini → other configured provider → offline model. {providers == null ? (online ? 'Checking server…' : 'You are offline.') : providers.length ? `Configured on this server: ${providers.join(', ')}.` : 'No online AI provider is reachable from this site right now; HIMMEL will use the offline model if installed.'}
           {' '}When online, your message and the relevant study passages are sent to the provider to generate an answer. API keys stay on the server.
         </p>
       )}
       <Toggle checked={settings.saveChatHistory} onChange={(v) => updateSettings({ saveChatHistory: v })} label="Save chat history on this device" />
       {!!chatCount && (
         <button className="btn btn-sm mb-2" onClick={async () => {
-          if (await confirm({ title: 'Delete all KYLE chats?', body: `${chatCount} messages will be deleted from this device.`, danger: true, confirmLabel: 'Delete' })) {
+          if (await confirm({ title: 'Delete all HIMMEL chats?', body: `${chatCount} messages will be deleted from this device.`, danger: true, confirmLabel: 'Delete' })) {
             await db.transaction('rw', db.chats, db.chatMessages, async () => { await db.chats.clear(); await db.chatMessages.clear(); });
             toast('Chat history deleted.', 'success');
           }

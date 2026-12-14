@@ -1,5 +1,5 @@
 /**
- * How KYLE's abstract face and body controls map onto the owner's rigged model
+ * How HIMMEL's abstract face and body controls map onto the owner's rigged model
  * (assets/original/Kyle_rig.blend → public/kyle/model/kyle.glb).
  *
  * The model provides 33 face blendshapes (see manifest.json), a humanoid skeleton and eight
@@ -99,7 +99,7 @@ export function gestureForCue(intent: Intent | undefined, expression: Expression
   return null;
 }
 
-/** Gestures held while KYLE is silent, from the resting expression. */
+/** Gestures held while HIMMEL is silent, from the resting expression. */
 export function restingGesture(expression: Expression): Gesture | null {
   if (expression === 'thinking') return { clip: 'think', hold: 0 };
   if (expression === 'concerned') return { clip: 'concerned', hold: 0 };

@@ -27,8 +27,8 @@ test.describe('offline', () => {
     await page.getByRole('button', { name: 'Start examination' }).click();
     await expect(page.getByText('Question 1 of 3')).toBeVisible();
 
-    // KYLE says honestly why it cannot answer, instead of pretending.
-    await page.goto('/kyle');
+    // HIMMEL says honestly why it cannot answer, instead of pretending.
+    await page.goto('/himmel');
     await page.getByRole('textbox').first().fill('What is reliability?');
     await page.keyboard.press('Enter');
     await expect(page.getByText(/offline|no offline model|Download an offline model/i).first()).toBeVisible({ timeout: 20_000 });

@@ -4,7 +4,7 @@ export const APP = {
   name: 'AFLR RPm',
   subtitle: 'The RPm Journey',
   tagline: 'Your journey to becoming a Registered Psychometrician.',
-  tutor: 'KYLE',
+  tutor: 'HIMMEL',
   tutorDescription: 'Your Personal AI Psychology Study Companion',
   creator: 'Kyle Pontipedra',
 } as const;

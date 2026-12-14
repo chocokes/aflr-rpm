@@ -86,7 +86,7 @@ export interface Lesson {
 export interface Profile {
   id: 'me';
   fullName: string;
-  /** Name KYLE uses when greeting (e.g. "Anne"). */
+  /** Name HIMMEL uses when greeting (e.g. "Anne"). */
   nickname: string;
   examDate?: string; // ISO date (yyyy-mm-dd)
   school?: string;
@@ -118,9 +118,9 @@ export interface Settings {
   lastBackupAt?: string;
   includeUnreviewedImports: boolean;
   preferredLocalModel?: string;
-  /** Where KYLE's voice comes from: the device's speech engine (default, offline) or the cloud voice via the server gateway. */
+  /** Where HIMMEL's voice comes from: the device's speech engine (default, offline) or the cloud voice via the server gateway. */
   voiceSource?: 'device' | 'cloud';
-  /** Read KYLE's chat replies aloud automatically. */
+  /** Read HIMMEL's chat replies aloud automatically. */
   kyleAutoSpeak?: boolean;
   /** Show the 3D avatar when an approved model is installed. */
   avatar3d?: boolean;
@@ -245,6 +245,7 @@ export interface LessonProgress { lessonId: string; subject: SubjectId; complete
 export interface StudyLogEntry {
   id?: number;
   date: string; // yyyy-mm-dd (local)
+  /** 'kyle' = time in the HIMMEL chat (the activity's original key, kept so existing records still count). */
   kind: 'lesson' | 'exam' | 'flashcards' | 'kyle' | 'import';
   minutes: number;
   questions?: number;

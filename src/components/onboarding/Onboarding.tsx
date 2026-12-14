@@ -13,33 +13,7 @@ import { kyleSpeech } from '@/kyle/speech/controller';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { KyleSpeechStatus, KyleVoiceControls, splitByWord } from '@/kyle/KylePanel';
 import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
-
-/* ------------------------------------------------------------------ */
-/* Intro text (supplied by the project owner — keep verbatim).         */
-/* The name is the profile nickname so other examinees are greeted     */
-/* by their own name; for the default profile it reads exactly "Anne". */
-/* ------------------------------------------------------------------ */
-export function introText(name: string): string {
-  return `Hi, ${name}! It's nice to finally meet you! 😊
-
-I'm Kyle, your personal AI Psychology Study Companion here in AFLR RPm.
-
-I was created by Kyle Pontipedra to help you prepare for your journey toward becoming a Registered Psychometrician.
-
-From learning Psychology concepts and understanding difficult theories to answering practice questions and preparing for your board examination, I'll be here to guide you every step of the way.
-
-You don't have to figure everything out on your own. Whenever you have questions, need explanations, or simply need a little encouragement, you can always talk to me.
-
-I'll help you learn at your own pace, understand your mistakes, recognize your progress, and become more confident in yourself.
-
-Remember, ${name}, every expert was once a beginner. Don't be afraid to make mistakes. What matters is that we keep learning and moving forward.
-
-So, are you ready?
-
-Let's make that RPm dream a reality!
-
-— Kyle 💙`;
-}
+import { introText } from './introText';
 
 interface OnboardingState { introCompletedAt?: string; tourCompletedAt?: string; tourSkipped?: boolean }
 const META_KEY = 'onboarding';
@@ -62,7 +36,7 @@ const STEPS: TourStep[] = [
   { targets: ['nav-subjects'], title: 'Subjects & lessons', body: 'Developmental, Abnormal, Industrial-Organizational Psychology and Psychological Assessment — with lessons, theories, definitions and researchers.' },
   { targets: ['nav-exams'], title: 'Examinations', body: 'Eight exam modes, from a 200-item mock board exam with PRC weighting to weakness-based drills. Progress autosaves, even offline.' },
   { targets: ['nav-flashcards'], title: 'Flashcards', body: 'Spaced repetition schedules each card for the day you are about to forget it.' },
-  { targets: ['nav-kyle'], title: 'Ask KYLE', body: 'Ask me anything in English, Filipino or Taglish. I check the app\'s lessons first and tell you which sources I used.' },
+  { targets: ['nav-kyle'], title: 'Ask HIMMEL', body: 'Ask me anything in English, Filipino or Taglish. I check the app\'s lessons first and tell you which sources I used.' },
   { targets: ['kyle-status', 'nav-kyle'], title: 'My connection status', body: 'Shows whether I\'m online (Groq or Gemini) or running offline on your device. If one service is busy I switch automatically.' },
   { targets: ['nav-analytics', 'nav-more'], title: 'Analytics & more', body: 'Analytics, weakness analysis, the study planner, notes, reviewer import and PDF reports are here.' },
   { targets: ['theme-toggle'], title: 'Light, dark or system', body: 'Switch themes any time. Your choice is remembered on this device.' },
@@ -173,11 +147,11 @@ function IntroOverlay({ onDone }: { onDone: () => void }) {
         <div className="border-b border-line px-4 py-3 sm:px-5">
           <h2 id="kyle-intro-title" className="font-display text-xl font-extrabold">Meet {APP.tutor}</h2>
           <p className="text-sm text-muted">{APP.tutorDescription}</p>
-          <p className="mt-0.5 text-xs text-faint">KYLE is an AI tutor created by {APP.creator} — not a real person.</p>
+          <p className="mt-0.5 text-xs text-faint">HIMMEL is an AI tutor created by {APP.creator} — not a real person.</p>
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col sm:flex-row">
-          {/* Large animated KYLE */}
+          {/* Large animated HIMMEL */}
           <div className="relative mx-auto h-[min(34dvh,17rem)] w-full max-w-[15rem] shrink-0 sm:my-auto sm:h-[24rem] sm:w-60 sm:max-w-none">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,var(--accent-soft),transparent_70%)]" aria-hidden />
             <KyleAvatar3D size="fill" round={false} framing="upper" bindSpeech expression="friendly" allowConsentPrompt debugId="intro" />
@@ -205,7 +179,7 @@ function IntroOverlay({ onDone }: { onDone: () => void }) {
 
         <div className="safe-bottom border-t border-line p-3 sm:p-4">
           {!supported && <p className="mb-2 text-xs text-muted">Voice playback isn’t available in this browser, so the introduction is shown as text.</p>}
-          {supported && settings.voiceEnabled && <p className="mb-2 text-xs text-faint">Voice: {snap.engine === 'cloud' ? 'KYLE cloud voice' : 'this device’s voice'} — voices differ between devices.</p>}
+          {supported && settings.voiceEnabled && <p className="mb-2 text-xs text-faint">Voice: {snap.engine === 'cloud' ? 'HIMMEL cloud voice' : 'this device’s voice'} — voices differ between devices.</p>}
           {started && <KyleSpeechStatus snap={snap} className="mb-2" />}
           <div className="flex flex-wrap items-center gap-2">
             {!started && <button className="btn btn-primary" onClick={start} data-autofocus data-testid="intro-play"><Play size={16} /> Play introduction</button>}

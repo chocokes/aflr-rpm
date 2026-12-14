@@ -28,7 +28,7 @@ function localAiGateway(): Plugin {
       response.headers.forEach((v, k) => res.setHeader(k, v));
       res.end(Buffer.from(await response.arrayBuffer()));
     });
-    // KYLE's cloud voice (netlify/functions/tts.mts in production).
+    // HIMMEL's cloud voice (netlify/functions/tts.mts in production).
     const { handleTtsRequest } = await import('./netlify/functions/lib/tts.ts');
     server.middlewares.use('/api/kyle-tts', async (req: any, res: any) => {
       const chunks: Buffer[] = [];
@@ -108,7 +108,7 @@ export default defineConfig({
         id: '/',
         name: 'AFLR RPm — The RPm Journey',
         short_name: 'AFLR RPm',
-        description: 'Your journey to becoming a Registered Psychometrician. Local-first review with KYLE, your AI Psychology Study Companion.',
+        description: 'Your journey to becoming a Registered Psychometrician. Local-first review with HIMMEL, your AI Psychology Study Companion.',
         start_url: '/',
         scope: '/',
         display: 'standalone',
@@ -129,7 +129,7 @@ export default defineConfig({
         ],
         shortcuts: [
           { name: 'Start an exam', url: '/exams', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
-          { name: 'Ask KYLE', url: '/kyle', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
+          { name: 'Ask HIMMEL', url: '/himmel', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
         ],
       },
       workbox: {
@@ -149,7 +149,7 @@ export default defineConfig({
         skipWaiting: false,
         runtimeCaching: [
           {
-            // KYLE's 3D model is not precached (it is downloaded only when allowed, never
+            // HIMMEL's 3D model is not precached (it is downloaded only when allowed, never
             // automatically on mobile data); once downloaded it is kept for offline use.
             urlPattern: ({ url }) => url.pathname.startsWith('/kyle/model/') && url.pathname.endsWith('.glb'),
             handler: 'CacheFirst',

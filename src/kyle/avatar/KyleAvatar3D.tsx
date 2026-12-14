@@ -1,5 +1,5 @@
 /**
- * KYLE's avatar: the rigged 3D model when it can be shown, otherwise the official 2D portrait.
+ * HIMMEL's avatar: the rigged 3D model when it can be shown, otherwise the official 2D portrait.
  *
  * Order of checks: 3D enabled in Settings → WebGL available → an approved model is installed →
  * download allowed (never automatically on Save-Data / mobile data) → model loads. Any failure
@@ -27,7 +27,7 @@ export interface KyleAvatar3DProps {
   /** Pixel size (square), or "fill" to fill the parent. */
   size?: number | 'fill';
   framing?: Framing;
-  /** Follow KYLE's speech (lip sync and speaking expressions). */
+  /** Follow HIMMEL's speech (lip sync and speaking expressions). */
   bindSpeech?: boolean;
   /** Expression while silent (or always, when not bound to speech). */
   expression?: Expression;
@@ -122,7 +122,7 @@ export function KyleAvatar3D({ size = 96, framing = 'portrait', bindSpeech = fal
   const reducedMotion = prefersReducedMotion(settings.reduceMotion);
   const px = size === 'fill' ? undefined : size;
   const portrait = (px ?? 400) > 160 || size === 'fill' ? '/kyle/kyle-640.webp' : (px ?? 0) > 64 ? '/kyle/kyle-256.webp' : '/kyle/kyle-128.webp';
-  const label = status.mode === '3d' ? 'KYLE, your AI study companion (3D avatar)' : 'KYLE, your AI study companion';
+  const label = status.mode === '3d' ? 'HIMMEL, your AI study companion (3D avatar)' : 'HIMMEL, your AI study companion';
 
   return (
     <div
@@ -173,7 +173,7 @@ export function KyleAvatar3D({ size = 96, framing = 'portrait', bindSpeech = fal
           className="absolute inset-x-2 bottom-2 flex items-center justify-center gap-1.5 rounded-xl bg-black/55 px-2 py-1.5 text-xs font-semibold text-white backdrop-blur hover:bg-black/70"
           onClick={() => { downloadConsent.set(true); load(manifest); }}
         >
-          <Box size={14} /> Load 3D KYLE ({formatMB(manifest.bytes)})
+          <Box size={14} /> Load 3D HIMMEL ({formatMB(manifest.bytes)})
         </button>
       )}
       {status.mode === '2d' && status.code === 'load-failed' && allowConsentPrompt && (
@@ -188,6 +188,6 @@ export function KyleAvatar3D({ size = 96, framing = 'portrait', bindSpeech = fal
 class RenderBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch(err: unknown) { console.warn('KYLE 3D view failed', err); this.props.onError(); }
+  componentDidCatch(err: unknown) { console.warn('HIMMEL 3D view failed', err); this.props.onError(); }
   render() { return this.state.failed ? null : this.props.children; }
 }

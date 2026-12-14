@@ -1,5 +1,5 @@
 /**
- * Viseme engine for KYLE's mouth.
+ * Viseme engine for HIMMEL's mouth.
  *
  * Two honest modes, never random movement:
  *  - "text-timed": the browser speech engine gives no audio or phoneme timestamps, only word

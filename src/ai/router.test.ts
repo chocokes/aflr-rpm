@@ -36,7 +36,7 @@ function setup(opts: { configured?: OnlineProvider[]; script?: Partial<Record<On
 const req = { build: () => [{ role: 'user' as const, content: 'Explain validity' }] };
 const fail = (status: number, code: string, retryAfterMs?: number): Reply => ({ status, body: { ok: false, code, retryAfterMs } });
 
-describe('KYLE hybrid router', () => {
+describe('HIMMEL hybrid router', () => {
   it('uses Groq first when it is configured and healthy', async () => {
     const { router, calls, statuses } = setup();
     const r = await router.chat(req, 'auto');

@@ -1,5 +1,5 @@
 /**
- * The KYLE area: avatar, speech status, animated subtitles and voice controls, all reading the
+ * The HIMMEL area: avatar, speech status, animated subtitles and voice controls, all reading the
  * one shared speech controller. Used large (intro, chat) and compact (results, help, guidance).
  */
 import { useState, type ReactNode } from 'react';
@@ -84,18 +84,18 @@ export function KyleVoiceControls({ snap, subtitles, onSubtitles, size = 'md', c
   const icon = size === 'sm' ? 15 : 17;
   const muted = !settings.voiceEnabled;
   return (
-    <div className={cx('flex flex-wrap items-center gap-1', className)} role="group" aria-label="KYLE voice controls">
+    <div className={cx('flex flex-wrap items-center gap-1', className)} role="group" aria-label="HIMMEL voice controls">
       {isActive(snap.state) ? (
-        <button className={btn} onClick={() => kyleSpeech.pause()} aria-label="Pause KYLE" title="Pause" data-testid="kyle-pause"><Pause size={icon} /></button>
+        <button className={btn} onClick={() => kyleSpeech.pause()} aria-label="Pause HIMMEL" title="Pause" data-testid="kyle-pause"><Pause size={icon} /></button>
       ) : snap.state === 'paused' ? (
-        <button className={btn} onClick={() => kyleSpeech.resume()} aria-label="Resume KYLE" title="Resume" data-testid="kyle-resume"><Play size={icon} /></button>
+        <button className={btn} onClick={() => kyleSpeech.resume()} aria-label="Resume HIMMEL" title="Resume" data-testid="kyle-resume"><Play size={icon} /></button>
       ) : (
         <button className={btn} onClick={() => kyleSpeech.play(0)} disabled={!has} aria-label="Play" title="Play" data-testid="kyle-play"><Play size={icon} /></button>
       )}
       <button className={btn} onClick={() => kyleSpeech.replay()} disabled={!has} aria-label="Replay from the start" title="Replay" data-testid="kyle-replay"><RotateCcw size={icon} /></button>
       <button className={btn} onClick={() => kyleSpeech.stop()} disabled={!(isActive(snap.state) || snap.state === 'paused')} aria-label="Stop" title="Stop" data-testid="kyle-stop"><Square size={icon - 3} /></button>
       <button className={btn} onClick={() => void updateSettings({ voiceEnabled: muted })} aria-pressed={muted}
-        aria-label={muted ? 'Unmute KYLE’s voice' : 'Mute KYLE’s voice (subtitles only)'} title={muted ? 'Voice off' : 'Voice on'} data-testid="kyle-mute">
+        aria-label={muted ? 'Unmute HIMMEL’s voice' : 'Mute HIMMEL’s voice (subtitles only)'} title={muted ? 'Voice off' : 'Voice on'} data-testid="kyle-mute">
         {muted ? <VolumeX size={icon} /> : <Volume2 size={icon} />}
       </button>
       {onSubtitles && (
@@ -139,7 +139,7 @@ export function KyleSpeechStatus({ snap, avatar, className, compact = false }: {
 
 export interface KylePanelProps {
   variant?: 'large' | 'compact';
-  /** Resting expression while KYLE is silent. */
+  /** Resting expression while HIMMEL is silent. */
   expression?: Expression;
   title?: ReactNode;
   minimizable?: boolean;
@@ -157,7 +157,7 @@ export function KylePanel({ variant = 'compact', expression, title, minimizable 
   const minimized = minimizable && !!settings.kylePanelMinimized;
   const toggleMin = minimizable && (
     <button className="btn btn-ghost btn-icon btn-sm" onClick={() => void updateSettings({ kylePanelMinimized: !minimized })}
-      aria-expanded={!minimized} aria-label={minimized ? 'Expand KYLE panel' : 'Minimize KYLE panel'} title={minimized ? 'Expand' : 'Minimize'} data-testid="kyle-panel-toggle">
+      aria-expanded={!minimized} aria-label={minimized ? 'Expand HIMMEL panel' : 'Minimize HIMMEL panel'} title={minimized ? 'Expand' : 'Minimize'} data-testid="kyle-panel-toggle">
       {minimized ? <Maximize2 size={15} /> : <Minimize2 size={15} />}
     </button>
   );
@@ -165,7 +165,7 @@ export function KylePanel({ variant = 'compact', expression, title, minimizable 
 
   if (minimized || variant === 'compact') {
     return (
-      <section className={cx('glass-soft flex items-center gap-3 p-2.5', className)} aria-label="KYLE" data-testid="kyle-panel" data-variant="compact">
+      <section className={cx('glass-soft flex items-center gap-3 p-2.5', className)} aria-label="HIMMEL" data-testid="kyle-panel" data-variant="compact">
         <KyleAvatar3D size={minimized ? 44 : 72} framing="portrait" bindSpeech expression={expression} onStatus={setAvatar} debugId={debugId} />
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
@@ -182,7 +182,7 @@ export function KylePanel({ variant = 'compact', expression, title, minimizable 
   }
 
   return (
-    <section className={cx('glass-soft flex flex-col gap-3 p-3', className)} aria-label="KYLE" data-testid="kyle-panel" data-variant="large">
+    <section className={cx('glass-soft flex flex-col gap-3 p-3', className)} aria-label="HIMMEL" data-testid="kyle-panel" data-variant="large">
       <div className="flex items-center justify-between gap-2">
         {title ? <div className="truncate text-sm font-semibold">{title}</div> : <span />}
         {toggleMin}

@@ -1,5 +1,5 @@
 // Self-hosts the on-device engines so nothing loads from third-party CDNs and they can work offline:
-//  - ONNX Runtime Web (used by Transformers.js for local KYLE inference)  -> public/ort/
+//  - ONNX Runtime Web (used by Transformers.js for local HIMMEL inference)  -> public/ort/
 //  - Tesseract.js worker + core + language data (OCR for reviewer import) -> public/tesseract/
 //  - PDF.js character maps, standard fonts and image-decoder wasm (reviewer import) -> public/pdfjs/
 // Also writes a manifest with SHA-256 hashes so the app can verify integrity after download.

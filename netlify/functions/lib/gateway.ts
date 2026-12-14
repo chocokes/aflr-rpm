@@ -60,7 +60,7 @@ function rateLimit(ip: string, env: Env, now: number): ProviderError | null {
   const cap = Number(env.AI_DAILY_REQUEST_CAP || 2000);
   const day = new Date(now).toISOString().slice(0, 10);
   if (daily.day !== day) daily = { day, count: 0 };
-  if (daily.count >= cap) return new ProviderError('GATEWAY_LIMIT', 'Daily AI request cap reached for this site. KYLE can still answer with an offline model.', 429, 3_600_000);
+  if (daily.count >= cap) return new ProviderError('GATEWAY_LIMIT', 'Daily AI request cap reached for this site. HIMMEL can still answer with an offline model.', 429, 3_600_000);
   const list = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
   if (list.length >= perMin) {
     hits.set(ip, list);

@@ -1,5 +1,5 @@
 /**
- * KYLE cloud voice: text-to-speech through the server, so API keys never reach the browser.
+ * HIMMEL cloud voice: text-to-speech through the server, so API keys never reach the browser.
  *
  * Providers (first configured wins, then the next on failure):
  *  - groq:  GROQ_API_KEY + GROQ_TTS_MODEL + GROQ_TTS_VOICE (OpenAI-compatible /audio/speech)
@@ -48,7 +48,7 @@ function limit(ip: string, chars: number, env: Env, now: number): string | null 
   const cap = Number(env.TTS_DAILY_CHAR_CAP || 200_000);
   const day = new Date(now).toISOString().slice(0, 10);
   if (daily.day !== day) daily = { day, chars: 0 };
-  if (daily.chars + chars > cap) return 'Daily cloud voice limit reached. KYLE will use the device voice.';
+  if (daily.chars + chars > cap) return 'Daily cloud voice limit reached. HIMMEL will use the device voice.';
   const list = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
   if (list.length >= perMin) { hits.set(ip, list); return 'Too many voice requests. Please wait a moment.'; }
   list.push(now);
@@ -120,7 +120,7 @@ export async function handleTtsRequest(request: Request, ctx: TtsContext): Promi
       const audio = await res.arrayBuffer();
       console.log(JSON.stringify({ evt: 'tts', provider: p, ok: true, chars: text.length, bytes: audio.byteLength, ms: Date.now() - started }));
       const type = res.headers.get('content-type') || (c.format === 'wav' ? 'audio/wav' : 'audio/mpeg');
-      return new Response(audio, { status: 200, headers: { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-KYLE-Voice-Provider': p } });
+      return new Response(audio, { status: 200, headers: { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-HIMMEL-Voice-Provider': p } });
     } catch (e) {
       last = { code: (e as Error).name === 'TimeoutError' ? 'TIMEOUT' : 'NETWORK_ERROR', message: 'Cloud voice did not respond', status: 504 };
       console.log(JSON.stringify({ evt: 'tts', provider: p, ok: false, code: last.code, ms: Date.now() - started }));

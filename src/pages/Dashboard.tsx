@@ -161,7 +161,7 @@ export default function Dashboard() {
               <QuickTile icon={<Zap size={17} />} label="Quick 20" tone="cyan" onClick={() => quickExam('random')} />
               <QuickTile icon={<ClipboardCheck size={17} />} label="Mock board" tone="accent" onClick={() => quickExam('mock-board')} />
               <QuickTile icon={<Layers size={17} />} label={`Flashcards${dueCards ? ` (${dueCards})` : ''}`} tone="violet" to="/flashcards" />
-              <QuickTile icon={<Bot size={17} />} label="Ask KYLE" tone="success" to="/kyle" />
+              <QuickTile icon={<Bot size={17} />} label="Ask HIMMEL" tone="success" to="/himmel" />
             </div>
           </Card>
           <Card>
@@ -175,7 +175,7 @@ export default function Dashboard() {
                 </div>
               </Link>
             ) : ordered.length === 0 ? (
-              <p className="text-sm text-muted">Lessons are not installed in this version yet. Start with a quick practice exam or ask KYLE about a topic.</p>
+              <p className="text-sm text-muted">Lessons are not installed in this version yet. Start with a quick practice exam or ask HIMMEL about a topic.</p>
             ) : <p className="text-sm text-muted">You've completed every lesson — amazing! Keep practising with mock exams.</p>}
             {weak.length > 0 && (
               <button className="btn btn-sm mt-3 w-full" onClick={() => quickExam('weakness')}><Target size={15} /> Practice my weak topics</button>
@@ -190,7 +190,7 @@ export default function Dashboard() {
           <Link to="/analytics" className="text-sm font-semibold text-accent hover:underline">Analytics</Link>
         </div>
         {submitted.length === 0 && completed.size === 0 ? (
-          <p className="text-sm text-muted">Nothing yet. Start with a lesson or a quick 20-question exam — KYLE will track your progress here.</p>
+          <p className="text-sm text-muted">Nothing yet. Start with a lesson or a quick 20-question exam — HIMMEL will track your progress here.</p>
         ) : (
           <ul className="divide-y divide-[var(--border)]">
             {submitted.slice(0, 5).map((a) => (

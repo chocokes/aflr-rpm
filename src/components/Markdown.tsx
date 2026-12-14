@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from 'react';
 /**
  * Minimal, XSS-safe markdown renderer (no HTML injection): paragraphs, headings (#..###),
  * bullet / numbered lists, **bold**, *italic*, `code`, and simple pipe tables.
- * Used for lessons and for KYLE's replies (AI output is untrusted text).
+ * Used for lessons and for HIMMEL's replies (AI output is untrusted text).
  */
 export function Markdown({ text, className }: { text: string; className?: string }) {
   const blocks: ReactNode[] = [];

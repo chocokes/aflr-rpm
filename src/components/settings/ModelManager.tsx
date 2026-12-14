@@ -51,7 +51,7 @@ export function ModelManager() {
       const rec = await db.aiModels.get(m.id);
       if (rec?.status === 'installed') {
         await updateSettings({ preferredLocalModel: m.id });
-        toast(`${m.name} is installed and verified. KYLE can now answer offline.`, 'success');
+        toast(`${m.name} is installed and verified. HIMMEL can now answer offline.`, 'success');
       } else {
         toast(rec?.error ?? 'Download paused. Tap Resume to continue.');
       }
@@ -60,7 +60,7 @@ export function ModelManager() {
     } finally { setBusy(null); setProgress(null); }
   }
   async function remove(rec: InstalledModel) {
-    if (!(await confirm({ title: 'Delete offline model?', body: `This frees ${formatBytes(rec.bytesTotal)}. KYLE will need the internet until you download a model again.`, danger: true, confirmLabel: 'Delete' }))) return;
+    if (!(await confirm({ title: 'Delete offline model?', body: `This frees ${formatBytes(rec.bytesTotal)}. HIMMEL will need the internet until you download a model again.`, danger: true, confirmLabel: 'Delete' }))) return;
     await installer.remove(rec.id);
     toast('Model deleted.', 'success');
   }
@@ -83,7 +83,7 @@ export function ModelManager() {
       await ensureLocalLoaded(rec);
       let tokens = 0;
       const r = await localGenerate([
-        { role: 'system', content: 'You are KYLE, a concise psychology tutor.' },
+        { role: 'system', content: 'You are HIMMEL, a concise psychology tutor.' },
         { role: 'user', content: 'In one sentence, what does reliability mean in psychological testing?' },
       ], { maxTokens: 60, temperature: 0.2, onToken: () => { tokens++; } });
       setTestOut({ text: r.text, ms: r.ms, tokens });
@@ -193,7 +193,7 @@ export function ModelManager() {
               <li>Use Wi-Fi if you have limited mobile data.</li>
               <li>Keep this screen open. You can pause and resume{caps?.opfs ? '' : ' (this browser restarts interrupted files)'}.</li>
               <li>Each file is checked with SHA-256 before use. The model is stored only on this device.</li>
-              <li>The offline model is small: answers are slower and less accurate than online KYLE.</li>
+              <li>The offline model is small: answers are slower and less accurate than online HIMMEL.</li>
             </ul>
           </div>
         )}

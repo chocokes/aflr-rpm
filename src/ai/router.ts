@@ -160,13 +160,13 @@ export class AiRouter {
     // Local on-device fallback (or the only path in Local AI Only mode).
     check();
     if (!(await this.deps.local.available())) {
-      onStatus('download-required', 'Download an offline model to use KYLE without internet.');
+      onStatus('download-required', 'Download an offline model to use HIMMEL without internet.');
       const why = mode === 'local-only'
         ? 'Local AI Only is on, but no offline model is installed yet.'
         : !this.deps.isOnline()
           ? "You're offline and no offline model is installed yet."
           : 'The online AI providers are unavailable right now and no offline model is installed.';
-      throw new AiError('LOCAL_MODEL_REQUIRED', `${why} Go to Settings → KYLE AI → Offline AI Model to download one.`, attempts);
+      throw new AiError('LOCAL_MODEL_REQUIRED', `${why} Go to Settings → HIMMEL AI → Offline AI Model to download one.`, attempts);
     }
     if (mode !== 'local-only' && attempts.length) onStatus('switching', 'Switching to the offline model…', 'local');
     try {
@@ -179,7 +179,7 @@ export class AiRouter {
       attempts.push({ provider: 'local', ok: false, code: 'LOCAL_FAILED' });
       if (req.signal?.aborted) throw new AiError('ABORTED', 'Request cancelled', attempts);
       onStatus('unavailable', e instanceof Error ? e.message : String(e));
-      throw new AiError('LOCAL_FAILED', `KYLE's offline model could not answer: ${e instanceof Error ? e.message : e}`, attempts);
+      throw new AiError('LOCAL_FAILED', `HIMMEL's offline model could not answer: ${e instanceof Error ? e.message : e}`, attempts);
     }
   }
 

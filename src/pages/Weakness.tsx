@@ -31,7 +31,7 @@ export default function Weakness() {
     return (
       <>
         <PageHeader eyebrow="Based on your real results" title="Weakness Analysis" />
-        <EmptyState icon={<Target size={32} />} title="Not enough data yet" body={`Answer at least 10 exam questions so KYLE can find patterns (you have ${answered}). All analysis uses only your results stored on this device.`}
+        <EmptyState icon={<Target size={32} />} title="Not enough data yet" body={`Answer at least 10 exam questions so HIMMEL can find patterns (you have ${answered}). All analysis uses only your results stored on this device.`}
           action={<Link className="btn btn-primary" to="/exams">Take an exam</Link>} />
       </>
     );
@@ -108,7 +108,7 @@ export default function Weakness() {
                   <li key={m.questionId} className="glass-soft p-3 text-sm">
                     <div className="font-medium">{q.stem}</div>
                     <div className="mt-1 text-xs text-muted">Missed {m.wrong}× of {m.seen} · Answer: <b className="text-ink">{q.choices[q.answer]}</b></div>
-                    <Link className="mt-1 inline-block text-xs font-semibold text-accent" to={`/kyle?question=${q.id}`}>Ask KYLE why</Link>
+                    <Link className="mt-1 inline-block text-xs font-semibold text-accent" to={`/himmel?question=${q.id}`}>Ask HIMMEL why</Link>
                   </li>
                 );
               })}

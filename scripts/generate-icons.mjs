@@ -7,10 +7,10 @@
 //    master become transparent so the tile sits cleanly on any background (Windows, Chrome).
 //  - Apple sizes (152/167/180, apple-touch-icon) are opaque: iOS fills transparency with black
 //    and applies its own corner mask, so the corners are filled with the brand navy instead.
-//  - Maskable icons scale the artwork to 78% over a blurred, darkened copy of itself, so KYLE's
+//  - Maskable icons scale the artwork to 78% over a blurred, darkened copy of itself, so HIMMEL's
 //    face and the AFLR RPm lettering sit inside the 80% safe-zone circle. A circular launcher
 //    mask can trim the ends of the small tagline and the tile's corners (checked visually).
-//  - 16 and 32 px favicons use a simplified variant: a crop of KYLE's face from the same master
+//  - 16 and 32 px favicons use a simplified variant: a crop of HIMMEL's face from the same master
 //    (at those sizes the full artwork's lettering is unreadable). The master is not altered.
 import sharp from 'sharp';
 import { createHash } from 'node:crypto';
@@ -18,7 +18,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const MASTER = 'public/assets/aflr-app-icon-master.png';
 const NAVY = { r: 0x05, g: 0x0d, b: 0x24 }; // #050D24 (manifest background)
-const FACE = { left: 330, top: 40, width: 600, height: 600 }; // KYLE's face in master coordinates
+const FACE = { left: 330, top: 40, width: 600, height: 600 }; // HIMMEL's face in master coordinates
 mkdirSync('public/icons', { recursive: true });
 
 const meta = await sharp(MASTER).metadata();

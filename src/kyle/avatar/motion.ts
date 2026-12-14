@@ -20,7 +20,7 @@ export interface MotionInput {
 export interface MotionOutput {
   /** 0 open – 1 closed. */
   blink: number;
-  /** Gaze offset, roughly −1…1 (positive x = KYLE looks to his left / viewer's right, positive y = up). */
+  /** Gaze offset, roughly −1…1 (positive x = HIMMEL looks to his left / viewer's right, positive y = up). */
   gazeX: number;
   gazeY: number;
   /** Head rotation offsets in radians, split later between neck and head. */

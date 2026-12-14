@@ -16,7 +16,7 @@ import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
 import { KyleSpeechStatus, KyleVoiceControls } from '@/kyle/KylePanel';
 
-/** KYLE reacts to the result: happy when passed, encouraging when not. Speaks only when asked. */
+/** HIMMEL reacts to the result: happy when passed, encouraging when not. Speaks only when asked. */
 function KyleEncouragement({ passed, attemptId }: { passed: boolean; attemptId: string }) {
   const message = passed
     ? 'Congratulations, you passed this exam! Review the items you missed so they stick.'
@@ -165,7 +165,7 @@ export default function ExamResults() {
                 <p className="mt-2 text-xs text-faint">Reference: {q!.references.join('; ')}</p>
               </div>
               <div>
-                <Link className="btn btn-sm" to={`/kyle?question=${q!.id}${a != null ? `&chosen=${a}` : ''}`}><Bot size={15} /> Ask KYLE to explain</Link>
+                <Link className="btn btn-sm" to={`/himmel?question=${q!.id}${a != null ? `&chosen=${a}` : ''}`}><Bot size={15} /> Ask HIMMEL to explain</Link>
               </div>
             </Card>
           </li>

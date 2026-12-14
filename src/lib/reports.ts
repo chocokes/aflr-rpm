@@ -207,7 +207,9 @@ export async function downloadStudySummary(examinee: string, days = 30) {
   const recent = log.filter((l) => l.date >= from);
   const mins = minutesByDate(recent);
   const byKind = new Map<string, number>();
-  recent.forEach((l) => byKind.set(l.kind, (byKind.get(l.kind) ?? 0) + l.minutes));
+  // Display names for the stored activity keys ('kyle' is the tutor chat's original key).
+  const KIND: Record<string, string> = { lesson: 'Lessons', exam: 'Examinations', flashcards: 'Flashcards', kyle: 'Ask HIMMEL', import: 'Reviewer import' };
+  recent.forEach((l) => { const k = KIND[l.kind] ?? l.kind; byKind.set(k, (byKind.get(k) ?? 0) + l.minutes); });
   let y = heading(doc, y0 + 6, 'Time by activity');
   y = table(doc, y + 4, ['Activity', 'Minutes'], [...byKind.entries()].map(([k, m]) => [k, Math.round(m)]).concat([['Total', Math.round(recent.reduce((n, l) => n + l.minutes, 0))]]));
   y = heading(doc, y, 'Daily log');

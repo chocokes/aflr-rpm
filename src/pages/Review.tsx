@@ -126,7 +126,7 @@ function Browser({ all, initialSource }: { all: Question[]; initialSource?: Ques
           <option value="">All subjects</option>{SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.short}</option>)}
         </select>
         <select className="select !w-auto" value={source} onChange={(e) => { setSource(e.target.value as QuestionSource | ''); setPage(0); }} aria-label="Source">
-          <option value="">All sources</option><option value="bank">Built-in bank</option><option value="import">Imported</option><option value="ai">KYLE-generated</option><option value="custom">Custom</option>
+          <option value="">All sources</option><option value="bank">Built-in bank</option><option value="import">Imported</option><option value="ai">HIMMEL-generated</option><option value="custom">Custom</option>
         </select>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-[var(--accent)]" checked={flagged} onChange={(e) => { setFlagged(e.target.checked); setPage(0); }} /> Flagged only</label>
         <button className="btn" onClick={exportReviews}><Download size={16} /> Export decisions</button>

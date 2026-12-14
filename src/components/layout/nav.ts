@@ -10,7 +10,7 @@ export const NAV: NavItem[] = [
   { to: '/subjects', label: 'Subjects & Lessons', short: 'Study', icon: BookOpen, tour: 'nav-subjects', group: 'main' },
   { to: '/exams', label: 'Examinations', short: 'Exams', icon: ClipboardCheck, tour: 'nav-exams', group: 'main' },
   { to: '/flashcards', label: 'Flashcards', short: 'Cards', icon: Layers, tour: 'nav-flashcards', group: 'main' },
-  { to: '/kyle', label: 'Ask KYLE', short: 'KYLE', icon: Bot, tour: 'nav-kyle', group: 'main' },
+  { to: '/himmel', label: 'Ask HIMMEL', short: 'HIMMEL', icon: Bot, tour: 'nav-kyle', group: 'main' },
   { to: '/weakness', label: 'Weakness Analysis', short: 'Weak', icon: Target, group: 'tools' },
   { to: '/analytics', label: 'Analytics', icon: BarChart3, tour: 'nav-analytics', group: 'tools' },
   { to: '/planner', label: 'Study Planner', short: 'Plan', icon: CalendarDays, tour: 'nav-planner', group: 'tools' },
@@ -22,4 +22,4 @@ export const NAV: NavItem[] = [
   { to: '/help', label: 'Help & Install', short: 'Help', icon: HelpCircle, group: 'system' },
 ];
 
-export const MOBILE_PRIMARY = ['/', '/subjects', '/exams', '/kyle'];
+export const MOBILE_PRIMARY = ['/', '/subjects', '/exams', '/himmel'];

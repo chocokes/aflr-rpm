@@ -1,5 +1,5 @@
 /**
- * The 3D view of KYLE (lazy-loaded: three.js and React Three Fiber are only downloaded when an
+ * The 3D view of HIMMEL (lazy-loaded: three.js and React Three Fiber are only downloaded when an
  * avatar is actually shown).
  *
  * Rendering is on demand at a capped frame rate (lower when idle, lower on the "low" tier),
@@ -34,7 +34,7 @@ export interface KyleCanvasProps {
   adaptive: boolean;
   /** Follow the shared speech controller (lip sync, speech expressions). */
   bindSpeech: boolean;
-  /** Expression shown when KYLE is not speaking (or always, if not bound to speech). */
+  /** Expression shown when HIMMEL is not speaking (or always, if not bound to speech). */
   expression?: Expression;
   reducedMotion: boolean;
   /** False while off-screen or hidden: no frames are drawn. */

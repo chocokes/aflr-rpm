@@ -7,9 +7,10 @@ import { kyleSpeech } from '@/kyle/speech/controller';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { replayIntro, replayTour } from '@/components/onboarding/Onboarding';
 import { APP } from '@/db/defaults';
+import { PERSONA } from '@/ai/persona';
 import { useEffect, type ReactNode } from 'react';
 
-const HELP_TALK = `Hi! I'm KYLE, an AI study companion, not a real person. On this page you can learn how to install the app, how it works offline, how to back up your data, and how I answer questions. You can replay my introduction or the app walkthrough any time with the buttons here.`;
+const HELP_TALK = `Hi! I'm HIMMEL, an AI study companion, not a real person. On this page you can learn how to install the app, how it works offline, how to back up your data, and how I answer questions. You can replay my introduction or the app walkthrough any time with the buttons here.`;
 
 function Section({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
@@ -33,7 +34,14 @@ export default function Help() {
         <KyleAvatar3D size={76} bindSpeech expression="friendly" debugId="help" />
         <div className="min-w-0 flex-1">
           <div className="font-display text-lg font-bold">{APP.tutor} — {APP.tutorDescription}</div>
-          <p className="text-sm text-muted">KYLE is an AI tutor created by {APP.creator}. KYLE is not a person, can make mistakes, and is not a substitute for a licensed professional.</p>
+          <p className="text-sm text-muted">HIMMEL is an AI tutor created by {APP.creator}. HIMMEL is not a person, can make mistakes, and is not a substitute for a licensed professional.</p>
+          <details className="mt-2 text-sm">
+            <summary className="cursor-pointer font-semibold text-accent">Why the name HIMMEL?</summary>
+            <div className="mt-1.5 space-y-1.5 text-muted">
+              {PERSONA.nameOrigin.map((line) => <p key={line}>{line}</p>)}
+              <p>The character is the inspiration, not HIMMEL’s identity: HIMMEL is an AI and has no connection to the anime or its creators.</p>
+            </div>
+          </details>
           {snap.sourceId === 'help' && (
             <div className="mt-1.5 flex flex-wrap items-center gap-2">
               <KyleVoiceControls snap={snap} size="sm" />
@@ -42,7 +50,7 @@ export default function Help() {
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          <button className="btn" onClick={replayIntro}><PlayCircle size={16} /> Replay KYLE’s introduction</button>
+          <button className="btn" onClick={replayIntro}><PlayCircle size={16} /> Replay HIMMEL’s introduction</button>
           <button className="btn" onClick={replayTour}><RouteIcon size={16} /> Replay app walkthrough</button>
         </div>
       </Card>
@@ -60,7 +68,7 @@ export default function Help() {
 
         <Section icon={<WifiOff size={18} />} title="Working offline">
           <p>After the first visit, lessons, the question bank, exams, flashcards, notes, the planner, analytics and PDF reports work <b>without internet</b>. Answers and scores are always saved on the device — never on a server.</p>
-          <p>KYLE needs either the internet (online AI) or the <b>offline AI model</b>, which you can download in <Link className="text-accent" to="/settings#kyle-ai">Settings → KYLE AI</Link>. The offline model is smaller and less accurate than the online one.</p>
+          <p>HIMMEL needs either the internet (online AI) or the <b>offline AI model</b>, which you can download in <Link className="text-accent" to="/settings#kyle-ai">Settings → HIMMEL AI</Link>. The offline model is smaller and less accurate than the online one.</p>
           <p>Voice playback uses your device's built-in voices. Some voices need internet, and voices differ between devices.</p>
         </Section>
 
@@ -73,12 +81,12 @@ export default function Help() {
           </ul>
         </Section>
 
-        <Section icon={<Bot size={18} />} title="How KYLE answers">
+        <Section icon={<Bot size={18} />} title="How HIMMEL answers">
           <ul>
-            <li>KYLE first searches the app's own lessons, glossary and question bank (and your imported reviewers if you allow it), then answers and lists the sources it used.</li>
-            <li>Online, KYLE uses <b>Groq</b>, then <b>Gemini</b> if Groq is busy or unavailable. If both are unavailable, KYLE uses the offline model if installed. The status chip at the top shows which one is active.</li>
+            <li>HIMMEL first searches the app's own lessons, glossary and question bank (and your imported reviewers if you allow it), then answers and lists the sources it used.</li>
+            <li>Online, HIMMEL uses <b>Groq</b>, then <b>Gemini</b> if Groq is busy or unavailable. If both are unavailable, HIMMEL uses the offline model if installed. The status chip at the top shows which one is active.</li>
             <li>When online, your question and the relevant passages are sent to that AI provider to generate the answer. Turn on <b>Local AI Only</b> in Settings to keep everything on this device.</li>
-            <li>AI answers can be wrong. Check important facts against the lessons and your textbooks. KYLE never claims to have official PRC questions or answer keys.</li>
+            <li>AI answers can be wrong. Check important facts against the lessons and your textbooks. HIMMEL never claims to have official PRC questions or answer keys.</li>
           </ul>
         </Section>
 
@@ -100,7 +108,7 @@ export default function Help() {
         </Section>
 
         <Section icon={<Smartphone size={18} />} title="Crisis and support">
-          <p>KYLE is a study companion, not a counselor. If you or someone you know is in crisis, contact the <b>NCMH Crisis Hotline 1553</b> (landline, toll-free) or <b>0917-899-8727</b>, or emergency services at <b>911</b>.</p>
+          <p>HIMMEL is a study companion, not a counselor. If you or someone you know is in crisis, contact the <b>NCMH Crisis Hotline 1553</b> (landline, toll-free) or <b>0917-899-8727</b>, or emergency services at <b>911</b>.</p>
         </Section>
       </div>
     </>

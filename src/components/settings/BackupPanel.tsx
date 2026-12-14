@@ -7,8 +7,8 @@ import { useApp } from '@/state/AppState';
 
 const LABELS: Record<string, string> = {
   attempts: 'Exams', questionStats: 'Answered-question stats', flashcards: 'Flashcards', notes: 'Notes', bookmarks: 'Bookmarks',
-  lessonProgress: 'Lesson progress', studyLog: 'Study log days', planner: 'Planner items', imports: 'Imported reviewers', chats: 'KYLE chats',
-  chatMessages: 'KYLE messages', reviewOverrides: 'Review decisions', userQuestions: 'Your saved questions',
+  lessonProgress: 'Lesson progress', studyLog: 'Study log days', planner: 'Planner items', imports: 'Imported reviewers', chats: 'HIMMEL chats',
+  chatMessages: 'HIMMEL messages', reviewOverrides: 'Review decisions', userQuestions: 'Your saved questions',
 };
 
 export function BackupPanel() {

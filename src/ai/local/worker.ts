@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-// Genuine on-device inference for KYLE (Transformers.js + ONNX Runtime Web) inside a Web Worker.
+// Genuine on-device inference for HIMMEL (Transformers.js + ONNX Runtime Web) inside a Web Worker.
 // Model and runtime files are served exclusively from browser storage (OPFS / Cache API) that the
 // installer filled and SHA-256-verified, so generation works with no network connection.
 import { env, InterruptableStoppingCriteria, pipeline, TextStreamer, type TextGenerationPipeline } from '@huggingface/transformers';

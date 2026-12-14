@@ -1,6 +1,6 @@
 /**
  * The shared speech playback controller. Subtitles, voice controls and the avatar all read
- * from this one object, so the mouth can only move while KYLE's speech is actually playing.
+ * from this one object, so the mouth can only move while HIMMEL's speech is actually playing.
  *
  * States: idle → preparing → speaking ⇄ paused → resuming → speaking … → stopped / error.
  *

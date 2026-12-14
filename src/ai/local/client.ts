@@ -28,7 +28,7 @@ function getWorker(): Worker {
 
 export class LocalModelMissingError extends Error {
   constructor() {
-    super('No offline AI model is installed. Open Settings → KYLE AI → Offline AI Model to download one.');
+    super('No offline AI model is installed. Open Settings → HIMMEL AI → Offline AI Model to download one.');
     this.name = 'LocalModelMissingError';
   }
 }
@@ -47,7 +47,7 @@ export async function ensureLocalLoaded(rec?: InstalledModel, onProgress?: (deta
   if (!runtime.length) throw new Error('The offline AI runtime is missing. Resume the model download in Settings.');
   const files = modelFiles(model, rec.backend).map((f) => ({ path: f.path, key: f.key }));
 
-  setState('loading', 'Loading KYLE’s offline brain…');
+  setState('loading', 'Loading HIMMEL’s offline brain…');
   const w = getWorker();
   const t0 = performance.now();
   loading = new Promise<void>((resolve, reject) => {

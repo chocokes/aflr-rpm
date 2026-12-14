@@ -5,7 +5,7 @@ import { Menu, Moon, Sun, Monitor, WifiOff, Wifi } from 'lucide-react';
 import { NAV, MOBILE_PRIMARY, type NavItem } from './nav';
 import { useApp } from '@/state/AppState';
 import { Dialog, KyleAvatar } from '@/components/ui';
-import { KYLE_MODE_LABEL, useKyleStatus } from '@/ai/status';
+import { TUTOR_MODE_LABEL, useKyleStatus } from '@/ai/status';
 import { APP } from '@/db/defaults';
 import { cx } from '@/lib/utils';
 import type { ThemePref } from '@/types';
@@ -78,11 +78,11 @@ export function KyleStatusChip({ compact = false }: { compact?: boolean }) {
   const st = useKyleStatus();
   const { settings } = useApp();
   const tone = st.mode.startsWith('online') ? 'chip-success' : st.mode === 'offline-local' ? '' : st.mode === 'idle' ? 'chip-muted' : 'chip-warning';
-  const label = st.mode === 'idle' ? (settings.aiMode === 'local-only' ? 'KYLE · Local AI Only' : 'KYLE · Auto Hybrid') : KYLE_MODE_LABEL[st.mode];
+  const label = st.mode === 'idle' ? (settings.aiMode === 'local-only' ? 'HIMMEL · Local AI Only' : 'HIMMEL · Auto Hybrid') : TUTOR_MODE_LABEL[st.mode];
   return (
     <span className={cx('chip', tone)} title={st.detail ?? label} aria-live="polite">
       <span className={cx('h-1.5 w-1.5 rounded-full bg-current', st.mode === 'switching' && 'animate-pulse')} aria-hidden />
-      {compact ? label.replace(/^KYLE\s*·?\s*/, '') : label}
+      {compact ? label.replace(/^HIMMEL\s*·?\s*/, '') : label}
     </span>
   );
 }
@@ -108,7 +108,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const current = NAV.find((n) => (n.to === '/' ? location.pathname === '/' : location.pathname.startsWith(n.to)));
   const inExam = location.pathname.startsWith('/exams/take/');
   useKyleSpeechSettings();
-  // KYLE never talks over an exam, and speech does not follow the user to another page.
+  // HIMMEL never talks over an exam, and speech does not follow the user to another page.
   useEffect(() => { kyleSpeech.stop(); }, [location.pathname]);
 
   return (
@@ -130,7 +130,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <KyleAvatar size={36} ring={false} />
           <div className="min-w-0 text-xs">
             <div className="truncate font-semibold">{profile.nickname || profile.fullName}</div>
-            <div className="truncate text-muted">Future RPm · with KYLE</div>
+            <div className="truncate text-muted">Future RPm · with HIMMEL</div>
           </div>
         </NavLink>
       </aside>

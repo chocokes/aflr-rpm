@@ -45,7 +45,7 @@ export default function Kyle() {
   const wide = useMediaQuery('(min-width: 1280px)');
   const speech = useKyleSpeech();
 
-  // KYLE thinks (pose and face) while a reply is being prepared.
+  // HIMMEL thinks (pose and face) while a reply is being prepared.
   useEffect(() => { kyleSpeech.setIdleExpression(busy ? 'thinking' : 'friendly'); }, [busy]);
   useEffect(() => () => kyleSpeech.setIdleExpression('friendly'), []);
 
@@ -151,7 +151,7 @@ export default function Kyle() {
   const ThreadList = (
     <div className="flex flex-col gap-1">
       <button className="btn btn-primary mb-2" onClick={newChat}><MessageSquarePlus size={16} /> New chat</button>
-      {!settings.saveChatHistory && <p className="text-xs text-muted">Chat history saving is off (Settings → KYLE AI).</p>}
+      {!settings.saveChatHistory && <p className="text-xs text-muted">Chat history saving is off (Settings → HIMMEL AI).</p>}
       {threads.map((t) => (
         <div key={t.id} className={cx('group flex items-center gap-1 rounded-xl', t.id === threadId && 'bg-accent-soft')}>
           <button className="min-w-0 flex-1 truncate px-3 py-2 text-left text-sm" onClick={() => openThread(t.id)}>{t.title}</button>
@@ -167,15 +167,15 @@ export default function Kyle() {
 
   return (
     <div className="grid h-[calc(100dvh-11rem)] min-h-[28rem] gap-4 md:h-[calc(100dvh-8.5rem)] lg:grid-cols-[16rem_1fr] xl:grid-cols-[15rem_1fr_17rem]">
-      <h1 className="sr-only">Ask KYLE</h1>
+      <h1 className="sr-only">Ask HIMMEL</h1>
       <aside className="glass hidden flex-col overflow-y-auto p-3 lg:flex" aria-label="Chat history">{ThreadList}</aside>
 
-      <section className="glass flex min-h-0 flex-col overflow-hidden" aria-label="Chat with KYLE">
+      <section className="glass flex min-h-0 flex-col overflow-hidden" aria-label="Chat with HIMMEL">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
           <div className="flex min-w-0 items-center gap-3">
             <KyleAvatar size={40} />
             <div className="min-w-0">
-              <div className="font-display font-bold">KYLE</div>
+              <div className="font-display font-bold">HIMMEL</div>
               <div className="truncate text-xs text-muted">Your Personal AI Psychology Study Companion · AI created by Kyle Pontipedra</div>
             </div>
           </div>
@@ -192,7 +192,7 @@ export default function Kyle() {
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line px-4 py-1.5">
           <Toggle label="Local AI Only" description={settings.aiMode === 'local-only' ? 'Nothing leaves this device.' : 'Auto: Groq → Gemini → other → offline model.'}
             checked={settings.aiMode === 'local-only'} onChange={(v) => updateSettings({ aiMode: v ? 'local-only' : 'auto' })} />
-          <Toggle label="Read replies aloud" description={settings.voiceEnabled ? 'KYLE speaks each new answer.' : 'Voice is off — subtitles only.'}
+          <Toggle label="Read replies aloud" description={settings.voiceEnabled ? 'HIMMEL speaks each new answer.' : 'Voice is off — subtitles only.'}
             checked={!!settings.kyleAutoSpeak} onChange={(v) => updateSettings({ kyleAutoSpeak: v })} />
         </div>
         {!wide && (
@@ -224,7 +224,7 @@ export default function Kyle() {
                   {m.role === 'assistant' && <KyleAvatar size={32} ring={false} className="mt-1" />}
                   <div className={cx('min-w-0 max-w-[85%] rounded-2xl px-4 py-3 text-[0.95rem]', m.role === 'user' ? 'bg-brand text-white' : m.error ? 'bg-danger-soft' : 'glass-soft')}>
                     {m.role === 'user' ? <div className="whitespace-pre-wrap break-words">{m.content}</div> : m.streaming && !m.content ? (
-                      <div className="flex items-center gap-2 text-sm text-muted"><Spinner size={14} /> KYLE is thinking…</div>
+                      <div className="flex items-center gap-2 text-sm text-muted"><Spinner size={14} /> HIMMEL is thinking…</div>
                     ) : (
                       <>
                         <Markdown text={m.content} />
@@ -263,9 +263,9 @@ export default function Kyle() {
         <form className="border-t border-line p-3" onSubmit={(e) => { e.preventDefault(); void send(); }}>
           {extra && <div className="mb-2 text-xs text-muted">Context attached: <b>{extra[0]?.title}</b> <button type="button" className="text-accent" onClick={() => setExtra(undefined)}>remove</button></div>}
           <div className="flex items-end gap-2">
-            <label className="sr-only" htmlFor="kyle-input">Message KYLE</label>
+            <label className="sr-only" htmlFor="kyle-input">Message HIMMEL</label>
             <textarea id="kyle-input" ref={inputRef} className="textarea !min-h-12 max-h-40 flex-1" rows={1} value={input} maxLength={4000}
-              placeholder="Ask KYLE anything about psychology…" onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask HIMMEL anything about psychology…" onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(); } }} />
             {busy
               ? <button type="button" className="btn btn-danger btn-icon" onClick={() => abortRef.current?.abort()} aria-label="Stop generating"><Square size={18} /></button>
@@ -275,8 +275,8 @@ export default function Kyle() {
       </section>
 
       {wide && (
-        <aside className="flex min-h-0 flex-col gap-3 overflow-y-auto" aria-label="KYLE">
-          <KylePanel variant="large" title="KYLE" debugId="chat"
+        <aside className="flex min-h-0 flex-col gap-3 overflow-y-auto" aria-label="HIMMEL">
+          <KylePanel variant="large" title="HIMMEL" debugId="chat"
             hint="Press Listen under any answer to hear it, or turn on “Read replies aloud”." />
         </aside>
       )}

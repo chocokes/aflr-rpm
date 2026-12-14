@@ -7,7 +7,7 @@ const env: Env = { NETLIFY: 'true', URL: SITE, GROQ_API_KEY: SECRET, GEMINI_API_
 
 const post = (body: unknown, headers: Record<string, string> = { origin: SITE }) =>
   new Request(`${SITE}/api/ai`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
-const ask = { provider: 'groq', messages: [{ role: 'system', content: 'You are KYLE.' }, { role: 'user', content: 'What is reliability?' }] };
+const ask = { provider: 'groq', messages: [{ role: 'system', content: 'You are HIMMEL.' }, { role: 'user', content: 'What is reliability?' }] };
 
 function okFetch(content = 'Reliability is consistency.') {
   return vi.fn(async (_url: string | URL | Request, _init?: RequestInit) =>
@@ -120,7 +120,7 @@ describe('AI gateway', () => {
     const [url, init] = f.mock.calls[0];
     expect(String(url)).not.toContain('AIza');
     const sent = JSON.parse(String(init!.body));
-    expect(sent.systemInstruction.parts[0].text).toBe('You are KYLE.');
+    expect(sent.systemInstruction.parts[0].text).toBe('You are HIMMEL.');
     expect(sent.contents).toEqual([{ role: 'user', parts: [{ text: 'What is reliability?' }] }]);
   });
 });

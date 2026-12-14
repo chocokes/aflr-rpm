@@ -71,10 +71,10 @@ describe('knowledge base', () => {
   });
 });
 
-describe('KYLE prompts', () => {
+describe('HIMMEL prompts', () => {
   const hit = (text: string, kind: Hit['kind'] = 'import'): Hit => ({ id: 'x', title: 'reviewer.pdf (page 1)', text, kind, verified: false, score: 1 });
 
-  it('identifies KYLE as an AI created by Kyle Pontipedra in both prompts', () => {
+  it('identifies HIMMEL as an AI created by Kyle Pontipedra in both prompts', () => {
     for (const local of [false, true]) {
       const p = kyleSystemPrompt({ nickname: 'Anne', language: 'en', local });
       expect(p).toMatch(/AI/);

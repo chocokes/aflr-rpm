@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useIsPresent } from 'framer-motion';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppStateProvider, useApp } from '@/state/AppState';
 import { AppShell } from '@/components/layout/AppShell';
 import { Spinner, ToastProvider, useToast } from '@/components/ui';
@@ -18,7 +18,7 @@ const ExamHome = lazy(() => import('@/pages/exams/ExamHome'));
 const ExamTake = lazy(() => import('@/pages/exams/ExamTake'));
 const ExamResults = lazy(() => import('@/pages/exams/ExamResults'));
 const Flashcards = lazy(() => import('@/pages/Flashcards'));
-const Kyle = lazy(() => import('@/pages/Kyle'));
+const Himmel = lazy(() => import('@/pages/Kyle'));
 const Weakness = lazy(() => import('@/pages/Weakness'));
 const Analytics = lazy(() => import('@/pages/Analytics'));
 const Planner = lazy(() => import('@/pages/Planner'));
@@ -82,6 +82,12 @@ function BootScreen() {
   );
 }
 
+/** The tutor's page moved from /kyle to /himmel; old links, bookmarks and shortcuts still work. */
+function LegacyTutorRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate to={`/himmel${search}${hash}`} replace />;
+}
+
 function PageFallback() {
   return <div className="flex items-center gap-2 p-6 text-sm text-muted"><Spinner /> Loading…</div>;
 }
@@ -114,7 +120,8 @@ function ReadyApp() {
             <Route path="/exams/take/:attemptId" element={<ExamTake />} />
             <Route path="/exams/results/:attemptId" element={<ExamResults />} />
             <Route path="/flashcards" element={<Flashcards />} />
-            <Route path="/kyle" element={<Kyle />} />
+            <Route path="/himmel" element={<Himmel />} />
+            <Route path="/kyle" element={<LegacyTutorRedirect />} />
             <Route path="/weakness" element={<Weakness />} />
             <Route path="/analytics" element={<Analytics />} />
             <Route path="/planner" element={<Planner />} />

@@ -1,6 +1,6 @@
 /**
  * The avatar model manifest (public/kyle/model/manifest.json), written by
- * scripts/prepare-kyle-model.mjs. The app only treats a model as KYLE's official look when the
+ * scripts/prepare-kyle-model.mjs. The app only treats a model as HIMMEL's official look when the
  * manifest records the project owner's approval.
  */
 export interface AvatarManifest {

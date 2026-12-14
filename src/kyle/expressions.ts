@@ -1,5 +1,5 @@
 /**
- * KYLE's expression system. Expressions are chosen from conversational intent (what KYLE is
+ * HIMMEL's expression system. Expressions are chosen from conversational intent (what HIMMEL is
  * doing in that moment), never at random. Each expression is described with abstract facial
  * controls; the avatar rig adapter (src/kyle/avatar/rigMap.ts) maps them onto the model's
  * blendshapes, gaze and head motion.
@@ -83,7 +83,7 @@ const RULES: [Intent, RegExp][] = [
 ];
 
 /**
- * Infers the intent of a sentence KYLE is about to say. Deterministic: the same text always
+ * Infers the intent of a sentence HIMMEL is about to say. Deterministic: the same text always
  * gives the same intent. A context hint (for example "the learner just answered correctly")
  * takes priority over text rules, except that distress language always maps to concern.
  */

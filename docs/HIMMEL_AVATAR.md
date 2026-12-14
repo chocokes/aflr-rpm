@@ -1,6 +1,6 @@
-# KYLE — interactive 3D avatar and speech
+# HIMMEL — interactive 3D avatar and speech
 
-This document describes how KYLE's 3D avatar, voice, lip sync and expressions work, what has
+This document describes how HIMMEL's 3D avatar, voice, lip sync and expressions work, what has
 been verified, and what is still limited or blocked.
 
 ## The model
@@ -84,16 +84,16 @@ intent: Wave (greeting), ThumbsUp (correct/celebration), Present (explanation), 
 Concerned. Natural motion layered on top: blinking (with occasional double blinks), eye saccades,
 breathing, slow head drift and nods driven by rises in the actual lip-sync signal.
 
-### Where KYLE appears
+### Where HIMMEL appears
 
 | Place | Size | Speech |
 |---|---|---|
 | First-launch introduction | Large, upper body | The intro text, with word-highlighted subtitles |
-| Ask KYLE (chat) | Large side panel (≥1280 px) or compact strip | Listen on any answer; optional “read replies aloud”; thinking pose while an answer is prepared |
+| Ask HIMMEL (chat) | Large side panel (≥1280 px) or compact strip | Listen on any answer; optional “read replies aloud”; thinking pose while an answer is prepared |
 | Exam results | Compact | Encouragement (happy if passed, encouraging if not) on request |
 | Help | Compact | Short spoken guide on request |
 | Dashboard hero | Compact (≥640 px), silent | — |
-| Settings → KYLE in 3D | Preview | “Test voice” |
+| Settings → HIMMEL in 3D | Preview | “Test voice” |
 | **Exam in progress** | **Never** | Speech stops when an exam starts |
 
 ### Performance and data use
@@ -101,7 +101,7 @@ breathing, slow head drift and nods driven by rises in the actual lip-sync signa
 * three.js / React Three Fiber are in a separate chunk, loaded only when an avatar is shown.
 * The model is **not** precached. It downloads automatically only on desktop/Wi-Fi; with Save-Data,
   on mobile data, or on a phone/tablet whose browser cannot report the connection type (iPhone/iPad),
-  KYLE shows his 2D portrait with a “Load 3D KYLE (1.5 MB)” button. “Allow downloading on mobile
+  HIMMEL shows his 2D portrait with a “Load 3D HIMMEL (1.5 MB)” button. “Allow downloading on mobile
   data” in Settings removes the prompt. Once downloaded, the model is cached for offline use.
 * Rendering is on demand at a capped rate (Battery saver: 30 fps talking / 24 idle, DPR ≤ 1.5;
   High: 60 / 30, DPR ≤ 2). “Automatic” steps down if frames are slow. Nothing is drawn while the
@@ -145,9 +145,9 @@ Set in Netlify → Site configuration → Environment variables (Functions scope
    especially frame rate on older phones and Safari's speech-synthesis behaviour.
 2. **Cloud voice is not active.** The Groq TTS model `canopylabs/orpheus-v1-english` currently answers
    `model_terms_required`: the Groq organisation admin must accept the model's terms in the Groq
-   console, and a voice name must be set in `GROQ_TTS_VOICE`. Until then KYLE uses the device voice.
+   console, and a voice name must be set in `GROQ_TTS_VOICE`. Until then HIMMEL uses the device voice.
 3. **Lip sync is approximate** (see above). Device voices that report no word boundaries fall back to
    estimated timing; some browsers (notably iOS Safari) report boundaries inconsistently.
 4. **Voices differ by device.** The device voice is whatever the operating system provides.
 5. **Autoplay rules.** Browsers may block speech that is not started by a tap (for example auto-read
-   replies on iOS). KYLE then shows a voice error and the subtitles remain.
+   replies on iOS). HIMMEL then shows a voice error and the subtitles remain.

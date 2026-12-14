@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the web copy of KYLE's official 3D model from the owner-supplied source.
+ * Builds the web copy of HIMMEL's official 3D model from the owner-supplied source.
  *
  *   assets/original/Kyle_rig.glb  →  public/kyle/model/kyle.glb + manifest.json
  *
@@ -54,7 +54,7 @@ const clips = root.listAnimations().map((a) => a.getName());
 const triangles = root.listMeshes().reduce((n, m) => n + m.listPrimitives().reduce((k, p) => k + (p.getIndices()?.getCount() ?? 0) / 3, 0), 0);
 
 const manifest = {
-  name: 'KYLE',
+  name: 'HIMMEL',
   file: 'kyle.glb',
   format: 'glb',
   bytes: outBytes.length,
@@ -74,4 +74,4 @@ const manifest = {
   },
 };
 writeFileSync(`${OUT_DIR}/manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
-console.log(`KYLE model: ${(srcBytes.length / 1e6).toFixed(2)} MB → ${(outBytes.length / 1e6).toFixed(2)} MB, ${triangles} triangles, ${morphs.size} morph targets, clips: ${clips.join(', ')}`);
+console.log(`HIMMEL model: ${(srcBytes.length / 1e6).toFixed(2)} MB → ${(outBytes.length / 1e6).toFixed(2)} MB, ${triangles} triangles, ${morphs.size} morph targets, clips: ${clips.join(', ')}`);

@@ -70,7 +70,7 @@ export function KyleAvatar({ size = 40, className, ring = true }: { size?: numbe
       src={src}
       width={size}
       height={size}
-      alt="KYLE, your AI study companion"
+      alt="HIMMEL, your AI study companion"
       className={cx('shrink-0 rounded-full object-cover', ring && 'ring-2 ring-accent/50 shadow-[var(--shadow-glow)]', className)}
       style={{ width: size, height: size, aspectRatio: '1 / 1' }}
       decoding="async"

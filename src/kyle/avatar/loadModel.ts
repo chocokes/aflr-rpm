@@ -1,5 +1,5 @@
 /**
- * Loads KYLE's GLB once per session (meshopt-compressed) and hands each avatar view its own
+ * Loads HIMMEL's GLB once per session (meshopt-compressed) and hands each avatar view its own
  * skinned clone, so two views never fight over one skeleton.
  */
 import type * as THREE from 'three';

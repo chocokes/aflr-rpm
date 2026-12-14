@@ -164,14 +164,14 @@ async function slowNetwork(context: BrowserContext, page: Page, bytesPerSecond: 
 test.describe('launch screen', () => {
   test.skip(({ isMobile }) => isMobile, 'sizes are emulated explicitly below');
 
-  test('first launch: progress follows the real work, then the separate KYLE introduction starts', async ({ page, context }) => {
+  test('first launch: progress follows the real work, then the separate HIMMEL introduction starts', async ({ page, context }) => {
     await page.addInitScript(RECORD_SPLASH);
     await page.addInitScript({ path: MOCK_SPEECH });
     await slowNetwork(context, page, 900 * 1024);
     await page.goto('/');
     const splash = page.getByTestId('splash');
     await expect(splash.locator('img.aflr-splash__logo')).toBeVisible();
-    // The launch screen shows the official app icon, not KYLE's portrait.
+    // The launch screen shows the official app icon, not HIMMEL's portrait.
     await expect(splash.locator('img.aflr-splash__logo')).toHaveAttribute('src', '/icons/icon-384.png');
     await expect(splash).toBeHidden({ timeout: 60_000 });
     await expect(page.getByTestId('kyle-intro')).toBeVisible();

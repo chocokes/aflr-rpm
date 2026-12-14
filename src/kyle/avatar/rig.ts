@@ -1,5 +1,5 @@
 /**
- * Drives the rigged KYLE model: face blendshapes (visemes, expressions, blinks, gaze), body
+ * Drives the rigged HIMMEL model: face blendshapes (visemes, expressions, blinks, gaze), body
  * clips (idle / talking / gestures, crossfaded) and procedural head and breathing motion
  * layered on top of the clips.
  *

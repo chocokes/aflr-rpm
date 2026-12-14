@@ -120,7 +120,7 @@ function BookmarksTab() {
                 <details>
                   <summary className="cursor-pointer font-medium">{q.stem}</summary>
                   <div className="mt-2 text-xs text-muted">Answer: <b className="text-ink">{q.choices[q.answer]}</b><p className="mt-1">{q.explanation}</p></div>
-                  <Link className="mt-1 inline-block text-xs font-semibold text-accent" to={`/kyle?question=${q.id}`}>Ask KYLE about this</Link>
+                  <Link className="mt-1 inline-block text-xs font-semibold text-accent" to={`/himmel?question=${q.id}`}>Ask HIMMEL about this</Link>
                 </details>
               )}
             </div>
@@ -186,7 +186,7 @@ function MistakesTab() {
                   <span className="mt-1 block text-xs text-muted">{SUBJECT_MAP[q.subject].short} · {q.topic} · wrong {s.wrong}× of {s.seen} · last {formatDate(s.lastAnsweredAt)} {s.lastCorrect ? '· now correct ✓' : ''}</span>
                 </summary>
                 <div className="mt-2 text-xs text-muted">Answer: <b className="text-ink">{q.choices[q.answer]}</b><p className="mt-1">{q.explanation}</p></div>
-                <Link className="mt-1 inline-block text-xs font-semibold text-accent" to={`/kyle?question=${q.id}`}>Ask KYLE to explain</Link>
+                <Link className="mt-1 inline-block text-xs font-semibold text-accent" to={`/himmel?question=${q.id}`}>Ask HIMMEL to explain</Link>
               </details>
             </li>
           );

@@ -2,7 +2,7 @@
   "name": "aflr-rpm",
   "private": true,
   "version": "1.0.0",
-  "description": "AFLR RPm \u2014 The RPm Journey. Local-first Psychometrician board exam review PWA with KYLE, an AI study companion.",
+  "description": "AFLR RPm \u2014 The RPm Journey. Local-first Psychometrician board exam review PWA with HIMMEL, an AI study companion.",
   "type": "module",
   "engines": {
     "node": ">=20.19"

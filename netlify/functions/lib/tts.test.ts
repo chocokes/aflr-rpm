@@ -49,7 +49,7 @@ describe('cloud voice gateway', () => {
     const fetchImpl = vi.fn(async (url: string | URL | Request) => (String(url).includes('groq') ? new Response('{}', { status: 500 }) : new Response(new Uint8Array([1]), { status: 200, headers: { 'content-type': 'audio/mpeg' } })));
     const r = await handleTtsRequest(req({ text: 'Hi.' }), { env: env2, fetchImpl: fetchImpl as unknown as typeof fetch });
     expect(r.status).toBe(200);
-    expect(r.headers.get('x-kyle-voice-provider')).toBe('other');
+    expect(r.headers.get('x-himmel-voice-provider')).toBe('other');
   });
 
   it('rate-limits per client', async () => {

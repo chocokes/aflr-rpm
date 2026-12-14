@@ -11,7 +11,8 @@ export function kindForPath(path: string): Kind | null {
   if (path.startsWith('/lessons') || path.startsWith('/subjects')) return 'lesson';
   if (path.startsWith('/exams/take')) return 'exam';
   if (path.startsWith('/flashcards')) return 'flashcards';
-  if (path.startsWith('/kyle')) return 'kyle';
+  // Stored as 'kyle' (the activity's original key) so earlier study history keeps counting.
+  if (path.startsWith('/himmel') || path.startsWith('/kyle')) return 'kyle';
   if (path.startsWith('/import')) return 'import';
   return null;
 }

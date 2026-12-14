@@ -6,7 +6,7 @@ import { ocrImage, type OcrLang } from './ocr';
  * Uploaded files are untrusted: types are checked by content (magic bytes), sizes and page counts
  * are limited, ZIP entries are size-checked before decompression, and XML is parsed with the
  * browser's DOMParser (which never resolves external entities). Extracted text is treated as
- * data only — it is never executed or used as instructions for KYLE.
+ * data only — it is never executed or used as instructions for HIMMEL.
  */
 
 export type FileKind = 'pdf' | 'docx' | 'pptx' | 'txt' | 'image';
