@@ -33,6 +33,7 @@ Groq ──► Gemini ──► other OpenAI-compatible provider ──► offli
 - **Offline model**: a real language model running in the browser (Transformers.js + ONNX Runtime Web, WebGPU or WebAssembly). The visitor chooses to download it: SmolLM2 360M (about 365 MB) or Qwen2.5 0.5B (recommended, about 500 MB). Each file is checked with SHA-256 and stored on the device.
 - **Local AI Only** mode never contacts a cloud provider.
 - HIMMEL's identity and personality are defined once, in `src/ai/persona.ts`, and used for every provider, so they stay the same after a failover or offline ([docs/HIMMEL_PERSONA.md](docs/HIMMEL_PERSONA.md)).
+- HIMMEL is a Christ-centered companion (`src/ai/faith.ts`). When a student seems discouraged, anxious or tired, or asks, HIMMEL may share a Bible verse or offer a prayer. Verses come word for word from a checked World English Bible list (`src/ai/verses.ts`, public domain), and the exact text is shown under the reply. Faith never replaces evidence-based psychology or professional care. Students can choose **Only when I ask** in Settings, or say "no religious content" in chat.
 
 ## Running it locally
 
@@ -55,6 +56,8 @@ To use the online AI gateway locally, copy `.env.example` to `.env`, add a key, 
 | `npm run qc` | Rebuild the question bank and write the QC report |
 | `npm run crosscheck` | Independent answer-key check of the question bank with other AI models (needs `GROQ_API_KEY`) |
 | `npm run kyle:model` | Rebuild HIMMEL's web 3D model from the original asset |
+| `npm run verses:check -- <engwebp_vpl.txt>` | Re-check HIMMEL's verse library against the World English Bible file from eBible.org |
+| `npm run faith:live` | Check HIMMEL's faith guidance with a real model (needs `GROQ_API_KEY`; about 8 minutes) |
 
 ## Project layout
 

@@ -34,6 +34,10 @@ Honest status as of this release. Each item says what is missing, why, and what 
 
 - **The small offline models make mistakes.** In the browser test, SmolLM2 360M answered "what is test-retest reliability?" with a partly wrong definition. Offline answers are labelled "On-device" with an "AI-generated — double-check important facts" note. The catalog recommends the larger, multilingual Qwen2.5 0.5B; its answers were not evaluated in testing.
 - Online answers can also be wrong; they are labelled with the provider and list their sources.
+- **Faith content:** feelings are recognised from first-person phrases in English, Filipino and Taglish ("I'm so anxious", "kinakabahan ako", "bumagsak ako"). Indirect wording can be missed (HIMMEL then answers without a verse unless asked), and a casual phrase can occasionally be read as a feeling (HIMMEL may then offer a verse; the model is told it is fine not to). Choosing **Only when I ask** or saying "no religious content" turns unasked Scripture off.
+- **Verse quotations** are checked word for word against the World English Bible text built into the app, and the exact text is shown under the reply. A model can still misquote or paraphrase; the box under the reply then shows the real text, and a passage outside the app's 27 checked passages is marked as unchecked. Older printings of the WEB differ slightly (punctuation and a few words, and "Yahweh" for "the LORD"), so a quotation from an older printing shows as not word for word.
+- The on-device models were not tested live with the faith guidance; their prompt is the same as the one unit-tested, condensed, with a single verse.
+- The faith guidance was checked live on Groq's `gpt-oss-20b` (11 of 11 scenarios as intended). On the default `gpt-oss-120b`, the fix for unasked verses was confirmed on one scenario before Groq's daily token limit for the account was reached; re-run them with `GROQ_API_KEY=… npm run faith:live` once the limit resets.
 - HIMMEL's live replies to name-origin questions ("Why are you named Himmel?") were not checked against real providers; the persona prompt itself is unit-tested for every provider and language.
 
 ## Content

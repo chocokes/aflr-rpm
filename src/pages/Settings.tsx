@@ -175,6 +175,7 @@ function AiSection() {
           </select></label>
         <div><span className="label">Status</span><div className="glass-soft px-3 py-2.5 text-sm">{TUTOR_MODE_LABEL[status.mode]}{status.model ? ` · ${status.model}` : ''}</div></div>
       </div>
+      <FaithSetting />
       <Toggle checked={settings.aiMode === 'local-only'} onChange={(v) => updateSettings({ aiMode: v ? 'local-only' : 'auto' })} label="Local AI Only"
         description="HIMMEL never contacts online AI services. Questions and imported text stay on this device. Requires the offline model below." />
       {settings.aiMode !== 'local-only' && (
@@ -196,6 +197,30 @@ function AiSection() {
       <ModelManager />
       {confirmNode}
     </Section>
+  );
+}
+
+/** HIMMEL's Bible verses and prayers: when they are welcome. */
+function FaithSetting() {
+  const { settings, updateSettings } = useApp();
+  const value = settings.faithContent ?? 'when-helpful';
+  const options = [
+    { id: 'when-helpful', label: 'When it helps', description: 'HIMMEL may share a Bible verse or offer a prayer when you seem discouraged, anxious or tired, and whenever you ask.' },
+    { id: 'on-request', label: 'Only when I ask', description: 'Academic help and encouragement without religious content, unless you ask for a verse or a prayer.' },
+  ] as const;
+  return (
+    <fieldset className="mb-3 mt-3" id="faith" data-testid="faith-setting">
+      <legend className="label">Bible verses and prayer</legend>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {options.map((o) => (
+          <label key={o.id} className={cx('glass-soft flex cursor-pointer gap-2.5 px-3 py-2.5 text-sm', value === o.id && 'ring-2 ring-accent')}>
+            <input type="radio" name="faith-content" className="mt-1 accent-[var(--accent)]" checked={value === o.id} onChange={() => updateSettings({ faithContent: o.id })} />
+            <span><b>{o.label}</b><span className="mt-0.5 block text-xs text-muted">{o.description}</span></span>
+          </label>
+        ))}
+      </div>
+      <p className="mt-1.5 text-xs text-muted">Verses are quoted word for word from the World English Bible (public domain). You can also tell HIMMEL in chat, for example "no religious content, please".</p>
+    </fieldset>
   );
 }
 

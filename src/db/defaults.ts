@@ -42,6 +42,7 @@ export function defaultSettings(): Settings {
     includeUnreviewedImports: false,
     voiceSource: 'device',
     kyleAutoSpeak: false,
+    faithContent: 'when-helpful',
     avatar3d: true,
     avatarQuality: 'auto',
     avatarAllowMetered: false,

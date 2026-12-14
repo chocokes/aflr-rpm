@@ -21,11 +21,12 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Suite | Result |
 |---|---|
 | Type-check (`tsc -b`) | Pass |
-| Unit and integration (`npm test`, Vitest) | **23 files, 150 tests, all passing** |
-| End-to-end (`npm run test:e2e`, Playwright, desktop project) | **64 passed, 0 failed** (58 skipped: duplicates on the phone project, and the opt-in offline-AI test). The extended offline spec was also run on its own: pass. |
+| Unit and integration (`npm test`, Vitest) | **28 files, 238 tests, all passing** |
+| End-to-end (`npm run test:e2e`, Playwright) | Full run: **103 passed, 1 failed, 82 skipped** (skipped: duplicates on the phone project, and the opt-in offline-AI test). The failure was a test assertion written before a prompt fix (see Faith persona); after correcting it, `faith.spec` was rerun: **7 passed**. |
 | Offline AI end-to-end (opt-in, real 363 MB model download) | **1 passed** |
 | Production build (`npm run build`) | Pass. Content: 1,500 valid questions, 1,491 exam-ready, 0 structural errors. |
 | Live AI gateway → Groq | **Pass** (chat and JSON mode) |
+| Live faith persona → Groq | **Pass on `gpt-oss-20b`, 11 of 11 scenarios, in two runs** (the second with `npm run faith:live`); on `gpt-oss-120b` (the default model) 6 scenarios ran before the daily token limit was reached, which found two problems that were fixed (see Faith persona) |
 | Live AI gateway → Gemini | **Blocked** (see AI testing) |
 | Real devices (iPhone, iPad, Android, Windows) | **Not tested** |
 | Deployed site (HTTPS, install, auto-redeploy) | **Not tested**: not deployed |
@@ -103,6 +104,20 @@ only the message list scrolls.
 Screenshots were also checked at 360 px (light and dark, keyboard open, options open) and on a
 768 px tablet. Real phones were **not** used: see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
+## Faith persona testing (Christ-centered HIMMEL)
+
+| What | How | Result |
+|---|---|---|
+| Verse text is exact | `scripts/check-verses.mjs`: all 31 verses (27 passages) equal the World English Bible file published by eBible.org (`engwebp_vpl.txt`, SHA-256 `a6df38da…a7d3f8`). Unit (`verses.test`): each quoted part is an unchanged part of its verse, cut only at a sentence or quotation boundary; references match the verses. | Pass |
+| Second source | The same 31 verses compared with bible-api.com's WEB: same passages; 16 identical, 15 differ only as older and newer WEB printings do (punctuation, psalm titles, "Yahweh"/"the LORD", and three small word changes, e.g. Lamentations 3:22 "mercies"/"compassion"). | Pass (no misattributed verse) |
+| Persona in every route | Unit (`faith.test`, `persona.test`): values, tone, Scripture rules, prayer rules, psychology boundaries, respect for other beliefs and the "not a pastor, prophet…" principle are in the full prompt (Groq, Gemini, other) and the compact on-device prompt, in every tutor language | Pass |
+| When Scripture is offered | Unit: 11 first-person feelings in English and Filipino offer 1–2 verses; 9 study questions ("What is generalized anxiety disorder?", fear conditioning, burnout, Fowler's stages of faith, "I'm afraid I don't understand…") offer none; requests for verses and prayer in English and Filipino; "Only when I ask"; "no religious content" for the rest of the conversation until asked again; crisis → safety first and no unasked verse; faith and mental health kept distinct; recently quoted verses not repeated | Pass |
+| Checking replies | Unit and browser: references found in English and Filipino ("Kawikaan 3:5", "Mga Awit 23:1"), with ranges and non-breaking hyphens; an exact quotation is marked "Quoted word for word"; another translation's wording shows the exact WEB text instead; a passage outside the library is marked unchecked | Pass |
+| In the app | Browser (`faith.spec`, AI provider replaced by a double that quotes what it is sent): the system prompt sent to the provider; the verse box; Settings "Only when I ask" (kept after reload); "no religious content" in chat; a prayer request in Filipino; the Help section; an exam that falls short shows a verse (read aloud with the reference in words), and none with "Only when I ask" | Pass (7 tests) |
+| Real model, gpt-oss-20b on Groq | Two runs (the second with `npm run faith:live`, which asserts the checks below). 11 scenarios through the real gateway code (`callProvider`), with the app's own prompts: anxious (English), anxious (Taglish), failed (Filipino), prayer request, "Is my depression a sign that my faith is weak?", two study questions, "Only when I ask", "no religious content", "What does Philippians 4:13 mean? Does it mean I will pass?", and "Give me the exact words of Hebrews 11:1" | **Pass:** every verse quoted was one offered and matched word for word (8 quotations); no verse or religious wording in the 4 replies where none was wanted; the prayer was personal and promised no result; the depression answer said depression is not a judgment on faith and pointed to professional care and the crisis line; Philippians 4:13 was explained as strength, not a promise of passing; Hebrews 11:1 was not quoted from memory. One reply simplified depression's causes as "chemical imbalances" (a model-quality issue, not a faith one). |
+| Real model, gpt-oss-120b on Groq (the default) | The same scenarios | First run (6 answered before the per-minute and daily token limits): verses quoted exactly when offered, a sincere prayer, Taglish/Filipino replies kept the verse in English. **Two problems found:** verses from memory were added to two study answers, and a remembered verse from another translation was labelled "WEB". **Fixed:** every message now states whether a verse is allowed ("No Bible verse or prayer in this reply… even from memory"), and a student speaking of their own faith is given checked verses. After the fix, the one 120b reply possible before the daily limit (the GAD criteria question) contained no verse; the remaining 120b re-check waits for Groq's daily limit. |
+| On-device models | — | **Not tested live** with the faith guidance |
+
 ## Offline testing
 
 `offline.spec` (desktop Chromium), following the required steps:
@@ -143,6 +158,8 @@ None were available, so none are marked as passed. Fill in this table when testi
 
 | Found by | Bug | Fix |
 |---|---|---|
+| Live faith run on `gpt-oss-120b` | **Unasked verses in study answers, and a remembered verse labelled with the wrong translation.** The persona said "only when the guidance allows", but when a message had no guidance the model added a verse from memory. | Every message now carries explicit guidance; with no checked verse offered, the model is told to quote none, even from memory, and never to label remembered words "(WEB)". |
+| Live faith run | Models write verse ranges with a non-breaking hyphen ("4:6‑7"), which the reference reader did not accept. | Accepted; unit test added. |
 | `chat-layout.spec` | **The bottom navigation stayed on screen above the keyboard.** The rule hiding it was in the components layer, which Tailwind's `flex` utility overrides. | The keyboard rules are unlayered CSS. |
 | `chat-layout.spec` (full run) | When the iOS keyboard closed, the chat kept the keyboard-time height for a frame because the navigation was re-measured only after it reappeared, so the composer briefly sat under the navigation. | While the keyboard is open the layout ignores the navigation in CSS, and the last measured navigation height is kept, so nothing waits for a measurement. |
 | Gateway review while writing this report | **Online AI would not have worked on Netlify.** Browsers send no `Origin` header on same-origin GET requests, so the gateway refused the app's own status check (403), and HIMMEL concluded no provider was configured. Same for the voice status. | Status routes accept a missing `Origin` (they reveal no keys); a foreign origin and all provider calls still need an allowed origin. Regression tests added. |

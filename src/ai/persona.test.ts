@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PERSONA, personaPrompt, personaPromptCompact, identityLine } from './persona';
 import { buildMessages, kyleSystemPrompt } from './prompts';
+import { faithTurn } from './faith';
 import { introText } from '@/components/onboarding/introText';
 import { speakable } from '@/lib/voice';
 import type { TutorLanguage } from '@/types';
@@ -42,7 +43,8 @@ describe('HIMMEL persona', () => {
       const msgs = buildMessages({ history: [], userText: 'Why are you named Himmel?', passages: [], nickname: 'Anne', language, local });
       const sys = msgs[0];
       expect(sys.role).toBe('system');
-      expect(sys.content).toBe(kyleSystemPrompt({ nickname: 'Anne', language, local }));
+      const faith = faithTurn([], 'Why are you named Himmel?', 'when-helpful', { max: local ? 1 : 2 });
+      expect(sys.content).toBe(kyleSystemPrompt({ nickname: 'Anne', language, local, faith }));
       expect(sys.content).toContain('You are HIMMEL');
       expect(sys.content).toContain('Kyle Pontipedra');
       expect(sys.content).toContain('Frieren');

@@ -23,7 +23,7 @@ export async function askKyle(opts: { history: ChatMsg[]; userText: string; sign
   const retrieved = await retrieve(opts.userText, 5);
   const sources = [...(opts.extraContext ?? []), ...retrieved.filter((r) => !opts.extraContext?.some((x) => x.id === r.id))].slice(0, 6);
   const res = await getRouter().chat({
-    build: (target) => buildMessages({ history: opts.history, userText: opts.userText, passages: sources, nickname: name, language: s.language, local: target === 'local' }),
+    build: (target) => buildMessages({ history: opts.history, userText: opts.userText, passages: sources, nickname: name, language: s.language, local: target === 'local', faith: s.faithContent }),
     maxTokens: 900,
     localMaxTokens: 380,
     temperature: 0.5,

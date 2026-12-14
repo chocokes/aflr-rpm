@@ -15,6 +15,7 @@ import { kyleSpeech } from '@/kyle/speech/controller';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { markdownToSpeech } from '@/kyle/speech/plainText';
 import { KylePanel } from '@/kyle/KylePanel';
+import { VerseNotes } from '@/components/chat/VerseNotes';
 import type { ChatMessage, TutorLanguage } from '@/types';
 
 const QUICK = [
@@ -260,6 +261,7 @@ export default function Kyle() {
                     ) : (
                       <>
                         <Markdown text={m.content} />
+                        {!m.error && !m.streaming && <VerseNotes text={m.content} />}
                         {m.errorCode === 'LOCAL_MODEL_REQUIRED' && <Link className="btn btn-sm mt-2" to="/settings#kyle-ai"><Download size={14} /> Get the offline model</Link>}
                         {!m.error && !m.streaming && m.provider && (
                           <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2 text-[0.7rem] text-muted">

@@ -12,27 +12,42 @@ import { cx, formatDate, formatDuration, LETTERS } from '@/lib/utils';
 import type { Question, SubjectId } from '@/types';
 import NotFound from '../NotFound';
 import { kyleSpeech } from '@/kyle/speech/controller';
+import { citation, displayText, passageText, spokenReference, verseFor } from '@/ai/faith';
+import { useApp } from '@/state/AppState';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
 import { KyleSpeechStatus, KyleVoiceControls } from '@/kyle/KylePanel';
 
-/** HIMMEL reacts to the result: happy when passed, encouraging when not. Speaks only when asked. */
+/**
+ * HIMMEL reacts to the result: happy when passed, encouraging when not. Speaks only when asked.
+ * After a result that falls short, a verse from the checked library goes with the encouragement,
+ * unless the examinee asked for Scripture only on request.
+ */
 function KyleEncouragement({ passed, attemptId }: { passed: boolean; attemptId: string }) {
+  const { settings } = useApp();
+  const verse = !passed && (settings.faithContent ?? 'when-helpful') === 'when-helpful' ? verseFor(['failure', 'discouragement'], attemptId) : null;
   const message = passed
     ? 'Congratulations, you passed this exam! Review the items you missed so they stick.'
     : "Not quite there yet, and that's okay. Every mistake is a lesson. Let's review the explanations together. You've got this!";
+  const spoken = verse ? `${message} Here's a verse to carry with you, from ${spokenReference(verse)}: ${passageText(verse)}` : message;
   const sourceId = `results:${attemptId}`;
   const snap = useKyleSpeech();
   useEffect(() => {
-    kyleSpeech.load(message, { sourceId, intent: passed ? 'celebration' : 'encouragement', idleExpression: passed ? 'happy' : 'encouraging' });
+    kyleSpeech.load(spoken, { sourceId, intent: passed ? 'celebration' : 'encouragement', idleExpression: passed ? 'happy' : 'encouraging' });
     return () => { if (kyleSpeech.getSnapshot().sourceId === sourceId) kyleSpeech.stop(); };
-  }, [message, sourceId, passed]);
+  }, [spoken, sourceId, passed]);
   const mine = snap.sourceId === sourceId;
   return (
     <div className="flex items-start gap-3 md:w-72" data-testid="kyle-encouragement">
       <KyleAvatar3D size={76} bindSpeech expression={passed ? 'happy' : 'encouraging'} debugId="results" />
       <div className="glass-soft min-w-0 flex-1 p-3 text-sm">
         <p>{message}</p>
+        {verse && (
+          <figure className="mt-2 border-l-2 border-accent pl-2.5" data-testid="results-verse" data-ref={verse.ref}>
+            <blockquote className="leading-snug">{displayText(verse)}</blockquote>
+            <figcaption className="mt-0.5 text-xs text-muted">{citation(verse)}</figcaption>
+          </figure>
+        )}
         {mine && (
           <>
             <KyleSpeechStatus snap={snap} className="mt-2" />

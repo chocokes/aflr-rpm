@@ -137,6 +137,11 @@ export interface Settings {
   /** Owner preview of a model that has not been approved yet. */
   avatarPreviewUnapproved?: boolean;
   kylePanelMinimized?: boolean;
+  /**
+   * Bible verses and prayer from HIMMEL: 'when-helpful' (default) when the student seems
+   * discouraged, anxious or asks; 'on-request' only when the student asks (academic otherwise).
+   */
+  faithContent?: 'when-helpful' | 'on-request';
 }
 
 export type ExamMode =

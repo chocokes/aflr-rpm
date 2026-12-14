@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Apple, Bot, Database, Download, HardDrive, Monitor, PlayCircle, Route as RouteIcon, ShieldCheck, Smartphone, WifiOff } from 'lucide-react';
+import { Apple, Bot, Database, Download, HardDrive, Heart, Monitor, PlayCircle, Route as RouteIcon, ShieldCheck, Smartphone, WifiOff } from 'lucide-react';
 import { Card, PageHeader } from '@/components/ui';
 import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
 import { KyleSpeechStatus, KyleVoiceControls } from '@/kyle/KylePanel';
@@ -8,6 +8,7 @@ import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { replayIntro, replayTour } from '@/components/onboarding/Onboarding';
 import { APP } from '@/db/defaults';
 import { PERSONA } from '@/ai/persona';
+import { FAITH } from '@/ai/faith';
 import { useEffect, type ReactNode } from 'react';
 
 const HELP_TALK = `Hi! I'm HIMMEL, an AI study companion, not a real person. On this page you can learn how to install the app, how it works offline, how to back up your data, and how I answer questions. You can replay my introduction or the app walkthrough any time with the buttons here.`;
@@ -90,6 +91,18 @@ export default function Help() {
           </ul>
         </Section>
 
+        <Section icon={<Heart size={18} />} title="HIMMEL's faith and values">
+          <div data-testid="help-faith">
+            <ul>
+              <li>HIMMEL is a Christ-centered companion: kind, patient, humble and hopeful. When you seem discouraged, anxious or tired, or when you ask, HIMMEL may share a Bible verse, explain it simply, or offer a short prayer.</li>
+              <li>Verses are quoted word for word from the <b>World English Bible</b> (public domain), from a checked list built into the app. A box under the reply shows the exact text. A passage outside that list is marked as unchecked, so a misquoted verse never passes as Scripture.</li>
+              <li>Faith never replaces evidence-based psychology or professional care. HIMMEL never suggests that anxiety, depression or any mental illness comes from weak faith.</li>
+              <li>HIMMEL respects every belief. Choose <b>Only when I ask</b> under Settings → HIMMEL AI, or say "no religious content, please" in chat.</li>
+              <li>HIMMEL is an AI that assists, teaches, encourages and supports. HIMMEL is not a pastor, a prophet, a divine messenger, or a replacement for God, and never claims spiritual authority or messages from God.</li>
+            </ul>
+            <p className="mt-2 font-semibold">{FAITH.principle}</p>
+          </div>
+        </Section>
         <Section icon={<ShieldCheck size={18} />} title="About the question bank">
           <ul>
             <li>The built-in questions are <b>original practice items</b> written for this app and aligned to the PRC Table of Specifications (Developmental 20%, Abnormal 20%, Industrial-Organizational 20%, Psychological Assessment 40%). They are not actual board exam questions.</li>

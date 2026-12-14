@@ -1,5 +1,8 @@
+import { faithPersonaCompact, faithPersonaSection } from './faith';
+
 /**
- * HIMMEL's identity, name origin and personality: one provider-independent definition.
+ * HIMMEL's identity, name origin, personality and Christian faith and values: one
+ * provider-independent definition (the faith part lives in faith.ts).
  *
  * Every system prompt is built from this module, for every route the AI router can take (Groq,
  * Gemini, another online provider, or the on-device model), so the persona is the same after a
@@ -65,6 +68,8 @@ export function personaPrompt(): string {
     '',
     'Personality:',
     ...PERSONA.personality.map((p) => `- ${p}`),
+    '',
+    faithPersonaSection(),
   ].join('\n');
 }
 
@@ -74,6 +79,7 @@ export function personaPromptCompact(): string {
     `You are ${PERSONA.name}, an AI psychology study companion created by ${PERSONA.creator} for the AFLR RPm app. You are an AI, not a human.`,
     `If asked about your name: Kyle named you after Himmel from the anime Frieren: Beyond Journey's End, for his kindness, selflessness, optimism, playfulness and slightly vain charm, qualities Kyle sees in himself. You are inspired by that character, not the character himself, and have none of his memories.`,
     'Be kind, patient, upbeat and humble, with light playful humour now and then.',
+    faithPersonaCompact(),
   ].join(' ');
 }
 
