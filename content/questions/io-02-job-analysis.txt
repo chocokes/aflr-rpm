@@ -1,0 +1,231 @@
+# SUBJECT: industrial
+# TOPIC: Job Analysis and Competency Modeling
+# REF: Aamodt, M. G., Industrial/Organizational Psychology: An Applied Approach (Cengage), chapter "Job Analysis and Evaluation"
+# REF: Brannick, M. T., Levine, E. L., & Morgeson, F. P., Job and Work Analysis: Methods, Research, and Applications for Human Resource Management (Sage)
+# REF: McCormick, E. J., Jeanneret, P. R., & Mecham, R. C. (1972). A study of job characteristics and job dimensions as based on the Position Analysis Questionnaire. Journal of Applied Psychology, 56, 347–368
+# REF: Shippmann, J. S., et al. (2000). The practice of competency modeling. Personnel Psychology, 53, 703–740
+
+::E | Job analysis | Define job analysis
+The systematic process of gathering information about the tasks performed in a job and the knowledge, skills, abilities and other characteristics needed to perform them is called:
++ job analysis
+- job evaluation
+- performance appraisal
+- job enrichment
+= Job analysis is the foundation of most HR activities, including selection, training, performance appraisal and compensation.
+~ Job evaluation determines a job's worth for pay purposes; performance appraisal evaluates individual employees; job enrichment redesigns jobs to increase motivation.
+
+::E | Job analysis outputs | Distinguish job descriptions and job specifications
+Which statement correctly distinguishes a job description from a job specification?
++ A job description lists the tasks, duties and working conditions of a job; a job specification lists the KSAOs a person needs to perform it
+- A job description lists the KSAOs, whereas a job specification lists the tasks
+- Both documents list only the salary range
+- A job specification describes an individual employee's performance
+= Job descriptions focus on the work; job specifications focus on the worker requirements, which guide recruitment and selection.
+~ The second option reverses the documents; neither is limited to salary; individual performance is assessed in appraisal, not in a job specification.
+
+::E | Job analysis | Define KSAOs
+In job analysis, the abbreviation KSAOs refers to:
++ knowledge, skills, abilities and other characteristics
+- key standards for annual operations
+- knowledge, salary, authority and organization
+- kinds of supervision and appraisal outcomes
+= KSAOs describe the worker requirements for a job; "other characteristics" include personality traits, interests and licenses.
+~ The other expansions are not standard job analysis terms.
+
+::E | Job analysis approaches | Distinguish task-oriented and worker-oriented methods
+A job analysis method that focuses on the human attributes and general behaviors required across jobs, such as decision making or communicating, rather than on specific job tasks, is described as:
++ worker-oriented
+- task-oriented
+- compensation-oriented
+- outcome-oriented
+= Worker-oriented methods (for example, the Position Analysis Questionnaire) describe general human behaviors and allow comparisons across different jobs; task-oriented methods describe specific tasks performed in a particular job.
+~ Task-oriented methods focus on the work itself; the other terms are not standard categories of job analysis.
+
+::E | Job analysis | Identify uses of job analysis
+Which is the best reason an organization should conduct a job analysis before developing a selection test?
++ To identify the job's important tasks and KSAOs so the test measures job-related characteristics and is legally defensible
+- To determine how many employees to fire
+- To replace the need for any selection test
+- To set the company's advertising budget
+= Job analysis establishes job relatedness, which supports test validity and helps defend selection decisions against discrimination claims.
+~ Job analysis does not determine terminations, replace testing or set advertising budgets.
+
+::E | Job analysis methods | Identify direct observation
+A job analyst spends several days watching cashiers at work and recording what they do, how often and under what conditions. This method is best suited to jobs that:
++ involve observable, repetitive physical activities
+- consist mainly of mental tasks such as planning and judgment
+- occur only once a year
+- are performed in confidential settings
+= Observation works well for jobs with visible, short-cycle tasks; it is less useful for jobs whose key activities are cognitive, infrequent or confidential.
+~ Mental, infrequent and confidential tasks are difficult or impossible to observe directly.
+
+::E | Job analysis methods | Identify subject matter experts
+In job analysis, the people who know the job well and provide information about it, such as experienced incumbents and their supervisors, are called:
++ subject matter experts (SMEs)
+- applicants
+- external customers
+- job evaluators
+= SMEs supply information through interviews, questionnaires, critical incidents and panels; their selection affects the accuracy of the analysis.
+~ Applicants do not yet know the job; customers and job evaluators may contribute information, but the term for knowledgeable informants is SMEs.
+
+::E | Job evaluation | Define job evaluation
+An organization wants to decide how much each job should be paid relative to other jobs by systematically comparing the jobs' skill requirements, effort, responsibility and working conditions. This process is called:
++ job evaluation
+- job analysis
+- performance appraisal
+- job rotation
+= Job evaluation uses job analysis information to determine the relative worth of jobs; methods include ranking, classification, factor comparison and the point method.
+~ Job analysis describes jobs; performance appraisal evaluates individuals; job rotation moves employees between jobs.
+
+::M | Job analysis instruments | Identify the Position Analysis Questionnaire
+A standardized worker-oriented questionnaire, developed by McCormick and colleagues, rates jobs on about 190 elements grouped into divisions such as information input, mental processes, work output, relationships with others and job context. It is the:
++ Position Analysis Questionnaire (PAQ)
+- Functional Job Analysis
+- Critical Incident Technique
+- Job Descriptive Index
+= The PAQ allows quantitative comparisons across very different jobs and has been used to estimate test requirements and pay levels.
+~ Functional Job Analysis rates data, people and things; the critical incident technique collects behavioral examples; the Job Descriptive Index measures job satisfaction.
+
+::M | Job analysis methods | Identify the critical incident technique
+To learn what distinguishes good from poor customer service representatives, an analyst asks supervisors to describe specific examples of especially effective and ineffective behavior they have observed. This method, developed by John Flanagan, is the:
++ critical incident technique
+- Position Analysis Questionnaire
+- task inventory
+- job element method
+= Critical incidents are grouped into dimensions of performance and are often used to build behaviorally anchored rating scales and structured interview questions.
+~ The PAQ is a standardized questionnaire; task inventories list tasks for rating; the job element method focuses on worker characteristics.
+
+::M | Job analysis methods | Identify Functional Job Analysis
+Sidney Fine's job analysis method describes what workers do in terms of their functioning in relation to three areas. Which set names them?
++ Data, people and things
+- Knowledge, skills and abilities
+- Inputs, processes and outputs
+- Tasks, duties and responsibilities
+= Functional Job Analysis rates each job on the complexity of the worker's involvement with data, people and things; it was used in the Dictionary of Occupational Titles.
+~ KSAs are worker requirements; inputs, processes and outputs describe systems; tasks, duties and responsibilities are elements of a job description.
+
+::M | Occupational information | Identify O*NET
+The U.S. Department of Labor's online database that replaced the Dictionary of Occupational Titles and describes occupations in terms of worker characteristics, requirements and work context is:
++ O*NET (the Occupational Information Network)
+- the Position Analysis Questionnaire
+- the Strong Interest Inventory
+- the Fleishman Job Analysis Survey
+= O*NET provides a common language for describing hundreds of occupations and is widely used for job analysis, career guidance and research.
+~ The PAQ and Fleishman survey are job analysis instruments; the Strong is an interest inventory.
+
+::M | Competency modeling | Distinguish competency modeling from job analysis
+Compared with traditional job analysis, competency modeling typically:
++ identifies broader characteristics linked to organizational strategy and applying across many jobs, often with less methodological rigor
+- focuses narrowly on the specific tasks of a single job
+- is required by law, whereas job analysis is optional
+- ignores organizational values and goals
+= Shippmann and colleagues found that competency models are more future-oriented and tied to business strategy, whereas job analysis is generally more rigorous and focused on specific jobs; combining the approaches is recommended.
+~ Narrow task focus describes job analysis; competency modeling is not legally required; it explicitly incorporates organizational values and goals.
+
+::M | Job evaluation | Identify the point method
+A company identifies compensable factors such as skill, effort, responsibility and working conditions, assigns points to levels of each factor and sums the points to rank jobs for pay. This job evaluation method is the:
++ point method
+- ranking method
+- paired comparison method of performance appraisal
+- forced distribution method
+= The point method is the most widely used quantitative job evaluation approach; point totals are linked to pay through a wage trend line based on market data.
+~ The ranking method orders whole jobs without factors; paired comparison and forced distribution are performance appraisal methods.
+
+::M | Compensation | Define comparable worth
+The principle that jobs of equal value to an organization should be paid equally, even when the jobs are different in content, such as a female-dominated clerical job and a male-dominated maintenance job, is called:
++ comparable worth
+- equal pay for equal work
+- internal promotion
+- skill-based pay
+= Comparable worth addresses pay gaps that arise when female-dominated jobs are paid less than male-dominated jobs of similar value, as judged by job evaluation.
+~ Equal pay for equal work requires substantially the same job; internal promotion and skill-based pay are unrelated concepts.
+
+::M | Job analysis terminology | Distinguish position, job and job family
+In a hospital, Maria, Jose and Ana each perform the duties of a staff nurse. In job analysis terms:
++ each person holds a position, the three positions make up one job, and related jobs such as staff nurse and charge nurse form a job family
+- each person holds a job, and the three together form a position
+- the hospital has three different job families
+- a position and a job family are the same thing
+= A position is the set of duties performed by one person; a job is a group of positions with similar duties; a job family is a group of related jobs.
+~ The other options misuse these terms.
+
+::M | Job analysis instruments | Identify ability-based job analysis
+A job analysis method asks SMEs to rate how much a job requires each of about 50 specific abilities, such as oral comprehension, manual dexterity, static strength and night vision. This method is the:
++ Fleishman Job Analysis Survey
+- Critical Incident Technique
+- Functional Job Analysis
+- Job Descriptive Index
+= The Fleishman Job Analysis Survey, based on Fleishman's taxonomy of human abilities, covers cognitive, psychomotor, physical and sensory-perceptual abilities and helps identify tests for selection.
+~ The other methods collect behavioral examples, rate data/people/things or measure satisfaction.
+
+::D | Job analysis instruments | Evaluate a limitation of the PAQ
+Which is a well-known limitation of the Position Analysis Questionnaire?
++ Its items require a high reading level, so it is usually completed by trained analysts rather than by incumbents with limited education
+- It cannot be used to compare different jobs
+- It contains only three items
+- It focuses only on specific tasks of one job
+= Studies found that the PAQ requires roughly a college-level reading ability; its generic items are also less useful for writing detailed job descriptions or training content.
+~ Comparing jobs is one of the PAQ's strengths; it has many items; it is worker-oriented rather than task-specific.
+
+::D | Accuracy of job analysis | Identify sources of inaccuracy
+Morgeson and Campion noted that job incumbents sometimes rate their tasks as more important or difficult than they really are. This inflation is best explained by:
++ impression management, in which incumbents present their jobs in a favorable light
+- a lack of any knowledge of their own jobs
+- the use of observation instead of questionnaires
+- random error with no systematic direction
+= Social and cognitive influences, including self-presentation, conformity in SME groups and limited information processing, can bias job analysis data; using multiple sources and methods improves accuracy.
+~ Incumbents usually know their jobs well; the bias is systematic rather than random; it occurs mainly with self-report questionnaires and interviews.
+
+::D | Job analysis methods | Identify cognitive task analysis
+To design training for air-traffic controllers, analysts interview experts about the cues they attend to, the mental models they use and how they make decisions under time pressure. This approach is called:
++ cognitive task analysis
+- time-and-motion study
+- the point method
+- direct observation of physical tasks
+= Cognitive task analysis identifies the knowledge, thought processes and decision strategies underlying expert performance, which traditional task-focused methods may miss.
+~ Time-and-motion study and observation focus on visible actions; the point method is a job evaluation technique.
+
+::D | Functional Job Analysis | Interpret Dictionary of Occupational Titles codes
+In the data, people and things scales used in the Dictionary of Occupational Titles, how do the numerical levels relate to complexity?
++ Lower numbers indicate more complex functions, such as synthesizing data or mentoring people
+- Higher numbers always indicate more complex functions
+- All numbers indicate the same level of complexity
+- The numbers indicate the job's salary grade
+= In the DOT worker-function scales, 0 represents the highest level (for example, synthesizing for data, mentoring for people and setting up for things), and higher numbers represent simpler functions.
+~ The scale runs from complex (low numbers) to simple (high numbers) and is unrelated to salary grades.
+
+::D | Strategic job analysis | Identify future-oriented job analysis
+A company planning to introduce new technology wants to identify the tasks and KSAOs that a job will require three years from now, rather than describing the job as it is today. This approach is called:
++ strategic (future-oriented) job analysis
+- retrospective job analysis
+- critical incident analysis of past behavior only
+- job rotation
+= Strategic job analysis, described by Schneider and Konz, uses SMEs and planners to anticipate how jobs will change, so that selection and training can prepare for future requirements.
+~ The other options focus on past or current behavior or are not job analysis methods.
+
+::D | Competency modeling | Evaluate competency models
+Which statement best reflects research comparing competency modeling with traditional job analysis?
++ Competency models better connect worker characteristics to organizational strategy and are more acceptable to managers, but they are typically less rigorous in methods and documentation
+- Competency models are always more reliable than job analysis
+- Competency modeling makes job analysis legally unnecessary in all cases
+- Competency models never mention organizational values
+= Shippmann and colleagues rated job analysis higher on methodological rigor and competency modeling higher on links to business goals; combining them can capture strengths of both.
+~ Competency models are not always more reliable, do not replace job analysis for legal defensibility and explicitly reflect organizational values.
+
+::D | Compensation | Distinguish internal and external equity
+An organization uses job evaluation to make sure that jobs requiring more skill and responsibility are paid more than jobs requiring less, and it uses salary surveys to compare its pay with that of other employers. These two concerns are, respectively:
++ internal equity and external equity
+- external equity and internal equity
+- procedural justice and interactional justice
+- comparable worth and the glass ceiling
+= Internal equity concerns fairness of pay relative to other jobs within the organization; external equity concerns pay relative to the labor market.
+~ The second option reverses the terms; procedural and interactional justice concern fairness of procedures and treatment; the glass ceiling concerns barriers to advancement.
+
+::D | Legal issues | Relate job analysis to content validity
+When an organization defends a selection test on the basis of content validity, why is a thorough job analysis essential?
++ Content validity depends on showing that the test samples important job tasks or KSAOs identified through job analysis
+- Content validity is established only by correlating test scores with performance ratings
+- Job analysis is needed only for setting pay
+- Content validity does not require any information about the job
+= Professional standards and legal guidelines expect content-validated tests to be based on a documented job analysis showing that the test content represents the job domain.
+~ Correlating scores with performance is criterion-related validation; job analysis serves selection as well as pay; content validity requires detailed job information.

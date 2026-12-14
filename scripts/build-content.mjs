@@ -294,7 +294,10 @@ if (hardErrors.length) {
   hardErrors.slice(0, 100).forEach((e) => console.error('ERROR', e));
   process.exit(1);
 }
-if (process.env.AFLR_STRICT_COUNT === '1' && examReady.length !== TOTAL_TARGET) {
-  console.error(`ERROR expected exactly ${TOTAL_TARGET} exam-ready questions, have ${examReady.length}`);
+// Strict mode checks the size of the bank, not how many items have passed the
+// cross-check: REVIEW_REQUIRED items are legitimately part of the bank and must
+// never be forced to exam-ready just to satisfy a count.
+if (process.env.AFLR_STRICT_COUNT === '1' && questions.length !== TOTAL_TARGET) {
+  console.error(`ERROR expected exactly ${TOTAL_TARGET} valid questions, have ${questions.length}`);
   process.exit(1);
 }

@@ -1,0 +1,324 @@
+# SUBJECT: industrial
+# TOPIC: Leadership
+# REF: Northouse, P. G., Leadership: Theory and Practice (Sage)
+# REF: Yukl, G., Leadership in Organizations (Pearson)
+# REF: Judge, T. A., Bono, J. E., Ilies, R., & Gerhardt, M. W. (2002). Personality and leadership: A qualitative and quantitative review. Journal of Applied Psychology, 87, 765–780
+# REF: Judge, T. A., & Piccolo, R. F. (2004). Transformational and transactional leadership: A meta-analytic test of their relative validity. Journal of Applied Psychology, 89, 755–768
+# REF: Graen, G. B., & Uhl-Bien, M. (1995). Relationship-based approach to leadership. The Leadership Quarterly, 6, 219–247
+# REF: Tepper, B. J. (2000). Consequences of abusive supervision. Academy of Management Journal, 43, 178–190
+# REF: House, R. J., et al., Culture, Leadership, and Organizations: The GLOBE Study of 62 Societies (Sage)
+
+::E | Trait approach | Identify the great man theory
+The earliest approach to leadership, which held that great leaders are born with special characteristics that set them apart from followers, is the:
++ trait ("great man") approach
+- behavioral approach
+- contingency approach
+- leader–member exchange approach
+= Early trait research searched for characteristics that distinguish leaders from nonleaders; later research found that some traits are related to leadership but are not sufficient by themselves.
+~ The behavioral approach studies what leaders do; contingency approaches consider the situation; LMX focuses on leader–follower relationships.
+
+::E | Behavioral approach | Identify the Ohio State dimensions
+The Ohio State leadership studies identified two broad dimensions of leader behavior. Which pair names them?
++ Consideration and initiating structure
+- Task identity and task significance
+- Expectancy and valence
+- Hygiene factors and motivators
+= Consideration involves concern for followers' welfare and mutual trust; initiating structure involves defining roles, tasks and goals.
+~ The other pairs come from job design, expectancy theory and two-factor theory.
+
+::E | Behavioral approach | Identify the Michigan studies' orientations
+The University of Michigan leadership studies distinguished leaders who focused on people's needs and relationships from those who focused on technical aspects of the job and production. These orientations are called:
++ employee-centered and production-centered (job-centered)
+- transformational and transactional
+- autocratic and laissez-faire only
+- high-LPC and low-LPC
+= The Michigan studies, like the Ohio State studies, identified relationship- and task-oriented behavior patterns; employee-centered supervisors tended to have more productive work groups.
+~ Transformational and transactional styles come from Burns and Bass; LPC comes from Fiedler's contingency model.
+
+::E | Transformational leadership | Define transformational leadership
+A leader inspires followers with a compelling vision, serves as a role model, challenges them to think creatively and attends to each person's development, motivating them to perform beyond expectations. This is:
++ transformational leadership
+- transactional leadership
+- laissez-faire leadership
+- management by exception
+= Transformational leadership, described by Burns and developed by Bass, raises followers' motivation and commitment to shared goals.
+~ Transactional leadership exchanges rewards for performance; laissez-faire is the absence of leadership; management by exception intervenes only when problems arise.
+
+::E | Transactional leadership | Identify contingent reward
+A supervisor clarifies what employees must accomplish and gives them bonuses when they meet their targets. This behavior is called:
++ contingent reward, a form of transactional leadership
+- intellectual stimulation
+- individualized consideration
+- laissez-faire leadership
+= Transactional leadership is based on exchanges between leader and followers; contingent reward links rewards to meeting agreed goals.
+~ Intellectual stimulation and individualized consideration are transformational behaviors; laissez-faire leaders avoid responsibility.
+
+::E | Leadership styles | Identify laissez-faire leadership
+A manager avoids making decisions, is absent when needed and gives employees no direction or feedback. This is described as:
++ laissez-faire leadership
+- transformational leadership
+- directive leadership
+- servant leadership
+= Laissez-faire leadership is the absence of leadership and is consistently associated with poor outcomes.
+~ The other styles involve active engagement with followers.
+
+::E | Contingency models | Identify Fiedler's LPC scale
+In Fiedler's contingency model, a leader's style is measured by asking the leader to describe the person he or she has worked with least effectively. This measure is the:
++ Least Preferred Coworker (LPC) scale
+- Leader Behavior Description Questionnaire
+- Multifactor Leadership Questionnaire
+- Job Descriptive Index
+= Leaders who describe their least preferred coworker relatively favorably (high LPC) are considered relationship-oriented; those who describe the person harshly (low LPC) are considered task-oriented.
+~ The LBDQ measures consideration and initiating structure; the MLQ measures transformational and transactional leadership; the JDI measures job satisfaction.
+
+::E | Contingency models | Identify situational leadership
+Hersey and Blanchard's model proposes that leaders should adjust the amount of direction and support they provide according to followers' readiness (maturity), meaning their ability and willingness to do the task. This model is called:
++ situational leadership theory
+- path–goal theory
+- leader–member exchange theory
+- the trait approach
+= Situational leadership prescribes telling, selling, participating or delegating depending on the follower's readiness level.
+~ Path–goal theory focuses on clearing paths to goals; LMX focuses on dyadic relationships; the trait approach focuses on leader characteristics.
+
+::E | Contingency models | Identify path–goal theory
+Robert House's theory proposes that effective leaders motivate followers by clarifying the paths to their goals, removing obstacles and providing rewards, using directive, supportive, participative or achievement-oriented behavior depending on the situation. This is:
++ path–goal theory
+- Fiedler's contingency model
+- the Vroom–Yetton model
+- great man theory
+= Path–goal theory is based on expectancy theory: leaders increase followers' expectancies and the value of outcomes.
+~ Fiedler's model matches fixed leader style with situations; the Vroom–Yetton model concerns decision participation; great man theory focuses on inborn traits.
+
+::E | Leader–member exchange | Define in-groups and out-groups
+A manager develops high-trust, high-support relationships with a few subordinates and more formal, contract-based relationships with others. Leader–member exchange (LMX) theory calls these two groups the:
++ in-group and out-group
+- formal and informal organization
+- line and staff
+- high-LPC and low-LPC groups
+= LMX theory proposes that leaders form different quality exchange relationships with each follower; high-quality exchanges are associated with better outcomes.
+~ The other terms refer to organizational structure or Fiedler's leadership style measure.
+
+::E | Contemporary approaches | Identify servant leadership
+A leader whose primary focus is serving followers' needs, helping them grow and putting their interests and those of the community ahead of his or her own reflects the approach described by Robert Greenleaf as:
++ servant leadership
+- laissez-faire leadership
+- transactional leadership
+- autocratic leadership
+= Servant leadership emphasizes empathy, stewardship and commitment to followers' growth.
+~ Laissez-faire leaders avoid leading; transactional leaders focus on exchanges; autocratic leaders make decisions alone.
+
+::M | Contingency models | Identify Fiedler's situational favorability factors
+In Fiedler's contingency model, situational favorability (situational control) is determined by three factors. Which set names them?
++ Leader–member relations, task structure and position power
+- Skill variety, autonomy and feedback
+- Expectancy, instrumentality and valence
+- Telling, selling and delegating
+= Leader–member relations are considered the most important factor, followed by task structure and position power.
+~ The other sets come from the job characteristics model, expectancy theory and situational leadership theory.
+
+::M | Contingency models | Match LPC style to situation
+According to Fiedler's contingency model, task-oriented (low-LPC) leaders are expected to be most effective in situations that are:
++ either very favorable or very unfavorable
+- only moderately favorable
+- always unfavorable only
+- irrelevant to leader effectiveness
+= Low-LPC leaders perform best when situational control is very high or very low; high-LPC (relationship-oriented) leaders perform best in moderately favorable situations.
+~ Moderately favorable situations favor high-LPC leaders, and the model holds that effectiveness depends on matching style to the situation.
+
+::M | Situational leadership | Match style to readiness
+According to Hersey and Blanchard's situational leadership theory, which style is recommended for followers who are both able and willing (high readiness) to do a task?
++ Delegating
+- Telling
+- Selling
+- Participating
+= Highly ready followers need little direction or support, so the leader can delegate responsibility for decisions and implementation.
+~ Telling suits followers who are unable and unwilling; selling suits those unable but willing; participating suits those able but unwilling or insecure.
+
+::M | Path–goal theory | Match behavior to task
+According to path–goal theory, which leader behavior is most likely to increase satisfaction among employees doing boring, stressful, highly structured tasks?
++ Supportive leadership
+- Directive leadership
+- Laissez-faire leadership
+- Abusive supervision
+= When tasks are already clear, directive behavior is redundant; supportive behavior makes unpleasant work more tolerable. Directive leadership is more useful when tasks are ambiguous.
+~ Directive behavior adds little when tasks are structured; laissez-faire leadership and abusive supervision are not recommended styles.
+
+::M | Decision making | Identify the Vroom–Yetton model
+A leadership model asks the leader a series of questions about decision quality, the information available and the importance of subordinate acceptance to decide how much subordinates should participate in a decision, from autocratic to group decision. This is the:
++ normative decision model of Vroom and Yetton
+- Fiedler contingency model
+- managerial grid
+- leader–member exchange model
+= The Vroom–Yetton (later Vroom–Jago) model uses a decision tree to select among autocratic, consultative and group decision processes.
+~ The other models do not prescribe levels of participation in decisions.
+
+::M | Transformational leadership | Identify intellectual stimulation
+A department head encourages employees to question long-held assumptions, look at old problems in new ways and propose creative solutions without fear of criticism. Among Bass's components of transformational leadership, this is:
++ intellectual stimulation
+- idealized influence
+- inspirational motivation
+- individualized consideration
+= Bass's four I's are idealized influence (role modeling), inspirational motivation (vision), intellectual stimulation (encouraging creativity) and individualized consideration (attention to each follower's needs).
+~ The other components involve role modeling, vision and individual coaching rather than challenging assumptions.
+
+::M | Behavioral approach | Interpret the managerial grid
+On Blake and Mouton's managerial grid, which plots concern for production against concern for people on 9-point scales, the style they considered most effective is:
++ 9,9 (team management)
+- 1,1 (impoverished management)
+- 9,1 (authority-compliance)
+- 1,9 (country club management)
+= Team management combines high concern for production with high concern for people, building commitment and trust.
+~ Impoverished management shows little concern for either; authority-compliance emphasizes production; country club management emphasizes people.
+
+::M | Substitutes for leadership | Identify substitutes for leadership
+Kerr and Jermier proposed that some factors make leader behavior unnecessary. Which is an example of a substitute for task-oriented leadership?
++ Highly experienced, professionally trained employees who know how to do their work
+- An inexperienced new hire
+- An ambiguous, constantly changing task
+- A group with no rules or procedures
+= Substitutes include follower ability and professional orientation, routine or intrinsically satisfying tasks and formalized procedures; neutralizers prevent leader behavior from having an effect.
+~ Inexperience, ambiguity and lack of structure increase the need for direction.
+
+::M | Leadership perceptions | Identify implicit leadership theories
+Followers judge a person as a leader when the person matches their mental image of what a leader should be like, such as being intelligent, dedicated and articulate. Lord and colleagues explain this through:
++ implicit leadership theories (leader prototypes)
+- the managerial grid
+- equity theory
+- job characteristics theory
+= Leadership categorization theory proposes that people compare others to a prototype; a good match increases the likelihood of being perceived as a leader.
+~ The other theories do not concern how followers perceive leaders.
+
+::M | Charismatic leadership | Identify charismatic leader behaviors
+According to House's theory of charismatic leadership, which set of behaviors is characteristic of charismatic leaders?
++ Articulating an appealing vision, showing confidence in followers, role modeling and taking personal risks for the vision
+- Avoiding decisions and giving no feedback
+- Monitoring errors and intervening only when standards are not met
+- Following procedures exactly with no change
+= Charismatic leaders arouse strong emotional commitment by communicating high expectations, confidence and a vision; charisma can be used ethically or unethically.
+~ Avoiding decisions is laissez-faire; monitoring errors is management by exception; rigid rule following is not charismatic.
+
+::M | Authentic leadership | Identify authentic leadership
+A leader who is self-aware, openly shares information and feelings, weighs evidence before deciding and acts according to firm moral values is showing:
++ authentic leadership
+- laissez-faire leadership
+- abusive supervision
+- management by exception
+= Authentic leadership includes self-awareness, relational transparency, balanced processing and an internalized moral perspective.
+~ The other styles do not involve transparency and moral consistency.
+
+::M | Trait approach | Identify the Big Five correlate of leadership
+Judge and colleagues' (2002) meta-analysis of personality and leadership found that which Big Five trait was the strongest and most consistent correlate of leadership?
++ Extraversion
+- Agreeableness
+- Neuroticism (positive correlation)
+- No Big Five trait was related to leadership
+= Extraversion (about .31) was the strongest correlate, followed by conscientiousness and openness; neuroticism correlated negatively with leadership.
+~ Agreeableness was the weakest correlate, neuroticism correlated negatively, and the Big Five as a set had a multiple correlation of about .48.
+
+::D | Fiedler's model | Apply situational favorability
+A newly appointed leader has poor relations with group members, is assigned a vague and unstructured task and has little formal authority to reward or punish. According to Fiedler, which leader would be expected to be more effective?
++ A low-LPC (task-oriented) leader, because the situation is very unfavorable
+- A high-LPC (relationship-oriented) leader, because the situation is very favorable
+- A high-LPC leader, because the situation is moderately favorable
+- Neither, because Fiedler's model does not consider the situation
+= Poor relations, low structure and weak power define the least favorable situation, in which task-oriented leaders are predicted to perform better.
+~ The situation is very unfavorable, not favorable or moderate, and the model depends on the situation.
+
+::D | Full range leadership | Interpret meta-analytic findings
+Judge and Piccolo's (2004) meta-analysis of the full range leadership model found that:
++ transformational leadership and contingent reward were both positively related to outcomes, whereas laissez-faire leadership was negatively related
+- only laissez-faire leadership predicted outcomes positively
+- contingent reward was unrelated to any outcome
+- transformational leadership was negatively related to follower satisfaction
+= Transformational leadership showed the highest overall validity, contingent reward was also strongly related to outcomes, and laissez-faire leadership was negatively related to effectiveness.
+~ Laissez-faire was negative, contingent reward was valid and transformational leadership was positively related to satisfaction.
+
+::D | Full range leadership | Identify the augmentation effect
+Bass proposed that transformational leadership explains variance in follower effort and performance beyond that explained by transactional leadership. This is called the:
++ augmentation effect
+- halo effect
+- substitution effect
+- Pygmalion effect
+= According to the augmentation hypothesis, transformational leadership builds on effective transactional exchanges rather than replacing them.
+~ Halo is a rating error, substitutes for leadership come from Kerr and Jermier, and the Pygmalion effect concerns expectations.
+
+::D | Leader–member exchange | Identify the stages of leadership making
+Graen and Uhl-Bien's leadership-making model describes how a leader–follower relationship develops. Which sequence lists its phases?
++ Stranger, acquaintance, mature partnership
+- Forming, storming, norming, performing
+- Unfreezing, changing, refreezing
+- Telling, selling, participating, delegating
+= Relationships begin with formal, role-defined exchanges and can develop into high-trust partnerships with mutual influence.
+~ The other sequences describe group development, Lewin's change model and situational leadership styles.
+
+::D | Leader motives | Identify the leadership motive pattern
+McClelland and Boyatzis found that managers who were promoted to higher levels in a large company typically showed a "leadership motive pattern." Which combination describes it?
++ High need for power, low need for affiliation and high activity inhibition (self-control)
+- High need for affiliation and low need for power
+- Low need for achievement and low need for power
+- High need for affiliation and low self-control
+= A socialized power motive combined with self-control predicted managerial success in nontechnical management roles; high affiliation needs may lead managers to avoid difficult decisions.
+~ The other combinations do not match the pattern associated with managerial advancement.
+
+::D | Situational leadership | Apply the selling style
+A new team member is enthusiastic and willing to learn, but lacks the skills to do the task. According to Hersey and Blanchard, which leadership style is most appropriate?
++ Selling (coaching): high direction and high support
+- Delegating: low direction and low support
+- Participating: low direction and high support
+- Telling with no support at all
+= Followers who are unable but willing need direction because of their limited skill and support to maintain their motivation, which matches the selling (coaching) style.
+~ Delegating suits able and willing followers; participating suits able but unwilling or insecure followers; telling suits unable and unwilling followers and still involves some explanation.
+
+::D | Vroom–Yetton model | Apply decision rules
+A manager must choose a new work schedule. Many possible schedules are acceptable to the company, but employees will resist any schedule they do not accept, they share the organization's goals, and the manager's decision alone is unlikely to be accepted. According to the Vroom–Yetton model, the most appropriate decision process is:
++ a group decision in which the manager and subordinates reach a consensus
+- an autocratic decision made by the manager alone without input
+- an autocratic decision after collecting only factual information
+- letting the most senior employee decide alone
+= When acceptance is critical, an autocratic decision would not be accepted and subordinates share organizational goals, the model recommends group participation.
+~ Autocratic processes risk rejection; delegating to one senior employee does not secure group acceptance.
+
+::D | Cross-cultural leadership | Interpret GLOBE findings
+The GLOBE project studied leadership in 62 societies. Which leadership dimension was universally endorsed as contributing to outstanding leadership?
++ Charismatic/value-based leadership
+- Self-protective leadership
+- Autonomous leadership
+- Laissez-faire leadership
+= Charismatic/value-based and team-oriented leadership were endorsed across cultures; self-protective and autonomous leadership were viewed less favorably or varied across cultures.
+~ The other dimensions were not universally endorsed, and laissez-faire leadership was not a GLOBE dimension.
+
+::D | Destructive leadership | Define abusive supervision
+Tepper defined a destructive form of leadership as subordinates' perceptions of the extent to which supervisors engage in the sustained display of hostile verbal and nonverbal behaviors, excluding physical contact. This is called:
++ abusive supervision
+- laissez-faire leadership
+- management by exception
+- initiating structure
+= Abusive supervision, such as public ridicule or angry outbursts, is associated with lower job satisfaction, lower commitment, psychological distress and counterproductive behavior.
+~ Laissez-faire is passive avoidance; management by exception involves correcting deviations; initiating structure involves organizing work.
+
+::D | Leadership attribution | Identify the romance of leadership
+Meindl observed that people tend to give leaders excessive credit for organizational success and excessive blame for failure, even when outcomes are largely caused by external factors such as the economy. This tendency is called the:
++ romance of leadership
+- augmentation effect
+- leadership motive pattern
+- substitutes for leadership
+= The romance of leadership reflects followers' tendency to explain complex events in terms of leadership.
+~ The augmentation effect concerns transformational leadership; the motive pattern concerns leader needs; substitutes make leadership less necessary.
+
+::M | Leadership criteria | Distinguish leader emergence from effectiveness
+In leaderless group studies, researchers record which member others come to see as the leader. This outcome, which Lord and colleagues found to be strongly related to perceived intelligence, is called:
++ leader emergence
+- leader effectiveness
+- leader–member exchange quality
+- substitutes for leadership
+= Leader emergence concerns whether a person is perceived as leaderlike or becomes a leader; leader effectiveness concerns how well the leader's group or unit performs.
+~ Effectiveness concerns group performance; LMX concerns dyadic relationships; substitutes are situational factors.
+
+::D | Fiedler's model | Identify Fiedler's recommendation for improving effectiveness
+Because Fiedler viewed leadership style (LPC) as relatively stable, his Leader Match training program recommended that leaders improve their effectiveness by:
++ changing the situation, such as task structure or relations with members, to fit their style
+- changing their personality to fit each situation
+- delegating every decision to subordinates
+- ignoring situational factors completely
+= Fiedler argued that it is easier to engineer the job to match the leader than to change the leader's basic orientation; this contrasts with situational leadership theory, which expects leaders to adapt their behavior.
+~ Fiedler did not expect leaders to change their style, and his model depends on situational factors.

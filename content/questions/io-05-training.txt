@@ -1,0 +1,233 @@
+# SUBJECT: industrial
+# TOPIC: Training and Development
+# REF: Goldstein, I. L., & Ford, J. K., Training in Organizations: Needs Assessment, Development, and Evaluation (Wadsworth)
+# REF: Kirkpatrick, D. L., & Kirkpatrick, J. D., Evaluating Training Programs: The Four Levels (Berrett-Koehler)
+# REF: Baldwin, T. T., & Ford, J. K. (1988). Transfer of training: A review and directions for future research. Personnel Psychology, 41, 63–105
+# REF: Alliger, G. M., Tannenbaum, S. I., Bennett, W., Traver, H., & Shotland, A. (1997). A meta-analysis of the relations among training criteria. Personnel Psychology, 50, 341–358
+# REF: Keith, N., & Frese, M. (2008). Effectiveness of error management training: A meta-analysis. Journal of Applied Psychology, 93, 59–69
+# REF: Republic Act 7796, Technical Education and Skills Development Act of 1994
+
+::E | Training design | Identify the first step in training
+Before designing a training program, an organization determines what training is needed, where it is needed and who needs it. This first step is called:
++ needs assessment (needs analysis)
+- training evaluation
+- transfer of training
+- job rotation
+= A needs assessment usually includes organizational, task (job) and person analyses, which ensure that training addresses real performance gaps.
+~ Evaluation occurs after training; transfer is applying learning on the job; job rotation is a development method.
+
+::E | Training evaluation | Identify Kirkpatrick's reaction level
+At the end of a workshop, trainees complete a survey about whether they liked the trainer, found the content useful and enjoyed the activities. In Kirkpatrick's model, this measures:
++ reactions
+- learning
+- behavior
+- results
+= Reactions (level 1) assess trainees' satisfaction; learning (level 2), behavior (level 3) and results (level 4) assess knowledge gained, on-the-job use and organizational outcomes.
+~ The other levels require tests, observations of job behavior or organizational data.
+
+::E | Training methods | Identify apprenticeship
+A program in which a new electrician combines classroom instruction with supervised, hands-on work under an experienced electrician over an extended period is called:
++ an apprenticeship
+- programmed instruction
+- a case study
+- sensitivity training
+= Apprenticeships combine formal instruction and on-the-job training, common in skilled trades.
+~ Programmed instruction is self-paced material; case studies analyze written situations; sensitivity training focuses on interpersonal awareness.
+
+::E | Transfer of training | Define transfer of training
+The extent to which trainees apply the knowledge and skills learned in training to their actual jobs, and maintain them over time, is called:
++ transfer of training
+- needs assessment
+- overlearning
+- reaction evaluation
+= Positive transfer is the ultimate goal of training; learning that is not used on the job has little value to the organization.
+~ Needs assessment precedes training; overlearning is practice beyond mastery; reaction evaluation measures trainee satisfaction.
+
+::E | Practice conditions | Compare massed and distributed practice
+For better long-term retention, training sessions should generally use:
++ distributed (spaced) practice, with practice sessions spread out over time
+- massed practice, with all practice crammed into one long session
+- no practice at all
+- only lectures without application
+= The spacing effect shows that distributed practice generally produces better retention than massed practice.
+~ Massed practice is less effective for retention, and practice and application improve learning.
+
+::E | Training methods | Identify behavior modeling
+Supervisors in a training program watch a video of a skilled manager handling a complaint, practice the same steps in role plays and receive feedback. This method, based on Bandura's social learning theory, is called:
++ behavior modeling
+- programmed instruction
+- vestibule training
+- job rotation
+= Behavior modeling uses observation of a model, rehearsal, feedback and transfer to teach interpersonal and supervisory skills.
+~ Programmed instruction is self-paced text or computer learning; vestibule training uses simulated equipment; job rotation moves employees across jobs.
+
+::E | Development methods | Define mentoring
+A senior employee provides career guidance, advice and emotional support to a junior employee over a long period. This relationship is called:
++ mentoring
+- vestibule training
+- programmed instruction
+- the in-basket technique
+= Mentors provide career functions, such as sponsorship and coaching, and psychosocial functions, such as acceptance and counseling.
+~ Vestibule training and programmed instruction are training methods; the in-basket is an assessment exercise.
+
+::E | Training methods | Identify vestibule training
+Bank tellers are trained in a separate room that has the same counters, computers and cash drawers as the real branch, so they can practice without affecting real customers. This is called:
++ vestibule training
+- on-the-job coaching
+- a lecture
+- a case study
+= Vestibule training uses a simulated work area that replicates the real workplace, providing realistic practice without the risks of actual work.
+~ On-the-job coaching happens in the real work setting; lectures and case studies do not use simulated equipment.
+
+::M | Training evaluation | Identify Kirkpatrick's behavior level
+Three months after a customer service workshop, supervisors observe whether trainees actually use the new complaint-handling steps with customers. In Kirkpatrick's model, this evaluates:
++ behavior
+- reactions
+- learning
+- results
+= Level 3 (behavior) assesses transfer of learning to the job, whereas results (level 4) would examine outcomes such as customer satisfaction or complaints.
+~ Reactions concern satisfaction; learning concerns knowledge or skill gained by the end of training; results concern organizational outcomes.
+
+::M | Needs assessment | Identify person analysis
+In a needs assessment, comparing each employee's current performance with job standards to identify which employees need training and in what areas is called:
++ person analysis
+- organizational analysis
+- task analysis
+- utility analysis
+= Organizational analysis examines goals and resources, task analysis identifies tasks and KSAOs needed, and person analysis identifies who needs training.
+~ Organizational and task analyses address the organization and the job; utility analysis estimates financial value.
+
+::M | Transfer of training | Apply the theory of identical elements
+A company trains pilots in a flight simulator that closely reproduces the real cockpit, sounds and procedures. According to Thorndike's theory of identical elements, this should:
++ increase transfer, because the training and job situations share many elements
+- decrease transfer, because similarity causes interference
+- have no effect on transfer
+- eliminate the need for evaluation
+= Transfer is greater when stimuli and responses in training resemble those on the job; this is the basis of high-fidelity simulation.
+~ Similar elements generally increase transfer, and training still needs evaluation.
+
+::M | Practice conditions | Define overlearning
+Emergency room staff practice resuscitation procedures many times after they can already perform them correctly, so that they can perform them automatically under stress. This is called:
++ overlearning
+- massed practice
+- negative transfer
+- spontaneous recovery
+= Overlearning, or practice beyond the point of initial mastery, improves retention and automaticity, which is valuable for infrequent or critical tasks.
+~ Massed practice is crammed practice; negative transfer is interference; spontaneous recovery is a conditioning phenomenon.
+
+::M | Trainee characteristics | Identify training self-efficacy
+Before a computer course, employees who believe they can master the software learn more and use it more on the job than equally able employees who doubt their ability. This trainee characteristic is:
++ self-efficacy
+- job enlargement
+- the halo effect
+- criterion deficiency
+= Self-efficacy and motivation to learn are important trainee characteristics that predict learning and transfer.
+~ Job enlargement is job design; the halo effect is a rating error; criterion deficiency is a measurement problem.
+
+::M | Adult learning | Identify principles of andragogy
+Malcolm Knowles' principles of andragogy suggest that adult learners learn best when training:
++ is self-directed, builds on their experience and addresses problems relevant to their work
+- is entirely lecture-based and teacher-controlled
+- ignores their prior experience
+- focuses on content with no immediate application
+= Andragogy emphasizes adults' self-concept as self-directed learners, the value of their experience and their readiness to learn what solves real problems.
+~ Teacher-controlled, experience-ignoring and nonapplied approaches contradict andragogy.
+
+::M | Practice conditions | Choose part or whole learning
+A complex task can be divided into distinct components that are difficult to learn all at once, such as learning separate sections of an aircraft pre-flight inspection. Which approach is generally recommended?
++ Part learning, practicing components separately before combining them
+- Whole learning only, always practicing the full task from the beginning
+- No practice, only reading the manual
+- Learning the parts in random order without combining them
+= Part learning is helpful for complex tasks with separable parts; whole learning is better for simpler tasks or tasks whose parts are highly interdependent.
+~ Whole learning only is not ideal for complex separable tasks; practice and later integration of parts are needed.
+
+::M | Philippine context | Identify TESDA
+The Philippine government agency created by Republic Act 7796 to manage technical-vocational education and training and national skills assessment and certification is the:
++ Technical Education and Skills Development Authority (TESDA)
+- Civil Service Commission
+- Professional Regulation Commission
+- Department of Education
+= TESDA develops training regulations, accredits programs and issues national certificates for technical and vocational skills.
+~ The CSC handles government personnel; the PRC regulates licensed professions; DepEd manages basic education.
+
+::M | Transfer of training | Identify the work environment's role in transfer
+Employees return from a leadership course eager to try new skills, but their managers tell them, "Forget what they taught you; we do things our way here." This situation shows the importance of:
++ supervisor support and transfer climate
+- trainee cognitive ability only
+- massed practice
+- reaction evaluation
+= Supervisor support, opportunities to use skills and a positive transfer climate strongly influence whether trained skills are used on the job.
+~ The problem lies in the work environment rather than trainee ability, practice schedule or reaction measures.
+
+::D | Transfer of training | Identify Baldwin and Ford's model
+Baldwin and Ford's (1988) model of transfer of training proposes that training inputs influence learning and retention, which in turn influence generalization and maintenance. Which set lists the three training inputs?
++ Trainee characteristics, training design and the work environment
+- Reactions, learning and results
+- Organizational, task and person analyses
+- Analysis, design and evaluation
+= Trainee ability, personality and motivation; training design principles; and work environment factors such as support and opportunity to use skills all affect transfer.
+~ The other options list Kirkpatrick levels, needs assessment components and instructional design phases.
+
+::D | Training evaluation | Select an evaluation design
+An organization wants to evaluate a training program and also to determine whether taking a pretest affects trainees' posttest scores. Which design is best suited?
++ Solomon four-group design
+- Posttest-only design with no control group
+- One-group pretest–posttest design
+- Case study of one trainee
+= The Solomon four-group design combines pretest–posttest and posttest-only groups, with and without training, so the effects of training and of pretesting can be separated.
+~ The other designs lack the comparison groups needed to rule out threats such as pretest sensitization.
+
+::D | Training evaluation | Interpret relations among training criteria
+Alliger and colleagues' (1997) meta-analysis of training criteria found that trainees' affective reactions (liking the training):
++ were only weakly related to learning and to on-the-job behavior
+- were the best predictor of organizational results
+- were perfectly correlated with learning
+- were unrelated to anything because reactions cannot be measured
+= Reactions about how useful training was related somewhat more to learning and transfer than reactions about enjoyment, but neither replaces direct measures of learning and behavior.
+~ Reactions are measurable but are not strong substitutes for learning, behavior or results.
+
+::D | Training methods | Identify error management training
+Trainees learning complex software are told to explore freely and are encouraged to make errors, with messages such as "Errors are a natural part of learning." Compared with error-avoidant training, meta-analysis shows that this approach:
++ leads to better transfer, especially to novel tasks different from those practiced
+- always leads to worse performance
+- improves only reactions, not performance
+- has no effect on any outcome
+= Error management training encourages learners to think about the causes of errors and to develop strategies, which supports adaptive transfer.
+~ Keith and Frese found positive effects on performance, particularly for adaptive (far) transfer.
+
+::D | Instructional design | Order the ADDIE model
+The instructional systems design (ADDIE) model describes training development in which order?
++ Analysis, design, development, implementation, evaluation
+- Design, analysis, evaluation, development, implementation
+- Development, implementation, analysis, design, evaluation
+- Evaluation, analysis, design, implementation, development
+= Training begins with analyzing needs, then designing objectives and methods, developing materials, implementing the program and evaluating its effectiveness, with evaluation feeding back into analysis.
+~ The other sequences place steps out of logical order.
+
+::D | Training evaluation | Identify return on investment
+Building on Kirkpatrick's four levels, Jack Phillips proposed an additional level that compares the monetary benefits of a training program with its costs. This level is:
++ return on investment (ROI)
+- reaction
+- learning
+- needs assessment
+= ROI converts results into monetary values and compares them with program costs to show whether training was a worthwhile investment.
+~ Reaction and learning are Kirkpatrick's first two levels; needs assessment occurs before training.
+
+::D | Transfer of training | Distinguish near and far transfer
+After a negotiation course that used sales examples, a manager successfully applies the same principles to resolving a conflict between two departments. This is an example of:
++ far transfer
+- near transfer
+- negative transfer
+- zero transfer
+= Near transfer is applying skills to situations very similar to training; far transfer is applying them to different situations, which usually requires understanding of general principles.
+~ The new situation differs from training, so this is not near transfer, and the application was successful rather than negative or absent.
+
+::D | Training design | Identify a well-written objective
+According to Mager's guidelines, which is the best-written training objective?
++ "Given a customer complaint form, the trainee will correctly classify the type of complaint with 95% accuracy within two minutes."
+- "The trainee will understand customer complaints."
+- "The trainer will cover the complaint-handling chapter."
+- "The trainee will appreciate the importance of customers."
+= Good objectives state the observable performance, the conditions under which it occurs and the criterion for acceptable performance.
+~ "Understand" and "appreciate" are not observable, and an objective should describe trainee performance rather than trainer activity.

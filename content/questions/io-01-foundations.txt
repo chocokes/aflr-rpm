@@ -1,0 +1,186 @@
+# SUBJECT: industrial
+# TOPIC: Foundations and History of I-O Psychology
+# REF: Aamodt, M. G., Industrial/Organizational Psychology: An Applied Approach (Cengage), chapter "Introduction to I/O Psychology"
+# REF: Landy, F. J., & Conte, J. M., Work in the 21st Century: An Introduction to Industrial and Organizational Psychology (Wiley), chapter 1
+# REF: Muchinsky, P. M., & Culbertson, S. S., Psychology Applied to Work (Hypergraphic Press), chapter "The Historical Background of I/O Psychology"
+# REF: Roethlisberger, F. J., & Dickson, W. J., Management and the Worker (Harvard University Press)
+
+::E | History of I-O psychology | Identify Hugo Münsterberg
+The German-born psychologist who wrote Psychology and Industrial Efficiency (1913), studied the selection of streetcar operators and is often called the father of industrial psychology is:
++ Hugo Münsterberg
+- Frederick Taylor
+- Elton Mayo
+- Kurt Lewin
+= Münsterberg applied experimental psychology to employee selection, work efficiency and advertising, helping establish industrial psychology as a field.
+~ Taylor was an engineer who developed scientific management; Mayo led the Hawthorne interpretation; Lewin was a social psychologist known for field theory and change.
+
+::E | History of I-O psychology | Identify scientific management
+Frederick W. Taylor's approach of finding the "one best way" to perform each task, selecting and training workers scientifically and paying them according to output is known as:
++ scientific management
+- the human relations movement
+- organizational development
+- total quality management
+= Taylor's Principles of Scientific Management (1911) emphasized time study, standardized methods, scientific selection and incentive pay; critics argued it treated workers like machines.
+~ The human relations movement emphasized social factors; organizational development and total quality management came much later.
+
+::E | History of I-O psychology | Identify the Hawthorne studies' contribution
+The Hawthorne studies at Western Electric in the 1920s and 1930s are credited with launching the human relations movement because they suggested that:
++ social factors, such as attention, group norms and relationships, strongly influence productivity
+- lighting is the only important determinant of productivity
+- pay incentives alone determine worker output
+- workers prefer to be treated like machines
+= Researchers associated with Elton Mayo concluded that workers' attitudes, informal groups and supervision mattered as much as physical conditions; the studies' methods and conclusions have since been criticized.
+~ The findings challenged explanations based only on lighting, pay or mechanistic views of workers.
+
+::E | History of I-O psychology | Identify the Army Alpha and Beta
+During World War I, a team led by Robert Yerkes developed group tests to classify large numbers of recruits: one for literate recruits and a nonverbal one for recruits who could not read or did not speak English. These tests were the:
++ Army Alpha and Army Beta
+- Wechsler–Bellevue scales
+- Army General Classification Test and the MMPI
+- Strong and Kuder inventories
+= The Army Alpha and Beta were among the first large-scale group ability tests, and their use helped spread psychological testing to industry after the war.
+~ The Wechsler–Bellevue was an individual intelligence test developed later; the AGCT was used in World War II; the Strong and Kuder are interest inventories.
+
+::E | Scope of I-O psychology | Distinguish the industrial and organizational sides
+Which pair of topics best represents the "industrial" (personnel) side and the "organizational" side of I-O psychology, respectively?
++ Employee selection and performance appraisal; motivation, leadership and organizational culture
+- Leadership and motivation; selection and job analysis
+- Clinical diagnosis and psychotherapy; advertising and sales
+- Child development; aging and retirement
+= The industrial side focuses on matching people to jobs (job analysis, selection, training, appraisal), whereas the organizational side focuses on how people feel and behave at work and how organizations function.
+~ The second option reverses the two sides; clinical, advertising, child and aging topics belong mainly to other specialties.
+
+::E | History of I-O psychology | Identify Walter Dill Scott
+Walter Dill Scott, one of the founders of industrial psychology, is especially known for applying psychology to:
++ advertising and the selection of salespeople
+- psychoanalysis of executives
+- the design of aircraft cockpits
+- the treatment of mental illness in factories
+= Scott wrote The Theory of Advertising and The Psychology of Advertising and later directed personnel classification work for the U.S. Army during World War I.
+~ Scott did not practice psychoanalysis; cockpit design belongs to later human factors work; he was not focused on clinical treatment.
+
+::E | History of I-O psychology | Identify Lillian Gilbreth
+Often called the "first lady of management," this industrial psychologist and engineer, who earned a doctorate in psychology in 1915, studied motion efficiency and fatigue and applied her findings to work and household tasks. She is:
++ Lillian Gilbreth
+- Mary Parker Follett
+- Dorothea Dix
+- Leta Hollingworth
+= Lillian Gilbreth worked with her husband Frank on time-and-motion study and emphasized the human side of management; she wrote The Psychology of Management.
+~ Follett was a management theorist focused on conflict and integration; Dix was a mental health reformer; Hollingworth studied gifted children and the psychology of women.
+
+::M | Research concepts | Define the Hawthorne effect
+Workers in a study increase their productivity simply because they know they are being observed and receive special attention from researchers, regardless of the experimental changes. This phenomenon is called the:
++ Hawthorne effect
+- halo effect
+- Pygmalion effect
+- placebo-controlled effect
+= The Hawthorne effect refers to changes in behavior caused by awareness of being studied; it is a threat to the internal validity of workplace research.
+~ The halo effect is a rating error; the Pygmalion effect is improved performance due to others' high expectations; placebo control is a research design feature.
+
+::M | Professional practice | Identify the scientist-practitioner model
+I-O psychologists are trained to conduct research and to apply research findings to solve practical workplace problems, with each activity informing the other. This approach is called the:
++ scientist-practitioner model
+- clinician-only model
+- humanistic model
+- trait model
+= The scientist-practitioner model emphasizes that practice should be evidence-based and that research should address practical problems.
+~ The other models do not describe the integration of research and practice that defines I-O training.
+
+::M | History of I-O psychology | Identify the first applied psychology program
+Walter Van Dyke Bingham founded the first academic department devoted to applied psychology in the United States in 1915. It was located at:
++ the Carnegie Institute of Technology
+- Harvard University
+- the University of Leipzig
+- Western Electric's Hawthorne plant
+= The Division of Applied Psychology at Carnegie Tech conducted research on selection, sales and personnel problems and trained many early industrial psychologists.
+~ Harvard was home to Münsterberg's laboratory, Leipzig to Wundt's, and the Hawthorne plant to the Western Electric studies.
+
+::M | History of I-O psychology | Relate World War II to human factors
+World War II contributed to the growth of engineering psychology (human factors) mainly because:
++ complex military equipment, such as aircraft controls and radar, had to be designed to fit human capabilities and limitations
+- the war ended all interest in employee selection
+- psychologists were barred from working with the military
+- the Hawthorne studies were conducted during the war
+= Errors with poorly designed equipment showed the importance of fitting the machine to the person, a central principle of human factors.
+~ Selection testing expanded during the war, psychologists worked extensively with the military, and the Hawthorne studies were conducted earlier.
+
+::M | Professional organizations | Identify SIOP
+The main professional organization for I-O psychologists, which is Division 14 of the American Psychological Association, is the:
++ Society for Industrial and Organizational Psychology (SIOP)
+- Association for Psychological Science
+- Society for Human Resource Management
+- American Psychiatric Association
+= SIOP publishes Industrial and Organizational Psychology: Perspectives on Science and Practice and The Industrial-Organizational Psychologist and sets guidelines such as the Principles for the Validation and Use of Personnel Selection Procedures.
+~ APS is a general psychology association; SHRM is an HR practitioners' association; the American Psychiatric Association publishes the DSM.
+
+::M | Classical organization theory | Identify Weber's bureaucracy
+Max Weber's ideal organization featured a clear hierarchy of authority, specialized division of labor, written rules and procedures, impersonal treatment and selection based on merit. He called it:
++ bureaucracy
+- the human relations model
+- a matrix organization
+- a self-managed team
+= Weber saw bureaucracy as the most rational and efficient form of organization; later critics noted its rigidity and red tape.
+~ The human relations model emphasizes social needs; matrix structures combine functional and project lines; self-managed teams have little hierarchy.
+
+::M | Research methods | Evaluate field experiments
+Compared with laboratory experiments, field experiments conducted in real organizations typically offer:
++ greater external validity but less control over extraneous variables
+- greater control and greater external validity
+- less external validity and more control
+- no ability to manipulate any variables
+= Field experiments manipulate variables in natural settings, so results generalize better to real work, but researchers cannot control all other influences as tightly as in the lab.
+~ The trade-off is usually generalizability versus control; field experiments still manipulate independent variables.
+
+::D | Hawthorne studies | Interpret the illumination experiments
+In the first Hawthorne illumination experiments, productivity rose in the test group when lighting was increased and also when it was decreased, and it rose in the control group whose lighting did not change. The researchers concluded that:
++ lighting alone could not explain productivity, so factors other than physical conditions must be operating
+- brighter light always increases productivity
+- dimmer light always increases productivity
+- the control group was improperly selected, so the data should be ignored
+= The puzzling results led to further studies of social and psychological factors; later scholars have argued that feedback, incentives and other uncontrolled changes may also explain the results.
+~ The data showed no consistent effect of lighting in either direction, which is why the researchers looked beyond physical conditions.
+
+::D | Scientific management | Apply Taylor's principles
+At Bethlehem Steel, Taylor redesigned pig-iron loading by specifying exactly how and when workers should lift, walk and rest, selecting workers suited to the task and paying a higher piece rate for meeting the standard. Which principle is NOT part of Taylor's scientific management?
++ Allowing workers to decide for themselves how to perform tasks, based on personal preference
+- Studying tasks scientifically to find the most efficient method
+- Selecting and training workers scientifically
+- Linking pay to output through incentives
+= Taylor transferred planning from workers to management, standardizing methods; leaving methods to worker preference is the opposite of his approach.
+~ Scientific task study, scientific selection and training, and incentive pay are all core elements of scientific management.
+
+::D | Classical organization theory | Apply Fayol's principles
+A new employee in a large firm receives conflicting instructions from two different managers and does not know whom to follow. Henri Fayol would say this situation violates the principle of:
++ unity of command
+- division of work
+- esprit de corps
+- remuneration
+= Fayol's 14 principles of administration include unity of command, which states that each employee should receive orders from only one superior.
+~ Division of work concerns specialization; esprit de corps concerns team spirit; remuneration concerns fair pay.
+
+::D | Organization theory | Identify open systems theory
+Katz and Kahn described organizations as taking in inputs from the environment, transforming them through internal processes and returning outputs to the environment, relying on feedback to survive. This view is called:
++ open systems theory
+- scientific management
+- bureaucratic theory
+- trait theory
+= Open systems theory emphasizes the organization's interdependence with its environment and the interrelation of its subsystems; it contrasts with classical "closed system" views.
+~ Scientific management and bureaucracy focus on internal efficiency and structure; trait theory concerns individual characteristics.
+
+::D | Motion study | Identify therbligs
+Frank and Lillian Gilbreth broke work motions down into basic elements, such as search, select, grasp and transport, so that unnecessary motions could be eliminated. These elements are called:
++ therbligs
+- critical incidents
+- job elements in the Position Analysis Questionnaire
+- competencies
+= "Therblig" is roughly "Gilbreth" spelled backward; the elements were used in motion study, often with film analysis, to simplify work.
+~ Critical incidents are examples of effective or ineffective behavior; PAQ job elements describe worker activities in job analysis; competencies are broad clusters of KSAOs.
+
+::D | Hawthorne studies | Interpret the bank wiring observation room
+In the bank wiring observation room phase of the Hawthorne studies, workers paid under a group incentive plan kept their output at a level the group considered appropriate, pressuring "rate-busters" who produced too much and "chiselers" who produced too little. This finding showed the importance of:
++ informal group norms in regulating productivity
+- lighting in increasing output
+- individual piece-rate incentives
+- formal company rules in setting output
+= Informal norms, enforced through social pressure, led workers to restrict output despite incentives, showing that the informal organization can override formal incentives and rules.
+~ The study did not manipulate lighting, used group rather than individual incentives, and showed informal rather than formal standards controlling output.

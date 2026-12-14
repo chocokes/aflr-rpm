@@ -1,0 +1,368 @@
+# SUBJECT: industrial
+# TOPIC: Recruitment, Selection and Placement
+# REF: Aamodt, M. G., Industrial/Organizational Psychology: An Applied Approach (Cengage), chapters on recruitment, interviewing and selection
+# REF: Schmidt, F. L., & Hunter, J. E. (1998). The validity and utility of selection methods in personnel psychology. Psychological Bulletin, 124, 262–274
+# REF: Barrick, M. R., & Mount, M. K. (1991). The Big Five personality dimensions and job performance: A meta-analysis. Personnel Psychology, 44, 1–26
+# REF: Campion, M. A., Palmer, D. K., & Campion, J. E. (1997). A review of structure in the selection interview. Personnel Psychology, 50, 655–702
+# REF: Gilliland, S. W. (1993). The perceived fairness of selection systems: An organizational justice perspective. Academy of Management Review, 18, 694–734
+# REF: Labor Code of the Philippines, Art. 296 [281] (probationary employment); Republic Act 10911 (Anti-Age Discrimination in Employment Act); Republic Act 10524
+
+::E | Recruitment | Define recruitment
+In personnel psychology, the process of attracting a pool of qualified people to apply for job openings is called:
++ recruitment
+- selection
+- placement
+- socialization
+= Recruitment generates applicants; selection then chooses among them, placement assigns those hired to jobs, and socialization helps newcomers adjust.
+~ The other terms describe later stages of the employment process.
+
+::E | Realistic job previews | Define a realistic job preview
+Before applicants accept an offer, a call center shows them a video of agents handling angry callers, working night shifts and meeting strict quotas, as well as the job's benefits. This practice is called a:
++ realistic job preview
+- structured interview
+- job enlargement program
+- performance appraisal
+= A realistic job preview gives applicants accurate information about both the positive and negative aspects of a job, which helps reduce early turnover.
+~ A structured interview is a selection method; job enlargement adds tasks to a job; performance appraisal evaluates employees already working.
+
+::E | Recruitment sources | Identify an advantage of internal recruitment
+Which is an advantage of filling a supervisor position through internal recruitment (promotion from within) rather than external recruitment?
++ The organization already has information about the candidate's performance, and promotion opportunities can motivate employees
+- It always brings in new ideas and perspectives from other companies
+- It always produces the largest pool of applicants
+- It eliminates the need to evaluate the candidate at all
+= Internal candidates have known track records and know the organization, and promotion from within can raise morale; however, it can limit new ideas and create a chain of vacancies.
+~ Fresh perspectives and larger pools are advantages of external recruitment; internal candidates must still be evaluated.
+
+::E | Employment interviews | Define a structured interview
+An interview in which every applicant is asked the same job-related questions and answers are rated with a standardized scoring guide is called a(n):
++ structured interview
+- unstructured interview
+- stress interview
+- exit interview
+= Structured interviews are based on job analysis, use standardized questions and scoring, and are more reliable and valid than unstructured interviews.
+~ Unstructured interviews let interviewers ask whatever they wish; stress interviews deliberately pressure applicants; exit interviews are conducted with departing employees.
+
+::E | Employment interviews | Identify a behavioral description question
+Which interview question is an example of a behavioral description (past-behavior) question?
++ "Tell me about a time you had to handle an angry customer. What did you do, and what was the result?"
+- "What would you do if a customer started shouting at you?"
+- "What is your greatest weakness?"
+- "How many tennis balls would fit inside this room?"
+= Behavioral description interviews ask about real past situations, based on the principle that past behavior predicts future behavior.
+~ The second question is situational (hypothetical); the third is a traditional question; the fourth is a brainteaser with little job relevance.
+
+::E | Selection predictors | Identify the best single predictor
+Large meta-analyses of selection methods have found that the best single predictor of job performance across most jobs is:
++ general mental (cognitive) ability
+- years of education
+- age
+- graphology
+= General mental ability has high validity across jobs and predicts both job performance and learning in training.
+~ Years of education has low validity; age is essentially unrelated to performance; graphology has near-zero validity.
+
+::E | Personality and selection | Identify the most consistent Big Five predictor
+Which Big Five trait has been found to predict job performance most consistently across many types of jobs?
++ Conscientiousness
+- Openness to experience
+- Agreeableness
+- Extraversion
+= Barrick and Mount found that conscientiousness, which includes dependability, organization and achievement striving, predicted performance across occupational groups.
+~ The other traits predict performance mainly in specific jobs or for specific criteria.
+
+::E | Selection predictors | Define biodata
+Application questions about an applicant's past life experiences, such as "How many clubs did you lead in college?", which are scored according to how strongly they relate to job success, are called:
++ biographical data (biodata)
+- projective techniques
+- work samples
+- graphology
+= Biodata uses past experiences to predict future behavior and can be scored empirically or rationally; well-developed biodata instruments have good validity.
+~ Projective techniques use ambiguous stimuli; work samples have applicants perform job tasks; graphology analyzes handwriting.
+
+::E | Combining predictors | Define the compensatory approach
+In a selection system, a high score on an interview can make up for a low score on a skills test because the scores are combined, often through multiple regression. This is called the:
++ compensatory approach
+- multiple hurdle approach
+- multiple cutoff approach
+- single cutoff approach
+= Compensatory models allow strengths on one predictor to offset weaknesses on another, which assumes that no single minimum level is essential.
+~ Multiple hurdle and multiple cutoff approaches are noncompensatory: applicants must meet a minimum on each predictor.
+
+::E | Placement | Distinguish placement from selection
+A bank hires 20 new employees and then decides which of them should work as tellers, loan processors or customer service representatives based on their test profiles. This second decision is called:
++ placement
+- recruitment
+- selection
+- succession planning
+= Selection decides whom to hire; placement assigns people who have been hired to the jobs where they are likely to perform best.
+~ Recruitment attracts applicants; succession planning prepares people for future key positions.
+
+::E | Selection predictors | Identify a predictor with no validity
+Which selection method has been found to have essentially no validity for predicting job performance?
++ Graphology (handwriting analysis)
+- Work sample tests
+- Structured interviews
+- General cognitive ability tests
+= Schmidt and Hunter reported a validity of about .02 for graphology, whereas work samples, structured interviews and cognitive ability tests have substantial validity.
+~ The other methods are among the most valid predictors.
+
+::E | Philippine employment law | Identify the limit of probationary employment
+Under the Labor Code of the Philippines, probationary employment generally shall NOT exceed how long from the date the employee started working, unless covered by an apprenticeship agreement providing a longer period?
++ Six months
+- One month
+- One year
+- Two years
+= Article 296 [281] of the Labor Code limits probationary employment to six months; an employee allowed to work after the probationary period is considered regular.
+~ The other periods do not match the Labor Code.
+
+::E | Interview biases | Identify the similar-to-me bias
+An interviewer gives higher ratings to an applicant who graduated from the same university and shares the same hobbies, even though the applicant's answers were average. This is an example of:
++ the similar-to-me bias
+- the contrast effect
+- negative information bias
+- central tendency error
+= Similarity to the interviewer can produce liking and higher ratings unrelated to job qualifications; structured interviews help reduce this bias.
+~ The contrast effect depends on previous applicants; negative information bias overweights unfavorable information; central tendency is rating everyone as average.
+
+::M | Recruitment sources | Explain why insider sources reduce turnover
+Research on recruitment sources has found that employees hired through employee referrals tend to stay longer than those hired through job advertisements. A common explanation is that referrals:
++ give applicants more accurate and realistic information about the job and the organization
+- always come with higher starting pay
+- make selection testing unnecessary
+- guarantee higher cognitive ability
+= The realistic information hypothesis suggests that insiders provide accurate previews; the individual difference hypothesis suggests that different sources reach different kinds of applicants.
+~ Referral sources do not guarantee higher pay or ability and do not remove the need for valid selection.
+
+::M | Employment interviews | Identify the situational interview
+Applicants are asked hypothetical, job-related questions such as "What would you do if your supervisor asked you to finish a report that would require you to miss your child's school program?" and their answers are scored against benchmark answers. This format, developed by Gary Latham, is the:
++ situational interview
+- behavioral description interview
+- stress interview
+- unstructured interview
+= The situational interview is future-oriented and is based on the assumption that intentions predict behavior; it uses critical incidents to build questions and scoring guides.
+~ Behavioral description interviews ask about past behavior; stress interviews pressure applicants; unstructured interviews lack standardized questions and scoring.
+
+::M | Employment interviews | Compare interview validity
+Meta-analyses comparing types of employment interviews generally find that:
++ structured interviews have higher criterion-related validity than unstructured interviews
+- unstructured interviews have higher validity than structured interviews
+- no interview of any kind predicts job performance
+- interviews are always more valid than any other selection method
+= Standardized questions, job-related content and anchored scoring improve the reliability and validity of interviews.
+~ Unstructured interviews are less valid; structured interviews do predict performance; other methods, such as cognitive ability tests, are also highly valid.
+
+::M | Combining predictors | Define the multiple hurdle approach
+A company first screens applicants with an inexpensive online test; only those who pass take a costly skills test, and only those who pass that are interviewed. This approach is called:
++ the multiple hurdle approach
+- the compensatory approach
+- top-down selection on a composite score
+- the multiple cutoff approach, in which all tests are given to all applicants at once
+= In a multiple hurdle approach, predictors are given in sequence and applicants must pass each before moving on, which saves the cost of giving expensive tests to everyone.
+~ The compensatory approach combines scores; top-down selection ranks a composite; multiple cutoff requires minimum scores on predictors given at the same time.
+
+::M | Combining predictors | Define the multiple cutoff approach
+Applicants for a security guard job take a physical test, a written test and a background check at the same time. Only those who reach the minimum score on every predictor remain eligible, and a very high score on one cannot offset a failing score on another. This is the:
++ multiple cutoff approach
+- compensatory approach
+- banding approach
+- realistic job preview approach
+= Multiple cutoff is noncompensatory: applicants must meet the minimum on each predictor, which is appropriate when every attribute is essential.
+~ The compensatory approach allows offsetting; banding groups similar scores; realistic job previews are a recruitment practice.
+
+::M | Selection decisions | Define banding
+An organization treats applicants whose test scores differ by only a few points as equally qualified, because differences that small could be due to measurement error. The range is computed using the standard error of the difference. This practice is called:
++ banding
+- top-down selection
+- the multiple hurdle approach
+- criterion contamination
+= Banding uses the unreliability of tests to define ranges of scores considered statistically equivalent; other factors, such as experience or diversity, can then be used to choose within the band.
+~ Top-down selection hires strictly by rank; multiple hurdle is a sequential approach; criterion contamination is a measurement problem in the criterion.
+
+::M | Interview biases | Identify the contrast effect
+After interviewing three outstanding applicants in a row, an interviewer rates an average applicant as poor. This rating error is called the:
++ contrast effect
+- similar-to-me bias
+- leniency error
+- halo effect
+= In the contrast effect, the evaluation of an applicant is influenced by the quality of the applicants interviewed just before, rather than by an absolute standard.
+~ The similar-to-me bias reflects shared characteristics; leniency is rating everyone too high; the halo effect generalizes from one trait to overall ratings.
+
+::M | Interview biases | Identify negative information bias
+Research on employment interviews shows that interviewers tend to give more weight to a single unfavorable piece of information than to several favorable ones. This is called:
++ negative information bias
+- the contrast effect
+- the primacy of positive information
+- range restriction
+= Because negative information is weighted heavily, one poor answer can outweigh many good ones; structured scoring can reduce this effect.
+~ The contrast effect involves comparisons with prior applicants; positive information is not weighted more heavily; range restriction is a statistical problem.
+
+::M | Biodata | Identify the weighted application blank
+A company identifies application form items, such as distance from home to work and previous job tenure, that distinguish long-tenure from short-tenure employees, and assigns them weights to score new applications. This tool is a:
++ weighted application blank
+- situational judgment test
+- projective personality test
+- job element analysis
+= Weighted application blanks are an empirical biodata approach; weights should be cross-validated and checked for adverse impact.
+~ Situational judgment tests present work scenarios; projective tests use ambiguous stimuli; the job element method is a job analysis approach.
+
+::M | References | Explain the low validity of reference letters
+Reference letters generally have low validity for predicting job performance mainly because:
++ they are overwhelmingly positive, since applicants choose writers likely to praise them
+- they are always written by trained psychologists
+- they contain only objective test scores
+- they are prohibited by law in most countries
+= Leniency, restricted range and the writer's limited knowledge of the applicant reduce the usefulness of references; they are more useful for verifying information.
+~ Writers are usually not psychologists, letters are subjective rather than test-based, and references are generally legal.
+
+::M | Philippine employment law | Identify the anti-age discrimination law
+A Philippine company posts a job advertisement stating, "Applicants must be 25 years old and below." The law that prohibits this kind of requirement when age is not a genuine occupational qualification is:
++ Republic Act 10911, the Anti-Age Discrimination in Employment Act
+- Republic Act 10029, the Philippine Psychology Act
+- Republic Act 11036, the Mental Health Act
+- Republic Act 9262, the Anti-Violence Against Women and Their Children Act
+= RA 10911 (2016) prohibits employers from setting age preferences or limits in recruitment, hiring, promotion and benefits unless age is a bona fide occupational qualification or another exception applies.
+~ RA 10029 regulates the practice of psychology; RA 11036 concerns mental health services; RA 9262 addresses violence against women and children.
+
+::M | Philippine public sector | Identify the agency for career service examinations
+In the Philippines, the government agency that conducts career service examinations and sets merit-based standards for hiring in government is the:
++ Civil Service Commission
+- Professional Regulation Commission
+- Department of Labor and Employment
+- Commission on Higher Education
+= The Civil Service Commission is the central personnel agency of the Philippine government and administers the merit system, including career service examinations.
+~ The PRC regulates licensed professions; DOLE regulates labor and private employment; CHED oversees higher education.
+
+::M | Discrimination | Identify disparate treatment
+An employer refuses to interview any women for a warehouse job, saying the work is "too heavy for them," without assessing each applicant's strength. This is an example of:
++ disparate treatment
+- adverse impact from a neutral practice
+- banding
+- a realistic job preview
+= Disparate treatment is intentional, different treatment of applicants because of a protected characteristic; adverse impact occurs when a neutral-seeming practice disproportionately excludes a group.
+~ The refusal is intentional, not a neutral practice; banding and realistic job previews are unrelated.
+
+::M | Applicant reactions | Apply organizational justice to selection
+Gilliland's model proposes that applicants judge a selection system as fair when procedures are job related, give them a chance to show their abilities and include honest two-way communication. These judgments are important because they influence:
++ applicants' attraction to the organization, their intentions to accept offers and their likelihood of legal challenges
+- only the reliability of the tests
+- the organization's tax obligations
+- the validity coefficients of every predictor
+= Applicant reactions, based on procedural and distributive justice, affect the organization's image, offer acceptance and legal risk, even among rejected applicants.
+~ Perceived fairness does not determine reliability, taxes or validity coefficients.
+
+::M | Personality and selection | Identify a method to reduce faking
+To reduce faking on a personality inventory used for hiring, test developers present pairs of statements matched for social desirability and ask applicants to choose the one that describes them better. This is called a:
++ forced-choice format
+- Likert-type format
+- true–false format
+- projective format
+= Forced-choice formats make it harder to choose the most desirable answer every time; however, they can create ipsative scores that complicate comparisons between people.
+~ Likert and true–false formats allow applicants to endorse every desirable statement; projective formats use ambiguous stimuli.
+
+::D | Selection predictors | Identify the best supplement to cognitive ability
+In Schmidt and Hunter's (1998) review, which predictor, when combined with a general mental ability test, produced the largest increase in validity?
++ An integrity test
+- An unstructured interview
+- Years of education
+- Graphology
+= General mental ability alone had a validity of about .51; adding an integrity test raised the multiple correlation to about .65, the largest gain, because integrity tests are valid and only weakly correlated with mental ability.
+~ Unstructured interviews and years of education added little, and graphology has essentially no validity.
+
+::D | Recruitment | Compute the number of applicants needed
+A company needs to hire 30 call-center agents. Past data show that 1 of every 5 applicants is invited to an interview, 1 of every 2 interviewees receives an offer, and 3 of every 4 offers are accepted. About how many applicants must the company attract?
++ 400
+- 120
+- 240
+- 300
+= Working backward: 30 hires ÷ 0.75 = 40 offers; 40 offers × 2 = 80 interviewees; 80 interviewees × 5 = 400 applicants. These yield ratios help plan recruitment.
+~ The other values skip or misapply one of the ratios.
+
+::D | Selection decisions | Describe sliding bands
+In a sliding band approach, what happens after the top-scoring applicant in a band is hired or removed?
++ The band moves down so that it is defined by the highest remaining score and its standard error of the difference
+- The band stays fixed until every applicant in it is hired
+- All applicants who took the test are selected at random
+- Each applicant's score is adjusted according to his or her group's norms
+= Fixed bands keep the same range until everyone in it is selected; sliding bands are recalculated from the highest remaining score after each selection.
+~ The second option describes fixed bands; random selection and within-group norming are not banding procedures.
+
+::D | Realistic job previews | Identify the mechanisms of RJPs
+Which is NOT a proposed explanation for why realistic job previews reduce turnover?
++ RJPs increase the starting salaries that applicants receive
+- Applicants who would be dissatisfied with the job choose not to accept it (self-selection)
+- New hires' expectations are lowered to more accurate levels, so they are more likely to be met
+- Newcomers are prepared to cope with the job's difficulties (a "vaccination" effect)
+= Self-selection, met expectations, coping and the perception of organizational honesty are proposed mechanisms; RJPs do not change pay.
+~ The three other options are commonly cited explanations for RJP effects.
+
+::D | Adverse impact | Explain the validity–diversity dilemma
+Organizations face a "validity–diversity dilemma" when they rely heavily on cognitive ability tests because:
++ these tests are among the most valid predictors but often show larger subgroup mean differences, which can produce adverse impact
+- cognitive ability tests have no validity for any job
+- cognitive ability tests never show subgroup differences
+- the law forbids the use of any test in hiring
+= Using valid predictors that also produce adverse impact creates a trade-off; combining cognitive tests with noncognitive predictors, such as structured interviews, can reduce but not eliminate it.
+~ Cognitive tests are valid, subgroup differences are often found, and job-related testing is legally permitted.
+
+::D | Personality and selection | Identify extraversion's role
+Barrick and Mount (1991) found that, besides conscientiousness, extraversion was a valid predictor of performance mainly for which occupations?
++ Managers and salespeople
+- Engineers and accountants
+- Skilled laborers working alone
+- Police officers and professionals in all jobs equally
+= Extraversion predicted performance in jobs that involve frequent social interaction and influence, such as management and sales.
+~ Jobs with little social interaction showed weak relationships, and validity was not equal across all occupations.
+
+::D | Combining predictors | Apply a noncompensatory sequential strategy
+An airline requires pilot applicants to have adequate vision, pass a medical exam and reach a minimum score on an expensive flight simulator test. A high simulator score cannot make up for poor vision, and the airline wants to give the simulator test only to applicants who have already passed the cheaper screens. Which strategy fits best?
++ Multiple hurdle
+- Compensatory multiple regression
+- Multiple cutoff with all tests given to everyone at once
+- Top-down selection on a weighted composite
+= Because the requirements are noncompensatory and the costly test is given only to those who pass earlier steps, a sequential multiple hurdle strategy fits best.
+~ Compensatory regression and composites allow offsetting scores; multiple cutoff gives all predictors to all applicants and does not save the simulator cost.
+
+::D | Recruitment | Apply signaling theory
+Applicants who know little about an organization judge how it treats employees from recruitment experiences, such as a rude recruiter or a long delay in responding. This explanation of applicant attraction is called:
++ signaling theory
+- equity theory
+- expectancy theory
+- two-factor theory
+= Signaling theory proposes that applicants treat observable recruitment practices as signals of unobservable organizational characteristics.
+~ Equity, expectancy and two-factor theories are theories of work motivation and satisfaction.
+
+::D | Employment interviews | Identify practices that increase structure
+Which practice is NOT recommended by Campion and colleagues for increasing interview structure?
++ Encouraging interviewers to ask each applicant different spontaneous questions to build rapport
+- Basing questions on a job analysis
+- Asking every applicant the same questions
+- Rating each answer with anchored rating scales
+= Structure improves when questions are job related, standardized and scored with anchored scales, often by trained interviewers who take notes; spontaneous, varied questions reduce structure.
+~ The three other practices are core components of interview structure.
+
+::D | Cognitive ability | Relate cognitive ability validity to job complexity
+Meta-analyses by Hunter and colleagues found that the validity of general cognitive ability for predicting job performance:
++ increases as job complexity increases
+- decreases as job complexity increases
+- is zero for jobs of low complexity
+- is identical for every job
+= Cognitive ability predicts performance in all jobs, but validities are higher for complex jobs, such as professional and managerial work, than for simple jobs.
+~ Validity rises rather than falls with complexity, remains positive for simple jobs and varies with complexity.
+
+::D | Philippine employment law | Recall the employment reservation for persons with disability
+Republic Act 10524, which amended the Magna Carta for Persons with Disability, requires that at least what percentage of all positions in government agencies, offices and corporations be reserved for persons with disability?
++ 1%
+- 5%
+- 10%
+- 20%
+= RA 10524 reserves at least 1% of positions in government for qualified persons with disability and encourages private corporations with more than 100 employees to do the same.
+~ The other percentages are not the amount set by the law.
+
+::D | Internet testing | Identify verification testing
+An organization uses an unproctored online ability test for initial screening. To address concerns about cheating, it re-tests the shortlisted candidates in a supervised setting and compares their scores. This practice is called:
++ verification testing
+- banding
+- job rotation
+- criterion contamination
+= Professional guidelines on unproctored internet testing recommend confirming high scores in a proctored setting, often with a shorter parallel test.
+~ Banding treats similar scores as equal; job rotation moves employees across jobs; criterion contamination is a problem in criterion measures.

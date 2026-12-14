@@ -1,0 +1,189 @@
+# SUBJECT: industrial
+# TOPIC: Organizational Culture, Development and Change
+# REF: Schein, E. H., Organizational Culture and Leadership (Wiley)
+# REF: Lewin, K. (1947). Frontiers in group dynamics. Human Relations, 1, 5–41
+# REF: Kotter, J. P., Leading Change (Harvard Business School Press)
+# REF: Coch, L., & French, J. R. P. (1948). Overcoming resistance to change. Human Relations, 1, 512–532
+# REF: Cameron, K. S., & Quinn, R. E., Diagnosing and Changing Organizational Culture: Based on the Competing Values Framework (Jossey-Bass)
+# REF: Schneider, B. (1987). The people make the place. Personnel Psychology, 40, 437–453
+# REF: Hofstede, G., Hofstede, G. J., & Minkov, M., Cultures and Organizations: Software of the Mind (McGraw-Hill)
+
+::E | Organizational culture | Identify artifacts
+According to Schein, a company's open office layout, casual dress code, logo and the stories employees tell about its founder are examples of which level of organizational culture?
++ Artifacts
+- Espoused values
+- Basic underlying assumptions
+- Psychological contracts
+= Artifacts are the visible structures and processes of an organization; they are easy to observe but hard to interpret without understanding the deeper levels.
+~ Espoused values are stated beliefs and goals; basic assumptions are unconscious, taken-for-granted beliefs; psychological contracts concern individual employment obligations.
+
+::E | Organizational change | Identify Lewin's change model
+Kurt Lewin described planned change as a three-step process. Which sequence names the steps?
++ Unfreezing, changing (moving), refreezing
+- Forming, storming, norming
+- Planning, doing, checking
+- Stranger, acquaintance, partnership
+= Unfreezing creates readiness by showing the need for change, changing introduces new behaviors, and refreezing stabilizes them through supporting systems.
+~ The other sequences describe group development, a quality improvement cycle and leadership making.
+
+::E | Organizational development | Define organizational development
+A planned, organization-wide effort, often guided by a change agent and based on behavioral science, to improve an organization's effectiveness and health through interventions in its processes is called:
++ organizational development (OD)
+- job analysis
+- performance appraisal
+- personnel selection
+= OD uses interventions such as survey feedback, team building and process consultation to improve how an organization functions.
+~ Job analysis, appraisal and selection are specific HR activities rather than organization-wide change efforts.
+
+::E | Resistance to change | Identify a source of resistance
+Employees oppose a new computer system because they fear they will not be able to learn it and may lose their jobs or status. This reaction is best described as:
++ resistance to change based on uncertainty and threatened self-interest
+- social facilitation
+- organizational citizenship behavior
+- job enrichment
+= Fear of the unknown, threats to job security or status, habit and distrust of management are common sources of resistance to change.
+~ The other options do not describe opposition to change.
+
+::E | OD interventions | Identify survey feedback
+An organization administers an attitude survey to all employees, reports the results back to work groups and has each group discuss the findings and plan actions to address problems. This OD intervention is called:
++ survey feedback
+- job rotation
+- forced distribution
+- the critical incident technique
+= Survey feedback collects data, feeds it back to those who provided it and uses group discussion to plan improvements.
+~ Job rotation, forced distribution and the critical incident technique are not OD interventions of this kind.
+
+::E | Organizational socialization | Define socialization
+The process through which new employees learn the values, norms, expected behaviors and knowledge needed to become effective members of an organization is called:
++ organizational socialization
+- organizational development
+- job evaluation
+- job analysis
+= Socialization occurs through orientation, training, mentoring and everyday interactions and affects newcomers' adjustment, commitment and turnover.
+~ OD involves organization-wide change; job evaluation and job analysis concern jobs rather than newcomers' learning.
+
+::M | Organizational culture | Identify basic underlying assumptions
+According to Schein, the deepest level of organizational culture, consisting of unconscious, taken-for-granted beliefs that guide behavior and are rarely questioned, is:
++ basic underlying assumptions
+- artifacts
+- espoused values
+- organizational climate
+= Because basic assumptions are deeply held and unspoken, they are the hardest level of culture to identify and change.
+~ Artifacts are visible; espoused values are stated; climate refers to shared perceptions of policies and practices.
+
+::M | Organizational change | Identify Kotter's first step
+According to John Kotter's eight-step model for leading change, the first step is to:
++ establish a sense of urgency
+- anchor new approaches in the culture
+- generate short-term wins
+- form teams to evaluate employees
+= Kotter argued that many change efforts fail because leaders do not create enough urgency; later steps include building a guiding coalition, creating a vision and anchoring changes in the culture.
+~ Anchoring changes and generating short-term wins are later steps; evaluating employees is not one of Kotter's steps.
+
+::M | Resistance to change | Apply the Harwood study
+In Coch and French's study at the Harwood pajama factory, work groups that participated in designing new job methods, compared with a group that simply received the changes, showed:
++ faster recovery of productivity and less turnover and resistance
+- greater resistance and slower recovery
+- no difference from the no-participation group
+- immediate closure of the plant
+= Participation in planning the change reduced resistance, suggesting that involving employees can increase acceptance of change.
+~ Participation reduced rather than increased resistance, and the groups differed clearly.
+
+::M | Organizational structure | Compare mechanistic and organic structures
+Burns and Stalker found that organizations operating in rapidly changing, uncertain environments are generally more effective with:
++ organic structures, with flexible roles, decentralized decisions and lateral communication
+- mechanistic structures, with rigid rules, centralized authority and vertical communication
+- no structure at all
+- structures based only on seniority
+= Mechanistic structures suit stable environments, whereas organic structures allow the adaptability required in dynamic environments.
+~ Mechanistic structures fit stable environments; the other options are not part of Burns and Stalker's findings.
+
+::M | Organizational development | Identify action research
+An OD consultant collects data about an organization's problems, feeds the data back to members, plans and implements actions with them and then evaluates the results to begin a new cycle. This approach, originating with Kurt Lewin, is called:
++ action research
+- scientific management
+- job evaluation
+- the critical incident technique
+= Action research is a collaborative, cyclical process of diagnosis, action and evaluation that forms the foundation of many OD efforts.
+~ Scientific management focuses on efficiency; job evaluation sets pay; the critical incident technique collects behavioral examples.
+
+::M | OD interventions | Identify appreciative inquiry
+Instead of diagnosing problems, a change effort asks employees to describe times when the organization was at its best and uses those strengths to imagine and build its future through phases of discovery, dream, design and destiny. This approach is called:
++ appreciative inquiry
+- survey feedback
+- force field analysis
+- job rotation
+= Appreciative inquiry, developed by Cooperrider and colleagues, is a strengths-based OD approach.
+~ Survey feedback uses attitude data to address problems; force field analysis examines driving and restraining forces; job rotation is a development method.
+
+::M | National culture | Apply Hofstede's dimensions to the Philippines
+In Hofstede's research on national cultures, the Philippines scored among the highest countries on which dimension, reflecting acceptance of unequal distribution of power and hierarchical relationships?
++ Power distance
+- Uncertainty avoidance
+- Indulgence only
+- Individualism
+= The Philippines' very high power distance score suggests that employees may expect clear hierarchy and directive leadership, and that challenging superiors openly may be uncommon; it scored low on individualism.
+~ The Philippines was not among the highest on uncertainty avoidance or individualism; it is described as relatively collectivistic.
+
+::M | Organizational climate | Define organizational climate
+Employees' shared perceptions of the policies, practices and procedures that are rewarded and supported in their organization, for example regarding safety or customer service, are called:
++ organizational climate
+- basic underlying assumptions
+- job specifications
+- organizational artifacts
+= Climate is often studied with a specific focus, such as safety climate or service climate, and is closely related to, but more observable than, culture.
+~ Basic assumptions and artifacts are levels of culture; job specifications list KSAOs.
+
+::D | Organizational culture | Apply the competing values framework
+In Cameron and Quinn's competing values framework, a company that feels like an extended family, emphasizes teamwork, employee involvement, mentoring and loyalty, and has an internal focus with flexibility is described as having a:
++ clan culture
+- adhocracy culture
+- market culture
+- hierarchy culture
+= Clan cultures combine internal focus with flexibility; adhocracy is external and flexible (innovation), market is external and controlled (competition) and hierarchy is internal and controlled (stability).
+~ The other culture types emphasize innovation, competitive results or formal procedures.
+
+::D | Person–organization fit | Identify the attraction–selection–attrition model
+Schneider proposed that organizations become more homogeneous over time because similar people are attracted to them, organizations select people who fit, and those who do not fit leave. This is the:
++ attraction–selection–attrition (ASA) model
+- unfolding model of turnover
+- job characteristics model
+- vertical dyad linkage model
+= The ASA model explains why "the people make the place" and warns that excessive homogeneity can reduce adaptability.
+~ The unfolding model concerns turnover decisions; the job characteristics model concerns job design; vertical dyad linkage is an early form of LMX.
+
+::D | Organizational socialization | Identify institutionalized socialization tactics
+A bank puts all new management trainees through the same formal program together, following a fixed sequence and timetable, with experienced role models and affirmation of their identities. According to research based on Van Maanen and Schein, these institutionalized tactics tend to:
++ reduce role ambiguity and increase newcomers' commitment, but encourage conformity to existing roles
+- increase role innovation in every case
+- increase role ambiguity and turnover
+- have no effect on newcomers
+= Institutionalized tactics (collective, formal, sequential, fixed, serial and investiture) promote custodial role orientations, while individualized tactics encourage innovation but may increase uncertainty.
+~ Institutionalized tactics are associated with less, not more, role innovation and role ambiguity.
+
+::D | Organizational culture | Identify culture-embedding mechanisms
+According to Schein, which is one of the primary mechanisms through which leaders embed and transmit culture?
++ What leaders regularly pay attention to, measure and control
+- The color of the company logo
+- The formal organizational chart alone
+- The annual financial audit only
+= Primary embedding mechanisms include leaders' attention, reactions to critical incidents, resource allocation, role modeling and the criteria for rewards, selection and promotion; formal structures and artifacts are secondary mechanisms.
+~ Logos and organizational charts are secondary articulation and reinforcement mechanisms, and audits are not cultural embedding mechanisms.
+
+::D | Organizational change | Apply force field analysis
+Using Lewin's force field analysis, a manager identifies pressures for a new scheduling system (driving forces) and pressures against it (restraining forces). Lewin suggested that change is usually achieved with less tension by:
++ reducing the restraining forces
+- increasing the driving forces only
+- ignoring both sets of forces
+- increasing the restraining forces
+= Increasing driving forces alone tends to increase resistance and tension; reducing restraining forces, such as fears or skill gaps, moves the equilibrium more smoothly.
+~ Ignoring the forces or strengthening restraining forces would not support change.
+
+::D | Organizational change | Identify Kotter's final step
+In Kotter's eight-step model, what is the final step in making a change last?
++ Anchoring the new approaches in the organization's culture
+- Establishing a sense of urgency
+- Forming a guiding coalition
+- Communicating the vision
+= Kotter warned that declaring victory too soon is a common error; changes must be tied to norms, values, promotion decisions and leadership succession to become part of the culture.
+~ Urgency, the guiding coalition and communicating the vision are earlier steps.

@@ -1,0 +1,145 @@
+# SUBJECT: industrial
+# TOPIC: Occupational Health, Stress and Human Factors
+# REF: Maslach, C., Schaufeli, W. B., & Leiter, M. P. (2001). Job burnout. Annual Review of Psychology, 52, 397–422
+# REF: Karasek, R. A. (1979). Job demands, job decision latitude, and mental strain. Administrative Science Quarterly, 24, 285–308
+# REF: Bakker, A. B., & Demerouti, E. (2007). The Job Demands–Resources model: State of the art. Journal of Managerial Psychology, 22, 309–328
+# REF: Lazarus, R. S., & Folkman, S., Stress, Appraisal, and Coping (Springer)
+# REF: Hobfoll, S. E. (1989). Conservation of resources: A new attempt at conceptualizing stress. American Psychologist, 44, 513–524
+# REF: Reason, J., Human Error (Cambridge University Press)
+# REF: Greenhaus, J. H., & Beutell, N. J. (1985). Sources of conflict between work and family roles. Academy of Management Review, 10, 76–88
+# REF: Republic Act 11058 (Occupational Safety and Health Standards Act); Republic Act 11036 (Mental Health Act)
+
+::E | Burnout | Identify the components of burnout
+According to Maslach, job burnout consists of three dimensions. Which set names them?
++ Emotional exhaustion, depersonalization (cynicism) and reduced personal accomplishment
+- Alarm, resistance and exhaustion
+- Vigor, dedication and absorption
+- Existence, relatedness and growth
+= Burnout is a response to chronic job stressors and is common in human service work; it is measured by the Maslach Burnout Inventory.
+~ Alarm, resistance and exhaustion are Selye's GAS stages; vigor, dedication and absorption describe engagement; ERG are Alderfer's needs.
+
+::E | Human factors | Define human factors psychology
+The field that designs equipment, tools, displays and work environments to fit human capabilities and limitations, in order to improve safety and efficiency, is called:
++ human factors (engineering psychology or ergonomics)
+- personnel psychology
+- organizational development
+- psychometrics
+= Human factors psychologists study perception, cognition and physical abilities to design systems that reduce errors and accidents.
+~ Personnel psychology focuses on selection and appraisal; OD focuses on organizational change; psychometrics focuses on measurement.
+
+::E | Stress and health | Identify the Type A behavior pattern
+An executive is highly competitive, always in a hurry, impatient with delays and easily angered. Friedman and Rosenman described this as the:
++ Type A behavior pattern
+- Type B behavior pattern
+- hardy personality
+- learned helplessness pattern
+= Later research suggests that the hostility component of Type A behavior is most strongly linked to coronary heart disease.
+~ Type B people are relaxed and less hurried; hardiness involves commitment, control and challenge; learned helplessness involves passivity.
+
+::E | Stress responses | Order the general adaptation syndrome
+Hans Selye's general adaptation syndrome describes the body's response to prolonged stress in which sequence of stages?
++ Alarm, resistance, exhaustion
+- Resistance, alarm, exhaustion
+- Exhaustion, resistance, alarm
+- Alarm, exhaustion, recovery
+= The body first mobilizes (alarm), then adapts while resources are drawn on (resistance) and finally, if stress continues, its resources are depleted (exhaustion), which increases vulnerability to illness.
+~ The other sequences misorder the stages or include a stage not in Selye's model.
+
+::M | Models of job stress | Apply the demand–control model
+According to Karasek's job demand–control model, which job is likely to produce the most psychological strain?
++ A call center job with heavy workload and little control over pace or methods
+- A professor's job with heavy demands and high control
+- A job with low demands and high control
+- A job with low demands and low control
+= High-strain jobs combine high demands with low decision latitude; "active" jobs with high demands and high control can promote learning and motivation.
+~ High control buffers demands; low-demand jobs are described as low-strain or passive.
+
+::M | Models of job stress | Identify effort–reward imbalance
+Siegrist's model proposes that stress and health problems arise when employees invest high effort but receive low rewards, such as pay, esteem or job security, in return. This is the:
++ effort–reward imbalance model
+- job characteristics model
+- two-factor model
+- general adaptation syndrome
+= The effort–reward imbalance model emphasizes reciprocity; overcommitment, a personal tendency to overwork, increases the risk of strain.
+~ The job characteristics model concerns motivation; two-factor theory concerns satisfaction; the GAS describes physiological stress stages.
+
+::M | Role stressors | Identify role conflict
+A nurse is told by the head nurse to discharge patients quickly but is told by the physician to keep patients longer for observation. This stressor is called:
++ role conflict
+- role ambiguity
+- role overload
+- underemployment
+= Role conflict occurs when a person faces incompatible demands; role ambiguity occurs when expectations are unclear; role overload occurs when demands exceed available time or ability.
+~ The expectations are clear but incompatible, so this is not ambiguity; the problem is not simply too much work.
+
+::M | Job demands–resources | Apply the JD–R model
+According to the job demands–resources model, which statement is accurate?
++ High job demands mainly drive a health-impairment process leading to burnout, whereas job resources mainly drive a motivational process leading to engagement
+- Job resources mainly cause burnout
+- Job demands mainly cause engagement
+- Demands and resources have no relation to well-being
+= Resources such as social support, autonomy and feedback also buffer the effects of demands on strain.
+~ The model links demands to strain and resources to motivation and engagement, not the reverse.
+
+::M | Human error | Distinguish slips and mistakes
+A worker intends to press the "save" button but accidentally presses the adjacent "delete" button. In human error classification, this is a:
++ slip, in which the intention is correct but the action is executed incorrectly
+- mistake, in which the plan itself is wrong
+- violation, in which a rule is deliberately broken
+- latent condition created by management
+= Slips are often reduced by better design, such as separating controls or adding confirmations; mistakes require better knowledge, training or decision support.
+~ The worker's plan was correct and the error was unintentional, so it was not a mistake or violation.
+
+::D | Stress appraisal | Identify secondary appraisal
+An employee receives news of a major restructuring. After deciding that it threatens her job, she evaluates whether she has the skills, savings and support to cope. In Lazarus and Folkman's transactional model, this second evaluation is called:
++ secondary appraisal
+- primary appraisal
+- reappraisal only after coping is complete
+- the alarm stage
+= Primary appraisal evaluates whether an event is irrelevant, benign or stressful (harm, threat or challenge); secondary appraisal evaluates coping resources and options.
+~ Primary appraisal is her initial judgment of threat; reappraisal occurs as the situation changes; the alarm stage belongs to Selye's model.
+
+::D | Stress theories | Identify conservation of resources theory
+Hobfoll proposed that people strive to obtain and protect valued resources, such as energy, time, status and support, and that stress occurs when resources are threatened or lost or when investment fails to produce gains. A key principle of this theory is that:
++ resource loss is psychologically more powerful than an equivalent resource gain
+- resource gains always matter more than losses
+- resources are irrelevant to stress
+- stress depends only on physiological arousal
+= Conservation of resources theory also describes loss spirals and gain spirals, helping explain burnout among employees with depleted resources.
+~ The theory emphasizes loss over gain and explains stress through resources rather than arousal alone.
+
+::D | Accidents | Apply the Swiss cheese model
+James Reason's "Swiss cheese" model of accidents proposes that:
++ accidents occur when weaknesses in several layers of defense, including latent conditions created by management decisions and active failures by front-line workers, line up
+- accidents are always caused only by one careless worker
+- safety barriers have no weaknesses
+- accidents cannot be prevented by system design
+= Each defensive layer has holes; an accident happens when the holes align, so prevention focuses on strengthening systems rather than only blaming individuals.
+~ The model rejects single-cause, blame-the-worker explanations and emphasizes system design.
+
+::D | Philippine occupational safety and health | Identify the OSH law
+A Philippine construction company is penalized for failing to provide required safety officers, training and protective equipment. The law that strengthened compliance with occupational safety and health standards and set penalties for violations is:
++ Republic Act 11058
+- Republic Act 11036
+- Republic Act 10911
+- Republic Act 7796
+= RA 11058 (2018) requires employers to provide safe and healthful workplaces, including safety and health programs, training, protective equipment and workers' right to refuse unsafe work.
+~ RA 11036 is the Mental Health Act; RA 10911 prohibits age discrimination; RA 7796 created TESDA.
+
+::D | Work–family interface | Identify strain-based conflict
+After stressful shifts, a nurse is so exhausted and irritable that she cannot participate fully in family life. Greenhaus and Beutell would classify this as:
++ strain-based work–family conflict
+- time-based work–family conflict
+- behavior-based work–family conflict
+- work–family enrichment
+= Time-based conflict occurs when time spent in one role prevents meeting another role's demands; strain-based conflict occurs when strain from one role affects performance in another; behavior-based conflict occurs when behaviors required in one role are inappropriate in another.
+~ The problem is fatigue and irritability rather than time or incompatible behaviors, and it is a conflict rather than enrichment.
+
+::D | Stress interventions | Identify a primary intervention
+An organization addresses employee stress by redesigning schedules to reduce mandatory overtime and giving employees more control over their workload. This is an example of a:
++ primary intervention, which reduces or eliminates stressors at their source
+- secondary intervention, which teaches employees to cope with stress
+- tertiary intervention, which treats employees already experiencing stress-related problems
+- placebo intervention with no expected effects
+= Primary interventions change the work environment; secondary interventions, such as stress management training, improve coping; tertiary interventions, such as employee assistance programs, treat existing problems.
+~ The organization changed the stressors themselves rather than employees' coping or treatment.

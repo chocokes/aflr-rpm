@@ -1,0 +1,278 @@
+# SUBJECT: industrial
+# TOPIC: Performance Appraisal and Management
+# REF: Aamodt, M. G., Industrial/Organizational Psychology: An Applied Approach (Cengage), chapter "Evaluating Employee Performance"
+# REF: Smith, P. C., & Kendall, L. M. (1963). Retranslation of expectations: An approach to the construction of unambiguous anchors for rating scales. Journal of Applied Psychology, 47, 149–155
+# REF: Woehr, D. J., & Huffcutt, A. I. (1994). Rater training for performance appraisal: A quantitative review. Journal of Occupational and Organizational Psychology, 67, 189–205
+# REF: Kluger, A. N., & DeNisi, A. (1996). The effects of feedback interventions on performance. Psychological Bulletin, 119, 254–284
+# REF: Borman, W. C., & Motowidlo, S. J. (1993). Expanding the criterion domain to include elements of contextual performance. In Schmitt & Borman (Eds.), Personnel Selection in Organizations (Jossey-Bass)
+# REF: Scullen, S. E., Mount, M. K., & Goff, M. (2000). Understanding the latent structure of job performance ratings. Journal of Applied Psychology, 85, 956–970
+
+::E | Purposes of appraisal | Identify an administrative purpose
+A company uses performance appraisal results to decide salary increases, promotions and terminations. These are examples of the appraisal's:
++ administrative purposes
+- developmental purposes
+- research purposes only
+- recruitment purposes
+= Administrative uses involve decisions about rewards and personnel actions; developmental uses focus on feedback, coaching and training needs.
+~ Developmental purposes involve improvement rather than decisions; research and recruitment are not the uses described.
+
+::E | Rating errors | Define the halo effect
+A supervisor rates an employee highly on punctuality, teamwork and report writing mainly because the employee is excellent at closing sales. This rating error is called the:
++ halo effect
+- leniency error
+- central tendency error
+- recency effect
+= The halo effect occurs when a rater's overall impression or one outstanding dimension influences ratings on other, unrelated dimensions.
+~ Leniency is rating everyone too high; central tendency is rating everyone near the middle; recency overweights recent events.
+
+::E | Rating errors | Define leniency error
+A manager gives almost all employees "excellent" ratings, regardless of how well they actually perform. This is called:
++ leniency error
+- strictness error
+- central tendency error
+- contrast effect
+= Leniency inflates ratings, reducing differences among employees and making ratings less useful for decisions.
+~ Strictness (severity) rates too low; central tendency rates everyone as average; the contrast effect depends on comparisons with others.
+
+::E | Rating errors | Define central tendency error
+A supervisor who is uncomfortable judging others rates every employee "3 – meets expectations" on a five-point scale. This is an example of:
++ central tendency error
+- halo effect
+- leniency error
+- recency effect
+= Central tendency error is the use of only the middle of a rating scale, which hides real differences in performance.
+~ Halo spreads one impression across dimensions; leniency uses the top of the scale; recency overweights recent behavior.
+
+::E | Rating errors | Define the recency effect
+In an annual review, a supervisor bases ratings mostly on an employee's mistake last month and ignores the employee's strong performance during the previous eleven months. This is the:
++ recency effect
+- primacy effect
+- similar-to-me error
+- halo effect
+= Keeping a performance log or critical incident file throughout the rating period helps reduce recency effects.
+~ Primacy would overweight early events; similar-to-me reflects shared traits; halo generalizes one impression to all dimensions.
+
+::E | Sources of ratings | Define 360-degree feedback
+An employee receives performance feedback from a supervisor, peers, subordinates, customers and a self-evaluation. This approach is called:
++ 360-degree feedback
+- management by objectives
+- forced distribution
+- a graphic rating scale
+= Multisource (360-degree) feedback provides different perspectives on performance and is most often used for development.
+~ Management by objectives, forced distribution and graphic rating scales are appraisal methods that do not require multiple sources.
+
+::E | Rating formats | Identify the graphic rating scale
+The most common appraisal format lists traits or dimensions, such as "quality of work" or "dependability," with a numerical scale such as 1 (poor) to 5 (excellent) for each. This is a:
++ graphic rating scale
+- behaviorally anchored rating scale
+- paired comparison method
+- critical incident file
+= Graphic rating scales are easy to build and use but often have vague anchors that allow rating errors.
+~ BARS use behavioral examples as anchors; paired comparison compares employees; critical incident files record specific behaviors.
+
+::E | Rating formats | Define behaviorally anchored rating scales
+A rating scale for a nurse's "patient care" dimension uses specific examples of behavior at each level, such as "checks on patients hourly and explains each medication" for a high rating. This format is a:
++ behaviorally anchored rating scale (BARS)
+- graphic rating scale with numerical anchors only
+- forced distribution
+- ranking method
+= BARS, developed by Smith and Kendall, use critical incidents as anchors to make rating levels clear and job specific.
+~ Graphic scales use general anchors; forced distribution and ranking compare employees rather than rate against behaviors.
+
+::E | Performance criteria | Identify an objective measure
+Which is an objective measure of job performance?
++ The number of units a factory worker produces per shift
+- A supervisor's rating of the worker's attitude
+- Peer ratings of cooperation
+- A self-rating of motivation
+= Objective measures, such as production counts, sales or errors, are countable but may be affected by factors beyond the employee's control and may be deficient.
+~ Supervisor, peer and self-ratings are subjective (judgmental) measures.
+
+::E | Comparative methods | Define forced distribution
+A company requires managers to place 10% of their employees in the top category, 70% in the middle and 20% in the bottom. This method is called:
++ forced distribution
+- behavioral observation scaling
+- management by objectives
+- 360-degree feedback
+= Forced distribution prevents leniency and central tendency, but it assumes that every work group contains the same distribution of performance.
+~ Behavioral observation scales rate behavior frequency; management by objectives evaluates goal attainment; 360-degree feedback uses multiple sources.
+
+::M | Comparative methods | Compute paired comparisons
+Using the paired comparison method, a supervisor must compare every employee with every other employee once. With 10 employees, how many comparisons are needed?
++ 45
+- 10
+- 20
+- 100
+= The number of pairs is n(n − 1) / 2 = 10 × 9 / 2 = 45, which is why paired comparisons become impractical for large groups.
+~ The other values do not use the formula for the number of unique pairs.
+
+::M | Rating formats | Identify behavioral observation scales
+Developed by Latham and Wexley, this appraisal format asks raters to indicate how frequently an employee performed specific job behaviors, such as "almost never" to "almost always." It is the:
++ behavioral observation scale (BOS)
+- behaviorally anchored rating scale
+- mixed standard scale
+- forced-choice rating scale
+= The BOS rates the frequency of observed behaviors derived from critical incidents, whereas BARS place behaviors as anchors at points on a scale.
+~ BARS use anchors rather than frequency ratings; mixed standard scales use randomized statements; forced-choice scales require choices among statements.
+
+::M | Rating formats | Describe the mixed standard scale
+In a mixed standard scale, three statements describing good, average and poor performance on each dimension are randomly ordered, and the rater indicates whether the employee is better than, equal to or worse than each statement. A key advantage of this format is that it:
++ allows inconsistent (possibly careless) raters to be detected
+- requires no knowledge of the employee's performance
+- eliminates the need for job analysis
+- ranks employees against each other
+= If a rater says an employee is better than the "good" statement but worse than the "poor" statement, the ratings are logically inconsistent, which can be identified.
+~ Raters still need to know the employee; statements are based on job analysis; the format is absolute rather than comparative.
+
+::M | Rater training | Identify frame-of-reference training
+Raters attend sessions where they learn the definitions of performance dimensions, review examples of behaviors at each level and practice rating with feedback until they share a common view of what good performance means. This is:
++ frame-of-reference training
+- rater error training
+- sensitivity training
+- job rotation
+= Frame-of-reference training gives raters a common standard and has been found to be the most effective method for improving rating accuracy.
+~ Rater error training teaches raters to avoid errors such as halo; sensitivity training focuses on interpersonal awareness; job rotation is a development technique.
+
+::M | Rater training | Evaluate rater error training
+Research on rater error training, which teaches raters to avoid errors such as halo and leniency, has found that it:
++ can reduce rating errors but may also reduce rating accuracy
+- always increases rating accuracy more than any other method
+- increases leniency
+- has no effect on rating distributions
+= When raters are told to avoid halo and leniency, they may spread ratings artificially, which reduces error statistics without improving accuracy.
+~ Frame-of-reference training improves accuracy more; error training reduces rather than increases leniency and does change rating distributions.
+
+::M | Performance criteria | Define criterion deficiency
+A call center evaluates agents only on the number of calls handled per hour, ignoring whether customers' problems were actually solved. This measure suffers from:
++ criterion deficiency
+- criterion contamination
+- interrater reliability
+- the contrast effect
+= Criterion deficiency occurs when a measure leaves out important aspects of the performance domain; contamination occurs when it includes irrelevant factors.
+~ Contamination involves irrelevant content; interrater reliability is a desirable property; the contrast effect is a rating error.
+
+::M | Dimensions of performance | Distinguish task and contextual performance
+Helping coworkers, volunteering for extra tasks and supporting the organization's goals, even though these are not formal job duties, are examples of what Borman and Motowidlo called:
++ contextual performance
+- task performance
+- counterproductive work behavior
+- adaptive performance
+= Contextual performance supports the social and psychological environment in which tasks are done; task performance involves the core technical duties of the job.
+~ Task performance involves formal duties; counterproductive behavior harms the organization; adaptive performance involves adjusting to change.
+
+::M | Appraisal methods | Identify management by objectives
+In an appraisal approach popularized by Peter Drucker, the employee and supervisor jointly set specific goals at the start of the period and later evaluate performance by the extent to which these goals were achieved. This is:
++ management by objectives (MBO)
+- forced distribution
+- the critical incident method
+- paired comparison
+= MBO focuses on results and goal attainment, though goals may differ in difficulty across employees, making comparisons difficult.
+~ Forced distribution and paired comparison compare employees; the critical incident method records specific behaviors.
+
+::M | Sources of ratings | Compare self-ratings with supervisor ratings
+Research comparing self-ratings with supervisor ratings of performance has generally found that self-ratings are:
++ more lenient than supervisor ratings
+- always identical to supervisor ratings
+- more severe than any other source
+- the most valid source for administrative decisions
+= Employees tend to rate themselves higher than supervisors do, especially when ratings affect rewards; self-ratings are better suited for development and discussion.
+~ Self- and supervisor ratings agree only modestly; self-ratings are not more severe or more valid for administrative decisions.
+
+::M | Performance criteria | Define the ultimate criterion
+The theoretical concept of everything that makes up successful performance on a job, which can never be measured perfectly by any actual measure, is called the:
++ ultimate criterion
+- actual criterion
+- predictor
+- base rate
+= Actual criteria are imperfect measures of the ultimate criterion; criterion relevance is the overlap between them, and deficiency and contamination reflect the parts that do not overlap.
+~ The actual criterion is the measure used; a predictor is used to forecast the criterion; the base rate concerns the proportion of successful employees.
+
+::D | Feedback | Interpret feedback intervention research
+Kluger and DeNisi's (1996) meta-analysis of feedback interventions found that:
++ although feedback improved performance on average, about one-third of feedback interventions actually decreased performance
+- feedback always improves performance
+- feedback has no effect on performance
+- negative feedback always improves performance more than positive feedback
+= Their feedback intervention theory proposes that feedback hurts performance when it shifts attention away from the task toward the self, for example by threatening self-esteem.
+~ The effects were positive on average but highly variable, and no type of feedback improved performance in every case.
+
+::D | Rating errors | Distinguish halo from leniency in rating data
+A supervisor's ratings show that each employee receives nearly identical scores on all six dimensions, but the scores differ greatly between employees. Which rating problem is most likely?
++ Halo effect
+- Leniency error
+- Central tendency error
+- Strictness error
+= High intercorrelations among dimensions within each ratee suggest halo; leniency, strictness and central tendency would cluster all employees at the top, bottom or middle.
+~ Because scores vary widely across employees, a general shift of all ratings up, down or toward the middle does not explain the pattern.
+
+::D | Sources of rating variance | Identify idiosyncratic rater effects
+Scullen, Mount and Goff (2000) analyzed multisource ratings of managers and found that a larger share of rating variance reflected the individual rater's own tendencies than the ratee's actual performance. This finding is known as the:
++ idiosyncratic rater effect
+- Hawthorne effect
+- Pygmalion effect
+- frame-of-reference effect
+= Because ratings reveal much about the rater, using several raters and training them can improve the quality of performance information.
+~ The Hawthorne and Pygmalion effects concern behavior changes, and frame-of-reference refers to a rater training method.
+
+::D | Comparative methods | Evaluate forced distribution
+Which is a major criticism of forced distribution systems?
++ In a small, high-performing team, some good performers must be placed in a low category, which can damage morale and teamwork
+- They make it impossible to identify any differences among employees
+- They always produce leniency errors
+- They require ratings from customers
+= Forced distribution assumes that performance in every group follows the same distribution; this may be false for small or selected groups and can encourage competition rather than cooperation.
+~ Forced distribution does create differences, prevents rather than causes leniency and does not require customer ratings.
+
+::D | Dimensions of performance | Relate predictors to task and contextual performance
+Motowidlo and Van Scotter (1994) found that task performance and contextual performance had different predictors. Which pattern did they report?
++ Experience and ability predicted task performance more strongly, whereas personality predicted contextual performance more strongly
+- Personality predicted task performance, whereas ability predicted contextual performance
+- Neither type of performance was related to any predictor
+- Task and contextual performance were identical constructs
+= Their results supported distinguishing the two performance domains and suggested that personality measures are especially useful for predicting contextual behaviors.
+~ The second option reverses the pattern; the study found distinct predictors and distinct constructs.
+
+::D | Rater motivation | Relate rating purpose to leniency
+Meta-analytic research (Jawahar and Williams, 1997) found that ratings collected for administrative purposes, such as pay decisions, tend to be:
++ more lenient than ratings collected for research or developmental purposes
+- more accurate than any other type of rating
+- more severe than developmental ratings
+- identical to ratings collected for research
+= When ratings have consequences for employees, raters are motivated to inflate them to avoid conflict or to reward employees.
+~ Administrative ratings are not more accurate or more severe, and they differ from research ratings.
+
+::D | Fairness in appraisal | Identify the due process approach
+Folger and colleagues proposed a "due process" model of performance appraisal. Which set of elements does it include?
++ Adequate notice of standards, a fair hearing in which the employee can respond, and judgment based on evidence
+- Forced distribution, paired comparisons and ranking
+- Halo, leniency and central tendency
+- Self-ratings only, with no supervisor involvement
+= Due process appraisal emphasizes clear standards communicated in advance, two-way review and evidence-based decisions, which increases perceived fairness.
+~ The other options list comparative methods, rating errors or a single rating source.
+
+::D | Rating formats | Identify retranslation in BARS development
+In developing behaviorally anchored rating scales, a second group of SMEs independently sorts each critical incident into a performance dimension, and incidents that are not assigned to the same dimension by most SMEs are dropped. This step is called:
++ retranslation
+- scaling of incidents only
+- forced distribution
+- frame-of-reference training
+= After retranslation, the retained incidents are rated for effectiveness, and those with low variability in ratings become anchors on the scales.
+~ Scaling comes after retranslation; forced distribution and frame-of-reference training are not BARS development steps.
+
+::D | Sources of ratings | Interpret agreement across rating sources
+Meta-analyses of multisource ratings have found that agreement between self-ratings and supervisor ratings is:
++ relatively low, suggesting that different sources capture different perspectives on performance
+- nearly perfect, so additional sources are unnecessary
+- negative in most studies
+- higher than agreement between two supervisors
+= Agreement is typically higher between two supervisors or between supervisors and peers than between self and others, which supports using multiple sources for development.
+~ Agreement is not nearly perfect or negative, and it is lower, not higher, than agreement between supervisors.
+
+::M | Performance management | Distinguish performance management from appraisal
+Which statement best distinguishes performance management from a traditional annual performance appraisal?
++ Performance management is an ongoing process of setting goals, coaching, giving feedback and developing employees, linked to organizational goals, rather than a single yearly evaluation
+- Performance management uses only forced distribution rankings
+- Performance management eliminates the need for any feedback
+- Performance management is used only to decide terminations
+= Performance management integrates appraisal into a continuous cycle of planning, monitoring, feedback and development aligned with organizational strategy.
+~ It is not limited to rankings or terminations, and frequent feedback is central to it.

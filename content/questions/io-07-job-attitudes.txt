@@ -1,0 +1,234 @@
+# SUBJECT: industrial
+# TOPIC: Job Attitudes and Work Behavior
+# REF: Spector, P. E., Job Satisfaction: Application, Assessment, Causes, and Consequences (Sage)
+# REF: Meyer, J. P., & Allen, N. J., Commitment in the Workplace: Theory, Research, and Application (Sage)
+# REF: Judge, T. A., Thoresen, C. J., Bono, J. E., & Patton, G. K. (2001). The job satisfaction–job performance relationship. Psychological Bulletin, 127, 376–407
+# REF: Organ, D. W., Organizational Citizenship Behavior: The Good Soldier Syndrome (Lexington Books)
+# REF: Robinson, S. L., & Bennett, R. J. (1995). A typology of deviant workplace behaviors. Academy of Management Journal, 38, 555–572
+# REF: Mitchell, T. R., Holtom, B. C., Lee, T. W., Sablynski, C. J., & Erez, M. (2001). Why people stay: Using job embeddedness to predict voluntary turnover. Academy of Management Journal, 44, 1102–1121
+# REF: Wanous, J. P., Reichers, A. E., & Hudy, M. J. (1997). Overall job satisfaction: How good are single-item measures? Journal of Applied Psychology, 82, 247–252
+
+::E | Job satisfaction | Define job satisfaction
+In I-O psychology, job satisfaction is best defined as:
++ the attitude people have about their jobs, including how much they like or dislike the job overall and its facets
+- the number of units an employee produces
+- the length of time an employee stays in one job
+- a personality trait that is identical across all situations
+= Job satisfaction is an evaluative attitude with affective and cognitive components; it can be measured globally or by facets such as pay and supervision.
+~ Output and tenure are behaviors, and satisfaction is an attitude rather than a fixed trait.
+
+::E | Measuring satisfaction | Identify the Job Descriptive Index
+A widely used job satisfaction measure, developed by Smith, Kendall and Hulin, asks employees to respond "yes," "no" or "?" to adjectives describing five facets of the job: the work itself, pay, promotion opportunities, supervision and coworkers. It is the:
++ Job Descriptive Index (JDI)
+- Position Analysis Questionnaire
+- Myers-Briggs Type Indicator
+- Strong Interest Inventory
+= The JDI is a facet measure of job satisfaction; a separate Job in General scale measures global satisfaction.
+~ The PAQ is a job analysis tool; the MBTI and Strong measure personality type and interests.
+
+::E | Organizational commitment | Define affective commitment
+An employee stays with her company because she feels emotionally attached to it, identifies with its goals and wants to remain. In Meyer and Allen's model, this is:
++ affective commitment
+- continuance commitment
+- normative commitment
+- job embeddedness
+= Affective commitment reflects wanting to stay; continuance commitment reflects needing to stay; normative commitment reflects feeling obligated to stay.
+~ The other forms involve costs, obligation or connections rather than emotional attachment.
+
+::E | Organizational citizenship | Define OCB
+Voluntarily helping a new coworker learn the computer system, staying late to help finish a team project and speaking positively about the organization, even though these are not required, are examples of:
++ organizational citizenship behavior
+- counterproductive work behavior
+- withdrawal behavior
+- task performance
+= Organ defined OCB as discretionary behavior not directly recognized by the formal reward system that promotes the effective functioning of the organization.
+~ Counterproductive and withdrawal behaviors harm the organization; task performance involves required duties.
+
+::E | Counterproductive work behavior | Define CWB
+Stealing supplies, deliberately damaging equipment, spreading rumors about coworkers and intentionally working slowly are examples of:
++ counterproductive work behavior
+- organizational citizenship behavior
+- contextual performance
+- employee engagement
+= Counterproductive work behaviors are intentional acts that harm the organization or its members.
+~ Citizenship behavior, contextual performance and engagement are positive forms of work behavior.
+
+::E | Employee engagement | Define work engagement
+Schaufeli and Bakker describe a positive, fulfilling work-related state of mind characterized by vigor, dedication and absorption. This state is called:
++ work engagement
+- burnout
+- workaholism
+- continuance commitment
+= Engaged employees feel energetic, enthusiastic and absorbed in their work; burnout has been described as its opposite.
+~ Burnout involves exhaustion and cynicism; workaholism involves compulsive overwork; continuance commitment is staying because of costs of leaving.
+
+::E | Measuring satisfaction | Identify the faces scale
+A job satisfaction measure asks employees to choose, from a series of drawn faces ranging from a frown to a broad smile, the one that best shows how they feel about their job overall. This is:
++ the Faces Scale
+- the Job Descriptive Index
+- the Minnesota Satisfaction Questionnaire
+- the Position Analysis Questionnaire
+= Kunin's Faces Scale is a simple nonverbal measure of global job satisfaction, useful for respondents with limited reading skills.
+~ The JDI and MSQ are verbal facet measures; the PAQ is a job analysis instrument.
+
+::E | Withdrawal | Identify withdrawal behaviors
+Coming to work late, being absent and eventually quitting are often grouped together as:
++ withdrawal behaviors
+- organizational citizenship behaviors
+- task performance behaviors
+- transformational behaviors
+= Withdrawal behaviors represent physical or psychological removal from work and are related to dissatisfaction and low commitment.
+~ OCBs are helpful discretionary acts; task performance involves core duties; transformational behaviors describe leadership.
+
+::M | Organizational commitment | Identify continuance commitment
+An employee dislikes his company but stays because leaving would mean losing a generous pension and he sees few other job options. This reflects:
++ continuance commitment
+- affective commitment
+- normative commitment
+- organizational citizenship
+= Continuance commitment is based on the perceived costs of leaving and the lack of alternatives.
+~ Affective commitment is emotional attachment; normative commitment is a feeling of obligation; OCB is discretionary helping behavior.
+
+::M | Organizational commitment | Identify normative commitment
+An employee whose company paid for her graduate studies feels that it would be wrong to leave, even though she has better offers elsewhere. This reflects:
++ normative commitment
+- affective commitment
+- continuance commitment
+- job crafting
+= Normative commitment is a sense of obligation or loyalty to remain with the organization.
+~ Affective commitment involves wanting to stay; continuance commitment involves costs of leaving; job crafting involves changing one's job.
+
+::M | Satisfaction and performance | Interpret the satisfaction–performance relationship
+Judge and colleagues' (2001) meta-analysis of the relationship between job satisfaction and job performance found a corrected correlation of about:
++ .30
+- .00
+- .90
+- −.50
+= The relationship is moderate and positive, stronger than earlier reviews suggested, and may operate in both directions.
+~ The relationship is neither zero, nearly perfect nor negative.
+
+::M | Causes of satisfaction | Identify dispositional influences
+Staw and Ross found that employees' job satisfaction was fairly stable over several years, even when they changed employers and occupations. This finding supports:
++ the dispositional approach, which holds that personality contributes to job satisfaction
+- the view that satisfaction depends only on pay
+- the view that satisfaction is completely random
+- the job characteristics model as the only cause of satisfaction
+= Dispositional research, including work on core self-evaluations and negative affectivity, suggests that some people tend to be more satisfied than others across jobs.
+~ The stability across different jobs points to personal dispositions rather than pay alone, randomness or job characteristics alone.
+
+::M | Measuring satisfaction | Identify the Minnesota Satisfaction Questionnaire
+A job satisfaction instrument developed with the Theory of Work Adjustment measures satisfaction with 20 facets, such as ability utilization, achievement and compensation, and yields intrinsic and extrinsic satisfaction scores. It is the:
++ Minnesota Satisfaction Questionnaire (MSQ)
+- Job Descriptive Index
+- Faces Scale
+- Strong Interest Inventory
+= The MSQ is available in long and short forms and distinguishes intrinsic from extrinsic satisfaction.
+~ The JDI measures five facets with adjectives; the Faces Scale measures global satisfaction; the Strong measures interests.
+
+::M | Responses to dissatisfaction | Apply the exit–voice–loyalty–neglect model
+Dissatisfied with a new policy, an employee writes to management suggesting improvements and discusses the issue with her union representative. In the exit–voice–loyalty–neglect model, this response is:
++ voice
+- exit
+- loyalty
+- neglect
+= Voice is an active, constructive response; exit is leaving; loyalty is passively waiting for things to improve; neglect is allowing conditions to worsen through lateness, absence or reduced effort.
+~ The employee is neither leaving, passively waiting nor withdrawing effort.
+
+::M | Psychological contract | Define the psychological contract
+An employee believes the company promised him promotion within two years in exchange for working long hours. When the promotion does not happen, he feels betrayed even though nothing was written. Rousseau would call this a breach of the:
++ psychological contract
+- collective bargaining agreement
+- job specification
+- performance appraisal
+= The psychological contract consists of an employee's beliefs about mutual obligations between the employee and the organization; perceived breach reduces trust, satisfaction and commitment.
+~ The other options refer to formal documents or procedures rather than unwritten beliefs.
+
+::M | Perceived organizational support | Define perceived organizational support
+Employees' global beliefs about the extent to which the organization values their contributions and cares about their well-being are called:
++ perceived organizational support
+- job embeddedness
+- continuance commitment
+- negative affectivity
+= Eisenberger and colleagues found that perceived organizational support is related to commitment, OCB and reduced withdrawal, consistent with social exchange and the norm of reciprocity.
+~ Job embeddedness concerns links and fit; continuance commitment concerns costs of leaving; negative affectivity is a personality trait.
+
+::M | Theories of satisfaction | Apply Locke's value–percept theory
+According to Locke's value–percept (range of affect) theory, an employee will be most dissatisfied about a job facet when:
++ there is a large gap between what she wants and what she has on a facet that is very important to her
+- there is a large gap on a facet she considers unimportant
+- she receives exactly what she wants on every facet
+- she has no values about work at all
+= Locke proposed that satisfaction depends on the discrepancy between what a person values and what is perceived, weighted by the importance of each facet.
+~ Gaps on unimportant facets matter less, and receiving what one values produces satisfaction.
+
+::D | Organizational commitment | Relate commitment forms to outcomes
+Meyer and colleagues' (2002) meta-analysis found that which form of organizational commitment had the strongest positive relationships with job performance and organizational citizenship behavior?
++ Affective commitment
+- Continuance commitment
+- Normative commitment
+- All three forms were equally related
+= Affective commitment showed the strongest favorable correlations with performance, OCB, attendance and well-being; continuance commitment was unrelated or negatively related to these outcomes.
+~ The forms differed in their relationships, with continuance commitment showing the weakest or negative relations.
+
+::D | Turnover | Identify the unfolding model of turnover
+Lee and Mitchell's model proposes that many employees quit after a "shock," such as an unexpected job offer or a merger, which leads them to follow different decision paths, some of which do not involve job dissatisfaction. This model is called the:
++ unfolding model of turnover
+- job characteristics model
+- two-factor model
+- path–goal model
+= The unfolding model challenged traditional models that view turnover as the result of gradually increasing dissatisfaction and job search.
+~ The job characteristics, two-factor and path–goal models concern job design, motivation and leadership.
+
+::D | Turnover | Identify job embeddedness
+Mitchell and colleagues found that employees' links to other people, their fit with the job and community and the things they would sacrifice by leaving predicted staying, beyond job satisfaction and commitment. This construct is called:
++ job embeddedness
+- organizational citizenship behavior
+- the psychological contract
+- work engagement
+= Job embeddedness includes links, fit and sacrifice, both on the job and in the community, and explains why some people stay even when they are dissatisfied.
+~ OCB is helping behavior; the psychological contract concerns perceived obligations; engagement is a positive state of vigor and dedication.
+
+::D | Attitude–behavior relationship | Apply the compatibility principle
+Harrison, Newman and Roth (2006) found that a broad overall job attitude (satisfaction plus commitment) predicted a broad overall criterion of individual effectiveness more strongly than specific attitudes predicted specific behaviors. This supports the:
++ principle of compatibility, in which attitudes best predict behaviors at the same level of generality
+- view that job attitudes do not predict any behavior
+- view that attitudes predict only absenteeism
+- dispositional approach to satisfaction only
+= According to Ajzen and Fishbein's compatibility principle, a general attitude predicts a general pattern of behavior better than any single specific act.
+~ The findings showed that attitudes do predict behavior when the attitude and criterion are matched in breadth.
+
+::D | Organizational citizenship | Distinguish OCB-I from OCB-O
+Williams and Anderson distinguished citizenship behaviors directed toward individuals (OCB-I) from those directed toward the organization (OCB-O). Which behavior is an example of OCB-I?
++ Helping a coworker who has been absent catch up on work
+- Attending optional company meetings
+- Following informal rules to maintain order
+- Giving advance notice when unable to come to work
+= OCB-I benefits specific individuals and indirectly the organization; OCB-O, such as attendance beyond requirements and protecting company resources, benefits the organization as a whole.
+~ The other behaviors are directed toward the organization.
+
+::D | Counterproductive work behavior | Apply Robinson and Bennett's typology
+An employee intentionally works slowly, takes excessive breaks and wastes resources. In Robinson and Bennett's typology of workplace deviance, this behavior is:
++ production deviance (minor, organizational)
+- property deviance (serious, organizational)
+- political deviance (minor, interpersonal)
+- personal aggression (serious, interpersonal)
+= The typology crosses minor versus serious and organizational versus interpersonal; production deviance involves minor acts against the organization, such as leaving early or working slowly.
+~ Property deviance involves sabotage or theft; political deviance involves gossip or favoritism; personal aggression involves harassment or violence.
+
+::D | Emotions at work | Identify affective events theory
+A theory proposes that specific events at work, such as a rude customer or praise from a supervisor, cause emotional reactions that accumulate to influence job attitudes and lead directly to affect-driven behaviors. This is:
++ affective events theory
+- value–percept theory
+- two-factor theory
+- expectancy theory
+= Weiss and Cropanzano's affective events theory emphasizes everyday work events and emotions as causes of attitudes and behavior.
+~ Value–percept theory concerns discrepancies between values and perceptions; two-factor and expectancy theories are theories of motivation.
+
+::D | Measuring satisfaction | Evaluate single-item measures
+Wanous, Reichers and Hudy (1997) examined single-item measures of overall job satisfaction, such as "Overall, how satisfied are you with your job?" They concluded that single-item measures:
++ correlate reasonably well with multi-item scales (about .63) and can be acceptable when space is limited
+- are completely invalid
+- are always more reliable than multi-item scales
+- measure only pay satisfaction
+= Single-item measures can be acceptable for global satisfaction, but multi-item facet scales provide more diagnostic information.
+~ Single items showed acceptable convergence, are not always more reliable and are global rather than limited to pay.

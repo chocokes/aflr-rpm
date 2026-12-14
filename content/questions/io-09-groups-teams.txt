@@ -1,0 +1,235 @@
+# SUBJECT: industrial
+# TOPIC: Groups, Teams, Communication and Power
+# REF: Forsyth, D. R., Group Dynamics (Cengage)
+# REF: Tuckman, B. W. (1965). Developmental sequence in small groups. Psychological Bulletin, 63, 384–399
+# REF: Janis, I. L., Groupthink: Psychological Studies of Policy Decisions and Fiascoes (Houghton Mifflin)
+# REF: Steiner, I. D., Group Process and Productivity (Academic Press)
+# REF: French, J. R. P., & Raven, B. (1959). The bases of social power. In D. Cartwright (Ed.), Studies in Social Power (University of Michigan)
+# REF: Gersick, C. J. G. (1988). Time and transition in work teams. Academy of Management Journal, 31, 9–41
+# REF: Stasser, G., & Titus, W. (1985). Pooling of unshared information in group decision making. Journal of Personality and Social Psychology, 48, 1467–1478
+# REF: Edmondson, A. (1999). Psychological safety and learning behavior in work teams. Administrative Science Quarterly, 44, 350–383
+
+::E | Group development | Order Tuckman's stages
+According to Tuckman, which sequence describes the typical stages of group development?
++ Forming, storming, norming, performing
+- Norming, forming, performing, storming
+- Storming, forming, performing, norming
+- Performing, norming, storming, forming
+= Groups first get acquainted (forming), experience conflict over roles and leadership (storming), develop shared norms (norming) and then focus on the task (performing); adjourning was added later.
+~ The other sequences do not match Tuckman's model.
+
+::E | Group processes | Define social loafing
+Members of a five-person team exert less effort on a group report than they would if each had to write an individual report. This tendency, first observed by Ringelmann in rope-pulling tasks, is called:
++ social loafing
+- social facilitation
+- groupthink
+- group polarization
+= Social loafing is reduced when individual contributions are identifiable, the task is meaningful and the group is cohesive.
+~ Social facilitation is improved performance in the presence of others; groupthink and polarization concern group decisions.
+
+::E | Group decision making | Define groupthink
+A highly cohesive executive team ignores warning signs, pressures doubters to stay quiet and believes it cannot fail, leading to a disastrous decision. Janis called this:
++ groupthink
+- social loafing
+- brainstorming
+- the Hawthorne effect
+= Groupthink is a mode of thinking in cohesive groups in which the desire for agreement overrides realistic evaluation of alternatives.
+~ Social loafing is reduced effort; brainstorming is an idea-generation technique; the Hawthorne effect concerns being observed.
+
+::E | Group processes | Define social facilitation
+An experienced typist types faster and more accurately when coworkers are present than when working alone. This effect is called:
++ social facilitation
+- social loafing
+- deindividuation
+- groupthink
+= Zajonc explained that the presence of others increases arousal, which strengthens dominant responses; this improves performance on simple or well-learned tasks.
+~ Social loafing involves reduced effort in groups; deindividuation is a loss of self-awareness; groupthink concerns decisions.
+
+::E | Group structure | Define cohesiveness
+The degree to which group members are attracted to the group, want to remain in it and feel a sense of unity is called:
++ group cohesiveness
+- group polarization
+- process loss
+- role ambiguity
+= Cohesiveness increases with shared goals, success, small size and interaction; it can increase or decrease performance depending on group norms.
+~ Polarization concerns more extreme decisions; process loss is a gap between potential and actual productivity; role ambiguity concerns unclear expectations.
+
+::E | Bases of power | Identify expert power
+Employees follow the suggestions of an IT specialist, even though she has no formal authority over them, because she knows more about the systems than anyone else. According to French and Raven, her influence is based on:
++ expert power
+- legitimate power
+- coercive power
+- reward power
+= Expert power comes from knowledge or skills that others need; legitimate, reward and coercive power come mainly from formal position.
+~ She has no formal authority, so her influence is not based on position, rewards or punishments.
+
+::E | Bases of power | Identify referent power
+Junior employees imitate a well-liked senior manager and want her approval because they admire and identify with her. According to French and Raven, this is:
++ referent power
+- expert power
+- coercive power
+- legitimate power
+= Referent power is based on followers' identification with and liking for the influencing person.
+~ Expert power comes from knowledge; coercive power comes from punishment; legitimate power comes from a formal role.
+
+::E | Communication | Identify the grapevine
+News of upcoming promotions spreads quickly through informal conversations among employees before any official announcement. This informal communication network is called the:
++ grapevine
+- chain of command
+- formal downward communication
+- performance appraisal system
+= The grapevine is the informal communication network; it is fast and often fairly accurate, but it can also spread rumors.
+~ The chain of command and downward communication are formal channels; appraisal is not a communication network.
+
+::M | Group processes | Predict social inhibition
+According to Zajonc's drive theory, the presence of an audience is most likely to impair performance when a person is:
++ performing a complex or newly learned task
+- performing a simple, well-practiced task
+- working completely alone
+- performing a task with no dominant response
+= Increased arousal strengthens dominant responses; on complex or novel tasks, the dominant response is often incorrect, so performance suffers.
+~ Simple, well-learned tasks are facilitated, and working alone involves no audience.
+
+::M | Group decision making | Define group polarization
+Members of a committee who individually favored a slightly risky investment strategy end up, after discussion, supporting a much riskier strategy. This shift is called:
++ group polarization
+- groupthink
+- social loafing
+- the common information bias
+= Group polarization is the tendency for discussion to strengthen the initial leaning of group members, leading to more extreme decisions; the "risky shift" is one form.
+~ Groupthink involves suppression of dissent; social loafing involves reduced effort; the common information bias involves discussing shared information.
+
+::M | Group decision making | Prevent groupthink
+Which practice did Janis recommend to reduce the risk of groupthink?
++ Assigning one or more members to act as devil's advocates and inviting outside experts to challenge the plan
+- Having the leader state a preferred solution at the start
+- Isolating the group from outside opinions
+- Penalizing members who express doubts
+= Janis recommended that leaders remain impartial, encourage critical evaluation, use devil's advocates and seek outside input.
+~ The other practices increase pressure toward conformity and make groupthink more likely.
+
+::M | Group productivity | Define process loss
+Steiner proposed that a group's actual productivity equals its potential productivity minus losses due to faulty processes, such as coordination problems and reduced motivation. These losses are called:
++ process losses
+- process gains only
+- hygiene factors
+- base rates
+= Coordination losses and motivation losses, such as social loafing, prevent groups from reaching their potential.
+~ Process gains would increase performance; hygiene factors and base rates are unrelated concepts.
+
+::M | Group tasks | Identify a conjunctive task
+A mountain-climbing team, roped together, can move only as fast as its slowest climber. In Steiner's typology, this is a(n):
++ conjunctive task
+- additive task
+- disjunctive task
+- compensatory task
+= In conjunctive tasks, group performance depends on the weakest member; in additive tasks, contributions are summed; in disjunctive tasks, the best member's solution determines performance.
+~ The other task types depend on summed contributions, the best member or averaging.
+
+::M | Communication networks | Compare centralized and decentralized networks
+Research on communication networks found that, compared with decentralized networks such as the all-channel network, centralized networks such as the wheel are:
++ faster and more accurate for simple tasks, but less satisfying for peripheral members and less effective for complex tasks
+- slower for simple tasks and more satisfying for all members
+- equally effective for every type of task
+- always better for complex problem solving
+= Centralized networks route information through one central person, which is efficient for simple tasks; decentralized networks share information more widely, which helps with complex tasks and increases member satisfaction.
+~ Centralized networks are faster for simple tasks, not slower, and are not better for complex problems.
+
+::M | Bases of power | Identify coercive power
+A supervisor gets employees to work overtime by threatening to give poor schedules or write negative evaluations to anyone who refuses. This influence is based on:
++ coercive power
+- reward power
+- referent power
+- expert power
+= Coercive power is the ability to punish; it often produces compliance at best and resentment or resistance at worst.
+~ Reward power involves giving desired outcomes; referent and expert power are based on identification and knowledge.
+
+::M | Conflict management | Identify the collaborating style
+In the Thomas–Kilmann model of conflict-handling styles, the style that is high in both assertiveness (concern for one's own interests) and cooperativeness (concern for the other's interests), and seeks a solution that fully satisfies both parties, is:
++ collaborating
+- compromising
+- accommodating
+- avoiding
+= Collaborating seeks win–win solutions; compromising seeks partial satisfaction for both; accommodating is cooperative but unassertive; avoiding is low on both dimensions.
+~ The other styles do not combine high assertiveness with high cooperativeness.
+
+::M | Team cognition | Define shared mental models
+Members of an emergency room team have a common understanding of the task, the equipment and one another's roles, so they can anticipate what teammates need without explicit discussion. This is called:
++ a shared (team) mental model
+- groupthink
+- social loafing
+- the grapevine
+= Shared mental models help teams coordinate implicitly and adapt, especially under time pressure; cross-training can help build them.
+~ Groupthink involves faulty consensus; social loafing involves reduced effort; the grapevine is an informal communication network.
+
+::D | Group development | Identify the punctuated equilibrium model
+Gersick studied project teams with deadlines and found that each team kept its initial approach until about halfway through its allotted time, then underwent a burst of change and adopted a new approach. This pattern is described as:
++ the punctuated equilibrium model
+- Tuckman's linear stage model
+- the Hawthorne effect
+- social facilitation
+= Gersick found that teams' transitions occurred at the temporal midpoint, regardless of the length of time available, rather than following a fixed sequence of stages.
+~ Tuckman's model proposes gradual sequential stages; the other options are not models of group development.
+
+::D | Group tasks | Apply a disjunctive task
+A group must find the single correct answer to a difficult logic problem, and the group's answer is right if any one member solves it and convinces the others. According to Steiner, group performance on this disjunctive task depends mainly on:
++ the most capable member
+- the least capable member
+- the sum of all members' contributions
+- the average of members' abilities
+= On disjunctive tasks, the group can do as well as its best member if that member's solution is recognized and accepted.
+~ Conjunctive tasks depend on the least capable member, additive tasks on the sum and compensatory tasks on the average.
+
+::D | Cohesiveness | Relate cohesiveness and performance norms
+Which group is most likely to show the lowest productivity?
++ A highly cohesive group whose norms favor low output
+- A highly cohesive group whose norms favor high output
+- A group with low cohesiveness and high performance norms
+- A group with low cohesiveness and no clear norms
+= Cohesiveness increases conformity to group norms; when norms favor low output, cohesive groups enforce restriction of output effectively, as in the Hawthorne bank wiring room.
+~ Cohesive groups with high-output norms are most productive, and less cohesive groups conform less strongly to either norm.
+
+::D | Group creativity | Explain the brainstorming paradox
+Research shows that the same number of people working alone and then pooling their ideas (nominal groups) usually produce more unique ideas than interacting brainstorming groups. Diehl and Stroebe attributed this mainly to:
++ production blocking, because members must wait their turn to speak and may forget or suppress ideas
+- social facilitation of complex tasks
+- greater evaluation apprehension in nominal groups
+- the larger size of nominal groups
+= Production blocking, along with evaluation apprehension and free riding, reduces the output of interactive brainstorming; electronic brainstorming can reduce blocking.
+~ The nominal and interactive groups were the same size, and evaluation apprehension is greater in interacting groups.
+
+::D | Communication | Apply media richness theory
+A manager must explain a complex, emotionally sensitive reorganization that is likely to be misunderstood. According to Daft and Lengel's media richness theory, which channel is most appropriate?
++ A face-to-face meeting
+- A bulletin board posting
+- A memo sent to all employees
+- A short text message
+= Rich media provide immediate feedback, multiple cues and personal focus; they are best for ambiguous, complex messages, whereas lean media suit routine messages.
+~ Postings, memos and text messages are lean media better suited to clear, routine information.
+
+::D | Group decision making | Identify the common information bias
+In Stasser and Titus's hidden-profile studies, each group member received some unique information that, when combined, pointed to the best choice. Groups often failed to choose it because members:
++ discussed information they all shared more than information only one member held
+- discussed only unique information and ignored shared information
+- always reached the correct choice regardless of how information was distributed
+- refused to communicate at all
+= The common (shared) information bias causes groups to underuse unique information, so their decisions may be no better than those of individuals.
+~ Groups tended to focus on shared rather than unique information and often missed the best choice.
+
+::D | Power and influence | Relate power bases to Kelman's processes of influence
+Based on Kelman's processes of social influence, which pairing of a French and Raven power base with the type of follower response it tends to produce is most accurate?
++ Expert power tends to produce internalization, because followers accept the influence as consistent with their own values or judgments
+- Coercive power tends to produce internalization
+- Reward power tends to produce identification with no compliance
+- Referent power tends to produce only compliance under surveillance
+= Reward and coercive power tend to produce compliance, which depends on monitoring; referent power tends to produce identification; expert and information-based influence tend to produce internalization.
+~ The other pairings mismatch the power bases with the responses they usually produce.
+
+::D | Team climate | Define psychological safety
+Edmondson found that teams learn more from errors when members share the belief that the team is safe for interpersonal risk taking, such as admitting mistakes or asking for help without being embarrassed or punished. This shared belief is called:
++ team psychological safety
+- groupthink
+- continuance commitment
+- social loafing
+= Psychological safety promotes learning behaviors such as seeking feedback, discussing errors and experimenting, which in turn improve team performance.
+~ Groupthink involves suppressing dissent; continuance commitment concerns costs of leaving; social loafing involves reduced effort.

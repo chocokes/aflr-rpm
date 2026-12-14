@@ -1,0 +1,370 @@
+# SUBJECT: industrial
+# TOPIC: Work Motivation
+# REF: Latham, G. P., Work Motivation: History, Theory, Research, and Practice (Sage)
+# REF: Locke, E. A., & Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation. American Psychologist, 57, 705–717
+# REF: Hackman, J. R., & Oldham, G. R., Work Redesign (Addison-Wesley)
+# REF: Vroom, V. H., Work and Motivation (Wiley)
+# REF: Adams, J. S. (1965). Inequity in social exchange. In L. Berkowitz (Ed.), Advances in Experimental Social Psychology, Vol. 2 (Academic Press)
+# REF: Deci, E. L., & Ryan, R. M. (2000). The "what" and "why" of goal pursuits. Psychological Inquiry, 11, 227–268
+# REF: Wahba, M. A., & Bridwell, L. G. (1976). Maslow reconsidered: A review of research on the need hierarchy theory. Organizational Behavior and Human Performance, 15, 212–240
+# REF: Wrzesniewski, A., & Dutton, J. E. (2001). Crafting a job: Revisioning employees as active crafters of their work. Academy of Management Review, 26, 179–201
+
+::E | Need theories | Order Maslow's hierarchy
+In Maslow's hierarchy of needs, which sequence runs from the lowest to the highest level?
++ Physiological, safety, belongingness (social), esteem, self-actualization
+- Safety, physiological, esteem, belongingness, self-actualization
+- Self-actualization, esteem, belongingness, safety, physiological
+- Physiological, esteem, safety, self-actualization, belongingness
+= Maslow proposed that lower needs must be largely satisfied before higher needs become the main motivators; self-actualization is the highest level.
+~ The other sequences misplace one or more levels.
+
+::E | Two-factor theory | Identify hygiene factors
+According to Herzberg's two-factor theory, which factors prevent job dissatisfaction but do not by themselves produce motivation?
++ Hygiene factors, such as pay, company policy, supervision and working conditions
+- Motivators, such as achievement, recognition and the work itself
+- Valence and instrumentality
+- Inputs and outcomes
+= Herzberg proposed that hygiene (maintenance) factors relate to the job context, whereas motivators relate to job content and produce satisfaction and motivation.
+~ Motivators produce satisfaction; valence and instrumentality come from expectancy theory; inputs and outcomes come from equity theory.
+
+::E | Two-factor theory | Identify motivators
+According to Herzberg, which factors in the content of the job lead to satisfaction and motivation?
++ Achievement, recognition, responsibility, advancement and the work itself
+- Salary, job security and working conditions
+- Company policies and administration
+- Relationships with supervisors only
+= Herzberg called these factors motivators (satisfiers); jobs can be enriched by building them into the work.
+~ Salary, security, conditions, policies and supervision are hygiene factors.
+
+::E | Need theories | Identify need for achievement
+According to McClelland, a person who prefers moderately difficult tasks, wants personal responsibility for outcomes and seeks frequent feedback on performance has a high need for:
++ achievement
+- affiliation
+- power
+- security
+= People high in need for achievement (nAch) prefer challenging but attainable goals and concrete feedback; they often do well in entrepreneurial roles.
+~ Need for affiliation concerns close relationships; need for power concerns influencing others; security is not one of McClelland's three main needs.
+
+::E | Expectancy theory | Define valence
+In Vroom's expectancy theory, the value or attractiveness a person places on an outcome, such as a promotion, is called:
++ valence
+- expectancy
+- instrumentality
+- equity
+= Expectancy is the belief that effort leads to performance, instrumentality is the belief that performance leads to outcomes, and valence is the value of those outcomes.
+~ Expectancy and instrumentality are beliefs about links between effort, performance and outcomes; equity comes from a different theory.
+
+::E | Equity theory | Describe equity theory
+J. Stacy Adams' equity theory proposes that employees are motivated by:
++ comparing their ratio of outcomes to inputs with the ratio of a comparison person
+- satisfying needs in a fixed hierarchy
+- the value of rewards multiplied by the probability of obtaining them only
+- unconscious drives formed in childhood
+= When ratios are unequal, people experience tension and try to restore equity, for example by changing inputs or their perceptions.
+~ The second option describes Maslow; the third resembles expectancy theory; the fourth reflects psychodynamic ideas.
+
+::E | Goal-setting theory | Identify effective goals
+According to Locke and Latham's goal-setting theory, which goals usually lead to the highest performance?
++ Specific, difficult goals that are accepted
+- Vague goals such as "do your best"
+- Very easy goals
+- Goals that the employee does not know about
+= Specific, challenging goals direct attention, increase effort and persistence and promote strategy development, especially with feedback and commitment.
+~ "Do your best" goals are vague, easy goals produce lower performance, and goals must be known to have an effect.
+
+::E | Intrinsic motivation | Define intrinsic motivation
+A software developer keeps working on a difficult programming problem because she finds it interesting and enjoyable, not because of pay or praise. This is an example of:
++ intrinsic motivation
+- extrinsic motivation
+- negative reinforcement
+- hygiene motivation
+= Intrinsic motivation comes from the activity itself; extrinsic motivation comes from outcomes separate from the activity, such as rewards or avoiding punishment.
+~ Extrinsic motivation and reinforcement involve external consequences; "hygiene motivation" is not a standard term.
+
+::E | Reinforcement | Identify positive reinforcement
+A supervisor praises an employee immediately after the employee submits an accurate report on time, and the employee continues to submit reports on time. This is an example of:
++ positive reinforcement
+- negative reinforcement
+- punishment
+- extinction
+= Positive reinforcement adds a desirable consequence after a behavior, increasing the likelihood of that behavior; this is the basis of organizational behavior modification.
+~ Negative reinforcement removes an unpleasant stimulus; punishment decreases behavior; extinction withholds reinforcement.
+
+::E | Management assumptions | Distinguish Theory X and Theory Y
+Douglas McGregor described a set of managerial assumptions that people dislike work, avoid responsibility and must be controlled and threatened to perform. He called this:
++ Theory X
+- Theory Y
+- Theory Z
+- equity theory
+= Theory Y assumes that people can enjoy work, exercise self-direction and seek responsibility; McGregor argued that managers' assumptions shape how they manage.
+~ Theory Y has the opposite assumptions; Theory Z is Ouchi's description of Japanese-style management; equity theory concerns fairness.
+
+::E | Need theories | Identify ERG theory
+Clayton Alderfer condensed Maslow's hierarchy into three categories of needs. Which set names them?
++ Existence, relatedness and growth
+- Achievement, affiliation and power
+- Hygiene, motivators and valence
+- Autonomy, competence and relatedness
+= ERG theory proposes that more than one need can operate at once and that frustration of a higher need can lead a person to focus on a lower one.
+~ The second set is McClelland's; the third mixes Herzberg and Vroom; the fourth is from self-determination theory.
+
+::E | Job design | Define job enrichment
+Giving an employee more responsibility, autonomy and control over planning and checking his or her own work, rather than simply adding more tasks of the same kind, is called:
++ job enrichment (vertical loading)
+- job enlargement
+- job rotation
+- work simplification
+= Herzberg recommended job enrichment to build motivators into the job; job enlargement adds more tasks at the same level (horizontal loading).
+~ Job enlargement adds similar tasks; job rotation moves workers between jobs; work simplification reduces tasks to simple steps.
+
+::E | Self-determination theory | Identify basic psychological needs
+Self-determination theory proposes that intrinsic motivation and well-being depend on satisfying three basic psychological needs. They are:
++ autonomy, competence and relatedness
+- existence, relatedness and growth
+- achievement, affiliation and power
+- safety, esteem and self-actualization
+= Deci and Ryan argue that environments supporting autonomy, competence and relatedness foster autonomous motivation and well-being.
+~ The other sets come from Alderfer, McClelland and Maslow.
+
+::M | Expectancy theory | Define instrumentality
+An employee believes that even if she performs well, management will not give her the promised bonus. In expectancy theory, her low belief concerns:
++ instrumentality
+- expectancy
+- valence
+- equity
+= Instrumentality is the perceived probability that performance will lead to outcomes; if it is low, motivation is reduced even when expectancy and valence are high.
+~ Expectancy concerns the effort–performance link; valence is the value of the outcome; equity belongs to another theory.
+
+::M | Expectancy theory | Apply the multiplicative model
+A salesperson values a promotion highly and believes that strong sales will lead to it, but believes that no amount of effort will improve his sales in a declining market. According to expectancy theory, his motivation to work hard will be:
++ very low, because expectancy is near zero and the components multiply
+- very high, because valence is high
+- moderate, because the components are added
+- unaffected by beliefs about effort
+= Because motivational force is a product of expectancy, instrumentality and valence, a near-zero component produces low motivation.
+~ High valence cannot compensate for zero expectancy, because the components multiply rather than add.
+
+::M | Equity theory | Predict responses to underpayment
+An employee discovers that a coworker with the same experience and workload is paid much more. According to equity theory, which response is likely?
++ Reducing effort, asking for a raise or changing the comparison person
+- Working much harder to justify being underpaid
+- Feeling guilty about being overpaid
+- Ignoring the comparison completely because equity does not matter
+= Under-reward inequity creates dissatisfaction or anger, and people restore equity by changing inputs, outcomes, perceptions, the comparison other or by leaving.
+~ Increasing effort is not the typical response to underpayment; guilt is associated with overpayment.
+
+::M | Need theories | Identify the frustration-regression principle
+After being repeatedly denied opportunities for growth, an employee starts focusing intensely on social activities with coworkers. Alderfer's ERG theory explains this as:
++ frustration-regression
+- satisfaction-progression only
+- self-actualization
+- positive reinforcement
+= ERG theory proposes that frustration of a higher-level need can lead a person to regress and focus on a lower-level need that is easier to satisfy, in this case relatedness.
+~ Satisfaction-progression is Maslow's upward movement; the other options do not explain regression.
+
+::M | Job characteristics model | Identify autonomy
+In Hackman and Oldham's job characteristics model, the degree to which a job gives the worker freedom and discretion in scheduling work and deciding how to do it is called:
++ autonomy
+- skill variety
+- task identity
+- task significance
+= Autonomy leads to the critical psychological state of experienced responsibility for outcomes.
+~ Skill variety is the range of skills used; task identity is completing a whole piece of work; task significance is the job's impact on others.
+
+::M | Job characteristics model | Identify the role of growth need strength
+According to the job characteristics model, enriched jobs with high core job characteristics are most likely to increase motivation and satisfaction for employees who are high in:
++ growth need strength
+- need for security
+- negative affectivity
+- external locus of control
+= Growth need strength moderates the effects of job characteristics; employees who want personal growth respond more positively to enriched jobs.
+~ The other characteristics are not the moderator proposed by Hackman and Oldham.
+
+::M | Goal-setting theory | Identify moderators of goal effects
+Specific, difficult goals improve performance most when employees:
++ are committed to the goals and receive feedback on their progress
+- do not know how their progress is going
+- have goals that conflict with each other
+- are given goals that are impossible to attain
+= Goal commitment, feedback, task complexity and ability moderate goal effects; feedback lets people adjust effort and strategy.
+~ Lack of feedback, conflicting goals and impossible goals weaken goal effects.
+
+::M | Reinforcement schedules | Identify a fixed-ratio schedule
+A garment worker receives a fixed amount of pay for every 10 shirts completed. This pay plan follows which schedule of reinforcement?
++ Fixed ratio
+- Fixed interval
+- Variable ratio
+- Variable interval
+= Reinforcement after a set number of responses is a fixed-ratio schedule, which produces high response rates; piece-rate pay is a common example.
+~ Interval schedules depend on time; variable ratio depends on an unpredictable number of responses.
+
+::M | Cognitive evaluation theory | Explain the undermining of intrinsic motivation
+Volunteers who enjoyed tutoring children begin to tutor less after the organization starts paying them per session and closely monitoring their hours. Cognitive evaluation theory explains this as:
++ rewards perceived as controlling reduce feelings of autonomy and therefore intrinsic motivation
+- rewards always increase intrinsic motivation
+- tutoring became too easy
+- the volunteers' expectancy increased
+= Deci's cognitive evaluation theory proposes that controlling rewards shift the perceived cause of behavior outward, undermining intrinsic motivation; informational rewards that signal competence can support it.
+~ Rewards do not always increase intrinsic motivation, and task difficulty or expectancy does not explain the pattern.
+
+::M | Organizational justice | Identify procedural justice
+Employees accept a disappointing bonus decision because they were consulted, the criteria were applied consistently and the process was free of bias. This shows the importance of:
++ procedural justice
+- distributive justice
+- interactional justice only
+- equity sensitivity
+= Procedural justice concerns the fairness of the processes used to make decisions; distributive justice concerns the fairness of the outcomes themselves.
+~ The employees are reacting to a fair process despite an unfavorable outcome; interactional justice concerns interpersonal treatment and information.
+
+::M | Job design | Distinguish job enlargement
+A data encoder who previously typed only names is now also assigned to type addresses and phone numbers, with no increase in responsibility or decision making. This change is:
++ job enlargement
+- job enrichment
+- job crafting
+- management by objectives
+= Job enlargement adds more tasks at the same level of responsibility (horizontal loading), whereas job enrichment adds responsibility and autonomy.
+~ Job enrichment would add vertical responsibility; job crafting is initiated by the employee; management by objectives is a goal-based appraisal method.
+
+::M | Social cognitive theory | Relate self-efficacy to goals
+According to research on goal setting and social cognitive theory, employees with high self-efficacy tend to:
++ set higher goals, commit to them more strongly and persist longer after setbacks
+- avoid difficult goals entirely
+- need no feedback at all
+- perform the same regardless of ability
+= Bandura's self-efficacy, the belief in one's capability to perform a task, influences goal choice, effort, persistence and resilience.
+~ High self-efficacy encourages, rather than avoids, challenging goals; feedback and ability still matter.
+
+::M | Incentive systems | Identify gainsharing
+A plant shares with all employees a portion of the cost savings achieved through their suggestions for improving productivity, as in the Scanlon plan. This type of pay plan is called:
++ gainsharing
+- piece-rate pay
+- merit pay
+- seniority pay
+= Gainsharing plans reward groups for improvements in productivity or reductions in cost and encourage cooperation and employee involvement.
+~ Piece-rate and merit pay reward individual output or performance; seniority pay rewards length of service.
+
+::D | Equity theory | Predict responses to overpayment
+In Adams' studies, participants were led to believe that they were overpaid compared with others. How did overpaid participants on piece-rate pay typically respond?
++ They produced fewer pieces but of higher quality, which restored equity without earning more money
+- They produced more pieces of lower quality to earn more money
+- They quit immediately
+- They showed no change in performance
+= Overpaid hourly workers tended to increase quantity, raising their inputs; overpaid piece-rate workers increased quality and reduced quantity, because producing more would increase their overpayment.
+~ Producing more under piece rate would increase inequity; quitting and no change were not the typical findings.
+
+::D | Expectancy theory | Compute motivational force
+An employee's expectancy that effort leads to high performance is 0.8. High performance has an instrumentality of 0.5 for a promotion (valence +6) and an instrumentality of 0.25 for coworker resentment (valence −4). Using Vroom's model, motivational force = E × Σ(I × V). What is the motivational force?
++ 1.6
+- 2.0
+- 3.2
+- 0.8
+= Σ(I × V) = (0.5 × 6) + (0.25 × −4) = 3 − 1 = 2; multiplied by expectancy 0.8 gives 1.6.
+~ 2.0 omits expectancy; 3.2 treats the negative valence as positive; 0.8 ignores the outcomes.
+
+::D | Two-factor theory | Identify a methodological criticism
+Herzberg's two-factor theory was based on critical incident interviews in which accountants and engineers described times they felt very good or very bad about their jobs. A major criticism of this method is that:
++ people tend to attribute satisfying events to their own achievements and dissatisfying events to the environment, which may have produced the two factors
+- the method used only physiological measures
+- it studied only unemployed people
+- it used experimental manipulations of pay
+= Self-serving attributions may explain why motivators appeared in good stories and hygiene factors in bad ones; studies using other methods often fail to replicate the two separate factors.
+~ The study used interviews of employed professionals, not physiological measures, unemployed people or experiments.
+
+::D | Need theories | Evaluate research on Maslow's hierarchy
+Wahba and Bridwell's (1976) review of research on Maslow's need hierarchy concluded that:
++ there was little support for a strict hierarchy in which needs are activated in a fixed order
+- every study supported the five-level hierarchy exactly
+- needs have no influence on behavior
+- self-actualization is the most common need in all workers
+= Research found limited evidence for the ordering of needs and for the idea that satisfying one level activates the next, although the theory remains popular.
+~ Research did not uniformly support the hierarchy, and needs do affect behavior.
+
+::D | Goal-setting theory | Choose goals for complex tasks
+Employees must learn a complex new task requiring strategies they do not yet have. Research by Winters, Latham and Seijts suggests that, at the start, the most effective goal is:
++ a specific, challenging learning goal, such as discovering a set number of effective strategies
+- a specific, difficult performance outcome goal
+- an instruction to do your best only
+- no goal at all
+= When people lack the knowledge to perform, difficult outcome goals can create pressure that interferes with learning; learning goals focus attention on acquiring strategies.
+~ Performance goals work best once the necessary knowledge is present; vague goals or no goals are less effective.
+
+::D | Job characteristics model | Compute the motivating potential score
+A job is rated as follows: skill variety 6, task identity 3, task significance 6, autonomy 4 and feedback 2. Using Hackman and Oldham's formula, MPS = [(skill variety + task identity + task significance) / 3] × autonomy × feedback, what is the motivating potential score?
++ 40
+- 11
+- 21
+- 120
+= (6 + 3 + 6) / 3 = 5; 5 × 4 × 2 = 40. Because autonomy and feedback are multiplied, a very low value on either sharply reduces MPS.
+~ 120 omits dividing by 3; 21 adds all ratings; 11 adds instead of multiplying.
+
+::D | Job characteristics model | Map dimensions to psychological states
+In the job characteristics model, a furniture maker who builds an entire chair from start to finish, rather than only attaching legs, has a job high in task identity. Which critical psychological state does task identity mainly influence?
++ Experienced meaningfulness of the work
+- Experienced responsibility for outcomes
+- Knowledge of the actual results of work activities
+- Growth need strength
+= Skill variety, task identity and task significance contribute to experienced meaningfulness; autonomy contributes to responsibility; feedback contributes to knowledge of results.
+~ Responsibility comes from autonomy, knowledge of results from feedback, and growth need strength is a moderator rather than a psychological state.
+
+::D | Self-determination theory | Identify identified regulation
+A nurse completes tedious documentation, not because she enjoys it or fears punishment, but because she personally values accurate records for patient safety. In self-determination theory, this form of motivation is:
++ identified regulation
+- external regulation
+- introjected regulation
+- amotivation
+= Identified regulation is a relatively autonomous form of extrinsic motivation in which the person values the activity's importance; external regulation relies on rewards and punishments, and introjected regulation relies on guilt or ego involvement.
+~ The nurse is not acting for rewards, guilt or out of a lack of motivation.
+
+::D | Self-regulation theories | Identify control theory
+A theory of work motivation proposes that people compare feedback about their current performance with a goal or standard, and when they detect a discrepancy, they act to reduce it, as a thermostat does. This is:
++ control theory
+- Maslow's need hierarchy
+- two-factor theory
+- Theory X
+= Control theory, drawn from cybernetics, describes self-regulation as a negative feedback loop; Bandura argued that people also create discrepancies by setting higher goals.
+~ Need hierarchy, two-factor theory and Theory X do not describe feedback loops of this kind.
+
+::D | Expectancy theory | Describe the Porter–Lawler model
+Porter and Lawler's extension of expectancy theory proposed a relationship between performance and satisfaction that differs from the common belief that satisfied workers perform better. According to their model:
++ performance leads to rewards, and satisfaction follows when those rewards are perceived as equitable
+- satisfaction always causes performance
+- performance and satisfaction are unrelated in all cases
+- satisfaction depends only on the employee's personality
+= In their model, effort, ability and role perceptions lead to performance; performance leads to intrinsic and extrinsic rewards; perceived equitable rewards produce satisfaction.
+~ The model reverses the usual direction rather than eliminating the relationship, and it emphasizes rewards and equity rather than personality alone.
+
+::D | Goal orientation | Identify performance-avoid orientation
+An employee avoids challenging assignments because he worries that failing would make him look incompetent to others. In VandeWalle's model of goal orientation, this reflects:
++ performance-avoid orientation
+- learning (mastery) orientation
+- performance-prove orientation
+- growth need strength
+= Learning orientation seeks to develop competence, performance-prove orientation seeks to demonstrate competence, and performance-avoid orientation seeks to avoid appearing incompetent.
+~ Learning orientation would welcome challenge; performance-prove orientation would seek chances to show ability; growth need strength is a job design moderator.
+
+::D | Job design | Identify job crafting
+A hospital cleaner chooses to spend extra time talking with lonely patients and comes to view her job as part of the healing process. Wrzesniewski and Dutton call these employee-initiated changes to tasks, relationships and the meaning of work:
++ job crafting
+- job enlargement by management
+- job rotation
+- scientific management
+= Job crafting is a bottom-up process in which employees change task, relational and cognitive boundaries of their jobs, often increasing meaningfulness.
+~ The changes were initiated by the employee rather than by management, and they did not involve rotation or efficiency engineering.
+
+::M | Organizational justice | Identify interactional justice
+A manager announces layoffs by explaining the reasons in detail, answering questions honestly and treating affected employees with dignity and respect. These behaviors mainly reflect:
++ interactional justice
+- distributive justice
+- piece-rate equity
+- the frustration-regression principle
+= Interactional justice concerns the quality of interpersonal treatment (interpersonal justice) and the adequacy of explanations (informational justice) when decisions are carried out.
+~ Distributive justice concerns the fairness of outcomes; the other options are unrelated to how decisions are communicated.
+
+::M | Equity theory | Identify equity sensitivity
+Huseman and colleagues proposed that people differ in how they react to inequity. Employees who are relatively tolerant of being under-rewarded and feel satisfied even when their inputs exceed their outcomes are called:
++ benevolents
+- entitleds
+- equity sensitives
+- Theory X workers
+= Equity sensitivity describes individual differences: benevolents tolerate under-reward, equity sensitives prefer balanced ratios, and entitleds prefer to receive more than they give.
+~ Entitleds prefer over-reward; equity sensitives prefer equal ratios; Theory X is a managerial assumption, not an equity type.
