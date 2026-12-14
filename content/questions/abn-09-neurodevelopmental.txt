@@ -1,0 +1,276 @@
+# SUBJECT: abnormal
+# TOPIC: Neurodevelopmental Disorders
+# REF: American Psychiatric Association, DSM-5-TR (2022), chapter "Neurodevelopmental Disorders"
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapter "Neurodevelopmental Disorders"
+# REF: Barkley, R. A., Attention-Deficit Hyperactivity Disorder: A Handbook for Diagnosis and Treatment (Guilford)
+# REF: Baron-Cohen, S., Leslie, A. M., & Frith, U. (1985). Does the autistic child have a "theory of mind"? Cognition, 21, 37–46
+
+::E | Autism spectrum disorder | Identify the two core domains
+DSM-5-TR defines autism spectrum disorder by deficits in two domains. Which pair names them?
++ Persistent deficits in social communication and social interaction, and restricted, repetitive patterns of behavior, interests or activities
+- Inattention and hyperactivity–impulsivity
+- Intellectual functioning and adaptive functioning
+- Motor tics and vocal tics
+= Both domains must be present, with symptoms beginning in the early developmental period and causing significant impairment; intellectual and language impairment are recorded as separate specifiers.
+~ The other pairs define ADHD, intellectual disability and Tourette's disorder.
+
+::E | ADHD | Identify the ADHD presentations
+DSM-5-TR describes three current presentations of attention-deficit/hyperactivity disorder. Which set names them?
++ Combined, predominantly inattentive and predominantly hyperactive/impulsive
+- Mild, moderate and severe only
+- Childhood-onset, adolescent-onset and adult-onset
+- Restrictive, purging and binge-eating
+= Presentation is based on which symptom criteria were met in the past six months; it may change over time, which is why DSM-5 uses "presentation" rather than "subtype."
+~ Severity is specified separately; onset categories apply to conduct disorder; restricting and purging describe anorexia subtypes.
+
+::E | Intellectual developmental disorder | Define intellectual disability
+DSM-5-TR requires three criteria for intellectual developmental disorder (intellectual disability). Which set lists them?
++ Deficits in intellectual functions, deficits in adaptive functioning, and onset during the developmental period
+- An IQ below 50, a genetic syndrome and onset after age 18
+- Deficits in social communication, repetitive behaviors and onset in infancy
+- Academic failure in one subject, normal adaptive functioning and onset in adolescence
+= Intellectual deficits are confirmed by clinical assessment and standardized testing, adaptive deficits occur in conceptual, social or practical domains, and both begin during development.
+~ There is no single IQ cutoff of 50 or genetic requirement, and onset must be in the developmental period; the third option describes autism; the fourth resembles a specific learning disorder.
+
+::E | Specific learning disorder | Identify dyslexia
+A 9-year-old of average intelligence reads slowly and inaccurately and has great difficulty sounding out words, despite good teaching and six months of extra reading help. The most likely diagnosis is:
++ specific learning disorder with impairment in reading
+- intellectual developmental disorder
+- language disorder only
+- attention-deficit/hyperactivity disorder
+= Specific learning disorder with impairment in reading (often called dyslexia) involves problems with word reading accuracy, reading rate or fluency, or comprehension, persisting despite targeted intervention.
+~ Intellectual disability involves general intellectual and adaptive deficits; language disorder concerns spoken language; ADHD involves inattention and hyperactivity rather than a specific reading deficit.
+
+::E | Tic disorders | Identify Tourette's disorder
+A 12-year-old has had frequent eye blinking, head jerking, throat clearing and grunting sounds since age 7. The tics wax and wane but have never disappeared. The diagnosis is:
++ Tourette's disorder
+- persistent (chronic) motor tic disorder
+- provisional tic disorder
+- obsessive-compulsive disorder
+= Tourette's disorder requires multiple motor tics and at least one vocal tic at some time during the illness, persisting for more than a year since first onset, with onset before age 18; coprolalia (obscene words) occurs in only a minority.
+~ Persistent motor tic disorder involves motor tics only; provisional tic disorder lasts less than a year; OCD involves obsessions and compulsions rather than tics.
+
+::E | Communication disorders | Identify childhood-onset fluency disorder
+A 6-year-old frequently repeats sounds and syllables ("b-b-b-ball"), prolongs sounds and pauses within words, and becomes anxious about speaking in class. DSM-5-TR calls this:
++ childhood-onset fluency disorder (stuttering)
+- speech sound disorder
+- social (pragmatic) communication disorder
+- selective mutism
+= Childhood-onset fluency disorder involves disturbances in the normal fluency and time patterning of speech that begin in the developmental period.
+~ Speech sound disorder affects the production of individual sounds; social communication disorder affects the social use of language; selective mutism is a failure to speak in specific situations.
+
+::E | Treatment of ADHD | Identify stimulant medication
+The most widely used and best-studied medications for ADHD, such as methylphenidate and amphetamine salts, are:
++ stimulants, which increase the availability of dopamine and norepinephrine
+- sedatives, which slow brain activity
+- antipsychotics, which block dopamine receptors
+- SSRIs, which mainly increase serotonin
+= Stimulants improve attention and reduce hyperactivity and impulsivity in most children with ADHD; combining medication with behavioral interventions often yields the best overall outcomes.
+~ Stimulants increase rather than decrease catecholamine activity; antipsychotics and SSRIs are not first-line ADHD treatments.
+
+::E | Treatment of autism | Identify applied behavior analysis
+Ivar Lovaas reported that intensive, early behavioral intervention, involving many hours per week of structured teaching with reinforcement, produced large gains for some young children with autism. This approach is based on:
++ applied behavior analysis
+- psychoanalytic play therapy
+- facilitated communication
+- electroconvulsive therapy
+= Early intensive behavioral intervention based on applied behavior analysis has substantial research support for improving communication, adaptive and cognitive skills, although outcomes vary widely.
+~ Psychoanalytic approaches lack support for autism; facilitated communication has been discredited; ECT is not a treatment for autism's core features.
+
+::E | Autism spectrum disorder | Evaluate the vaccine claim
+What does the scientific evidence show about the claim that the MMR vaccine causes autism?
++ Large epidemiological studies have found no link, and the 1998 paper that started the claim was retracted
+- The link has been confirmed by many large studies
+- Vaccines cause autism only in girls
+- The question has never been studied
+= Wakefield's 1998 study was retracted for ethical violations and misrepresented data; studies involving millions of children have found no association between vaccines and autism.
+~ No confirmed link exists, for any sex, and the question has been studied extensively.
+
+::E | Autism spectrum disorder | Identify echolalia
+A 5-year-old with autism repeats phrases he has just heard ("Do you want juice? Do you want juice?") and lines from television shows, rather than answering questions. This repetition of others' speech is called:
++ echolalia
+- alogia
+- neologism
+- clang association
+= Echolalia, immediate or delayed, is an example of stereotyped or repetitive speech, part of the restricted, repetitive behavior domain of ASD.
+~ Alogia is poverty of speech; neologisms are invented words; clang associations link words by sound.
+
+::M | Autism spectrum disorder | Apply the severity levels
+A child with ASD has very limited speech, rarely initiates social interaction and is extremely distressed by any change in routine, which markedly interferes with functioning. Under DSM-5-TR, his severity would most likely be rated as:
++ level 3, requiring very substantial support
+- level 1, requiring support
+- level 2, requiring substantial support
+- mild, requiring no support
+= Severity is rated separately for social communication and restricted, repetitive behaviors: level 1 (requiring support), level 2 (requiring substantial support) and level 3 (requiring very substantial support).
+~ The severe deficits and inflexibility described exceed levels 1 and 2, and "no support" is not a level.
+
+::M | ADHD | Apply the onset and setting criteria
+A diagnosis of ADHD requires that several inattentive or hyperactive-impulsive symptoms:
++ were present before age 12 and appear in two or more settings, such as home and school
+- first appeared after age 18 and only at work
+- appear only at home with one parent
+- are present only during the first month of school
+= DSM-5 raised the age-of-onset criterion from 7 to 12; the requirement of symptoms in more than one setting helps rule out problems tied to a single environment.
+~ Onset after 18, symptoms limited to one setting or one parent, and a brief adjustment period do not meet the criteria.
+
+::M | ADHD | Apply criteria for older adolescents and adults
+For people aged 17 and older, DSM-5-TR requires fewer ADHD symptoms than for younger children. How many symptoms of inattention (or of hyperactivity-impulsivity) are required for older adolescents and adults?
++ At least five
+- At least six
+- At least nine
+- At least two
+= Children up to age 16 need six or more symptoms in a domain; for ages 17 and older the threshold is five, reflecting the decline in overt symptoms with age even when impairment continues.
+~ Six is the threshold for younger children; nine is the total number of symptoms listed per domain; two is far below the threshold.
+
+::M | Intellectual developmental disorder | Determine severity
+In DSM-5-TR, the severity of intellectual developmental disorder (mild, moderate, severe or profound) is determined mainly by:
++ adaptive functioning in conceptual, social and practical domains
+- the IQ score alone
+- the cause of the disability
+- the child's age at diagnosis
+= DSM-5 shifted severity from IQ ranges to adaptive functioning, because adaptive functioning determines the level of support required; IQ testing is still part of assessing intellectual deficits.
+~ IQ alone, etiology and age at diagnosis do not determine the severity level.
+
+::M | Intellectual developmental disorder | Identify global developmental delay
+A 3-year-old fails to meet expected milestones in several areas of intellectual functioning, but she is too young for standardized testing to assess her severity reliably. The appropriate DSM-5-TR diagnosis is:
++ global developmental delay
+- mild intellectual developmental disorder
+- specific learning disorder
+- autism spectrum disorder
+= Global developmental delay is reserved for children under 5 whose clinical severity cannot be reliably assessed; the child should be reassessed later.
+~ A severity rating cannot yet be made reliably; specific learning disorder is diagnosed in school-age children; ASD requires social-communication deficits and restricted behaviors.
+
+::M | Communication disorders | Distinguish social communication disorder from ASD
+A child has persistent difficulty using language socially: he does not adjust his speech to listeners, has trouble following conversational rules and misses implied meanings. He shows no restricted interests or repetitive behaviors, now or in the past. The most likely diagnosis is:
++ social (pragmatic) communication disorder
+- autism spectrum disorder
+- language disorder
+- selective mutism
+= Social (pragmatic) communication disorder involves deficits in the social use of verbal and nonverbal communication; if restricted, repetitive behaviors are present or were present in the past, ASD should be diagnosed instead.
+~ ASD requires restricted, repetitive behaviors; language disorder involves problems acquiring vocabulary and grammar; selective mutism involves not speaking in certain situations.
+
+::M | Autism spectrum disorder | Interpret the Sally–Anne study
+Baron-Cohen, Leslie and Frith found that most children with autism failed the Sally–Anne false-belief task, whereas most typically developing children and children with Down syndrome of lower mental age passed. This finding supported the hypothesis that autism involves:
++ a deficit in theory of mind
+- low general intelligence as the main cause
+- a hearing impairment
+- excessive attention to social cues
+= The children with Down syndrome passed despite lower mental age, suggesting a specific difficulty understanding others' mental states rather than general intellectual delay; later research shows the picture is more complex.
+~ The comparison group rules out low intelligence as the main explanation; hearing and excessive social attention were not at issue.
+
+::M | Specific learning disorder | Apply the diagnostic requirements
+Which requirement must be met for a diagnosis of specific learning disorder in DSM-5-TR?
++ Learning difficulties persist for at least six months despite interventions targeting them, and academic skills are well below what is expected for age
+- The child's IQ is at least 30 points higher than an achievement score
+- The child has an intellectual disability
+- The child's difficulties began after age 21
+= DSM-5 removed the IQ–achievement discrepancy requirement and emphasizes persistence despite targeted intervention; the difficulties must begin during the school-age years and must not be better explained by intellectual disability or sensory problems.
+~ A fixed IQ–achievement discrepancy is no longer required, intellectual disability is an exclusion, and onset is during school age.
+
+::M | Motor disorders | Identify developmental coordination disorder
+An 8-year-old with average intelligence is very clumsy: he drops things, has great difficulty catching a ball, riding a bicycle and handwriting, and this interferes with schoolwork and play. No neurological condition explains it. The diagnosis is:
++ developmental coordination disorder
+- Tourette's disorder
+- stereotypic movement disorder
+- intellectual developmental disorder
+= Developmental coordination disorder involves acquisition and execution of coordinated motor skills substantially below expectations for age and opportunity.
+~ Tourette's involves tics; stereotypic movement disorder involves repetitive, purposeless movements such as rocking; intellectual disability involves general intellectual and adaptive deficits.
+
+::M | Autism spectrum disorder | Evaluate the "refrigerator mother" theory
+In the mid-20th century, Bruno Bettelheim and others blamed autism on cold, rejecting parenting ("refrigerator mothers"). Current research indicates that:
++ autism is a neurodevelopmental condition with strong genetic contributions, and parenting style does not cause it
+- cold parenting is the main cause of autism
+- autism is caused by early television viewing
+- autism results from a lack of discipline
+= Twin and family studies show high heritability, and brain development differs from early in life; the refrigerator-mother theory caused great harm to families and has been discredited.
+~ Neither parenting style, television nor discipline has been shown to cause autism.
+
+::M | Tic disorders | Identify provisional tic disorder
+A 7-year-old has developed frequent eye blinking and nose wrinkling over the past four months, with no vocal tics. The most appropriate diagnosis at this point is:
++ provisional tic disorder
+- Tourette's disorder
+- persistent (chronic) motor tic disorder
+- stereotypic movement disorder
+= Provisional tic disorder is diagnosed when tics have been present for less than one year; persistent motor or vocal tic disorder and Tourette's disorder require more than a year.
+~ Tourette's requires both motor and vocal tics for more than a year; persistent tic disorder requires more than a year; stereotypic movements are rhythmic and seemingly driven rather than sudden tics.
+
+::D | Autism spectrum disorder | Evaluate sex differences in diagnosis
+Which statement about sex differences in autism spectrum disorder is supported by DSM-5-TR and current research?
++ ASD is diagnosed about three to four times more often in males, and girls without intellectual disability may be underrecognized, partly because they may camouflage social difficulties
+- ASD is diagnosed equally often in males and females
+- ASD is diagnosed more often in females
+- ASD never occurs in females
+= The sex ratio is lower among people with intellectual disability; diagnostic criteria and screening tools may be less sensitive to presentations more common in girls.
+~ Diagnosis is clearly more frequent in males, and ASD does occur in females.
+
+::D | ADHD | Apply Barkley's model
+Russell Barkley proposed that the central deficit in ADHD is in:
++ behavioral inhibition, which in turn impairs executive functions such as working memory and self-regulation of emotion and motivation
+- language comprehension
+- long-term memory storage
+- visual perception
+= Barkley's model views ADHD as a disorder of self-regulation rooted in poor inhibition, which disrupts executive functions needed to guide behavior over time.
+~ Language comprehension, long-term memory and visual perception are not the core deficits in Barkley's theory.
+
+::D | Autism spectrum disorder | Identify weak central coherence
+Uta Frith proposed that people with autism tend to focus on details at the expense of the overall meaning or context, which may explain both difficulties in social understanding and strengths on tasks such as finding hidden figures. This account is called:
++ weak central coherence
+- the extreme male brain theory
+- the low-fear hypothesis
+- the dopamine hypothesis
+= Weak central coherence describes a detail-focused cognitive style; it is now often viewed as a processing bias rather than a deficit.
+~ The extreme male brain theory (Baron-Cohen) concerns systemizing versus empathizing; the low-fear hypothesis concerns psychopathy; the dopamine hypothesis concerns schizophrenia.
+
+::D | Intellectual developmental disorder | Recognize the distribution of severity
+Among people with intellectual disability, which severity level is by far the most common?
++ Mild, accounting for the large majority of cases
+- Profound, accounting for most cases
+- Severe and profound together, accounting for about three-quarters
+- All four levels are equally common
+= Most people with intellectual disability function at the mild level and can often live and work with intermittent support; severe and profound levels are much less common and more often associated with identifiable biological causes.
+~ Profound and severe levels are the least common; the levels are not equally distributed.
+
+::D | ADHD | Describe the course into adulthood
+Longitudinal research on children with ADHD shows that:
++ many continue to have impairing symptoms in adulthood, with hyperactivity declining more than inattention
+- symptoms always disappear completely at puberty
+- ADHD symptoms in adults are mainly hyperactive rather than inattentive
+- adult ADHD is never associated with occupational problems
+= A substantial proportion of children with ADHD continue to experience symptoms and impairment as adults; overt motor hyperactivity tends to decrease, whereas inattention, restlessness and impulsivity often persist.
+~ Symptoms do not reliably disappear at puberty, inattention rather than hyperactivity tends to predominate in adulthood, and adult ADHD is associated with occupational and relationship problems.
+
+::D | Communication disorders | Distinguish speech sound disorder and language disorder
+A 5-year-old has a large vocabulary and uses complex sentences, but many of her words are hard to understand because she substitutes and omits sounds ("wabbit" for "rabbit," "nana" for "banana") well past the age expected. The most appropriate diagnosis is:
++ speech sound disorder
+- language disorder
+- childhood-onset fluency disorder
+- social (pragmatic) communication disorder
+= Speech sound disorder involves persistent difficulty producing speech sounds, which interferes with intelligibility; language disorder involves deficits in vocabulary, grammar or discourse.
+~ Her vocabulary and grammar are intact, which rules out language disorder; she does not stutter; her difficulty is not with the social use of language.
+
+::D | Autism spectrum disorder | Identify early signs and screening
+Which behavior at 18 months is among the most important early warning signs of autism and is targeted by toddler screening tools such as the M-CHAT?
++ Lack of joint attention, such as not pointing to show interest or not following another person's point
+- Walking without support
+- Saying a few single words
+- Showing stranger anxiety
+= Deficits in joint attention, responding to one's name and pretend play are early indicators; screening at 18 and 24 months allows earlier evaluation and intervention.
+~ Walking, early words and stranger anxiety are typical developmental milestones rather than warning signs.
+
+::D | Neurodevelopmental conditions | Identify the prenatal alcohol exposure condition
+DSM-5-TR includes, among conditions for further study in Section III, a condition marked by impaired neurocognitive functioning, self-regulation and adaptive functioning linked to more than minimal prenatal alcohol exposure. It is:
++ neurobehavioral disorder associated with prenatal alcohol exposure
+- fetal alcohol spectrum disorder as a Section II diagnosis with its own code
+- alcohol-induced psychotic disorder
+- attention-deficit/hyperactivity disorder, alcohol type
+= This condition can currently be diagnosed as "other specified neurodevelopmental disorder (neurodevelopmental disorder associated with prenatal alcohol exposure)"; FASD is a broader umbrella term rather than a Section II DSM diagnosis.
+~ FASD is not a separately coded Section II diagnosis; alcohol-induced psychotic disorder concerns the person's own alcohol use; there is no "alcohol type" of ADHD.
+
+::D | Specific learning disorder | Identify impairment in mathematics
+A 10-year-old has great difficulty understanding number magnitude, cannot remember basic arithmetic facts such as 7 + 5 and relies on finger counting long after peers have stopped, despite targeted help and average intelligence. The diagnosis is:
++ specific learning disorder with impairment in mathematics (dyscalculia)
+- specific learning disorder with impairment in written expression
+- intellectual developmental disorder, mild
+- attention-deficit/hyperactivity disorder
+= Impairment in mathematics may involve number sense, memorization of arithmetic facts, accurate or fluent calculation and mathematical reasoning; "dyscalculia" is an alternative term DSM-5-TR recognizes.
+~ Written expression concerns spelling, grammar and organization of writing; her average intelligence rules out intellectual disability; ADHD does not specifically impair number sense.

@@ -1,0 +1,276 @@
+# SUBJECT: abnormal
+# TOPIC: Personality Disorders
+# REF: American Psychiatric Association, DSM-5-TR (2022), chapter "Personality Disorders" and Section III "Alternative DSM-5 Model for Personality Disorders"
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapter "Personality Disorders"
+# REF: Linehan, M. M., Cognitive-Behavioral Treatment of Borderline Personality Disorder (Guilford)
+# REF: Hare, R. D., The Hare Psychopathy Checklist–Revised (Multi-Health Systems)
+
+::E | Personality disorder clusters | Identify Cluster A
+DSM-5-TR groups personality disorders into three clusters. Cluster A, described as odd or eccentric, includes:
++ paranoid, schizoid and schizotypal personality disorders
+- antisocial, borderline, histrionic and narcissistic personality disorders
+- avoidant, dependent and obsessive-compulsive personality disorders
+- borderline, schizoid and dependent personality disorders
+= Cluster A disorders share odd or eccentric features such as suspiciousness, social detachment and unusual thinking.
+~ The second option lists Cluster B (dramatic, emotional or erratic) and the third lists Cluster C (anxious or fearful); the last option mixes clusters.
+
+::E | Personality disorder clusters | Identify Cluster B
+Which personality disorders make up Cluster B, the dramatic, emotional or erratic cluster?
++ Antisocial, borderline, histrionic and narcissistic
+- Paranoid, schizoid and schizotypal
+- Avoidant, dependent and obsessive-compulsive
+- Schizotypal, histrionic, avoidant and dependent
+= Cluster B disorders involve dramatic, emotional or unpredictable behavior and often difficulties with impulse control and relationships.
+~ The second and third options list Clusters A and C; the last option mixes disorders from all three clusters.
+
+::E | Personality disorder clusters | Identify Cluster C
+Cluster C, the anxious or fearful cluster, includes:
++ avoidant, dependent and obsessive-compulsive personality disorders
+- paranoid, schizoid and schizotypal personality disorders
+- antisocial, borderline, histrionic and narcissistic personality disorders
+- avoidant, borderline and schizoid personality disorders
+= Cluster C disorders share anxious and fearful features: fear of rejection (avoidant), fear of separation (dependent) and fear of loss of control (obsessive-compulsive).
+~ The other options list Cluster A, Cluster B or a mixture.
+
+::E | Antisocial personality disorder | Identify antisocial personality disorder
+A 30-year-old man has a long history of lying, conning others for money, getting into fights and failing to pay debts, and he shows no remorse for hurting people. He was frequently in trouble for stealing and cruelty before age 15. The most likely diagnosis is:
++ antisocial personality disorder
+- narcissistic personality disorder
+- borderline personality disorder
+- paranoid personality disorder
+= Antisocial personality disorder is a pervasive pattern of disregard for and violation of the rights of others since age 15, with deceitfulness, impulsivity, aggressiveness, irresponsibility and lack of remorse.
+~ Narcissistic PD centers on grandiosity and need for admiration; borderline PD on instability and fear of abandonment; paranoid PD on distrust.
+
+::E | Borderline personality disorder | Identify borderline personality disorder
+A young woman has intense, unstable relationships in which she alternates between idealizing and devaluing partners, makes frantic efforts to avoid being abandoned, has an unstable sense of self, frequently self-harms and feels chronically empty. The most likely diagnosis is:
++ borderline personality disorder
+- histrionic personality disorder
+- dependent personality disorder
+- bipolar II disorder
+= Borderline personality disorder is a pervasive pattern of instability in relationships, self-image and emotions, with marked impulsivity; recurrent self-harm and suicidal behavior are common.
+~ Histrionic PD involves attention seeking; dependent PD involves submissiveness; bipolar II involves distinct hypomanic and depressive episodes rather than moment-to-moment reactivity.
+
+::E | Narcissistic personality disorder | Identify narcissistic personality disorder
+A manager believes he is uniquely brilliant, expects special treatment, requires constant admiration, exploits colleagues and shows little empathy for their feelings. The most likely diagnosis is:
++ narcissistic personality disorder
+- histrionic personality disorder
+- antisocial personality disorder
+- obsessive-compulsive personality disorder
+= Narcissistic personality disorder involves a pervasive pattern of grandiosity, need for admiration and lack of empathy.
+~ Histrionic PD seeks attention through emotionality and appearance; antisocial PD centers on violating others' rights; OCPD centers on perfectionism and control.
+
+::E | Histrionic personality disorder | Identify histrionic personality disorder
+A woman is uncomfortable whenever she is not the center of attention, dresses and acts provocatively, expresses rapidly shifting and shallow emotions and speaks in a dramatic but vague way. The most likely diagnosis is:
++ histrionic personality disorder
+- narcissistic personality disorder
+- borderline personality disorder
+- schizotypal personality disorder
+= Histrionic personality disorder is a pervasive pattern of excessive emotionality and attention seeking, often with theatrical, impressionistic speech and suggestibility.
+~ Narcissistic PD involves grandiosity and need for admiration; borderline PD involves instability and self-harm; schizotypal PD involves eccentricity and odd beliefs.
+
+::E | Avoidant personality disorder | Identify avoidant personality disorder
+A man longs for friends and a romantic partner but avoids social activities and jobs involving contact with people because he is convinced he is inferior and fears being criticized or rejected. The most likely diagnosis is:
++ avoidant personality disorder
+- schizoid personality disorder
+- dependent personality disorder
+- paranoid personality disorder
+= Avoidant personality disorder involves social inhibition, feelings of inadequacy and hypersensitivity to negative evaluation, even though the person desires relationships.
+~ People with schizoid PD do not want relationships; dependent PD centers on needing to be cared for; paranoid PD centers on distrust.
+
+::E | Dependent personality disorder | Identify dependent personality disorder
+A woman cannot make everyday decisions without excessive reassurance, lets her husband decide everything, never disagrees for fear of losing his support and urgently seeks a new relationship when one ends. The most likely diagnosis is:
++ dependent personality disorder
+- avoidant personality disorder
+- borderline personality disorder
+- histrionic personality disorder
+= Dependent personality disorder involves a pervasive, excessive need to be taken care of, leading to submissive, clinging behavior and fears of separation.
+~ Avoidant PD involves fear of rejection that leads to avoiding relationships; borderline PD involves unstable, intense relationships; histrionic PD involves attention seeking.
+
+::E | Treatment of personality disorders | Identify dialectical behavior therapy
+The treatment developed by Marsha Linehan for borderline personality disorder, which combines acceptance and change strategies and teaches skills in mindfulness, distress tolerance, emotion regulation and interpersonal effectiveness, is:
++ dialectical behavior therapy (DBT)
+- exposure and response prevention
+- interpersonal psychotherapy for depression
+- family-based treatment
+= DBT has strong evidence for reducing self-harm, suicide attempts and hospitalization in borderline personality disorder.
+~ ERP treats OCD; IPT treats depression; family-based treatment is used for adolescent anorexia.
+
+::M | Paranoid personality disorder | Identify paranoid personality disorder
+A man suspects, without evidence, that coworkers are plotting against him, refuses to confide in anyone because the information might be used against him, reads insults into harmless remarks and holds grudges for years. He has no hallucinations or fixed delusions. The most likely diagnosis is:
++ paranoid personality disorder
+- delusional disorder, persecutory type
+- schizophrenia
+- avoidant personality disorder
+= Paranoid personality disorder is a pervasive pattern of distrust and suspiciousness; unlike delusional disorder, the suspicions are not held with delusional conviction, and there are no prominent psychotic symptoms.
+~ Delusional disorder and schizophrenia involve psychotic symptoms; avoidant PD involves fear of rejection rather than suspicion of malice.
+
+::M | Schizoid personality disorder | Distinguish schizoid and avoidant personality disorders
+A man has no close friends, prefers solitary activities, shows little emotion and is indifferent to both praise and criticism. When asked, he says he simply has no interest in close relationships. Compared with avoidant personality disorder, this pattern indicates:
++ schizoid personality disorder, because he does not desire relationships
+- avoidant personality disorder, because he lacks friends
+- dependent personality disorder, because he lives alone
+- histrionic personality disorder, because of his emotional expression
+= Schizoid personality disorder involves detachment from social relationships and a restricted range of emotional expression; people with avoidant PD want relationships but fear rejection.
+~ Lacking friends alone does not indicate avoidant PD; dependent PD involves clinging to others; histrionic PD involves exaggerated emotion.
+
+::M | Schizotypal personality disorder | Identify schizotypal personality disorder
+A woman believes she can sense others' thoughts, often feels that strangers' conversations are about her, dresses in a strikingly odd way, speaks in vague, metaphorical terms and has no close friends. She has never had a full psychotic episode. The most likely diagnosis is:
++ schizotypal personality disorder
+- schizoid personality disorder
+- schizophrenia
+- histrionic personality disorder
+= Schizotypal PD involves acute discomfort in close relationships, cognitive or perceptual distortions (such as ideas of reference and magical thinking) and eccentric behavior; DSM-5-TR also lists it in the schizophrenia spectrum.
+~ Schizoid PD lacks odd beliefs and perceptions; schizophrenia requires psychotic symptoms; histrionic PD involves attention seeking rather than eccentric beliefs.
+
+::M | Obsessive-compulsive personality disorder | Distinguish OCPD from OCD
+A supervisor is preoccupied with rules, lists and schedules, insists that tasks be done exactly his way, cannot delegate and is so perfectionistic that projects are rarely finished. He sees nothing wrong with his approach. Compared with OCD, this pattern differs mainly because:
++ the traits are pervasive, ego-syntonic personality features rather than intrusive obsessions and compulsions experienced as unwanted
+- OCPD always involves washing rituals
+- OCPD involves psychotic symptoms
+- OCPD occurs only in children
+= OCPD is a pervasive pattern of preoccupation with orderliness, perfectionism and control at the expense of flexibility; the person usually views these traits as appropriate, whereas people with OCD typically experience obsessions as unwanted.
+~ Rituals such as washing are characteristic of OCD; OCPD does not involve psychosis; it is diagnosed in adults.
+
+::M | Antisocial personality disorder | Apply the age criteria
+Which pair of requirements must be met for a DSM-5-TR diagnosis of antisocial personality disorder?
++ The person is at least 18 years old, and there is evidence of conduct disorder with onset before age 15
+- The person is at least 15 years old, and there is evidence of ADHD before age 7
+- The person is at least 21 years old, and has a criminal conviction
+- The person is at least 18 years old, and has a diagnosis of oppositional defiant disorder after age 15
+= Antisocial PD cannot be diagnosed before age 18; a history of conduct disorder before 15 establishes that the antisocial pattern began in childhood or adolescence.
+~ ADHD, a criminal conviction and ODD after 15 are not the required criteria.
+
+::M | Psychopathy | Distinguish psychopathy from antisocial personality disorder
+Hare's Psychopathy Checklist–Revised (PCL-R) assesses psychopathy. Compared with antisocial personality disorder, psychopathy places greater emphasis on:
++ interpersonal and emotional features such as superficial charm, grandiosity, callousness, lack of empathy and shallow affect
+- the number of arrests a person has had
+- symptoms of anxiety and depression
+- psychotic symptoms such as hallucinations
+= DSM criteria for antisocial PD focus mainly on antisocial behaviors; psychopathy also includes affective and interpersonal traits. Most people high in psychopathy meet criteria for antisocial PD, but many with antisocial PD are not psychopathic.
+~ Arrests are not the core of psychopathy; anxiety, depression and psychosis are not defining features.
+
+::M | Borderline personality disorder | Identify splitting
+A client describes her new therapist as "perfect, the only person who understands me," but after the therapist reschedules one session, calls her "useless and cruel." This all-good or all-bad view of others is often called:
++ splitting (alternating idealization and devaluation)
+- thought broadcasting
+- reaction formation
+- intellectualization
+= Splitting, a term from object relations theory, describes viewing people as entirely good or entirely bad; it is reflected in the DSM-5-TR criterion of unstable relationships alternating between idealization and devaluation.
+~ Thought broadcasting is a psychotic symptom; reaction formation is expressing the opposite impulse; intellectualization is avoiding emotion through abstract thinking.
+
+::M | Defining personality disorders | Apply the general criteria
+According to DSM-5-TR's general criteria, a personality disorder is an enduring pattern of inner experience and behavior that:
++ deviates markedly from cultural expectations, is pervasive and inflexible, begins by adolescence or early adulthood, is stable over time and causes distress or impairment
+- appears suddenly in late adulthood after a brain injury
+- lasts only during a major depressive episode
+- is limited to one specific situation, such as work
+= The pattern must appear in at least two areas (cognition, affectivity, interpersonal functioning, impulse control) and must not be better explained by another disorder, a substance or a medical condition.
+~ Personality disorders are long-standing rather than sudden, are not confined to mood episodes and are pervasive across situations.
+
+::M | Schizotypal personality disorder | Explain dual classification
+Why does DSM-5-TR list schizotypal personality disorder in both the personality disorders chapter and the schizophrenia spectrum chapter?
++ Genetic and biological research shows that it is related to schizophrenia, sharing features such as cognitive and perceptual distortions
+- It is identical to schizophrenia and requires full psychotic symptoms
+- It is a mood disorder with psychotic features
+- It occurs only in relatives of people with bipolar disorder
+= Relatives of people with schizophrenia show elevated rates of schizotypal PD, and both share attenuated psychotic-like features; schizotypal PD does not require full psychosis.
+~ It does not require psychosis, is not a mood disorder and is linked to schizophrenia rather than bipolar disorder.
+
+::M | Treatment of personality disorders | Identify mentalization-based treatment
+A treatment for borderline personality disorder developed by Bateman and Fonagy focuses on improving the client's capacity to understand his or her own and others' behavior in terms of mental states such as feelings, beliefs and intentions. This treatment is:
++ mentalization-based treatment
+- exposure and response prevention
+- behavioral activation
+- aversion therapy
+= Mentalization-based treatment, rooted in attachment theory, has shown benefits for borderline personality disorder in randomized trials.
+~ ERP treats OCD, behavioral activation treats depression and aversion therapy pairs behaviors with unpleasant stimuli.
+
+::M | Personality disorders | Identify sex differences in diagnosis
+Which statement about sex differences in personality disorder diagnoses is supported by DSM-5-TR and research?
++ Antisocial personality disorder is diagnosed much more often in males, whereas borderline personality disorder is diagnosed more often in females in clinical settings, although community studies find smaller differences
+- All personality disorders are equally common in males and females in every setting
+- Antisocial personality disorder is diagnosed more often in females
+- Borderline personality disorder is never diagnosed in males
+= Differences in diagnosis may reflect true prevalence differences, help-seeking patterns and possible gender bias in how clinicians apply criteria.
+~ Clear differences exist for some disorders; antisocial PD is more common in males; borderline PD occurs in males as well.
+
+::D | Alternative model | Describe the Alternative DSM-5 Model for Personality Disorders
+In Section III of DSM-5-TR, the Alternative Model for Personality Disorders diagnoses a personality disorder using:
++ Criterion A, impairment in personality functioning (identity, self-direction, empathy and intimacy), and Criterion B, pathological personality traits
+- a single symptom checklist identical to the Section II criteria
+- projective test scores alone
+- the number of arrests and hospitalizations
+= The Alternative Model rates level of personality functioning and pathological traits, defines six specific disorders (antisocial, avoidant, borderline, narcissistic, obsessive-compulsive and schizotypal) and allows "personality disorder–trait specified."
+~ The model is dimensional rather than identical to Section II, and it does not rely on projective tests or legal history.
+
+::D | Alternative model | Identify the five trait domains
+The five broad pathological personality trait domains in the DSM-5-TR Alternative Model are:
++ negative affectivity, detachment, antagonism, disinhibition and psychoticism
+- openness, conscientiousness, extraversion, agreeableness and neuroticism
+- anxiety, depression, mania, psychosis and dementia
+- dependency, avoidance, perfectionism, grandiosity and paranoia
+= These domains are maladaptive variants of the Five-Factor Model (for example, antagonism is the opposite of agreeableness); psychoticism has no direct Big Five counterpart. The Personality Inventory for DSM-5 (PID-5) measures them.
+~ The second option is the Five-Factor Model itself; the third lists syndromes; the fourth lists features of particular disorders.
+
+::D | Psychopathy | Apply the low-fear hypothesis
+Lykken found that people high in psychopathy learned to avoid electric shock in a laboratory task more poorly than others and showed less anticipatory physiological arousal. These findings support:
++ the low-fear hypothesis, which proposes that a weak fear response reduces the deterrent effect of punishment
+- the view that psychopaths are highly anxious
+- the idea that psychopaths learn best through punishment
+- the claim that psychopathy is caused by psychosis
+= Psychopathic individuals show reduced fear conditioning and electrodermal responses, which may explain why punishment and threats do not deter their antisocial behavior.
+~ The findings indicate low, not high, anxiety, poor rather than good learning from punishment and no link to psychosis.
+
+::D | Borderline personality disorder | Apply Linehan's biosocial theory
+According to Linehan's biosocial theory, borderline personality disorder develops from the interaction of:
++ biological emotional vulnerability and an invalidating environment that dismisses or punishes the child's emotional expressions
+- an overprotective environment and low emotional sensitivity
+- a single traumatic event in adulthood and high intelligence
+- a dopamine excess and a lack of social contact
+= Emotional sensitivity, high reactivity and slow return to baseline, combined with an environment that invalidates emotions, impair the learning of emotion regulation; DBT is built on this model.
+~ The theory specifies emotional vulnerability and invalidation, not overprotection, adult trauma or dopamine excess.
+
+::D | Borderline personality disorder | Evaluate the course of borderline personality disorder
+Long-term follow-up studies, such as the McLean Study of Adult Development and the Collaborative Longitudinal Personality Disorders Study, found that over about ten years:
++ most people with borderline personality disorder no longer met full criteria, with impulsive symptoms improving more than chronic feelings of emptiness and social difficulties
+- borderline personality disorder never improves
+- nearly all patients developed schizophrenia
+- symptoms worsened steadily for almost everyone
+= Remission is common, and relapse after sustained remission is relatively uncommon, but full functional recovery is harder to achieve; impulsive behaviors such as self-harm decline faster than temperamental symptoms.
+~ The research shows substantial improvement, no general progression to schizophrenia and no steady worsening.
+
+::D | Differential diagnosis | Distinguish Cluster A personality disorders
+Three people all have few friends. Person 1 does not want relationships and shows little emotion; Person 2 has magical beliefs and odd speech and feels uneasy around people; Person 3 believes others are trying to exploit him. Which set of diagnoses best fits?
++ Schizoid, schizotypal and paranoid personality disorders, respectively
+- Schizotypal, schizoid and paranoid personality disorders, respectively
+- Avoidant, schizoid and antisocial personality disorders, respectively
+- Paranoid, schizotypal and schizoid personality disorders, respectively
+= Lack of desire for relationships with restricted emotion suggests schizoid PD; eccentric beliefs and speech with social anxiety suggest schizotypal PD; pervasive distrust suggests paranoid PD.
+~ The other options mismatch the descriptions with the disorders.
+
+::D | Differential diagnosis | Distinguish dependent and borderline personality disorders
+Both people with dependent personality disorder and people with borderline personality disorder fear abandonment. How do their typical reactions differ?
++ People with dependent PD respond with submissiveness and appeasement and urgently seek a replacement relationship, whereas people with borderline PD respond with feelings of emptiness, rage and demands
+- People with dependent PD respond with rage, whereas those with borderline PD respond with calm acceptance
+- Only people with borderline PD fear separation
+- Both respond identically with grandiosity
+= DSM-5-TR notes that dependent PD involves a pattern of submissive, clinging behavior, while borderline PD involves unstable, intense relationships with emotional storms.
+~ The second option reverses the patterns; both fear separation; grandiosity is characteristic of narcissistic PD.
+
+::D | Differential diagnosis | Distinguish narcissistic and histrionic personality disorders
+Both narcissistic and histrionic personality disorders involve seeking attention. Which statement best distinguishes them?
++ People with narcissistic PD seek admiration for their perceived superiority, whereas people with histrionic PD seek attention even if it means being seen as fragile or dependent
+- People with histrionic PD lack all emotion, whereas people with narcissistic PD are highly emotional
+- Narcissistic PD is in Cluster C, whereas histrionic PD is in Cluster A
+- Only histrionic PD involves interpersonal difficulties
+= DSM-5-TR notes that narcissistic individuals want praise for their "superiority," whereas histrionic individuals are willing to be viewed as fragile if this gets them attention.
+~ People with histrionic PD are highly emotional, both disorders are in Cluster B, and both involve interpersonal difficulties.
+
+::D | Defining personality disorders | Apply the rule for diagnosing minors
+A 16-year-old has shown a pervasive, inflexible pattern of unstable relationships, identity disturbance and self-harm for the past two years, not limited to a developmental stage or another disorder. According to DSM-5-TR, which statement is accurate?
++ A personality disorder other than antisocial personality disorder may be diagnosed in a person under 18 if the features have been present for at least one year
+- No personality disorder can ever be diagnosed before age 25
+- Any personality disorder, including antisocial personality disorder, may be diagnosed after six months of symptoms at any age
+- Personality disorders can be diagnosed in adolescents only if psychotic symptoms are present
+= DSM-5-TR allows personality disorder diagnoses in children or adolescents in relatively unusual cases when maladaptive traits are pervasive, persistent and unlikely to be limited to a developmental stage, present for at least one year; antisocial PD requires an age of at least 18.
+~ There is no age-25 rule, antisocial PD is the explicit exception, the duration for minors is one year rather than six months, and psychosis is not required.

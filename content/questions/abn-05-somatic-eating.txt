@@ -1,0 +1,231 @@
+# SUBJECT: abnormal
+# TOPIC: Somatic Symptom, Feeding and Eating Disorders
+# REF: American Psychiatric Association, DSM-5-TR (2022), chapters "Somatic Symptom and Related Disorders" and "Feeding and Eating Disorders"
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapters on somatic symptom disorders and eating disorders
+# REF: Fairburn, C. G., Cognitive Behavior Therapy and Eating Disorders (Guilford)
+# REF: Lock, J., & Le Grange, D., Treatment Manual for Anorexia Nervosa: A Family-Based Approach (Guilford)
+
+::E | Somatic symptom disorders | Identify somatic symptom disorder
+For more than a year, a man has had real back and stomach pain. He spends hours each day researching his symptoms, is convinced they signal a serious illness despite normal test results and has stopped working. The most likely diagnosis is:
++ somatic symptom disorder
+- illness anxiety disorder
+- conversion disorder
+- malingering
+= Somatic symptom disorder involves one or more distressing somatic symptoms plus excessive, disproportionate thoughts, feelings or behaviors about them, persisting typically for more than six months. The symptoms may or may not have a medical explanation.
+~ Illness anxiety disorder involves absent or mild symptoms; conversion disorder involves neurological-type symptoms; malingering involves deliberate feigning for external gain.
+
+::E | Somatic symptom disorders | Identify illness anxiety disorder
+A woman with no significant physical symptoms is preoccupied with the idea that she has cancer. She checks her body for lumps several times a day and is not reassured by repeated negative medical tests. The most likely diagnosis is:
++ illness anxiety disorder
+- somatic symptom disorder
+- factitious disorder
+- delusional disorder, somatic type, in every case
+= Illness anxiety disorder (formerly part of hypochondriasis) involves preoccupation with having or acquiring a serious illness when somatic symptoms are absent or only mild, with high health anxiety lasting at least six months.
+~ Somatic symptom disorder requires distressing somatic symptoms; factitious disorder involves deceptive falsification of illness; a delusional disorder is diagnosed only if the belief has delusional intensity.
+
+::E | Somatic symptom disorders | Identify conversion disorder
+After a frightening argument, a woman suddenly cannot move her right arm. Neurological examination shows findings incompatible with any recognized neurological disease, such as normal reflexes and strength that appears when she is distracted. The diagnosis is:
++ functional neurological symptom disorder (conversion disorder)
+- malingering
+- somatic symptom disorder
+- illness anxiety disorder
+= Conversion disorder involves symptoms of altered voluntary motor or sensory function with clinical evidence of incompatibility with recognized neurological conditions; the symptoms are not intentionally produced.
+~ Malingering requires deliberate feigning for external gain; somatic symptom disorder centers on excessive concern about symptoms; illness anxiety involves fear of disease with minimal symptoms.
+
+::E | Anorexia nervosa | Identify anorexia nervosa
+A 16-year-old restricts her food intake so severely that her weight is far below normal for her age and height, yet she is terrified of gaining weight and insists that her thighs are "huge." The most likely diagnosis is:
++ anorexia nervosa
+- bulimia nervosa
+- binge-eating disorder
+- avoidant/restrictive food intake disorder
+= Anorexia nervosa involves restriction of energy intake leading to significantly low body weight, intense fear of gaining weight or persistent behavior that prevents weight gain, and disturbed experience of body weight or shape.
+~ Bulimia involves bingeing and compensation, usually at normal weight; binge-eating disorder involves bingeing without compensation; ARFID involves restriction without body-image concerns.
+
+::E | Bulimia nervosa | Identify bulimia nervosa
+A college student of normal weight eats very large amounts of food in a short time while feeling out of control, then makes herself vomit, several times a week for months. Her self-worth depends heavily on her body shape. The most likely diagnosis is:
++ bulimia nervosa
+- anorexia nervosa, restricting type
+- binge-eating disorder
+- rumination disorder
+= Bulimia nervosa involves recurrent binge eating and inappropriate compensatory behaviors (vomiting, laxatives, fasting or excessive exercise), with self-evaluation unduly influenced by shape and weight.
+~ Restricting-type anorexia involves very low weight without bingeing; binge-eating disorder lacks regular compensatory behavior; rumination disorder involves regurgitation without bingeing.
+
+::E | Binge-eating disorder | Identify binge-eating disorder
+A man regularly eats large amounts of food quickly, even when he is not hungry, until he feels uncomfortably full, and then feels disgusted and guilty. He does not vomit, fast or exercise excessively to compensate. The most likely diagnosis is:
++ binge-eating disorder
+- bulimia nervosa
+- anorexia nervosa, binge-eating/purging type
+- pica
+= Binge-eating disorder involves recurrent binge eating with marked distress, at least once a week for three months, without regular compensatory behaviors.
+~ Bulimia requires compensatory behaviors; anorexia requires significantly low weight; pica involves eating nonfood substances.
+
+::E | Feeding disorders | Identify pica
+A 5-year-old with no developmental delay repeatedly eats paint chips, soil and paper for more than a month, and this is not a cultural practice. The diagnosis is:
++ pica
+- rumination disorder
+- avoidant/restrictive food intake disorder
+- anorexia nervosa
+= Pica is persistent eating of nonnutritive, nonfood substances for at least one month that is inappropriate to the person's developmental level and not culturally supported.
+~ Rumination disorder involves regurgitation; ARFID involves avoiding or restricting food; anorexia involves restriction with fear of weight gain.
+
+::E | Factitious disorder and malingering | Distinguish factitious disorder from malingering
+Both factitious disorder and malingering involve deliberately faking or producing symptoms. What distinguishes them?
++ In malingering the motive is an obvious external incentive, such as money or avoiding work; in factitious disorder the deception occurs even without obvious external rewards
+- Factitious disorder involves unconscious symptoms, whereas malingering involves conscious ones
+- Malingering is a mental disorder, whereas factitious disorder is not
+- Only factitious disorder involves deception
+= Factitious disorder is a mental disorder in which the person deceptively presents as ill; malingering is not a mental disorder but a condition that may be a focus of clinical attention, motivated by external gain.
+~ Both involve conscious deception, malingering is not classified as a mental disorder, and both involve deception.
+
+::M | Factitious disorder | Identify factitious disorder imposed on another
+A mother repeatedly brings her child to the hospital with mysterious infections; investigators discover that she has been injecting contaminated material into the child's feeding tube. There is no obvious external gain. DSM-5-TR would diagnose:
++ the mother with factitious disorder imposed on another
+- the child with factitious disorder imposed on self
+- the mother with malingering
+- the child with somatic symptom disorder
+= In factitious disorder imposed on another (previously called "by proxy"), the perpetrator who falsifies or induces illness in another person receives the diagnosis; it is also a form of abuse.
+~ The child is a victim and receives no such diagnosis; malingering requires an external incentive; the child's symptoms are induced, not excessive concern about symptoms.
+
+::M | Malingering | Apply the concept of malingering
+A defendant facing trial suddenly reports hearing voices and claims to remember nothing about the crime. His symptoms are inconsistent and worsen only when his lawyer is present. Malingering should be considered because:
++ the symptoms appear to be intentionally produced to avoid prosecution, an external incentive
+- he must have dissociative identity disorder
+- legal settings always produce genuine psychosis
+- malingering is diagnosed whenever symptoms have no medical cause
+= Malingering involves intentional production or exaggeration of symptoms for external incentives such as evading criminal prosecution, obtaining compensation or avoiding duty; careful assessment is required before concluding that someone is malingering.
+~ There is no evidence of distinct identities, legal settings do not always produce psychosis, and medically unexplained symptoms are not automatically malingering.
+
+::M | Illness anxiety disorder | Apply the illness anxiety subtypes
+A man is so afraid of being told he has a serious disease that he refuses to see doctors and avoids hospitals, although he constantly worries about his health. The appropriate DSM-5-TR subtype is:
++ illness anxiety disorder, care-avoidant type
+- illness anxiety disorder, care-seeking type
+- somatic symptom disorder, with predominant pain
+- conversion disorder, with psychological stressor
+= Illness anxiety disorder is specified as care-seeking (frequent medical visits and tests) or care-avoidant (medical care is rarely used because it provokes anxiety).
+~ Care-seeking type involves frequent use of medical care; the predominant-pain specifier applies to somatic symptom disorder; conversion disorder involves neurological symptoms.
+
+::M | Anorexia nervosa | Distinguish the anorexia subtypes
+A young woman with significantly low body weight has, during the last three months, regularly binged and then vomited and used laxatives. Her diagnosis is:
++ anorexia nervosa, binge-eating/purging type
+- bulimia nervosa
+- anorexia nervosa, restricting type
+- binge-eating disorder
+= When low weight criteria for anorexia are met, recurrent bingeing or purging during the last three months specifies the binge-eating/purging type; bulimia is not diagnosed when these behaviors occur only during episodes of anorexia.
+~ Bulimia is not diagnosed during anorexia; restricting type involves no recurrent bingeing or purging; binge-eating disorder lacks compensatory behaviors.
+
+::M | Bulimia nervosa | Recall the frequency criterion
+For a diagnosis of bulimia nervosa, binge eating and compensatory behaviors must occur, on average, at least:
++ once a week for three months
+- once a day for one month
+- twice a week for six months
+- once a month for one year
+= DSM-5 lowered the frequency requirement from twice a week (DSM-IV) to once a week for three months; the same frequency applies to binge-eating disorder.
+~ Twice a week was the older DSM-IV criterion; the other frequencies and durations are not DSM-5-TR requirements.
+
+::M | Feeding disorders | Identify ARFID
+A 10-year-old eats only a few foods of particular textures, has lost weight and needs nutritional supplements. He has no concerns about his body shape or weight; he says other foods feel "slimy" and make him gag. The most likely diagnosis is:
++ avoidant/restrictive food intake disorder
+- anorexia nervosa
+- bulimia nervosa
+- pica
+= ARFID involves avoidance or restriction of food, due to sensory features, lack of interest or fear of aversive consequences such as choking, leading to weight loss, nutritional deficiency or impaired functioning, without body-image disturbance.
+~ Anorexia includes fear of weight gain and body-image disturbance; bulimia involves bingeing; pica involves eating nonfood substances.
+
+::M | Bulimia nervosa | Recognize medical complications of purging
+A dentist notices severe erosion of a patient's tooth enamel and calluses on the backs of her knuckles, and blood tests show low potassium. These findings are most consistent with:
++ repeated self-induced vomiting, as in bulimia nervosa
+- binge-eating disorder without compensatory behavior
+- pica
+- conversion disorder
+= Stomach acid erodes enamel, scraping the knuckles on the teeth while inducing vomiting causes calluses (Russell's sign), and purging can cause electrolyte imbalances such as hypokalemia that may lead to dangerous heart arrhythmias.
+~ Binge eating without purging, pica and conversion disorder do not produce this pattern.
+
+::M | Treatment of eating disorders | Identify family-based treatment
+For adolescents with anorexia nervosa, the treatment with the strongest research support, in which parents temporarily take charge of restoring their child's weight, is:
++ family-based treatment (the Maudsley approach)
+- psychoanalysis
+- appetite-suppressant medication
+- individual insight-oriented therapy without parental involvement
+= Family-based treatment empowers parents to manage refeeding, then gradually returns control of eating to the adolescent, and later addresses general adolescent development.
+~ Psychoanalysis and insight-oriented individual therapy lack comparable evidence for adolescents; appetite suppressants would worsen anorexia.
+
+::M | Feeding disorders | Identify rumination disorder
+An infant with normal medical findings repeatedly brings up partly digested food, rechews it and swallows it again, for more than a month. The diagnosis is:
++ rumination disorder
+- pica
+- avoidant/restrictive food intake disorder
+- bulimia nervosa
+= Rumination disorder involves repeated regurgitation of food for at least one month, not attributable to a gastrointestinal or other medical condition.
+~ Pica involves eating nonfood substances; ARFID involves avoidance of food; bulimia involves bingeing and compensatory behaviors with body-image concerns.
+
+::D | Anorexia nervosa | Apply the severity specifier
+For adults with anorexia nervosa, DSM-5-TR bases the current severity rating mainly on:
++ body mass index (BMI), with a BMI below 15 rated as extreme
+- the number of years since onset
+- the number of meals skipped each week
+- the person's degree of body-image distortion
+= Severity is rated as mild (BMI of 17 or more), moderate (16–16.99), severe (15–15.99) or extreme (below 15); clinicians may raise the rating to reflect other symptoms and disability. Children and adolescents are rated using BMI percentiles.
+~ Duration, meal counts and body-image distortion are clinically relevant but are not the basis of the severity specifier.
+
+::D | Anorexia nervosa | Recognize changes from DSM-IV
+Which change did DSM-5 make to the criteria for anorexia nervosa?
++ It removed the requirement of amenorrhea (absence of menstrual periods)
+- It added a requirement of at least weekly binge eating
+- It required a BMI below 12 for diagnosis
+- It limited the diagnosis to females
+= Amenorrhea was removed because it could not be applied to males, premenarchal girls or women using hormonal contraception, and some people meet all other criteria while still menstruating.
+~ Bingeing is not required, no BMI cutoff of 12 exists, and the diagnosis applies to all sexes.
+
+::D | Anorexia nervosa | Evaluate the seriousness of anorexia
+Which statement about the course and outcome of anorexia nervosa is accurate?
++ It has one of the highest mortality rates of any mental disorder, from medical complications and suicide
+- It almost always resolves without treatment within a few weeks
+- It is never associated with cardiac complications
+- It affects only women in Western countries
+= Starvation can cause cardiac arrhythmias, bone loss and organ damage, and suicide rates are elevated; long-term follow-up studies show a substantially increased risk of death compared with peers.
+~ Anorexia is often chronic, has cardiac risks and occurs in males and in many cultures.
+
+::D | Conversion disorder | Apply current diagnostic principles
+In diagnosing conversion disorder (functional neurological symptom disorder), DSM-5-TR emphasizes:
++ positive clinical signs of inconsistency with neurological disease, such as Hoover's sign, rather than requiring that a psychological cause be proven
+- the presence of la belle indifférence, which is required for diagnosis
+- proof that the person is deliberately faking symptoms
+- an abnormal brain scan
+= DSM-5 removed the requirement that psychological factors be identified and that feigning be excluded by judgment; diagnosis rests on clinical findings showing incompatibility. La belle indifférence (apparent lack of concern) is not specific to conversion disorder.
+~ La belle indifférence is not required or specific; deliberate faking indicates factitious disorder or malingering; brain scans are typically normal.
+
+::D | Somatic symptom and related disorders | Identify psychological factors affecting other medical conditions
+A man with diabetes repeatedly skips his insulin and ignores dietary advice because of anxiety about needles and a belief that "nothing will change anyway," and his blood sugar control worsens dangerously. DSM-5-TR would most appropriately diagnose:
++ psychological factors affecting other medical conditions
+- somatic symptom disorder
+- illness anxiety disorder
+- factitious disorder imposed on self
+= This diagnosis applies when a medical condition is present and psychological or behavioral factors, such as nonadherence, anxiety or maladaptive coping, adversely affect its course or treatment.
+~ The problem is not excessive concern about symptoms (somatic symptom disorder), fear of having an illness (illness anxiety) or deceptive falsification (factitious disorder).
+
+::D | Somatic symptom disorders | Distinguish somatic symptom and illness anxiety disorders
+Two patients both fear having a serious disease. Patient A has persistent, distressing abdominal pain; Patient B has no notable symptoms but is convinced a minor freckle is melanoma. Which diagnoses best fit, if all other criteria are met?
++ Patient A: somatic symptom disorder; Patient B: illness anxiety disorder
+- Patient A: illness anxiety disorder; Patient B: somatic symptom disorder
+- Both: conversion disorder
+- Both: malingering
+= The presence of significant, distressing somatic symptoms points to somatic symptom disorder; preoccupation with illness when symptoms are absent or mild points to illness anxiety disorder.
+~ The second option reverses the diagnoses; neither patient shows neurological symptoms incompatible with disease or deliberate feigning.
+
+::D | Binge-eating disorder | Apply the binge-eating disorder criteria
+Which set of features best describes the DSM-5-TR criteria for binge-eating disorder?
++ Recurrent binges with at least three associated features (such as eating rapidly, until uncomfortably full, when not hungry, alone because of embarrassment, or with guilt afterward), marked distress, and no regular compensatory behaviors
+- Recurrent binges followed by vomiting at least once a week
+- Restriction of food intake to a significantly low weight
+- Eating nonfood substances for at least one month
+= Binge-eating disorder is the most common eating disorder; it is associated with obesity in many cases but is defined by the binge pattern and distress, not by weight.
+~ Vomiting indicates bulimia; low weight indicates anorexia; nonfood substances indicate pica.
+
+::D | Etiology of eating disorders | Apply restraint theory
+Polivy and Herman found that chronic dieters who were first given a milkshake then ate more ice cream in a later "taste test" than dieters who had no milkshake, whereas non-dieters ate less after the milkshake. This finding supports:
++ restraint theory, which proposes that rigid dieting makes people vulnerable to overeating once their restraint is broken
+- the view that dieting prevents binge eating
+- a purely genetic explanation of binge eating
+- the idea that hunger alone controls how much people eat
+= When dieters believe their diet is "ruined," they tend to abandon restraint and overeat (counterregulation); this helps explain why strict dieting often precedes binge eating.
+~ The results suggest dieting can promote overeating; they do not test genetic explanations; the dieters ate more despite being less hungry.

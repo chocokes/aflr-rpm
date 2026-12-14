@@ -1,0 +1,186 @@
+# SUBJECT: abnormal
+# TOPIC: Substance-Related and Addictive Disorders
+# REF: American Psychiatric Association, DSM-5-TR (2022), chapter "Substance-Related and Addictive Disorders"
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapter "Substance-Related, Addictive, and Impulse-Control Disorders"
+# REF: Miller, W. R., & Rollnick, S., Motivational Interviewing: Helping People Change (Guilford)
+# REF: Prochaska, J. O., & DiClemente, C. C. (1983). Stages and processes of self-change of smoking. Journal of Consulting and Clinical Psychology, 51, 390–395
+
+::E | Substance use disorders | Apply the severity specifiers
+In DSM-5-TR, a substance use disorder is rated as mild, moderate or severe based on the number of the 11 criteria met within a 12-month period. A person who meets six or more criteria has a:
++ severe substance use disorder
+- mild substance use disorder
+- moderate substance use disorder
+- substance-induced disorder only
+= Two to three criteria indicate mild, four to five moderate and six or more severe; DSM-5 combined the earlier "abuse" and "dependence" categories into this single dimensional diagnosis.
+~ Mild and moderate correspond to fewer criteria; substance-induced disorders (such as intoxication or withdrawal) are separate diagnoses.
+
+::E | Substance use disorders | Define tolerance
+A man finds that he must drink much more alcohol than he used to in order to feel its effects, and the same amount now has much less effect. This is called:
++ tolerance
+- withdrawal
+- craving
+- intoxication
+= Tolerance is the need for markedly increased amounts of a substance to achieve the desired effect, or a markedly diminished effect with continued use of the same amount.
+~ Withdrawal is a syndrome after stopping use; craving is a strong desire to use; intoxication is the reversible syndrome caused by recent use.
+
+::E | Substance use disorders | Define withdrawal
+When a woman who has used heroin daily for a year stops, she develops sweating, muscle aches, diarrhea, yawning and intense dysphoria, and she takes more heroin to relieve these symptoms. These symptoms are:
++ withdrawal
+- tolerance
+- intoxication
+- a flashback
+= Withdrawal is a substance-specific syndrome that follows cessation or reduction of heavy, prolonged use; taking the substance to relieve or avoid it is also part of the withdrawal criterion.
+~ Tolerance concerns reduced effect, intoxication follows recent use, and flashbacks are associated with hallucinogens.
+
+::E | Behavioral addictions | Identify gambling disorder
+DSM-5-TR includes one non-substance ("behavioral") addiction among its official diagnoses in the substance-related and addictive disorders chapter. It is:
++ gambling disorder
+- internet gaming disorder
+- shopping addiction
+- sex addiction
+= Gambling disorder was moved to this chapter in DSM-5 because it activates reward systems similar to those activated by drugs and produces similar behavioral symptoms; internet gaming disorder is in Section III as a condition for further study.
+~ Internet gaming disorder is a condition for further study, and shopping and sex addiction are not DSM-5-TR diagnoses.
+
+::E | Alcohol | Classify alcohol
+Alcohol is pharmacologically classified as a:
++ central nervous system depressant
+- stimulant
+- hallucinogen
+- opioid
+= Alcohol enhances GABA activity and reduces glutamate activity; low doses may feel stimulating because of disinhibition, but its overall effect is to depress central nervous system functioning.
+~ Alcohol is not a stimulant, hallucinogen or opioid, although its early disinhibiting effects can resemble stimulation.
+
+::E | Opioids | Identify overdose reversal
+A person is found unresponsive with pinpoint pupils and very slow breathing after injecting heroin. The medication that can rapidly reverse an opioid overdose is:
++ naloxone
+- methadone
+- disulfiram
+- diazepam
+= Naloxone is an opioid antagonist that displaces opioids from their receptors and quickly restores breathing; wide distribution of naloxone is a key harm-reduction strategy.
+~ Methadone is an opioid agonist used for maintenance; disulfiram is used for alcohol; diazepam is a benzodiazepine that could worsen respiratory depression.
+
+::M | Alcohol-related disorders | Identify Wernicke–Korsakoff syndrome
+A man with long-standing heavy alcohol use is confused, walks unsteadily and has abnormal eye movements; later he cannot form new memories and fills the gaps with invented stories. The underlying cause of this syndrome is:
++ a deficiency of thiamine (vitamin B1)
+- a deficiency of vitamin C
+- an excess of dopamine
+- a viral infection of the brain
+= Wernicke's encephalopathy (confusion, ataxia, eye-movement abnormalities) can progress to Korsakoff syndrome, with severe anterograde amnesia and confabulation; prompt thiamine treatment can prevent progression.
+~ Vitamin C deficiency causes scurvy; dopamine excess and viral infection are not the cause.
+
+::M | Treatment of opioid use disorder | Identify opioid agonist therapy
+Methadone and buprenorphine are used in the long-term treatment of opioid use disorder because they:
++ act on opioid receptors to reduce craving and withdrawal without producing the same intense high, lowering illicit use and overdose risk
+- produce intense nausea whenever opioids are used
+- cure opioid use disorder within a week
+- block all dopamine receptors
+= Opioid agonist (methadone) and partial agonist (buprenorphine) therapies are the most effective treatments for opioid use disorder; they reduce mortality, illicit use and infectious disease transmission.
+~ Aversive nausea describes disulfiram with alcohol; treatment is long-term rather than a one-week cure; these drugs act on opioid, not dopamine, receptors.
+
+::M | Treatment of alcohol use disorder | Identify disulfiram
+A man in treatment for alcohol use disorder takes a medication that makes him violently ill, with nausea, vomiting and flushing, if he drinks alcohol. The medication is:
++ disulfiram (Antabuse)
+- naltrexone
+- naloxone
+- lithium
+= Disulfiram blocks the breakdown of acetaldehyde, so drinking produces unpleasant symptoms; it works only if taken consistently, so adherence is a major challenge.
+~ Naltrexone reduces the rewarding effects of alcohol and craving; naloxone reverses opioid overdose; lithium is a mood stabilizer.
+
+::M | Treatment of substance use disorders | Identify motivational interviewing
+A counselor helps an ambivalent client explore his own reasons for and against cutting down on drinking, using reflective listening and avoiding confrontation, so that the client voices his own arguments for change. This approach is:
++ motivational interviewing
+- aversion therapy
+- psychoanalysis
+- contingency management
+= Motivational interviewing, developed by Miller and Rollnick, is a collaborative style that resolves ambivalence by eliciting the client's own motivation for change.
+~ Aversion therapy pairs drinking with unpleasant stimuli; psychoanalysis explores unconscious conflict; contingency management provides tangible rewards for abstinence.
+
+::M | Treatment of substance use disorders | Apply the stages of change model
+A smoker says, "I know smoking is hurting my health, and I'm thinking about quitting sometime in the next few months, but I'm not ready yet." According to Prochaska and DiClemente's transtheoretical model, he is in the:
++ contemplation stage
+- precontemplation stage
+- preparation stage
+- action stage
+= The stages are precontemplation (not considering change), contemplation (considering change, often ambivalent), preparation (planning to act soon), action (actively changing) and maintenance (sustaining change).
+~ He is aware and considering change, so he is past precontemplation, but he has no concrete plan yet (preparation) and has not begun to change (action).
+
+::M | Stimulants | Explain the action of cocaine
+Cocaine produces euphoria and increased energy mainly by:
++ blocking the reuptake of dopamine (and norepinephrine and serotonin), increasing their levels in the synapse
+- blocking opioid receptors
+- enhancing GABA activity
+- blocking NMDA glutamate receptors
+= By preventing dopamine reuptake, cocaine strongly activates the brain's reward pathways; amphetamines, by contrast, mainly increase the release of dopamine.
+~ Opioid blockade describes naloxone; GABA enhancement describes sedatives; NMDA blockade describes ketamine and PCP.
+
+::M | Biology of addiction | Identify the reward pathway
+Most drugs of abuse increase dopamine activity in a circuit that runs from the ventral tegmental area to a region of the ventral striatum. This region, central to reward and reinforcement, is the:
++ nucleus accumbens
+- cerebellum
+- occipital cortex
+- medulla oblongata
+= The mesolimbic dopamine pathway, especially dopamine release in the nucleus accumbens, is implicated in the reinforcing effects of drugs and in the development of addiction.
+~ The cerebellum coordinates movement; the occipital cortex processes vision; the medulla regulates breathing and heart rate.
+
+::M | Substance use disorders | Recognize changes in DSM-5
+Compared with DSM-IV, DSM-5 changed the diagnosis of substance-related problems by:
++ combining abuse and dependence into a single substance use disorder, adding craving as a criterion and removing recurrent legal problems
+- adding a separate diagnosis of "substance abuse" for mild cases
+- removing tolerance and withdrawal as criteria
+- requiring a criminal record for diagnosis
+= The single dimensional diagnosis rated by severity replaced the abuse–dependence distinction; legal problems were dropped because of low prevalence and cultural variability in law enforcement.
+~ "Abuse" was eliminated rather than retained; tolerance and withdrawal remain criteria; no criminal record is required.
+
+::D | Cannabis | Recognize cannabis withdrawal
+Which statement about cannabis withdrawal in DSM-5-TR is accurate?
++ It is a recognized diagnosis, involving symptoms such as irritability, anxiety, sleep difficulty, decreased appetite and depressed mood within about a week after stopping heavy, prolonged use
+- Cannabis cannot produce withdrawal, so no such diagnosis exists
+- It involves life-threatening seizures in most users
+- It occurs after a single use of cannabis
+= DSM-5 added cannabis withdrawal because research showed a clinically significant withdrawal syndrome after cessation of heavy use, which can contribute to relapse.
+~ The diagnosis exists, the syndrome is usually uncomfortable rather than life-threatening, and it follows heavy, prolonged use.
+
+::D | Caffeine | Distinguish caffeine diagnoses
+How does DSM-5-TR treat problems related to caffeine?
++ Caffeine intoxication and caffeine withdrawal are official diagnoses, whereas caffeine use disorder is a condition for further study in Section III
+- Caffeine use disorder is an official diagnosis, but caffeine withdrawal is not
+- No caffeine-related diagnoses are included
+- Caffeine is classified as a hallucinogen
+= Evidence was considered sufficient for caffeine intoxication and withdrawal (for example, headache, fatigue and difficulty concentrating after abrupt cessation), but not yet for a caffeine use disorder.
+~ The status of caffeine use disorder and withdrawal is reversed in the second option; caffeine diagnoses are included; caffeine is a stimulant.
+
+::D | Alcohol withdrawal | Recognize withdrawal delirium
+Two days after being admitted to the hospital for surgery, a man who has been drinking heavily for years becomes disoriented, agitated and tremulous, sees insects crawling on the walls and has a racing heart and fever. The most likely explanation, and the standard treatment, are:
++ alcohol withdrawal delirium (delirium tremens), treated with benzodiazepines under medical supervision
+- schizophrenia, treated with antipsychotics alone
+- alcohol intoxication, treated by waiting for the alcohol to wear off
+- Korsakoff syndrome, treated with disulfiram
+= Delirium tremens develops in a minority of people withdrawing from heavy alcohol use, typically within a few days of stopping; it is a medical emergency, and benzodiazepines are used to manage withdrawal and prevent seizures.
+~ The sudden onset after stopping drinking points to withdrawal rather than schizophrenia or intoxication; Korsakoff syndrome is chronic amnesia, and disulfiram is not a treatment for withdrawal.
+
+::D | Theories of addiction | Apply opponent-process theory
+Solomon's opponent-process theory explains addiction by proposing that:
++ each drug effect triggers an opposing, unpleasant process that grows stronger with repeated use, producing tolerance and withdrawal and shifting motivation from seeking pleasure to avoiding distress
+- drugs become less pleasant only because of social disapproval
+- all addiction is caused by a single gene
+- people use drugs only to imitate models
+= As the opposing (b) process strengthens, the initial pleasurable (a) process is weaker, and withdrawal becomes more intense, so drug use becomes increasingly negatively reinforced.
+~ The theory concerns opposing physiological and emotional processes rather than social disapproval, single genes or modeling.
+
+::D | Treatment approaches | Identify harm reduction
+Needle and syringe programs, naloxone distribution and opioid agonist therapy share a common philosophy. This philosophy is called:
++ harm reduction, which aims to reduce the negative consequences of substance use without requiring abstinence as a precondition
+- abstinence-only treatment
+- aversion therapy
+- zero-tolerance enforcement
+= Harm reduction meets people where they are, lowering risks such as overdose deaths and HIV or hepatitis transmission; research shows that such programs reduce harm without increasing drug use.
+~ Abstinence-only and zero-tolerance approaches require stopping use; aversion therapy pairs use with unpleasant stimuli.
+
+::D | Hallucinogens | Identify hallucinogen persisting perception disorder
+Months after he stopped using LSD, a man still sometimes sees trails behind moving objects, flashes of color and geometric patterns at the edges of his vision, which distress him. The DSM-5-TR diagnosis is:
++ hallucinogen persisting perception disorder
+- schizophrenia
+- hallucinogen intoxication
+- delirium
+= HPPD involves re-experiencing perceptual symptoms that occurred during hallucinogen intoxication after use has stopped, with distress or impairment; reality testing is usually intact, so the person knows the perceptions are drug-related.
+~ Schizophrenia involves other psychotic symptoms; intoxication requires recent use; delirium involves disturbed attention and awareness.

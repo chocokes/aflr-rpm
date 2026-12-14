@@ -1,0 +1,95 @@
+# SUBJECT: abnormal
+# TOPIC: Neurocognitive Disorders
+# REF: American Psychiatric Association, DSM-5-TR (2022), chapter "Neurocognitive Disorders"
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapter "Neurocognitive Disorders"
+# REF: McKeith, I. G., et al. (2017). Diagnosis and management of dementia with Lewy bodies: Fourth consensus report of the DLB Consortium. Neurology, 89, 88–100
+
+::E | Delirium | Identify delirium
+Over a few hours, an 80-year-old hospitalized with pneumonia becomes confused about where she is, cannot keep her attention on a conversation and alternates between drowsiness and agitation, with symptoms worse at night. The most likely diagnosis is:
++ delirium
+- major neurocognitive disorder due to Alzheimer's disease
+- schizophrenia
+- major depressive disorder
+= Delirium is a disturbance in attention and awareness that develops over a short period, fluctuates during the day and is caused by a medical condition, substance or medication; it is often reversible when the cause is treated.
+~ Alzheimer's disease develops gradually over years; schizophrenia does not cause acute fluctuating disorientation; depression does not cause this disturbance of attention and awareness.
+
+::E | Alzheimer's disease | Identify the hallmark brain changes
+Which brain changes are the defining pathological features of Alzheimer's disease?
++ Amyloid plaques outside neurons and neurofibrillary tangles of tau protein inside neurons
+- Lewy bodies made of alpha-synuclein
+- Multiple strokes in small blood vessels
+- An expanded CAG repeat in the huntingtin gene
+= Alzheimer's disease, the most common cause of major neurocognitive disorder, involves amyloid-beta plaques, tau tangles and widespread neuronal loss, beginning in memory-related regions such as the hippocampus.
+~ Lewy bodies define Lewy body disease; strokes underlie vascular neurocognitive disorder; the CAG repeat causes Huntington's disease.
+
+::E | Neurocognitive disorders | Distinguish major and mild neurocognitive disorder
+What primarily distinguishes major neurocognitive disorder from mild neurocognitive disorder in DSM-5-TR?
++ In major NCD, cognitive deficits interfere with independence in everyday activities; in mild NCD, independence is preserved, although greater effort or compensation may be needed
+- Major NCD affects memory, whereas mild NCD affects only language
+- Major NCD is always reversible, whereas mild NCD never is
+- Mild NCD is diagnosed only in people under 40
+= Both involve decline from a previous level in one or more cognitive domains; the level of decline and its impact on independent functioning determine which diagnosis applies.
+~ Both can affect any cognitive domain, reversibility depends on cause, and neither is restricted by age.
+
+::M | Vascular neurocognitive disorder | Identify vascular neurocognitive disorder
+After each of several small strokes, a 72-year-old man shows a sudden drop in cognitive functioning, followed by periods of stability, producing a "stepwise" decline. The most likely diagnosis is:
++ major vascular neurocognitive disorder
+- major neurocognitive disorder due to Alzheimer's disease
+- delirium
+- frontotemporal neurocognitive disorder
+= Vascular NCD results from cerebrovascular disease; its onset is often temporally related to strokes and its course is often stepwise, unlike the gradual progression typical of Alzheimer's disease.
+~ Alzheimer's disease shows gradual, steady decline; delirium is acute and fluctuating; frontotemporal NCD typically begins with personality or language changes.
+
+::M | Lewy body disease | Identify neurocognitive disorder with Lewy bodies
+A 70-year-old has marked day-to-day fluctuations in alertness and attention, recurrent detailed visual hallucinations of people and animals, and parkinsonian features such as stiffness and a shuffling gait that began after his cognitive decline. The most likely diagnosis is:
++ major neurocognitive disorder with Lewy bodies
+- major vascular neurocognitive disorder
+- Huntington's disease
+- schizophrenia
+= Core features of Lewy body disease are fluctuating cognition, recurrent well-formed visual hallucinations, parkinsonism and REM sleep behavior disorder.
+~ Vascular NCD is linked to strokes; Huntington's disease involves chorea and is inherited; schizophrenia does not begin with late-life cognitive decline and parkinsonism.
+
+::M | Frontotemporal neurocognitive disorder | Identify behavioral-variant frontotemporal disorder
+A 56-year-old accountant gradually becomes socially inappropriate, makes crude jokes to strangers, loses interest in his family, shows little empathy and binges on sweets, while his memory remains relatively intact. The most likely diagnosis is:
++ frontotemporal neurocognitive disorder, behavioral variant
+- neurocognitive disorder due to Alzheimer's disease
+- delirium
+- major depressive disorder
+= The behavioral variant of frontotemporal NCD involves disinhibition, apathy, loss of empathy, compulsive behavior and hyperorality, with relative sparing of memory early on; onset is often in the 50s or 60s, earlier than typical Alzheimer's disease.
+~ Alzheimer's disease usually begins with memory loss; delirium is acute; depression does not produce disinhibition and hyperorality.
+
+::M | Huntington's disease | Describe Huntington's disease
+Huntington's disease, which causes involuntary jerky movements (chorea), cognitive decline and psychiatric symptoms, is inherited as an:
++ autosomal dominant condition, so each child of an affected parent has a 50 percent chance of inheriting it
+- autosomal recessive condition requiring two carrier parents
+- X-linked condition affecting only males
+- acquired condition caused by alcohol use
+= Huntington's disease results from an expanded CAG repeat in the HTT gene on chromosome 4; symptoms usually appear in midlife, and genetic testing raises difficult ethical issues because there is no cure.
+~ It is not recessive or X-linked, and it is genetic rather than acquired.
+
+::D | Alzheimer's disease | Interpret genetic risk factors
+Which statement about genetics and Alzheimer's disease is accurate?
++ The APOE ε4 allele increases the risk and lowers the typical age of onset of late-onset Alzheimer's disease but does not guarantee it, whereas rare mutations in APP, PSEN1 or PSEN2 cause early-onset familial forms
+- Every person with one APOE ε4 allele will develop Alzheimer's disease
+- Alzheimer's disease has no genetic component
+- APOE ε2 is the main risk gene for Alzheimer's disease
+= APOE ε4 is a susceptibility gene; rare deterministic mutations account for a small proportion of cases, typically with onset before 65.
+~ APOE ε4 is not deterministic, genes clearly contribute, and the ε2 allele is associated with reduced rather than increased risk.
+
+::D | Differential diagnosis | Distinguish depression from neurocognitive disorder
+A 74-year-old woman complains loudly of memory problems, answers many test questions with "I don't know," and reports sadness, poor sleep and loss of interest that began after her husband's death. Her cognitive problems improve when her mood is treated. This presentation is best described as:
++ cognitive impairment associated with depression (sometimes called pseudodementia)
+- Alzheimer's disease
+- delirium due to infection
+- frontotemporal neurocognitive disorder
+= Depression in older adults can mimic neurocognitive disorder; people with depression often emphasize their deficits and give up on tasks, whereas people with Alzheimer's disease often minimize or are unaware of them. Treating depression can improve cognition, although depression may also be an early sign of later dementia.
+~ Improvement with treatment of mood argues against Alzheimer's or frontotemporal disease; there is no acute, fluctuating disturbance of attention to suggest delirium.
+
+::D | Lewy body disease | Recognize neuroleptic sensitivity
+Why must clinicians be especially cautious about prescribing antipsychotic medication for hallucinations in people with neurocognitive disorder with Lewy bodies?
++ Many of these patients have severe sensitivity to antipsychotics, which can cause marked worsening of parkinsonism, confusion and even life-threatening reactions
+- Antipsychotics cure Lewy body disease completely
+- Lewy body patients never experience hallucinations
+- Antipsychotics have no side effects in older adults
+= Severe neuroleptic sensitivity is a supportive feature of Lewy body disease; cholinesterase inhibitors are often tried first, and any antipsychotic is used with great care.
+~ Antipsychotics do not cure the disease, hallucinations are a core feature, and older adults are especially vulnerable to side effects.

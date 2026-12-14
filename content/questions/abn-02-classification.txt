@@ -1,0 +1,186 @@
+# SUBJECT: abnormal
+# TOPIC: Classification, Diagnosis and Clinical Assessment
+# REF: American Psychiatric Association, Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR), 2022, Section I and Section III
+# REF: World Health Organization, International Classification of Diseases, 11th Revision (ICD-11), Chapter 6: Mental, behavioural or neurodevelopmental disorders
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapter on clinical assessment and diagnosis
+# REF: Kotov, R., et al. (2017). The Hierarchical Taxonomy of Psychopathology (HiTOP). Journal of Abnormal Psychology, 126, 454–477
+
+::E | Classification systems | Identify the publisher of the DSM
+The Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR), released in 2022, is published by the:
++ American Psychiatric Association
+- American Psychological Association
+- World Health Organization
+- National Institute of Mental Health
+= The DSM is published by the American Psychiatric Association; the World Health Organization publishes the International Classification of Diseases (ICD).
+~ The American Psychological Association publishes ethical codes and journals, not the DSM; NIMH funds research and developed the RDoC framework.
+
+::E | Classification systems | Identify the ICD
+The classification system used worldwide for health statistics, whose 11th revision took effect in 2022 and includes a chapter on mental, behavioural or neurodevelopmental disorders, is the:
++ International Classification of Diseases (ICD), published by the World Health Organization
+- DSM-5-TR, published by the American Psychiatric Association
+- Research Domain Criteria (RDoC), published by NIMH
+- Minnesota Multiphasic Personality Inventory
+= The ICD is the WHO's global classification of all diseases and health conditions; DSM and ICD codes are designed to correspond.
+~ The DSM is a national manual; RDoC is a research framework, not a diagnostic system; the MMPI is a personality test.
+
+::E | Approaches to classification | Distinguish categorical and dimensional approaches
+A diagnostic system that classifies a person as either having or not having a disorder, rather than rating the person along a continuum of severity, uses a:
++ categorical approach
+- dimensional approach
+- prototypical approach
+- idiographic approach
+= Categorical systems assume qualitative differences between disordered and nondisordered people; dimensional systems place people on continua. DSM-5-TR is mainly categorical but adds dimensional elements such as severity ratings.
+~ Dimensional approaches use continua; prototypical approaches compare a person to a typical case; idiographic approaches focus on the individual's unique pattern.
+
+::E | Evaluating diagnosis | Define diagnostic reliability
+Two clinicians independently interview the same client and arrive at the same diagnosis. The degree to which this happens across many clients reflects the diagnostic system's:
++ inter-rater reliability
+- predictive validity
+- construct validity
+- sensitivity to change
+= Reliability is the consistency of a measurement; in diagnosis, inter-rater reliability is the extent to which different clinicians agree.
+~ Validity concerns whether a diagnosis is meaningful and accurate, for example whether it predicts course or reflects a real construct; sensitivity to change concerns detecting improvement.
+
+::E | Clinical assessment | Identify the mental status examination
+A clinician systematically observes and records a client's appearance, behavior, speech, mood and affect, thought process and content, perceptions, orientation, memory, insight and judgment. This is the:
++ mental status examination
+- projective test
+- intelligence test
+- functional behavioral analysis
+= The mental status exam is a structured way of describing a person's current psychological functioning, usually as part of a clinical interview.
+~ Projective tests use ambiguous stimuli, intelligence tests measure cognitive abilities, and functional analyses identify antecedents and consequences of specific behaviors.
+
+::E | Clinical assessment | Identify a structured interview
+An interviewer asks a fixed set of questions in a set order, following decision rules that map answers onto DSM criteria, as in the Structured Clinical Interview for DSM (SCID). The main advantage of this approach over an unstructured interview is:
++ greater reliability of diagnosis
+- greater flexibility to follow the client's lead
+- no need for any training
+- elimination of all diagnostic error
+= Structured interviews standardize what is asked and how answers are scored, which improves agreement among clinicians; they are less flexible than unstructured interviews.
+~ Flexibility is the advantage of unstructured interviews; structured interviews require training; no method eliminates all error.
+
+::E | Consequences of diagnosis | Identify stigma
+A man who has been diagnosed with schizophrenia finds that landlords refuse to rent to him and acquaintances avoid him, even though his symptoms are well controlled. This illustrates:
++ the stigma that can accompany psychiatric labels
+- the improved reliability of diagnosis
+- a cultural concept of distress
+- malingering
+= Diagnostic labels can lead to stereotyping, prejudice and discrimination; reducing stigma is an important aim of mental health policy and education.
+~ The example concerns social consequences of labeling, not reliability, cultural idioms of distress or feigning illness.
+
+::M | DSM-5-TR structure | Recognize the removal of the multiaxial system
+Which change did DSM-5 (2013) make, and DSM-5-TR retain, compared with DSM-IV-TR?
++ It eliminated the five-axis multiaxial system and the Global Assessment of Functioning scale
+- It added a sixth axis for cultural factors
+- It returned to describing disorders only in psychoanalytic terms
+- It removed all specifiers and severity ratings
+= DSM-5 dropped the separate axes, listing mental and medical diagnoses together and recording psychosocial and contextual factors separately; GAF was replaced by recommendations for other functional measures such as the WHODAS 2.0.
+~ No sixth axis was added; DSM has been descriptive rather than psychoanalytic since DSM-III; DSM-5 added rather than removed many specifiers and severity ratings.
+
+::M | DSM-5-TR structure | Explain polythetic criteria
+To receive a diagnosis of major depressive disorder, a person needs at least five of nine listed symptoms. A consequence of such polythetic criteria is that:
++ two people with the same diagnosis may share few of the same symptoms
+- every person with the diagnosis has exactly the same symptoms
+- only one symptom is needed for any diagnosis
+- the diagnosis becomes dimensional rather than categorical
+= Polythetic criteria allow many combinations of symptoms to qualify, which increases coverage but produces heterogeneity within a diagnosis.
+~ Identical symptom sets would require monothetic criteria; five symptoms, not one, are required; the diagnosis remains categorical.
+
+::M | DSM-5-TR structure | Identify conditions for further study
+Internet gaming disorder appears in Section III of DSM-5-TR rather than among the official diagnoses in Section II. This placement means that:
++ it is a proposed condition needing more research before it can be considered for official diagnosis
+- it has been rejected as a mental disorder
+- it is the most common disorder in the manual
+- it can be diagnosed only by psychiatrists
+= Section III includes emerging measures and conditions for further study; gambling disorder is the only behavioral addiction among Section II diagnoses.
+~ Section III placement signals that evidence is still being gathered, not rejection, prevalence or restrictions on who may diagnose.
+
+::M | Evaluating diagnosis | Identify predictive validity
+A diagnosis of bipolar disorder helps clinicians anticipate that a client is likely to have future mood episodes and to respond to mood stabilizers. This usefulness reflects the diagnosis's:
++ predictive validity
+- inter-rater reliability
+- test–retest reliability
+- face validity
+= Predictive validity is the extent to which a diagnosis predicts future course, outcomes or treatment response.
+~ Reliability concerns consistency of diagnosis, not what it predicts; face validity concerns whether a measure appears to assess what it claims.
+
+::M | Evaluating diagnosis | Interpret Rosenhan's study
+In Rosenhan's 1973 study "On Being Sane in Insane Places," pseudopatients who reported hearing voices were admitted to psychiatric hospitals and then behaved normally. Most were discharged with a diagnosis of schizophrenia "in remission." The study is usually cited to illustrate:
++ the power of diagnostic labels to shape how staff interpret normal behavior
+- the perfect reliability of psychiatric diagnosis
+- the effectiveness of antipsychotic medication
+- that schizophrenia is rare
+= Rosenhan argued that once labeled, the pseudopatients' ordinary behavior (such as note-taking) was interpreted as symptomatic; the study has been criticized on methodological grounds, and its accuracy has been questioned by later investigators.
+~ The study raised concerns about, rather than confirming, diagnostic accuracy; it did not test medication or prevalence.
+
+::M | Behavioral assessment | Identify functional analysis
+A psychologist records what happens immediately before a child's tantrums (being told to stop playing), the tantrums themselves and what follows (the parent lets the child keep playing). This assessment approach is called:
++ functional analysis (ABC analysis) of behavior
+- projective assessment
+- neuropsychological testing
+- the mental status examination
+= Functional analysis identifies antecedents (A), behaviors (B) and consequences (C) to discover what maintains a behavior; here, the tantrum is reinforced by escape from the demand.
+~ Projective tests use ambiguous stimuli; neuropsychological tests assess brain–behavior functions; the mental status exam describes current mental functioning.
+
+::M | Culture and assessment | Identify the Cultural Formulation Interview
+DSM-5-TR includes a 16-question semi-structured interview that helps clinicians understand how a client's cultural background shapes the problem, its causes, help-seeking and expectations for treatment. This tool is the:
++ Cultural Formulation Interview
+- Structured Clinical Interview for DSM
+- Adult Attachment Interview
+- WHO Disability Assessment Schedule
+= The Cultural Formulation Interview explores cultural definitions of the problem, cultural perceptions of cause and context, cultural factors affecting coping and help-seeking, and current help-seeking.
+~ The SCID assesses diagnostic criteria, the AAI assesses attachment, and the WHODAS assesses disability.
+
+::D | Alternative frameworks | Identify the Research Domain Criteria
+The U.S. National Institute of Mental Health developed a research framework that studies basic dimensions of functioning, such as negative valence and cognitive systems, across levels from genes and circuits to behavior, rather than starting from DSM categories. This framework is:
++ the Research Domain Criteria (RDoC)
+- the Hierarchical Taxonomy of Psychopathology (HiTOP)
+- ICD-11
+- the Global Assessment of Functioning
+= RDoC is intended to guide research toward a classification grounded in neuroscience and behavior; it is not a clinical diagnostic manual.
+~ HiTOP is a dimensional model derived from symptom covariation; ICD-11 is a diagnostic classification; the GAF was a rating scale used in DSM-IV.
+
+::D | Evaluating diagnosis | Interpret the kappa statistic
+In DSM field trials, diagnostic agreement between clinicians was reported with Cohen's kappa rather than simple percentage agreement because kappa:
++ corrects for the agreement that would be expected by chance
+- measures the validity of the diagnosis
+- is always higher than percentage agreement
+- requires only one clinician
+= Kappa adjusts observed agreement for chance agreement, which is especially important when a diagnosis is very common or very rare.
+~ Kappa is an index of reliability, not validity; it is usually lower than raw agreement; it compares at least two raters.
+
+::D | Alternative frameworks | Identify HiTOP
+A classification model built from statistical analyses of how symptoms co-occur arranges psychopathology into a hierarchy, with broad spectra such as internalizing and disinhibited externalizing at higher levels and narrower syndromes below. This model is:
++ the Hierarchical Taxonomy of Psychopathology (HiTOP)
+- the Research Domain Criteria (RDoC)
+- Kraepelin's classification
+- DSM-I
+= HiTOP is an empirically derived, dimensional system intended to address comorbidity and within-diagnosis heterogeneity in categorical systems.
+~ RDoC is built around neurobiological domains rather than symptom covariation; Kraepelin's and DSM-I were categorical systems.
+
+::D | ICD-11 | Describe the ICD-11 approach to personality disorder
+ICD-11 replaced the separate categorical personality disorder types with:
++ a single personality disorder diagnosis rated by severity (mild, moderate, severe), with optional trait domain qualifiers and a borderline pattern qualifier
+- a list of twenty new categorical personality types
+- the removal of personality disorders from the classification
+- a requirement that personality disorders be diagnosed only in children
+= ICD-11 rates the severity of personality dysfunction and allows qualifiers for negative affectivity, detachment, dissociality, disinhibition and anankastia; this dimensional approach resembles the DSM-5-TR Alternative Model in Section III.
+~ ICD-11 reduced rather than multiplied categories, retained personality disorder and does not restrict it to children.
+
+::D | DSM-5-TR structure | Distinguish "other specified" and "unspecified" diagnoses
+In an emergency room, a clinician sees a patient with clear psychotic symptoms but does not have enough information to determine which psychotic disorder is present. The most appropriate DSM-5-TR label is:
++ unspecified schizophrenia spectrum and other psychotic disorder
+- other specified schizophrenia spectrum and other psychotic disorder
+- schizophrenia, by default
+- no diagnosis until full criteria are confirmed
+= "Unspecified" is used when the clinician chooses not to, or cannot, state why full criteria are not met, as when information is insufficient. "Other specified" is used when the clinician records the specific reason, such as persistent auditory hallucinations without other features.
+~ Other specified requires stating the reason; schizophrenia cannot be assigned without its criteria; leaving a clearly ill patient undiagnosed is not required.
+
+::D | Defining disorder | Apply the clinical significance criterion
+A woman checks twice that her door is locked before leaving home, takes less than a minute to do so, and reports no distress. She does not receive a diagnosis of obsessive-compulsive disorder mainly because:
++ most DSM-5-TR diagnoses require that symptoms cause clinically significant distress or impairment, or be time-consuming
+- checking behavior is never a symptom of any disorder
+- OCD is diagnosed only in children
+- she has not been given a projective test
+= The clinical significance threshold helps distinguish normal habits and variations from disorders; OCD requires obsessions or compulsions that are time-consuming (for example, more than an hour a day) or cause distress or impairment.
+~ Checking can be a compulsion when excessive; OCD is diagnosed at any age; projective tests are not required for diagnosis.

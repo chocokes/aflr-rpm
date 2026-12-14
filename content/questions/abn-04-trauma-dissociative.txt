@@ -1,0 +1,231 @@
+# SUBJECT: abnormal
+# TOPIC: Trauma-, Stressor-Related and Dissociative Disorders
+# REF: American Psychiatric Association, DSM-5-TR (2022), chapters "Trauma- and Stressor-Related Disorders" and "Dissociative Disorders"
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapters on trauma and dissociative disorders
+# REF: Foa, E. B., Hembree, E. A., & Rothbaum, B. O., Prolonged Exposure Therapy for PTSD (Oxford University Press)
+# REF: Resick, P. A., Monson, C. M., & Chard, K. M., Cognitive Processing Therapy for PTSD: A Comprehensive Manual (Guilford)
+
+::E | Posttraumatic stress disorder | Identify qualifying traumatic events
+To meet the first criterion for PTSD in DSM-5-TR, a person must have been exposed to:
++ actual or threatened death, serious injury or sexual violence
+- any upsetting life event, such as failing an exam
+- a long period of ordinary work stress
+- the loss of a job through layoff
+= Exposure can occur by directly experiencing the event, witnessing it, learning that it happened to a close family member or friend (if violent or accidental), or repeated or extreme exposure to aversive details, as with first responders.
+~ Failing an exam, routine work stress and job loss can be distressing but do not meet the traumatic-event criterion; they may be relevant to adjustment disorder.
+
+::E | Posttraumatic stress disorder | Recall the duration requirement
+Symptoms of PTSD must last for more than:
++ one month
+- three days
+- one week
+- one year
+= A diagnosis of PTSD requires that the disturbance last more than one month after the trauma; similar symptoms lasting from three days to one month are diagnosed as acute stress disorder.
+~ Three days is the minimum for acute stress disorder; one week and one year are not the PTSD threshold.
+
+::E | Acute stress disorder | Identify acute stress disorder
+Two weeks after surviving a violent robbery, a woman has nightmares, intrusive memories, feelings of unreality and an exaggerated startle response, and avoids the area where it happened. The most likely diagnosis is:
++ acute stress disorder
+- posttraumatic stress disorder
+- adjustment disorder
+- generalized anxiety disorder
+= Acute stress disorder is diagnosed when trauma-related symptoms occur from three days to one month after the event; if they continue beyond a month, the diagnosis may change to PTSD.
+~ PTSD requires symptoms lasting more than a month; adjustment disorder follows non-traumatic stressors or does not meet trauma criteria; GAD is not linked to a specific trauma.
+
+::E | Adjustment disorder | Identify adjustment disorder
+Within a month of moving to a new city for work, a man becomes sad, tearful and anxious, with trouble concentrating, but he does not meet criteria for any other disorder. The most likely diagnosis is:
++ adjustment disorder
+- posttraumatic stress disorder
+- persistent depressive disorder
+- dissociative amnesia
+= Adjustment disorder involves emotional or behavioral symptoms that develop within three months of an identifiable stressor, are out of proportion to it or impairing, and do not persist more than six months after the stressor and its consequences end.
+~ PTSD requires a traumatic event; persistent depressive disorder lasts at least two years; dissociative amnesia involves memory loss.
+
+::E | Dissociative identity disorder | Identify DID
+A woman reports finding clothes in her closet that she does not remember buying and is greeted by strangers who call her by another name; observers describe distinct identities with different names, voices and mannerisms. The most likely diagnosis is:
++ dissociative identity disorder
+- schizophrenia
+- borderline personality disorder
+- depersonalization/derealization disorder
+= DID is characterized by two or more distinct personality states, with discontinuity in sense of self and agency, and recurrent gaps in recall of everyday events or important information.
+~ Schizophrenia involves psychosis, not alternate identities; borderline personality disorder involves unstable self-image but not distinct identities; depersonalization involves feelings of unreality without identity switches.
+
+::E | Dissociative amnesia | Identify dissociative amnesia
+After witnessing a fatal fire, a man cannot recall any details of the day it occurred or the following week, although he remembers events before and after that period. No brain injury or substance use is found. The most likely diagnosis is:
++ dissociative amnesia
+- major neurocognitive disorder
+- dissociative identity disorder
+- acute stress disorder only
+= Dissociative amnesia is an inability to recall important autobiographical information, usually of a traumatic or stressful nature, that is inconsistent with ordinary forgetting; localized amnesia for a specific period is the most common form.
+~ Neurocognitive disorders involve brain disease; DID involves distinct identity states; the defining feature here is memory loss rather than trauma symptoms.
+
+::E | Depersonalization/derealization disorder | Identify depersonalization
+A college student has repeated episodes in which she feels detached from her own body, as if watching herself in a movie, and the world seems dreamlike, yet she knows these experiences are not real. The most likely diagnosis is:
++ depersonalization/derealization disorder
+- schizophrenia
+- dissociative identity disorder
+- panic disorder
+= The disorder involves persistent or recurrent experiences of unreality or detachment from oneself or one's surroundings, with intact reality testing.
+~ Schizophrenia involves loss of reality testing; DID involves separate identities; although depersonalization can occur during panic attacks, here it is the primary, recurrent problem.
+
+::E | Treatment of PTSD | Identify prolonged exposure therapy
+A therapist helps a client with PTSD repeatedly recount the traumatic event in detail and gradually approach safe situations she has been avoiding. This evidence-based treatment, developed by Edna Foa, is:
++ prolonged exposure therapy
+- psychoanalysis
+- psychological debriefing
+- aversion therapy
+= Prolonged exposure combines imaginal exposure to trauma memories with in vivo exposure to avoided situations, helping clients process the memory and learn that reminders are not dangerous.
+~ Psychoanalysis is not a trauma-focused exposure treatment; single-session debriefing is not recommended; aversion therapy pairs a behavior with unpleasant stimuli.
+
+::M | Posttraumatic stress disorder | Identify the four symptom clusters
+DSM-5-TR organizes PTSD symptoms into four clusters. Which set names them?
++ Intrusion, avoidance, negative alterations in cognitions and mood, and alterations in arousal and reactivity
+- Delusions, hallucinations, disorganized speech and negative symptoms
+- Obsessions, compulsions, tics and insight
+- Mania, hypomania, depression and mixed features
+= The four clusters include intrusive memories and flashbacks, avoidance of reminders, negative beliefs and emotions such as self-blame or detachment, and hyperarousal such as hypervigilance and exaggerated startle.
+~ The other sets describe psychotic, obsessive-compulsive and mood symptoms.
+
+::M | Posttraumatic stress disorder | Apply the delayed-expression specifier
+A veteran had a few mild symptoms after returning from combat, but he did not meet full criteria for PTSD until eight months later. DSM-5-TR specifies this as PTSD:
++ with delayed expression
+- with dissociative symptoms
+- with peripartum onset
+- with seasonal pattern
+= The delayed-expression specifier is used when full criteria are not met until at least six months after the event, although some symptoms may have appeared earlier.
+~ The dissociative specifier concerns depersonalization or derealization; peripartum onset and seasonal pattern are mood disorder specifiers.
+
+::M | Dissociative amnesia | Identify dissociative fugue
+A man disappears from his home after a financial crisis and is found weeks later in another city, working under a new name and unable to remember his past life. DSM-5-TR classifies this presentation as:
++ dissociative amnesia with dissociative fugue
+- dissociative identity disorder
+- depersonalization/derealization disorder
+- malingering
+= In DSM-5-TR, dissociative fugue (purposeful travel or bewildered wandering associated with amnesia for identity or other important autobiographical information) is a specifier of dissociative amnesia.
+~ DID involves two or more identity states with recurrent amnesia; depersonalization involves unreality without amnesia; malingering requires evidence of intentional feigning for external gain.
+
+::M | Disorders of early deprivation | Identify reactive attachment disorder
+A 3-year-old who spent his infancy in a severely neglectful institution rarely seeks or responds to comfort from his foster parents when distressed and shows little positive emotion. The most likely diagnosis is:
++ reactive attachment disorder
+- disinhibited social engagement disorder
+- autism spectrum disorder
+- separation anxiety disorder
+= Reactive attachment disorder involves a consistent pattern of inhibited, emotionally withdrawn behavior toward caregivers, following extremely insufficient care.
+~ Disinhibited social engagement disorder involves overly familiar behavior with strangers; autism involves restricted, repetitive behaviors and is not caused by neglect; separation anxiety involves excessive distress at separation from attachment figures.
+
+::M | Disorders of early deprivation | Identify disinhibited social engagement disorder
+A 4-year-old adopted from an understaffed orphanage readily approaches unfamiliar adults, climbs onto strangers' laps and would wander off with someone she has just met without checking back with her parents. The most likely diagnosis is:
++ disinhibited social engagement disorder
+- reactive attachment disorder
+- attention-deficit/hyperactivity disorder
+- separation anxiety disorder
+= Disinhibited social engagement disorder involves culturally inappropriate, overly familiar behavior with unfamiliar adults following a history of insufficient care; it may persist even after children form attachments.
+~ Reactive attachment disorder involves withdrawal from caregivers; ADHD involves inattention and hyperactivity not limited to social approach; separation anxiety involves excessive fear of separation.
+
+::M | Grief | Apply prolonged grief disorder criteria
+DSM-5-TR added prolonged grief disorder. For adults, the diagnosis requires that intense yearning for or preoccupation with the deceased, with other symptoms such as identity disruption or intense emotional pain, has persisted for at least:
++ 12 months after the death
+- 2 weeks after the death
+- 1 month after the death
+- 5 years after the death
+= In adults, at least 12 months must have passed since the death (6 months for children and adolescents), with symptoms nearly every day for at least the last month; the response must exceed cultural and contextual norms.
+~ Shorter periods would pathologize normal grief, and five years is not the criterion.
+
+::M | Posttraumatic stress disorder | Recognize PTSD in young children
+DSM-5-TR includes a separate set of PTSD criteria for:
++ children 6 years and younger, with fewer required symptoms and recognition that intrusive memories may appear as play reenactment
+- adults over 65
+- people with dissociative identity disorder
+- first responders only
+= Young children may not report distress verbally, so the preschool criteria require fewer symptoms and allow for expressions such as repetitive play that reenacts the trauma.
+~ There are no separate criteria for older adults, people with DID or first responders.
+
+::M | Treatment of PTSD | Evaluate EMDR
+Eye movement desensitization and reprocessing (EMDR) is an effective treatment for PTSD in many studies. What does research suggest about the role of the eye movements themselves?
++ The eye movements may add little beyond the exposure to trauma memories that EMDR also includes
+- The eye movements alone cure PTSD without any memory recall
+- EMDR is effective only for specific phobias
+- EMDR has been shown to be harmful in all trials
+= Dismantling studies suggest that EMDR's benefits come largely from imaginal exposure and processing of the trauma memory; whether the eye movements add a specific effect remains debated.
+~ EMDR requires recalling the trauma; it was developed for and is used mainly in PTSD; it is not considered harmful.
+
+::M | Treatment of PTSD | Identify cognitive processing therapy
+A therapist helps a rape survivor identify and challenge "stuck points," such as "It was my fault because I didn't fight back," that keep her from recovering. This structured treatment developed by Patricia Resick is:
++ cognitive processing therapy
+- dialectical behavior therapy
+- interpersonal therapy for depression
+- systematic desensitization
+= Cognitive processing therapy focuses on modifying trauma-related beliefs about safety, trust, power, esteem, intimacy and self-blame; it is among the most strongly supported treatments for PTSD.
+~ DBT targets emotion dysregulation in borderline personality disorder; interpersonal therapy targets relationships in depression; systematic desensitization uses relaxation with a fear hierarchy.
+
+::D | Posttraumatic stress disorder | Apply the dissociative subtype
+A woman with PTSD reports frequent experiences of feeling detached from her body and of the world seeming unreal or distorted, in addition to her other PTSD symptoms. DSM-5-TR would specify:
++ PTSD with dissociative symptoms (depersonalization or derealization)
+- dissociative identity disorder instead of PTSD
+- PTSD with delayed expression
+- schizophrenia, because of altered perception
+= The dissociative subtype applies when people with PTSD also have persistent or recurrent depersonalization or derealization not caused by substances or a medical condition.
+~ DID requires distinct identity states; delayed expression concerns timing; depersonalization with intact reality testing is not psychosis.
+
+::D | Dissociative identity disorder | Contrast models of DID
+Researchers disagree about the origins of DID. The sociocognitive model argues that:
++ DID can develop from therapist suggestion, media portrayals and social expectations, which shape how distressed people understand and present their experiences
+- DID results only from severe childhood abuse that causes the mind to split
+- DID is caused by a single dominant gene
+- DID is a form of schizophrenia
+= The sociocognitive model (for example, Spanos, Lilienfeld) contrasts with the posttraumatic model, which links DID to severe early trauma; the sharp rise in diagnoses after the 1970s is cited by sociocognitive theorists.
+~ The trauma-only explanation is the posttraumatic model; no single-gene cause has been found; DID is distinct from schizophrenia.
+
+::D | Biological factors in PTSD | Interpret the hippocampal twin study
+In a study of identical twins in which one twin served in combat and the other did not, veterans with PTSD had smaller hippocampi, and so did their non-combat co-twins. This finding suggests that:
++ a smaller hippocampus may be a pre-existing risk factor for developing PTSD after trauma, not only a consequence of it
+- combat directly shrinks the hippocampus in everyone
+- PTSD is caused only by genes, with no role for trauma
+- hippocampal size has no relation to PTSD
+= Gilbertson and colleagues' findings suggest that reduced hippocampal volume may increase vulnerability; trauma exposure is still necessary for PTSD.
+~ The co-twins who were never in combat also had smaller hippocampi, so combat was not the sole cause; trauma remains necessary; the study did find a relationship.
+
+::D | Risk and resilience | Identify risk factors for PTSD
+Most people exposed to trauma do not develop PTSD. Which factors most consistently increase the risk?
++ Greater severity of trauma, peritraumatic dissociation, prior trauma or psychopathology, and lack of social support afterward
+- Having a high level of social support after the event
+- Being exposed to a mild, nonthreatening stressor
+- Having no history of mental health problems
+= Risk increases with the intensity and type of trauma (especially interpersonal violence), dissociation during the event, previous vulnerabilities and poor social support; social support is one of the strongest protective factors.
+~ Social support protects against PTSD; mild stressors do not meet the trauma criterion; no prior history lowers rather than raises risk.
+
+::D | Prevention | Evaluate psychological debriefing
+Single-session critical incident stress debriefing, in which survivors are encouraged to describe their experiences and emotions soon after a disaster, has been evaluated in controlled studies. These studies show that it:
++ does not prevent PTSD and may increase symptoms for some people
+- prevents PTSD in nearly all participants
+- is required by DSM-5-TR for all trauma survivors
+- is more effective than trauma-focused CBT for established PTSD
+= Reviews have found no preventive benefit and possible harm; current guidelines favor psychological first aid, monitoring and trauma-focused CBT for people who develop persistent symptoms.
+~ Debriefing has not been shown to prevent PTSD, it is not a DSM requirement and it is not a treatment for established PTSD.
+
+::D | Depersonalization/derealization disorder | Distinguish dissociation from psychosis
+What most clearly distinguishes depersonalization/derealization disorder from a psychotic disorder?
++ During episodes, the person's reality testing remains intact; they recognize that the experience of unreality is not literally true
+- Depersonalization never causes distress
+- People with depersonalization always hear voices
+- Depersonalization occurs only during sleep
+= People with depersonalization/derealization feel "as if" they are unreal or detached but know that they are not; in psychosis, beliefs about reality are held with conviction.
+~ The experiences are often very distressing, do not involve hallucinated voices as a feature and occur while awake.
+
+::D | Posttraumatic stress disorder | Apply the exposure criterion to media
+Which situation meets DSM-5-TR's traumatic exposure criterion for PTSD?
++ A police officer repeatedly reviews graphic evidence of child abuse as part of her job
+- A viewer repeatedly watches television coverage of a distant terrorist attack for entertainment
+- A person learns that a distant acquaintance died of natural causes
+- A student is criticized harshly by a teacher
+= Repeated or extreme exposure to aversive details of trauma counts when it is work-related; exposure through electronic media, television or pictures does not count unless it is part of one's work. Learning of a death counts only for close family members or friends and when the death was violent or accidental.
+~ Non-work media exposure, natural death of a distant acquaintance and criticism do not meet the criterion.
+
+::D | Acute stress disorder | Relate acute stress disorder to PTSD
+Longitudinal research on acute stress disorder (ASD) and PTSD shows that:
++ many people with ASD later develop PTSD, but many people who develop PTSD never met criteria for ASD
+- everyone who develops PTSD must first have had ASD
+- ASD protects people from later developing PTSD
+- ASD and PTSD have completely different symptoms
+= ASD identifies some at-risk people early, but it is not a necessary precursor of PTSD; its symptoms (intrusion, negative mood, dissociation, avoidance, arousal) overlap heavily with those of PTSD.
+~ ASD is not required for PTSD, does not protect against it and shares most symptom categories with PTSD.

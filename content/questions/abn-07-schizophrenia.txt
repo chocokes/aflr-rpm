@@ -1,0 +1,276 @@
+# SUBJECT: abnormal
+# TOPIC: Schizophrenia Spectrum and Psychotic Disorders
+# REF: American Psychiatric Association, DSM-5-TR (2022), chapter "Schizophrenia Spectrum and Other Psychotic Disorders"
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapter "Schizophrenia Spectrum and Other Psychotic Disorders"
+# REF: Gottesman, I. I., Schizophrenia Genesis: The Origins of Madness (W. H. Freeman)
+# REF: Comer, R. J., & Comer, J. S., Abnormal Psychology (Worth), chapters on schizophrenia and its treatment
+
+::E | Positive symptoms | Define a delusion
+A man firmly believes that the government has implanted a chip in his teeth to read his thoughts, despite clear evidence to the contrary. This fixed false belief is a:
++ delusion
+- hallucination
+- negative symptom
+- compulsion
+= Delusions are fixed beliefs that are not amenable to change in light of conflicting evidence; this example is persecutory and also involves thought broadcasting themes.
+~ A hallucination is a perception without a stimulus; negative symptoms are reductions in normal functions; compulsions are repetitive behaviors.
+
+::E | Positive symptoms | Identify the most common hallucination
+In schizophrenia, the most common type of hallucination is:
++ auditory, typically hearing voices
+- visual
+- olfactory
+- tactile
+= Auditory hallucinations, often voices commenting or giving commands, are by far the most common in schizophrenia; prominent visual, olfactory or tactile hallucinations should prompt a search for medical or substance-related causes.
+~ Visual, olfactory and tactile hallucinations occur but are much less common in schizophrenia.
+
+::E | Negative symptoms | Identify negative symptoms
+Which set consists entirely of negative symptoms of schizophrenia?
++ Avolition, alogia, anhedonia and diminished emotional expression
+- Delusions, hallucinations, disorganized speech and catatonia
+- Obsessions, compulsions, tics and checking
+- Flight of ideas, grandiosity and pressured speech
+= Negative symptoms are reductions or absences of normal functions; they are often persistent and strongly linked to poor functioning.
+~ Delusions and hallucinations are positive symptoms; obsessions and compulsions belong to OCD; flight of ideas and grandiosity are manic symptoms.
+
+::E | Disorganized thinking | Identify loose associations
+When asked how he is feeling, a patient replies, "I'm fine, fine like the dining table, tables turn, the earth turns, my brother lives in Cebu." Shifting rapidly between loosely related topics is called:
++ derailment (loose associations)
+- poverty of speech
+- echolalia
+- pressured speech only
+= Disorganized speech, such as derailment, tangentiality or, in severe cases, incoherent "word salad," reflects disorganized thinking and is one of the core symptoms of schizophrenia.
+~ Poverty of speech is a negative symptom; echolalia is repeating others' words; pressured speech is rapid speech typical of mania.
+
+::E | Catatonia | Recognize catatonic features
+A patient remains in a rigid, unusual posture for hours, does not speak and allows the examiner to move his arm into a new position, where it stays. These features indicate:
++ catatonia, including posturing, mutism and waxy flexibility
+- tardive dyskinesia
+- a dissociative fugue
+- conversion paralysis
+= Catatonia is a marked decrease in reactivity to the environment or excessive, purposeless motor activity; DSM-5-TR requires at least three of twelve features such as stupor, catalepsy, waxy flexibility, mutism, negativism, posturing, echolalia and echopraxia.
+~ Tardive dyskinesia involves involuntary movements caused by antipsychotics; fugue involves travel with amnesia; conversion paralysis involves loss of movement inconsistent with neurology, not waxy flexibility.
+
+::E | Biological factors | State the dopamine hypothesis
+The classic dopamine hypothesis of schizophrenia was supported by the observation that:
++ drugs that block dopamine receptors reduce positive symptoms, while drugs that increase dopamine activity, such as amphetamines, can produce psychotic symptoms
+- people with schizophrenia have no dopamine in the brain
+- serotonin-blocking drugs cure all symptoms
+- schizophrenia is caused solely by low GABA
+= The effectiveness of D2-blocking antipsychotics and the psychosis-inducing effects of dopamine agonists suggested excess dopamine activity; the hypothesis has since been refined to involve specific pathways and other neurotransmitters.
+~ Dopamine is present, though its regulation may be abnormal; serotonin and GABA explanations alone do not account for these findings.
+
+::E | Schizophrenia | Recall the duration criterion
+For a diagnosis of schizophrenia, continuous signs of the disturbance must persist for at least:
++ six months, including at least one month of active-phase symptoms (less if successfully treated)
+- two weeks
+- one month in total
+- two years
+= The six-month period can include prodromal and residual phases; this duration distinguishes schizophrenia from schizophreniform and brief psychotic disorders.
+~ One month of active symptoms alone is insufficient; two weeks and two years are not the schizophrenia criteria.
+
+::E | Brief psychotic disorder | Identify brief psychotic disorder
+After the sudden death of her husband, a woman with no prior psychiatric history begins hearing voices and talking incoherently. Ten days later, her symptoms disappear completely and she returns to her usual functioning. The most likely diagnosis is:
++ brief psychotic disorder, with marked stressor
+- schizophrenia
+- schizophreniform disorder
+- delusional disorder
+= Brief psychotic disorder lasts at least one day but less than one month, with eventual full return to premorbid functioning.
+~ Schizophrenia requires six months; schizophreniform disorder lasts one to six months; delusional disorder involves delusions for at least one month without other prominent psychotic symptoms.
+
+::E | Schizophreniform disorder | Identify schizophreniform disorder
+A 22-year-old has had delusions, hallucinations and disorganized speech for three months, and his symptoms are now improving with treatment. The most appropriate provisional diagnosis is:
++ schizophreniform disorder
+- brief psychotic disorder
+- schizophrenia
+- schizoaffective disorder
+= Schizophreniform disorder has the same symptoms as schizophrenia but lasts at least one month and less than six months; it is often provisional because the person may later meet criteria for schizophrenia.
+~ Brief psychotic disorder lasts less than a month; schizophrenia requires six months; schizoaffective disorder requires a major mood episode.
+
+::E | Treatment of schizophrenia | Identify tardive dyskinesia
+After years of taking a first-generation antipsychotic, a patient develops involuntary movements of the tongue, lips and face, such as lip smacking and tongue protrusion. This side effect is:
++ tardive dyskinesia
+- agranulocytosis
+- neuroleptic malignant syndrome
+- catatonia
+= Tardive dyskinesia is a late-appearing, sometimes irreversible movement disorder associated with long-term dopamine blockade, especially by typical antipsychotics.
+~ Agranulocytosis is a blood disorder linked to clozapine; neuroleptic malignant syndrome is an acute emergency with fever and rigidity; catatonia is a psychomotor syndrome, not a medication side effect.
+
+::M | Schizoaffective disorder | Identify schizoaffective disorder
+A woman has had periods of severe depression with psychotic symptoms. She also has had hallucinations and delusions for several weeks at a time when her mood was normal, and mood episodes have been present for most of her illness. The most likely diagnosis is:
++ schizoaffective disorder
+- major depressive disorder with psychotic features
+- schizophrenia
+- bipolar I disorder
+= Schizoaffective disorder requires a major mood episode concurrent with schizophrenia symptoms, delusions or hallucinations for at least two weeks without a major mood episode, and mood episodes present for the majority of the illness.
+~ In psychotic depression, psychosis occurs only during mood episodes; in schizophrenia, mood episodes are brief relative to the illness; bipolar I requires mania.
+
+::M | Delusional disorder | Identify delusional disorder
+For two years, a man has been convinced that his wife is unfaithful, despite no evidence. He checks her phone and follows her, but otherwise works and functions normally and has no hallucinations or disorganized speech. The most likely diagnosis is:
++ delusional disorder, jealous type
+- schizophrenia
+- paranoid personality disorder
+- obsessive-compulsive disorder
+= Delusional disorder involves one or more delusions lasting at least one month, without other symptoms meeting the first criterion for schizophrenia, and functioning is not markedly impaired apart from the effects of the delusion.
+~ Schizophrenia involves other psychotic symptoms; paranoid personality disorder involves pervasive suspicion without fixed delusions; OCD involves recognized intrusive thoughts and rituals.
+
+::M | Positive symptoms | Classify delusion types
+A woman believes that a famous actor is secretly in love with her and sends her coded messages through his films. This is a delusion of the:
++ erotomanic type
+- grandiose type
+- persecutory type
+- somatic type
+= Erotomanic delusions involve the belief that another person, often of higher status, is in love with the individual; the coded messages also suggest ideas of reference.
+~ Grandiose delusions concern exceptional talent or importance; persecutory delusions concern being harmed; somatic delusions concern bodily functions or sensations.
+
+::M | Psychosocial factors | Apply expressed emotion research
+A man recovering from a schizophrenic episode returns to a family that frequently criticizes him, shows hostility and is emotionally overinvolved in his life. Research on expressed emotion predicts that he is:
++ at higher risk of relapse
+- at lower risk of relapse
+- certain to recover fully
+- unaffected by his family's behavior
+= High expressed emotion in families is a well-replicated predictor of relapse; family psychoeducation that reduces criticism and improves problem solving lowers relapse rates.
+~ High expressed emotion increases rather than lowers risk, and family climate does affect outcome.
+
+::M | Treatment of schizophrenia | Identify clozapine
+For patients whose schizophrenia has not responded to two or more antipsychotics, a second-generation drug with superior effectiveness is recommended, but it requires regular blood tests because it can cause agranulocytosis. The drug is:
++ clozapine
+- haloperidol
+- lithium
+- fluoxetine
+= Clozapine is the most effective medication for treatment-resistant schizophrenia and also reduces suicidal behavior, but the risk of a dangerous drop in white blood cells requires monitoring.
+~ Haloperidol is a first-generation antipsychotic; lithium is a mood stabilizer; fluoxetine is an SSRI.
+
+::M | Genetic factors | Interpret twin concordance
+Gottesman's summary of family and twin studies found that the lifetime risk of schizophrenia for the identical twin of a person with schizophrenia is about:
++ 48 percent
+- 1 percent
+- 10 percent
+- 100 percent
+= The roughly 48 percent concordance for identical twins, compared with about 17 percent for fraternal twins and about 1 percent in the general population, shows a strong genetic contribution but also an important role for nongenetic factors.
+~ One percent is the general population risk; about 10 percent is typical for siblings; concordance well below 100 percent shows that genes are not the whole story.
+
+::M | Course of schizophrenia | Identify the prodromal phase
+Before her first psychotic episode, a young woman gradually withdrew from friends, neglected her hygiene, had trouble concentrating and expressed odd ideas, though she had no full delusions or hallucinations. This period is the:
++ prodromal phase
+- active phase
+- residual phase
+- remission phase
+= The prodromal phase involves a gradual decline in functioning and attenuated symptoms before the active phase; the residual phase follows the active phase and has similar features.
+~ The active phase involves prominent psychotic symptoms; the residual phase comes after an active phase; remission means symptoms have resolved.
+
+::M | Brain abnormalities | Identify structural brain findings
+Which structural brain finding has been reported most consistently in groups of people with schizophrenia compared with controls?
++ Enlarged lateral ventricles and reduced gray matter volume
+- A complete absence of the frontal lobes
+- An enlarged hippocampus and amygdala
+- Larger total brain volume
+= Enlarged ventricles and reduced gray matter, especially in frontal and temporal regions, are found on average, though differences are small and do not diagnose individuals.
+~ The frontal lobes are present; the hippocampus tends to be smaller, not larger; total brain volume tends to be slightly reduced.
+
+::M | Sociocultural factors | Distinguish social causation and social drift
+Schizophrenia is more common in lower socioeconomic groups. The social drift hypothesis explains this by proposing that:
++ the disorder's effects on functioning cause people to drift downward in socioeconomic status
+- the stresses of poverty cause schizophrenia
+- people in poverty receive more accurate diagnoses
+- schizophrenia is caused by urban pollution alone
+= Evidence supports drift, for example, fathers of people with schizophrenia often had higher status than the patients themselves. The social causation (sociogenic) hypothesis argues that poverty-related stress contributes to the disorder; both may play roles.
+~ Poverty causing schizophrenia is the social causation view; diagnostic accuracy and pollution are not the drift explanation.
+
+::M | Cognitive deficits | Identify the role of cognitive impairment
+Which statement about cognitive impairments in schizophrenia, such as deficits in attention, working memory and executive function, is accurate?
++ They are common, often present before the first psychotic episode, and strongly predict everyday functioning
+- They appear only during hallucinations
+- They are fully corrected by antipsychotic medication
+- They are rare and unimportant for outcome
+= Cognitive deficits are a core feature of schizophrenia; they predict social and occupational outcome better than positive symptoms do, and antipsychotics improve them little.
+~ They persist outside acute episodes, are not corrected by medication and are common and important.
+
+::M | Disorganized thinking | Identify clang associations
+A patient says, "I'm the king, the sting, the ring, the thing that will sing." Choosing words for their sound rather than their meaning is called:
++ clang associations
+- neologisms
+- perseveration
+- alogia
+= Clang associations link words by rhyme or sound; they are a form of disorganized speech seen in psychosis and sometimes in mania.
+~ Neologisms are invented words; perseveration is repeating the same idea or word; alogia is poverty of speech.
+
+::D | Biological factors | Relate dopamine pathways to symptoms
+Current versions of the dopamine hypothesis propose that positive and negative symptoms of schizophrenia reflect different dopamine abnormalities. Which pattern is proposed?
++ Excess dopamine activity in the mesolimbic pathway for positive symptoms, and reduced dopamine activity in the mesocortical pathway to the prefrontal cortex for negative and cognitive symptoms
+- Reduced mesolimbic activity for positive symptoms and excess mesocortical activity for negative symptoms
+- Excess dopamine everywhere in the brain for all symptoms
+- No dopamine involvement in any symptoms
+= This regional model helps explain why D2-blocking drugs reduce positive symptoms but do little for negative symptoms; blockade of the nigrostriatal pathway produces movement side effects.
+~ The second option reverses the pattern; dopamine changes are regional rather than global; dopamine is clearly involved.
+
+::D | Biological factors | Explain the glutamate hypothesis
+The glutamate hypothesis of schizophrenia is supported by the finding that:
++ drugs that block NMDA glutamate receptors, such as PCP and ketamine, produce both positive and negative symptoms in healthy people
+- glutamate is the main inhibitory neurotransmitter
+- SSRIs cure schizophrenia by raising glutamate
+- glutamate is absent from the prefrontal cortex
+= Because NMDA antagonists can mimic the full range of symptoms, reduced NMDA receptor function has been proposed as a factor in schizophrenia, possibly interacting with dopamine abnormalities.
+~ Glutamate is the main excitatory neurotransmitter; SSRIs act on serotonin; glutamate is abundant in the cortex.
+
+::D | Environmental risk factors | Identify prenatal and developmental risks
+Which set of factors has been associated with an increased risk of schizophrenia?
++ Maternal infection or famine during pregnancy, obstetric complications involving oxygen deprivation, advanced paternal age and heavy cannabis use in adolescence
+- High birth weight, breastfeeding and early reading
+- Being born in summer, having older siblings and attending private school
+- Regular exercise and a Mediterranean diet in adolescence
+= These environmental factors appear to interact with genetic vulnerability, consistent with a neurodevelopmental model of schizophrenia; each increases risk modestly.
+~ The other factors have not been established as risk factors for schizophrenia.
+
+::D | DSM-5-TR changes | Recognize the handling of shared delusions
+DSM-IV's "shared psychotic disorder" (folie à deux) is not a separate diagnosis in DSM-5-TR. A person who adopts the delusion of a partner with delusional disorder is now classified as:
++ other specified schizophrenia spectrum and other psychotic disorder (delusional symptoms in the partner of an individual with delusional disorder), unless criteria for delusional disorder are met
+- having schizotypal personality disorder
+- having a dissociative disorder
+- having no mental health concern at all
+= DSM-5 removed shared psychotic disorder; if the partner meets criteria for delusional disorder, that diagnosis is made; otherwise the "other specified" category is used.
+~ Schizotypal personality disorder and dissociative disorders do not describe adopting a partner's delusion, and the problem may still warrant clinical attention.
+
+::D | Psychosis risk | Identify attenuated psychosis syndrome
+A teenager has mild, brief, recurring unusual perceptions and suspicious thoughts with preserved insight, which are distressing and getting worse, but never reaches the level of a psychotic disorder. DSM-5-TR lists a condition describing this pattern in Section III as:
++ attenuated psychosis syndrome, a condition for further study
+- schizophrenia, residual type
+- brief psychotic disorder
+- schizotypal personality disorder in all cases
+= Attenuated psychosis syndrome was placed among conditions for further study because of concerns about false positives and stigma, although many clinics identify such individuals as at clinical high risk for psychosis.
+~ DSM-5 removed schizophrenia subtypes; brief psychotic disorder involves full psychotic symptoms; schizotypal personality disorder is a stable pattern rather than a worsening, emerging syndrome.
+
+::D | Psychosocial treatment | Evaluate family psychoeducation
+Adding family psychoeducation and skills training to medication for schizophrenia has been shown to:
++ reduce relapse and rehospitalization rates
+- make medication unnecessary for all patients
+- increase expressed emotion in families
+- worsen negative symptoms
+= Family interventions that teach families about the disorder, reduce criticism and improve communication and problem solving lower relapse rates; social skills training and supported employment also improve functioning.
+~ These interventions complement medication, reduce rather than increase expressed emotion and do not worsen symptoms.
+
+::D | History of schizophrenia | Identify Bleuler's contribution
+Eugen Bleuler, who coined the term "schizophrenia," emphasized fundamental symptoms often summarized as the "four As." Which set lists them?
++ Associations (loosening), affect (blunted or inappropriate), ambivalence and autism (withdrawal into an inner world)
+- Anxiety, anger, aggression and amnesia
+- Apathy, agitation, anorexia and alcohol use
+- Attention, arousal, awareness and anhedonia
+= Bleuler saw a "splitting" of psychic functions (not multiple personalities) as central; Kraepelin had earlier emphasized a deteriorating course under the term dementia praecox.
+~ The other sets list symptoms of other disorders or general terms, not Bleuler's four As.
+
+::D | History of schizophrenia | Identify Schneider's first-rank symptoms
+Kurt Schneider proposed "first-rank symptoms" that he considered highly characteristic of schizophrenia. Which set consists of first-rank symptoms?
++ Hearing voices commenting on one's actions, thought insertion or withdrawal, thought broadcasting and experiences of one's actions being controlled by outside forces
+- Depressed mood, guilt, weight loss and insomnia
+- Excessive worry, muscle tension and restlessness
+- Grandiosity, decreased need for sleep and pressured speech
+= First-rank symptoms were influential in diagnosis, but research showed that they also occur in other disorders, and DSM-5 removed the special diagnostic weight once given to bizarre delusions and such hallucinations.
+~ The other sets describe depression, generalized anxiety and mania.
+
+::D | Catatonia | Apply DSM-5-TR's approach to catatonia
+In DSM-5-TR, catatonia is:
++ diagnosed with the same criteria across contexts and can be associated with schizophrenia, mood disorders or medical conditions, rather than being only a subtype of schizophrenia
+- a subtype of schizophrenia only
+- a personality disorder
+- diagnosed only in children
+= DSM-5 eliminated schizophrenia subtypes and allows catatonia to be specified with another mental disorder, diagnosed as catatonic disorder due to another medical condition, or recorded as unspecified catatonia; it is common in mood disorders.
+~ Catatonia is not limited to schizophrenia, is not a personality disorder and occurs at any age.

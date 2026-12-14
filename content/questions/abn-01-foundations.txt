@@ -1,0 +1,276 @@
+# SUBJECT: abnormal
+# TOPIC: Foundations and Models of Psychopathology
+# REF: Comer, R. J., & Comer, J. S., Abnormal Psychology (Worth), chapters "Abnormal Psychology: Past and Present" and "Models of Abnormality"
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapters 1–2
+# REF: American Psychiatric Association, Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision (DSM-5-TR), 2022, definition of a mental disorder
+# REF: Wakefield, J. C. (1992). The concept of mental disorder: On the boundary between biological facts and social values. American Psychologist, 47, 373–388
+
+::E | Defining abnormality | Identify the "four Ds"
+Many textbooks describe psychological abnormality using four features often called the "four Ds." Which set lists them?
++ Deviance, distress, dysfunction and danger
+- Delusions, depression, dementia and dissociation
+- Diagnosis, disorder, disease and drugs
+- Denial, displacement, distortion and defense
+= Abnormal functioning is commonly described as deviant (different from social norms), distressful, dysfunctional (interfering with daily life) and sometimes dangerous; no single feature is sufficient by itself.
+~ The other sets name symptoms, medical terms or defense mechanisms rather than criteria for defining abnormality.
+
+::E | Defining abnormality | Evaluate the statistical-infrequency criterion
+A major problem with defining abnormality only as statistical rarity is that:
++ some rare characteristics, such as exceptional intelligence, are desirable rather than disordered, and some common problems, such as depression, are disorders
+- statistics cannot be used to measure behavior
+- it requires knowing a person's unconscious motives
+- it cannot be applied to adults
+= Rarity alone does not tell whether a characteristic is harmful; definitions of mental disorder also consider distress, impairment and dysfunction.
+~ Behavior can be measured statistically; the criterion does not involve unconscious motives; it can be applied at any age.
+
+::E | Integrative models | Identify the diathesis–stress model
+A person with a family history of depression becomes depressed only after losing a job and going through a divorce. The model that explains disorder as the combination of a predisposition and a stressful trigger is the:
++ diathesis–stress model
+- medical model
+- humoral model
+- moral treatment model
+= The diathesis–stress model holds that a vulnerability (diathesis), which may be biological or psychological, interacts with environmental stress to produce disorder; neither alone is usually sufficient.
+~ The medical model focuses on biological causes; the humoral model is the ancient Greek theory of body fluids; moral treatment is a historical approach to care.
+
+::E | Integrative models | Identify the biopsychosocial approach
+An approach that explains mental disorders as the result of interacting biological factors, psychological processes and social and cultural conditions is called the:
++ biopsychosocial approach
+- psychodynamic approach
+- demonological approach
+- purely somatogenic approach
+= Most contemporary views of psychopathology are integrative, recognizing that genes, brain function, thoughts, emotions, relationships and culture all contribute and influence one another.
+~ The psychodynamic approach focuses on unconscious conflict; demonology attributes disorder to evil spirits; the somatogenic view focuses only on physical causes.
+
+::E | History of abnormal psychology | Identify Hippocrates' explanation
+Hippocrates, the ancient Greek physician, explained abnormal behavior mainly as the result of:
++ imbalances among four bodily fluids, or humors
+- possession by evil spirits
+- unconscious sexual conflicts
+- faulty learning histories
+= Hippocrates proposed that illness, including mental illness, arose from imbalances of blood, phlegm, yellow bile and black bile; this was an early somatogenic (bodily) explanation.
+~ Possession is a demonological explanation; unconscious conflicts are Freudian; learning histories are a behavioral explanation.
+
+::E | History of abnormal psychology | Identify trephination
+Prehistoric skulls have been found with holes cut into them, a procedure some historians believe was meant to release evil spirits. This procedure is called:
++ trephination
+- exorcism
+- bloodletting
+- lobotomy
+= Trephination, chipping a hole in the skull with a stone tool, is one of the earliest known treatments; whether it was meant to treat abnormal behavior is debated.
+~ Exorcism uses rituals rather than surgery; bloodletting removes blood; lobotomy is a 20th-century brain operation.
+
+::E | Models of abnormality | Identify the psychodynamic model
+A therapist believes that a client's anxiety stems from unresolved childhood conflicts of which the client is unaware. This explanation reflects the:
++ psychodynamic model
+- behavioral model
+- cognitive model
+- biological model
+= The psychodynamic model, originating with Freud, holds that abnormal behavior results from unconscious internal conflicts rooted in early relationships.
+~ The behavioral model emphasizes learning, the cognitive model emphasizes thoughts and beliefs, and the biological model emphasizes brain and genetic factors.
+
+::E | Models of abnormality | Identify the behavioral model
+Watson and Rayner conditioned an infant, "Little Albert," to fear a white rat by pairing it with a loud noise. This study is most closely associated with which model of abnormality?
++ Behavioral model
+- Humanistic model
+- Psychodynamic model
+- Sociocultural model
+= The behavioral model explains abnormal behavior as learned through classical conditioning, operant conditioning and modeling; the Little Albert study showed how a fear can be acquired through conditioning.
+~ Humanistic, psychodynamic and sociocultural models emphasize self-actualization, unconscious conflict and social forces respectively.
+
+::E | Models of abnormality | Identify the cognitive model
+Aaron Beck proposed that depressed people habitually interpret events through negative automatic thoughts, such as "I always fail." This view represents the:
++ cognitive model
+- behavioral model
+- biological model
+- existential model
+= The cognitive model holds that maladaptive assumptions, distorted thinking and negative automatic thoughts lead to abnormal emotions and behavior.
+~ The behavioral model focuses on learned responses, the biological model on physiology, and the existential model on meaning and responsibility.
+
+::E | Models of abnormality | Identify the humanistic model
+Carl Rogers argued that children who receive only conditional positive regard may learn to deny their own feelings in order to win approval, which leads to psychological dysfunction. This explanation belongs to the:
++ humanistic model
+- psychodynamic model
+- behavioral model
+- biological model
+= In Rogers' humanistic view, conditions of worth block self-actualization; unconditional positive regard in therapy helps clients accept themselves.
+~ Rogers' emphasis on self-actualization and positive regard distinguishes the humanistic model from the psychodynamic, behavioral and biological models.
+
+::M | Defining abnormality | Apply Wakefield's harmful dysfunction concept
+Jerome Wakefield defined a mental disorder as a "harmful dysfunction." According to this definition, a condition is a disorder when:
++ an internal mechanism fails to perform its natural (evolved) function and this failure causes harm as judged by social values
+- it is statistically rare in the population
+- it violates the norms of any social group
+- the person seeks psychological treatment
+= Wakefield's definition combines a scientific component (failure of a mechanism's evolved function) with a value component (harm), so neither rarity nor norm violation alone qualifies as disorder.
+~ Rarity, norm violation and help-seeking can all occur without any underlying dysfunction.
+
+::M | History of abnormal psychology | Identify moral treatment
+In the late 1700s, Philippe Pinel removed chains from patients at La Bicêtre in Paris and insisted that they be treated with kindness, respect and meaningful activity. This reform movement is known as:
++ moral treatment
+- deinstitutionalization
+- the mental hygiene movement only in the United States
+- psychoanalysis
+= Pinel in France and William Tuke in England led the moral treatment movement, which emphasized humane care; in the United States, Dorothea Dix later campaigned for state hospitals.
+~ Deinstitutionalization occurred in the 20th century; the US mental hygiene movement followed Pinel; psychoanalysis came about a century later.
+
+::M | History of abnormal psychology | Identify Dorothea Dix
+In the 19th century, a Boston schoolteacher campaigned for decades to improve conditions for people with mental illness in jails and poorhouses, helping to establish many state hospitals in the United States. She was:
++ Dorothea Dix
+- Clifford Beers
+- Florence Nightingale
+- Mary Cover Jones
+= Dorothea Dix's advocacy helped create dozens of state mental hospitals; Clifford Beers, who wrote A Mind That Found Itself, later led the mental hygiene movement.
+~ Beers founded the mental hygiene movement in the early 20th century; Nightingale reformed nursing; Mary Cover Jones pioneered behavioral fear reduction.
+
+::M | History of abnormal psychology | Trace the path from mesmerism to psychogenic theory
+Interest in psychological causes of mental disorder grew in the 19th century when hypnosis, which had grown out of Mesmer's "animal magnetism," was shown to:
++ produce and remove hysterical (conversion) symptoms such as paralysis, suggesting psychological causes
+- cure general paresis by killing syphilis bacteria
+- prove that all mental disorders are caused by brain lesions
+- replace the need for any diagnosis
+= Work by Liébeault, Bernheim and Charcot showed that hypnotic suggestion could induce and relieve hysterical symptoms; Breuer and Freud built on this to develop psychoanalytic ideas.
+~ General paresis was linked to syphilis, a somatogenic finding; hypnosis research supported psychological, not lesion-based, causes; it did not replace diagnosis.
+
+::M | History of abnormal psychology | Explain the significance of general paresis
+The discovery that general paresis, a disorder with delusions of grandeur and progressive paralysis, is caused by syphilis was historically important because it:
++ strengthened the somatogenic view that mental disorders can have physical causes
+- proved that all mental disorders are caused by infections
+- showed that hypnosis could cure psychosis
+- led to the abandonment of biological research
+= Identifying a bacterial cause for a disorder with psychological symptoms encouraged researchers to look for physical causes of other disorders.
+~ The discovery did not show that every disorder is infectious, concerned no hypnotic cure and spurred rather than ended biological research.
+
+::M | Biological model | Identify GABA and anxiety
+Benzodiazepines reduce anxiety by enhancing the activity of a neurotransmitter that inhibits neural firing. That neurotransmitter is:
++ GABA (gamma-aminobutyric acid)
+- dopamine
+- acetylcholine
+- glutamate
+= GABA is the brain's main inhibitory neurotransmitter; benzodiazepines bind to GABA-A receptors and increase GABA's calming effect.
+~ Dopamine is linked to reward and psychosis, acetylcholine to memory and muscle movement, and glutamate is the main excitatory neurotransmitter.
+
+::M | Sociocultural model | Identify a cultural concept of distress
+DSM-5-TR describes ataque de nervios, reported especially among people of Latin American background, which involves intense emotional upset, shouting, crying and sometimes dissociative episodes, often after a family stressor. DSM-5-TR classifies such patterns as:
++ cultural concepts of distress
+- personality disorders
+- neurocognitive disorders
+- malingering
+= Cultural concepts of distress are ways that cultural groups experience, understand and communicate distress; clinicians use them, and the Cultural Formulation Interview, to make culturally informed diagnoses.
+~ Ataque de nervios is not a personality disorder, a neurocognitive disorder or feigning.
+
+::M | Epidemiology | Distinguish prevalence and incidence
+A survey finds that 8 percent of adults in a city had a disorder during the past year, and that 2 percent developed the disorder for the first time during that year. These two figures are, respectively, the:
++ 12-month prevalence and the annual incidence
+- incidence and the prevalence
+- lifetime prevalence and the comorbidity rate
+- relative risk and the base rate of recovery
+= Prevalence is the proportion of a population that has a disorder during a period (all cases, old and new); incidence counts only new cases arising during the period.
+~ The terms are reversed in the second option; lifetime prevalence covers a whole life; comorbidity is co-occurrence of disorders; relative risk compares groups.
+
+::M | Epidemiology | Define comorbidity
+A client meets criteria for both major depressive disorder and generalized anxiety disorder at the same time. The co-occurrence of two or more disorders in one person is called:
++ comorbidity
+- etiology
+- prognosis
+- differential diagnosis
+= Comorbidity is very common, especially among anxiety, depressive and substance use disorders, and it complicates both research and treatment.
+~ Etiology is the cause of a disorder, prognosis is its likely course, and differential diagnosis is distinguishing among disorders with similar features.
+
+::M | Cognitive model | Apply Ellis' ABC model
+In Albert Ellis' ABC model, a student fails a quiz (A), thinks "I must never fail or I am worthless" (B) and becomes depressed (C). Ellis would target:
++ the irrational belief (B), because it, rather than the event itself, produces the emotional consequence
+- the activating event (A), by having the student avoid quizzes
+- the consequence (C), by prescribing medication only
+- the student's childhood memories of failure
+= Rational emotive behavior therapy disputes irrational "musts" and "shoulds," holding that beliefs about events, not the events themselves, create disturbance.
+~ Avoiding events or medicating feelings ignores the beliefs Ellis saw as central; exploring childhood memories is a psychodynamic approach.
+
+::M | History of treatment | Evaluate deinstitutionalization
+The large-scale release of patients from public mental hospitals beginning in the 1950s and 1960s, made possible partly by antipsychotic drugs, is called deinstitutionalization. One major unintended consequence was:
++ many former patients became homeless or incarcerated because community services were inadequate
+- the complete disappearance of severe mental illness
+- an increase in the number of long-term hospital beds
+- an end to the use of psychotropic medication
+= Deinstitutionalization was intended to shift care to the community, but community mental health centers were underfunded, leaving many people without adequate care.
+~ Severe mental illness did not disappear, hospital beds decreased, and medication use expanded.
+
+::D | Developmental psychopathology | Distinguish equifinality and multifinality
+Two children develop conduct disorder, one after harsh parenting and the other after a head injury combined with deviant peers. Meanwhile, two children who experienced the same abuse develop different outcomes, one depression and the other no disorder. These examples illustrate, respectively:
++ equifinality and multifinality
+- multifinality and equifinality
+- comorbidity and resilience
+- heritability and canalization
+= Equifinality means that different pathways can lead to the same outcome; multifinality means that the same starting point can lead to different outcomes. Both are key principles of developmental psychopathology.
+~ The second option reverses the terms; comorbidity, resilience, heritability and canalization do not describe these pathway patterns.
+
+::D | Behavioral model | Apply Mowrer's two-factor theory
+Mowrer's two-factor theory explains why phobias persist. According to the theory, a fear is acquired through classical conditioning and then maintained because:
++ avoiding the feared object reduces anxiety, which negatively reinforces the avoidance and prevents extinction
+- the person is positively reinforced with praise for being afraid
+- the unconditioned stimulus is repeatedly presented
+- fears are innate and cannot be unlearned
+= Avoidance is negatively reinforced by relief from anxiety; because the person never encounters the feared stimulus without harm, the conditioned fear does not extinguish. Exposure therapy targets this avoidance.
+~ Praise is not the maintaining factor; repeated pairing with the unconditioned stimulus would be reconditioning, not maintenance by avoidance; fears acquired by conditioning can be extinguished.
+
+::D | Behavioral model | Apply preparedness theory
+Phobias of snakes, spiders and heights are far more common than phobias of guns or electrical outlets, although the latter are more dangerous today. Seligman explained this by proposing that:
++ humans are biologically prepared to learn fears of stimuli that threatened our evolutionary ancestors
+- modern objects cannot be conditioned stimuli
+- people are never exposed to guns or electrical outlets
+- phobias are caused only by direct traumatic experiences
+= Preparedness theory holds that evolution has made certain fear associations easier to acquire and harder to extinguish; Mineka's research showed that monkeys learn fear of snakes, but not flowers, by observing other monkeys.
+~ Modern objects can become conditioned stimuli, exposure to them is common, and many phobias arise without direct trauma.
+
+::D | Research methods | Identify the double-blind placebo-controlled design
+To test a new antidepressant, participants are randomly assigned to receive the drug or an identical-looking inactive pill, and neither the participants nor the researchers who rate their symptoms know who received which. This design primarily controls for:
++ placebo effects and experimenter expectancy effects
+- cohort effects
+- selective attrition in longitudinal studies
+- low base rates of the disorder
+= In a double-blind, placebo-controlled trial, keeping both participants and raters unaware of group assignment prevents expectations from biasing improvement or ratings.
+~ Cohort effects and attrition concern developmental designs; base rates concern how common a disorder is.
+
+::D | Research methods | Interpret an ABAB design
+A researcher records a boy's self-injurious behavior at baseline (A), introduces a reinforcement program (B), withdraws it (A) and reintroduces it (B). Self-injury drops during each B phase and rises during each A phase. This design:
++ is a single-case reversal design that demonstrates the treatment's effect through repeated changes with phase shifts
+- is a cross-sectional design comparing different children
+- is a correlational design that cannot suggest causation
+- proves the treatment will work for all children
+= In an ABAB (reversal) design, the link between the intervention and behavior change is strengthened when behavior changes each time the treatment is introduced or withdrawn; generalizing to others requires replication.
+~ The design studies one individual over time rather than comparing groups, it manipulates the treatment, and it cannot by itself establish effectiveness for everyone.
+
+::D | Biological model | Explain the HPA axis in stress
+In response to stress, the hypothalamus releases corticotropin-releasing hormone, which stimulates the pituitary to release ACTH, which in turn causes the adrenal cortex to release cortisol. Chronic overactivity of this system has been implicated in depression and anxiety. This system is the:
++ hypothalamic–pituitary–adrenal (HPA) axis
+- hypothalamic–pituitary–gonadal axis
+- limbic–cortical–thalamic loop
+- somatic nervous system
+= The HPA axis regulates the body's stress response; prolonged elevations of cortisol may damage the hippocampus and are associated with several disorders.
+~ The HPG axis regulates sex hormones; the somatic nervous system controls voluntary muscles; the third option does not describe this hormonal cascade.
+
+::D | History of abnormal psychology | Identify Kraepelin's contribution
+Emil Kraepelin's influential classification system of the late 1800s distinguished dementia praecox from manic-depressive psychosis mainly on the basis of:
++ differences in course and outcome, with dementia praecox showing a deteriorating course
+- the patient's unconscious conflicts
+- the results of brain-imaging tests
+- whether the patient responded to hypnosis
+= Kraepelin argued that syndromes with distinct symptoms, courses and outcomes have distinct physical causes; dementia praecox was later renamed schizophrenia by Bleuler.
+~ Kraepelin's approach was descriptive and somatogenic, not psychoanalytic; brain imaging did not exist; hypnosis was not his criterion.
+
+::D | Gene–environment interplay | Interpret gene–environment interaction research
+Caspi and colleagues reported that people with one or two short alleles of the serotonin transporter gene were more likely than others to become depressed only if they experienced many stressful life events. This finding is an example of:
++ gene–environment interaction, although later replications have been mixed
+- passive gene–environment correlation
+- a purely genetic cause of depression
+- a purely environmental cause of depression
+= In gene–environment interaction, the effect of an environmental factor depends on genotype (or vice versa); this influential study sparked many replication attempts with inconsistent results.
+~ Gene–environment correlation refers to genes influencing the environments people experience; the finding involved both genes and stress, not one alone.
+
+::D | Defining abnormality | Apply the DSM-5-TR definition of mental disorder
+A woman in a culture where speaking with the spirits of deceased relatives is an accepted part of mourning reports hearing her late mother's voice comforting her in the weeks after the funeral. Under the DSM-5-TR definition of a mental disorder, this experience:
++ is not, by itself, a mental disorder, because an expectable or culturally approved response to a common loss is excluded from the definition
+- must be diagnosed as schizophrenia because it involves hearing a voice
+- is a disorder because it is statistically rare in other cultures
+- is a disorder because any unusual perception indicates dysfunction
+= DSM-5-TR specifies that an expectable or culturally approved response to a common stressor or loss, such as the death of a loved one, is not a mental disorder; clinicians must consider cultural context before interpreting experiences as symptoms.
+~ A single culturally normative experience does not meet the criteria for schizophrenia, rarity elsewhere is not the standard, and unusual perceptions are not automatically dysfunctional.

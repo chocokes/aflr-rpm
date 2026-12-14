@@ -1,0 +1,322 @@
+# SUBJECT: abnormal
+# TOPIC: Depressive and Bipolar Disorders
+# REF: American Psychiatric Association, DSM-5-TR (2022), chapters "Bipolar and Related Disorders" and "Depressive Disorders"
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapter "Mood Disorders and Suicide"
+# REF: Beck, A. T., Rush, A. J., Shaw, B. F., & Emery, G., Cognitive Therapy of Depression (Guilford)
+# REF: Abramson, L. Y., Seligman, M. E. P., & Teasdale, J. D. (1978). Learned helplessness in humans: Critique and reformulation. Journal of Abnormal Psychology, 87, 49–74
+# REF: Joiner, T., Why People Die by Suicide (Harvard University Press)
+
+::E | Major depressive disorder | Apply the core criteria
+To meet criteria for a major depressive episode, a person must show at least five of nine symptoms during the same two-week period, and at least one of the symptoms must be:
++ depressed mood or loss of interest or pleasure (anhedonia)
+- suicidal behavior
+- weight gain
+- psychotic symptoms
+= The required core symptom ensures that the episode centers on mood; other symptoms include appetite or weight change, sleep disturbance, psychomotor change, fatigue, worthlessness or guilt, poor concentration and recurrent thoughts of death.
+~ Suicidal thoughts, weight change and (rarely) psychotic features can occur, but none of them is the required core symptom.
+
+::E | Major depressive disorder | Define anhedonia
+A man with depression says he no longer enjoys fishing, music or time with his grandchildren, activities he used to love. This symptom is called:
++ anhedonia
+- alogia
+- avolition only
+- euphoria
+= Anhedonia is a markedly diminished interest or pleasure in activities; it is one of the two core symptoms of a major depressive episode.
+~ Alogia is poverty of speech; avolition is lack of motivation to initiate activities; euphoria is an exaggerated feeling of well-being.
+
+::E | Persistent depressive disorder | Identify persistent depressive disorder
+For the past three years, a woman has felt down most of the day on more days than not, with low energy, poor self-esteem and hopelessness, though she has never been free of these symptoms for more than a few weeks. The most likely diagnosis is:
++ persistent depressive disorder (dysthymia)
+- cyclothymic disorder
+- major depressive disorder, single episode, only
+- adjustment disorder with depressed mood
+= Persistent depressive disorder requires depressed mood for most of the day, more days than not, for at least two years in adults, with at least two additional symptoms and no symptom-free period longer than two months.
+~ Cyclothymia involves alternating hypomanic and depressive symptoms; a single major depressive episode is time-limited; adjustment disorder follows a stressor and is shorter.
+
+::E | Bipolar I disorder | Identify bipolar I disorder
+The defining requirement for a diagnosis of bipolar I disorder is:
++ at least one manic episode
+- at least one hypomanic episode and one major depressive episode
+- at least two years of fluctuating mood symptoms
+- at least one major depressive episode with psychotic features
+= A single manic episode is sufficient for bipolar I; major depressive episodes are common but not required.
+~ Hypomania plus major depression defines bipolar II; two years of fluctuating subthreshold symptoms defines cyclothymic disorder; psychotic depression does not establish bipolar I.
+
+::E | Bipolar II disorder | Identify bipolar II disorder
+A woman has had several major depressive episodes and at least one period of four days in which she was unusually energetic, needed little sleep and was very productive, without serious impairment. She has never had a full manic episode. The diagnosis is:
++ bipolar II disorder
+- bipolar I disorder
+- cyclothymic disorder
+- persistent depressive disorder
+= Bipolar II requires at least one hypomanic episode and at least one major depressive episode, with no history of a manic episode.
+~ Bipolar I requires a manic episode; cyclothymic disorder involves subthreshold symptoms; persistent depressive disorder has no hypomanic periods.
+
+::E | Mania | Recognize manic symptoms
+During a manic episode, a man sleeps two hours a night but feels rested, talks so fast that others cannot interrupt, jumps rapidly between topics and believes he will soon become president. These symptoms are, respectively:
++ decreased need for sleep, pressured speech, flight of ideas and grandiosity
+- insomnia due to anxiety, alogia, loose associations and paranoia
+- hypersomnia, poverty of speech, thought blocking and guilt
+- fatigue, mutism, perseveration and worthlessness
+= Manic episodes involve abnormally elevated, expansive or irritable mood and increased energy with symptoms such as these, plus distractibility, increased goal-directed activity and risky behavior.
+~ The other options list symptoms typical of anxiety, psychosis or depression rather than mania.
+
+::E | Cognitive theories of depression | Identify Beck's cognitive triad
+Aaron Beck proposed that people with depression have a "cognitive triad" of negative views about:
++ themselves, the world and the future
+- their parents, siblings and friends
+- the past, the present and religion
+- their bodies, their careers and their health
+= Beck argued that negative schemas and cognitive distortions (such as overgeneralization and magnification) produce negative views of self, world (experience) and future; cognitive therapy targets these.
+~ The triad concerns self, world and future rather than particular people, time frames or life domains.
+
+::E | Treatment of bipolar disorder | Identify lithium
+The mood stabilizer that has long been a first-line treatment for bipolar disorder and that reduces the risk of suicide is:
++ lithium
+- fluoxetine
+- diazepam
+- methylphenidate
+= Lithium carbonate is effective for preventing manic and depressive episodes; it requires regular blood monitoring because of a narrow therapeutic range.
+~ Fluoxetine is an SSRI antidepressant; diazepam is a benzodiazepine; methylphenidate is a stimulant used for ADHD.
+
+::E | Specifiers | Identify the seasonal pattern specifier
+For several years, a man's major depressive episodes have begun every November and remitted every March. The appropriate specifier, and a well-supported treatment, are:
++ with seasonal pattern; bright light therapy
+- with peripartum onset; hormone therapy
+- with psychotic features; antipsychotic medication only
+- with melancholic features; psychoanalysis
+= The seasonal pattern specifier applies when episodes regularly begin and remit at characteristic times of year; daily exposure to bright light is an effective treatment for winter-pattern depression.
+~ Peripartum onset concerns pregnancy and the weeks after delivery; psychotic features involve delusions or hallucinations; melancholic features describe a symptom pattern, not timing.
+
+::E | Cyclothymic disorder | Identify cyclothymic disorder
+For more than two years, a man has alternated between periods of mild elation with high energy and periods of mild depression, but neither has ever met full criteria for a hypomanic or major depressive episode. The diagnosis is:
++ cyclothymic disorder
+- bipolar II disorder
+- persistent depressive disorder
+- borderline personality disorder
+= Cyclothymic disorder involves numerous periods of hypomanic and depressive symptoms that do not meet full episode criteria, lasting at least two years in adults (one year in children and adolescents).
+~ Bipolar II requires full hypomanic and major depressive episodes; persistent depressive disorder involves no hypomanic symptoms; borderline personality disorder involves rapid mood shifts tied to interpersonal events.
+
+::E | Behavioral theories of depression | Identify learned helplessness
+Dogs that had received inescapable shocks later failed to escape shocks even when escape was easy. Seligman used this finding to explain depression as a result of:
++ learned helplessness, the belief that one has no control over outcomes
+- excessive positive reinforcement
+- unconscious anger turned inward
+- an overactive reward system
+= Seligman proposed that repeated uncontrollable events lead to expectations of helplessness, which produce passivity and depressive symptoms; the theory was later revised to emphasize attributions.
+~ Excess reinforcement and an overactive reward system are not features of the theory; anger turned inward is Freud's psychodynamic explanation.
+
+::M | Mania and hypomania | Distinguish manic and hypomanic episodes
+Which statement correctly distinguishes a manic episode from a hypomanic episode?
++ A manic episode lasts at least one week (or any duration if hospitalization is needed) and causes marked impairment or psychotic features; a hypomanic episode lasts at least four days and is not severe enough to cause marked impairment
+- A hypomanic episode is more severe than a manic episode
+- Manic episodes last four days and hypomanic episodes last at least one month
+- Hypomanic episodes always include psychotic features
+= Hypomania is an unequivocal change in functioning observable by others but without marked impairment, hospitalization or psychosis; if psychotic features are present, the episode is by definition manic.
+~ Hypomania is milder, the durations are reversed in the third option, and psychotic features rule out hypomania.
+
+::M | Specifiers | Apply the peripartum onset specifier
+A woman develops a major depressive episode two weeks after giving birth. DSM-5-TR would specify the episode as:
++ with peripartum onset
+- with seasonal pattern
+- with mixed features
+- with catatonia
+= The peripartum onset specifier applies when mood symptoms begin during pregnancy or in the four weeks following delivery; many such episodes actually begin before delivery.
+~ Seasonal pattern concerns time of year, mixed features concern simultaneous manic and depressive symptoms, and catatonia concerns motor abnormalities.
+
+::M | Depressive disorders in childhood | Identify DMDD
+A 9-year-old has severe temper outbursts, screaming and destroying things, about four times a week at home and at school, and is irritable and angry nearly every day between outbursts. This has lasted 18 months. The most likely diagnosis is:
++ disruptive mood dysregulation disorder
+- bipolar I disorder
+- oppositional defiant disorder only
+- persistent depressive disorder
+= DMDD involves severe recurrent temper outbursts at least three times a week and persistently irritable mood between them for at least 12 months, in at least two settings, diagnosed between ages 6 and 18 with onset before 10; it was added partly to reduce overdiagnosis of bipolar disorder in children.
+~ Bipolar disorder requires discrete manic or hypomanic episodes; ODD lacks the severe persistent mood component (and is not diagnosed if DMDD criteria are met); persistent depressive disorder does not center on outbursts.
+
+::M | Depressive disorders | Identify premenstrual dysphoric disorder
+In most menstrual cycles over the past year, a woman experiences marked mood swings, irritability, depressed mood and anxiety during the final week before menstruation, which improve within a few days after onset and are minimal the week after. The diagnosis is:
++ premenstrual dysphoric disorder
+- persistent depressive disorder
+- cyclothymic disorder
+- major depressive disorder with seasonal pattern
+= PMDD, a depressive disorder in DSM-5-TR, requires at least five symptoms in the final week before menses in most cycles, with clinically significant distress or impairment.
+~ The cyclical link to the menstrual cycle distinguishes PMDD from chronic, cyclothymic or seasonal patterns.
+
+::M | Cognitive theories of depression | Apply the reformulated helplessness theory
+After failing an exam, a student thinks, "It's because I'm stupid (internal), I'll always be stupid (stable), and I mess up everything I do (global)." According to the reformulated learned helplessness theory, this attributional style:
++ increases vulnerability to depression after negative events
+- protects against depression
+- is typical of people with mania
+- is unrelated to mood
+= Abramson, Seligman and Teasdale proposed that internal, stable and global attributions for negative events lead to helplessness and depression; hopelessness theory later emphasized stable, global attributions and expectations of hopelessness.
+~ This pessimistic style increases rather than reduces risk and is not characteristic of mania.
+
+::M | Cognitive theories of depression | Apply response styles theory
+Susan Nolen-Hoeksema found that people who respond to sadness by repeatedly focusing on their symptoms and their possible causes and consequences have longer and more severe depressions. This response style is called:
++ rumination
+- distraction
+- behavioral activation
+- reappraisal
+= Response styles theory holds that rumination prolongs depression; women tend to ruminate more than men, which may partly explain the higher rate of depression in women.
+~ Distraction, behavioral activation and reappraisal tend to reduce depressive symptoms.
+
+::M | Treatment of depression | Identify interpersonal psychotherapy
+A therapist treating a depressed client focuses on one of four problem areas: grief, role disputes, role transitions or interpersonal deficits. This structured treatment is:
++ interpersonal psychotherapy (IPT)
+- cognitive therapy
+- psychoanalysis
+- dialectical behavior therapy
+= IPT, developed by Klerman and Weissman, is a time-limited treatment that links depressive symptoms to current interpersonal problems; it has strong research support.
+~ Cognitive therapy targets thoughts; psychoanalysis explores unconscious conflict; DBT targets emotion dysregulation and self-harm.
+
+::M | Treatment of depression | Identify behavioral activation
+A therapist helps a depressed client schedule and gradually increase rewarding and meaningful activities, monitoring their effects on mood, rather than directly challenging her thoughts. This approach is:
++ behavioral activation
+- exposure and response prevention
+- psychodynamic therapy
+- electroconvulsive therapy
+= Behavioral activation, based on the idea that depression reduces contact with positive reinforcement (Lewinsohn), increases engagement in reinforcing activities; it has performed comparably to cognitive therapy in trials.
+~ ERP treats OCD; psychodynamic therapy explores unconscious conflict; ECT is a biological treatment.
+
+::M | Treatment of depression | Evaluate electroconvulsive therapy
+Modern electroconvulsive therapy (ECT), given under anesthesia with a muscle relaxant, is:
++ highly effective for severe, psychotic or treatment-resistant depression, with memory problems as the main side effect
+- banned in all countries because it has no benefits
+- the first treatment tried for mild depression
+- effective only for schizophrenia
+= ECT produces response rates higher than many medications for severe depression; memory loss, especially around the treatment period, is the main concern and is usually temporary.
+~ ECT is legal and effective, is reserved mainly for severe cases and is used primarily for mood disorders.
+
+::M | Biological factors | Explain the action of SSRIs
+Selective serotonin reuptake inhibitors such as fluoxetine and sertraline work by:
++ blocking the reabsorption of serotonin into the presynaptic neuron, increasing its availability in the synapse
+- destroying serotonin receptors
+- blocking dopamine receptors
+- increasing GABA activity like benzodiazepines
+= SSRIs block the serotonin transporter; although levels change quickly, mood benefits usually take several weeks, suggesting that downstream changes are responsible for their effects.
+~ SSRIs do not destroy receptors, block dopamine receptors (as antipsychotics do) or act on GABA receptors (as benzodiazepines do).
+
+::M | Specifiers | Identify rapid cycling
+A man with bipolar I disorder has had two manic episodes, one hypomanic episode and two major depressive episodes in the past 12 months. The appropriate specifier is:
++ with rapid cycling
+- with seasonal pattern
+- with peripartum onset
+- with melancholic features
+= Rapid cycling is specified when at least four mood episodes (manic, hypomanic or major depressive) occur within 12 months; it is associated with poorer outcomes.
+~ The other specifiers concern time of year, childbirth and a symptom pattern within depressive episodes.
+
+::M | Specifiers | Apply the mixed features specifier
+During a manic episode, a woman also feels intensely sad and guilty, has lost interest in activities and has recurrent thoughts of death. DSM-5-TR would specify the episode as:
++ with mixed features
+- with rapid cycling
+- with seasonal pattern
+- with anxious distress only
+= The mixed features specifier applies when at least three symptoms of the opposite pole are present during a manic, hypomanic or major depressive episode; it is associated with higher suicide risk.
+~ Rapid cycling concerns the number of episodes per year; seasonal pattern concerns timing; anxious distress concerns anxiety symptoms.
+
+::M | Suicide | Identify the strongest predictor of suicide
+Which factor is among the strongest predictors of a future suicide attempt or death by suicide?
++ A previous suicide attempt
+- Talking about suicide, which means the person will not act
+- Being an extrovert
+- Having a college education
+= A history of suicide attempts is one of the most robust risk factors; others include mood disorders, substance use, hopelessness, access to lethal means and social isolation.
+~ Talking about suicide is a warning sign, not a protective factor; extroversion and education are not established strong predictors.
+
+::D | Major depressive disorder | Interpret the removal of the bereavement exclusion
+DSM-IV generally excluded a diagnosis of major depression in the first two months after the death of a loved one. DSM-5 removed this bereavement exclusion. As a result:
++ clinicians may diagnose a major depressive episode during bereavement when full criteria are met, using clinical judgment to distinguish it from normal grief
+- all bereaved people must now be diagnosed with major depressive disorder
+- grief can no longer be considered a normal response
+- prolonged grief disorder replaced major depressive disorder
+= The change recognized that depression triggered by loss is not fundamentally different from depression triggered by other stressors; DSM-5-TR provides guidance on distinguishing grief (waves of longing, preserved self-esteem) from a depressive episode.
+~ Grief remains normal and is not automatically depression; prolonged grief disorder is a separate diagnosis that did not replace MDD.
+
+::D | Specifiers | Identify melancholic features
+A man with major depression has lost pleasure in almost all activities and does not feel better even when good things happen. His mood is worst in the morning, he wakes at 4 a.m. and cannot get back to sleep, has lost considerable weight and feels excessive guilt. The appropriate specifier is:
++ with melancholic features
+- with atypical features
+- with seasonal pattern
+- with peripartum onset
+= Melancholic features include loss of pleasure or lack of mood reactivity plus symptoms such as morning worsening, early-morning awakening, psychomotor change, significant weight loss and excessive guilt.
+~ Atypical features include mood reactivity, weight gain and oversleeping; seasonal pattern and peripartum onset concern timing.
+
+::D | Persistent depressive disorder | Identify double depression
+A woman with long-standing persistent depressive disorder develops a full major depressive episode on top of her chronic symptoms. Researchers describe this pattern as:
++ double depression
+- rapid cycling
+- mixed features
+- cyclothymia
+= Double depression refers to major depressive episodes superimposed on persistent depressive disorder; it is associated with a poorer prognosis and more frequent relapse.
+~ Rapid cycling and mixed features are bipolar-related specifiers; cyclothymia involves hypomanic symptoms.
+
+::D | Bipolar I disorder | Apply the rule on antidepressant-induced mania
+While taking an antidepressant for depression, a man develops a full manic episode that persists at a fully syndromal level well beyond the physiological effect of the medication. According to DSM-5-TR, this:
++ is sufficient evidence for a manic episode and a diagnosis of bipolar I disorder
+- can never count toward a bipolar diagnosis
+- automatically means substance-induced psychotic disorder
+- indicates cyclothymic disorder
+= DSM-5-TR states that a full manic episode emerging during antidepressant treatment but persisting beyond the drug's physiological effect counts as a manic episode; one or two symptoms such as irritability after antidepressant use do not.
+~ Such an episode can count toward bipolar I; it is not automatically a substance-induced psychotic disorder; cyclothymia involves subthreshold symptoms.
+
+::D | Course of depression | Distinguish kindling and stress generation
+Research shows that a first depressive episode is often preceded by a major life stressor, but later episodes may occur after minor stress or none at all. This pattern is described by:
++ the kindling hypothesis
+- the stress generation hypothesis
+- the monoamine hypothesis
+- the social drift hypothesis
+= The kindling hypothesis proposes that each episode sensitizes the person, so that recurrences require less stress to trigger. Stress generation (Hammen) instead refers to depressed people contributing to stressful interpersonal events.
+~ Stress generation concerns causing stress, the monoamine hypothesis concerns neurotransmitters, and social drift concerns downward mobility in schizophrenia.
+
+::D | Suicide | Apply Joiner's interpersonal theory
+According to Thomas Joiner's interpersonal theory, a person is most likely to make a lethal suicide attempt when the desire for death, arising from thwarted belongingness and perceived burdensomeness, is combined with:
++ an acquired capability for suicide, such as reduced fear of death through repeated exposure to pain or self-harm
+- an extroverted personality
+- a recent increase in social support
+- high levels of optimism
+= Joiner distinguishes suicidal desire (belongingness and burdensomeness) from capability, which develops through habituation to pain and fear, for example through previous self-harm.
+~ Extroversion, social support and optimism are not the third component of the theory, and support is protective.
+
+::D | Treatment of depression | Identify the risk of MAOIs
+Patients taking monoamine oxidase inhibitors (MAOIs) are told to avoid aged cheese, cured meats and some wines because:
++ tyramine in these foods can cause a dangerous rise in blood pressure (hypertensive crisis)
+- these foods make the drug completely ineffective
+- these foods cause weight loss
+- these foods trigger manic episodes
+= MAOIs prevent the breakdown of tyramine, so tyramine-rich foods can trigger a hypertensive crisis; this dietary restriction is one reason MAOIs are rarely used first.
+~ The risk is a hypertensive reaction, not loss of effect, weight loss or mania.
+
+::D | Bipolar II disorder | Evaluate the severity of bipolar II
+Which statement about bipolar II disorder is supported by DSM-5-TR and research?
++ It is not a "milder" form of bipolar I, largely because people with it spend much time depressed and experience serious impairment and suicide risk
+- It is a mild condition that rarely needs treatment
+- It always progresses to bipolar I disorder
+- It never involves major depressive episodes
+= Although hypomania is less severe than mania, bipolar II involves major depressive episodes that are often frequent and chronic, so the overall burden of the disorder can be substantial.
+~ Bipolar II is not trivial, only a minority of cases progress to mania, and major depressive episodes are required.
+
+::D | Treatment of bipolar disorder | Explain lithium monitoring
+Patients taking lithium require regular blood tests mainly because:
++ lithium has a narrow therapeutic range, so the gap between an effective dose and a toxic dose is small
+- lithium is addictive and must be checked for misuse
+- lithium becomes ineffective unless blood sugar is high
+- lithium is used only in emergencies
+= Lithium toxicity can cause tremor, confusion, vomiting and, at high levels, seizures or death; levels are affected by dehydration and some medications, and kidney and thyroid function are also monitored.
+~ Lithium is not addictive, does not depend on blood sugar and is used as a long-term maintenance treatment.
+
+::D | Treatment of depression | Identify the mechanism of ketamine
+Ketamine and its derivative esketamine can relieve treatment-resistant depression within hours rather than weeks. Unlike SSRIs, they act mainly by:
++ blocking NMDA receptors in the glutamate system
+- blocking the reuptake of serotonin
+- inhibiting monoamine oxidase
+- increasing GABA activity at benzodiazepine receptors
+= Ketamine is an NMDA receptor antagonist; its rapid antidepressant effect is thought to involve glutamate-driven synaptic changes. Esketamine is given as a nasal spray under medical supervision because of dissociative effects and misuse potential.
+~ Serotonin reuptake inhibition is the SSRI mechanism; MAO inhibition is the MAOI mechanism; GABA enhancement is the benzodiazepine mechanism.
+
+::D | Persistent depressive disorder | Apply criteria for children
+How do DSM-5-TR criteria for persistent depressive disorder differ for children and adolescents compared with adults?
++ Mood can be irritable rather than depressed, and the minimum duration is one year rather than two
+- The minimum duration is five years for children
+- Children must have psychotic features
+- Children need no additional symptoms beyond low mood
+= In children and adolescents, an irritable mood can satisfy the mood criterion, and the disturbance must last at least one year.
+~ The duration for children is shorter, not longer; psychotic features are not required; additional symptoms are still required.

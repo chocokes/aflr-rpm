@@ -1,0 +1,321 @@
+# SUBJECT: abnormal
+# TOPIC: Anxiety, Obsessive-Compulsive and Related Disorders
+# REF: American Psychiatric Association, DSM-5-TR (2022), chapters "Anxiety Disorders" and "Obsessive-Compulsive and Related Disorders"
+# REF: Barlow, D. H., Durand, V. M., & Hofmann, S. G., Psychopathology: An Integrative Approach to Mental Disorders (Cengage), chapters on anxiety, trauma- and stressor-related, and obsessive-compulsive and related disorders
+# REF: Clark, D. M. (1986). A cognitive approach to panic. Behaviour Research and Therapy, 24, 461–470
+# REF: Foa, E. B., Yadin, E., & Lichner, T. K., Exposure and Response (Ritual) Prevention for Obsessive-Compulsive Disorder (Oxford University Press)
+
+::E | Generalized anxiety disorder | Identify GAD
+For at least six months, a woman has worried excessively, more days than not, about her job, her children's health, finances and minor daily matters. She finds the worry hard to control and has muscle tension, poor sleep and trouble concentrating. The most likely diagnosis is:
++ generalized anxiety disorder
+- panic disorder
+- specific phobia
+- obsessive-compulsive disorder
+= GAD involves excessive, hard-to-control worry about many events for at least six months, with at least three associated symptoms in adults (restlessness, fatigue, poor concentration, irritability, muscle tension, sleep disturbance).
+~ Panic disorder centers on unexpected panic attacks; specific phobia on a particular object or situation; OCD on obsessions and compulsions.
+
+::E | Panic | Define a panic attack
+DSM-5-TR defines a panic attack as:
++ an abrupt surge of intense fear or discomfort that reaches a peak within minutes, with physical and cognitive symptoms such as palpitations, shortness of breath and fear of dying
+- a gradual build-up of worry over several weeks
+- a persistent fear of one specific object, such as dogs
+- a period of low mood lasting at least two weeks
+= A panic attack requires at least four of thirteen symptoms, peaks within minutes and can occur in many disorders; recurrent unexpected attacks are central to panic disorder.
+~ Gradual worry describes GAD, a fear of one object describes specific phobia, and two weeks of low mood describes a depressive episode.
+
+::E | Agoraphobia | Identify agoraphobia
+A man avoids buses, shopping malls and long lines because he fears that if he becomes overwhelmed, escape will be difficult or help will not be available. He now rarely leaves home alone. The most likely diagnosis is:
++ agoraphobia
+- social anxiety disorder
+- specific phobia, animal type
+- generalized anxiety disorder
+= Agoraphobia is fear or anxiety about situations from which escape might be difficult or help unavailable if panic-like or embarrassing symptoms occur; it leads to avoidance or the need for a companion.
+~ Social anxiety centers on fear of negative evaluation; the animal type of specific phobia involves animals; GAD involves widespread worry rather than situational avoidance.
+
+::E | Specific phobia | Identify a specific phobia
+A university student has an intense, immediate fear of dogs; she crosses the street whenever she sees one and knows the fear is out of proportion to the danger. The most likely diagnosis is:
++ specific phobia, animal type
+- agoraphobia
+- generalized anxiety disorder
+- panic disorder
+= Specific phobia involves marked, persistent fear of a particular object or situation that almost always provokes immediate anxiety and is actively avoided, lasting six months or more.
+~ Agoraphobia involves several situations where escape is hard; GAD is broad worry; panic disorder involves unexpected attacks.
+
+::E | Social anxiety disorder | Identify social anxiety disorder
+A young man avoids speaking in class, eating in the cafeteria and going to parties because he fears that others will judge him as awkward or foolish. He has felt this way for years. The most likely diagnosis is:
++ social anxiety disorder
+- agoraphobia
+- avoidant attachment
+- schizoid personality disorder
+= Social anxiety disorder involves marked fear of social or performance situations in which the person may be scrutinized and negatively evaluated, lasting six months or more.
+~ Agoraphobia concerns fear of being unable to escape; avoidant attachment is an infant classification; people with schizoid personality disorder lack interest in relationships rather than fearing evaluation.
+
+::E | Obsessive-compulsive disorder | Distinguish obsessions and compulsions
+In obsessive-compulsive disorder, which statement correctly distinguishes obsessions from compulsions?
++ Obsessions are intrusive, unwanted thoughts, urges or images that cause anxiety; compulsions are repetitive behaviors or mental acts performed to reduce that anxiety
+- Obsessions are behaviors and compulsions are thoughts
+- Obsessions are pleasurable and compulsions are distressing
+- Obsessions occur only in children and compulsions only in adults
+= Compulsions, such as washing, checking, counting or praying, are performed in response to obsessions or according to rigid rules, aimed at preventing distress or a feared event.
+~ The terms are reversed in the second option; obsessions are distressing rather than pleasurable; both occur at all ages.
+
+::E | Treatment of OCD | Identify exposure and response prevention
+A therapist has a client with contamination obsessions touch a doorknob and then refrain from washing her hands, repeating this until her anxiety decreases. This treatment is:
++ exposure and response (ritual) prevention
+- systematic desensitization with relaxation only
+- free association
+- aversion therapy
+= ERP exposes clients to feared stimuli while preventing the compulsion, allowing anxiety to decline naturally and breaking the negative reinforcement cycle; it is a first-line psychological treatment for OCD.
+~ Systematic desensitization pairs relaxation with a hierarchy but does not target rituals; free association is psychoanalytic; aversion therapy pairs a behavior with an unpleasant stimulus.
+
+::E | Separation anxiety disorder | Identify separation anxiety disorder
+An 8-year-old refuses to go to school or sleep at a friend's house, has stomachaches on school mornings and worries constantly that something terrible will happen to her parents when they are apart. The most likely diagnosis is:
++ separation anxiety disorder
+- selective mutism
+- specific phobia, situational type
+- reactive attachment disorder
+= Separation anxiety disorder is developmentally inappropriate, excessive fear about separation from attachment figures, with worry about harm to them, reluctance to be away from them and physical complaints.
+~ Selective mutism is a failure to speak in certain settings; situational phobia involves places such as elevators; reactive attachment disorder involves failure to form attachments after severe neglect.
+
+::E | Treatment of anxiety | Identify systematic desensitization
+A therapist teaches a client with a fear of flying to relax deeply and then has her imagine a graded series of flight-related scenes, from booking a ticket to takeoff, moving up only when she stays relaxed. This technique, developed by Joseph Wolpe, is:
++ systematic desensitization
+- flooding
+- exposure and response prevention
+- cognitive restructuring alone
+= Systematic desensitization pairs relaxation with a fear hierarchy, based on the principle of reciprocal inhibition (one cannot be relaxed and anxious at the same time).
+~ Flooding exposes the client to intense fear at once; ERP targets rituals; cognitive restructuring changes thoughts rather than pairing relaxation with feared images.
+
+::E | Obsessive-compulsive related disorders | Identify hoarding disorder
+An older man's apartment is so full of old newspapers, broken appliances and empty containers that he can no longer use the kitchen or bed. He becomes very distressed at the idea of throwing anything away because he "might need it." The most likely diagnosis is:
++ hoarding disorder
+- obsessive-compulsive personality disorder
+- major neurocognitive disorder
+- schizoid personality disorder
+= Hoarding disorder involves persistent difficulty discarding possessions, regardless of their value, because of a perceived need to save them and distress about discarding, leading to clutter that compromises living areas.
+~ OCPD involves perfectionism and control (people with it may also hoard, but that is not its defining feature); neurocognitive disorders involve cognitive decline; schizoid PD involves social detachment.
+
+::E | Obsessive-compulsive related disorders | Identify trichotillomania
+A teenager repeatedly pulls out hair from her scalp and eyebrows, resulting in noticeable hair loss, and has tried many times to stop. The diagnosis is:
++ trichotillomania (hair-pulling disorder)
+- excoriation disorder
+- body dysmorphic disorder
+- tic disorder
+= Trichotillomania is classified among the obsessive-compulsive and related disorders; it involves recurrent hair pulling with repeated attempts to decrease or stop.
+~ Excoriation disorder involves skin picking; body dysmorphic disorder involves preoccupation with perceived defects in appearance; tics are sudden, rapid, nonrhythmic movements or vocalizations.
+
+::M | Panic disorder | Apply the panic disorder criteria
+After several unexpected panic attacks, a woman spends the next two months worrying constantly about having another attack and stops exercising because a racing heart might trigger one. Which feature confirms a diagnosis of panic disorder rather than isolated panic attacks?
++ At least one month of persistent worry about further attacks or a significant maladaptive change in behavior related to the attacks
+- Having at least one panic attack in her lifetime
+- Attacks that occur only during a feared social situation
+- A family history of depression
+= Panic disorder requires recurrent unexpected attacks followed by at least a month of persistent concern or maladaptive behavior change; isolated attacks are common in the general population.
+~ A single lifetime attack does not meet criteria; attacks cued only by social situations suggest social anxiety; family history is not a criterion.
+
+::M | Specific phobia | Identify the blood-injection-injury response
+Unlike people with other phobias, people with blood-injection-injury phobia often faint when they see blood. This occurs because of:
++ a vasovagal response in which heart rate and blood pressure rise briefly and then drop sharply
+- a sustained rise in blood pressure throughout exposure
+- hyperventilation that is unrelated to blood pressure
+- a seizure triggered by the sight of blood
+= Blood-injection-injury phobia shows a diphasic response; the drop in blood pressure can cause fainting. Applied tension, in which the person tenses muscles to raise blood pressure, is used in treatment.
+~ The defining feature is the drop after the initial rise, not a sustained rise; hyperventilation and seizures are not the mechanism.
+
+::M | Anxiety disorders in childhood | Identify selective mutism
+A 6-year-old speaks freely at home with her family but has not spoken a word at school for an entire school year, despite understanding everything and being able to speak. DSM-5-TR classifies this condition as:
++ selective mutism, an anxiety disorder
+- autism spectrum disorder
+- language disorder
+- childhood-onset fluency disorder
+= Selective mutism is a consistent failure to speak in specific social situations where speaking is expected, despite speaking in others, lasting at least one month (not limited to the first month of school); it is strongly linked to social anxiety.
+~ Autism involves broad social-communication deficits and restricted behaviors; language disorder involves deficits in language ability itself; fluency disorder is stuttering.
+
+::M | Obsessive-compulsive related disorders | Identify muscle dysmorphia
+A weightlifter with a large, muscular build spends hours each day checking his body in mirrors and believes he looks "puny." He follows an extreme diet and exercise regimen. This presentation fits:
++ body dysmorphic disorder with muscle dysmorphia
+- anorexia nervosa
+- illness anxiety disorder
+- delusional disorder, grandiose type
+= Muscle dysmorphia is a specifier of body dysmorphic disorder for preoccupation with the idea that one's body build is too small or insufficiently muscular.
+~ Anorexia involves restriction to a low weight with fear of weight gain; illness anxiety involves fear of having a disease; grandiose delusions involve inflated worth, not a perceived defect.
+
+::M | Obsessive-compulsive related disorders | Identify excoriation disorder
+A woman repeatedly picks at minor blemishes on her face and arms for hours, causing open sores and scarring, and has tried unsuccessfully to stop. The diagnosis is:
++ excoriation (skin-picking) disorder
+- trichotillomania
+- factitious disorder imposed on self
+- non-suicidal self-injury
+= Excoriation disorder, an obsessive-compulsive and related disorder, involves recurrent skin picking resulting in lesions and repeated attempts to stop.
+~ Trichotillomania involves hair pulling; factitious disorder involves deliberately feigning illness to assume a sick role; non-suicidal self-injury is intended to relieve distress or punish oneself rather than being a grooming-like habit.
+
+::M | Obsessive-compulsive disorder | Apply the insight specifier
+A man with OCD is completely convinced that his house will burn down unless he checks the stove exactly 30 times, and he cannot be persuaded otherwise. The appropriate DSM-5-TR specifier is:
++ with absent insight/delusional beliefs
+- with good or fair insight
+- with poor insight
+- with tic-related features only
+= OCD can be specified as with good or fair insight, with poor insight, or with absent insight/delusional beliefs; complete conviction does not by itself warrant a diagnosis of a psychotic disorder.
+~ Good, fair or poor insight implies some recognition that the beliefs may not be true; the tic-related specifier concerns tic history, not insight.
+
+::M | Treatment of panic | Identify interoceptive exposure
+In panic control treatment, a therapist asks a client to spin in a chair, breathe through a thin straw and run in place to deliberately produce dizziness and breathlessness. The purpose of this interoceptive exposure is to:
++ reduce fear of bodily sensations by showing that they are harmless
+- cause a panic attack to punish avoidance
+- strengthen the client's belief that the sensations are dangerous
+- distract the client from all bodily sensations
+= Interoceptive exposure helps clients habituate to and reinterpret the internal sensations they fear, weakening the link between sensations and panic.
+~ The goal is to correct, not reinforce, the belief that sensations are dangerous; punishment and distraction are not the rationale.
+
+::M | Treatment of anxiety | Identify first-line medications
+For long-term treatment of many anxiety disorders and of OCD, which class of medication is generally considered first-line?
++ Selective serotonin reuptake inhibitors (SSRIs)
+- Typical antipsychotics
+- Lithium
+- Stimulants such as methylphenidate
+= SSRIs are widely recommended for panic disorder, GAD, social anxiety disorder and OCD (often at higher doses for OCD) because they are effective and do not cause the dependence associated with benzodiazepines.
+~ Antipsychotics treat psychosis (sometimes as augmentation in OCD), lithium is a mood stabilizer and stimulants treat ADHD.
+
+::M | Cognitive factors | Identify thought–action fusion
+A woman with OCD believes that having an intrusive thought about her child being harmed makes the harm more likely to happen and is almost as bad as doing it. Rachman called this belief:
++ thought–action fusion
+- catastrophic misinterpretation
+- anxiety sensitivity
+- learned helplessness
+= Thought–action fusion inflates the importance of intrusive thoughts, prompting attempts to neutralize or suppress them, which maintains obsessions.
+~ Catastrophic misinterpretation concerns bodily sensations in panic; anxiety sensitivity is fear of anxiety symptoms; learned helplessness is linked to depression.
+
+::M | Cognitive factors | Apply Clark's model of panic
+According to David Clark's cognitive model, panic attacks occur when a person:
++ catastrophically misinterprets normal bodily sensations, such as a racing heart, as signs of an imminent disaster like a heart attack
+- has an unconscious conflict about separation
+- is conditioned to fear a specific animal
+- lacks serotonin in the brain
+= In Clark's model, misinterpretation increases anxiety, which intensifies the sensations, creating a vicious cycle that escalates into panic; cognitive therapy targets these interpretations.
+~ Clark's model is cognitive, not psychodynamic; animal phobias are a separate disorder; the model does not attribute panic to a serotonin deficit.
+
+::M | Social anxiety disorder | Apply the performance-only specifier
+A violinist plays comfortably with friends but becomes intensely anxious, trembles and avoids recitals when she must perform in public; other social situations do not bother her. The appropriate specification is:
++ social anxiety disorder, performance only
+- agoraphobia
+- specific phobia, situational type
+- avoidant personality disorder
+= The performance-only specifier applies when the fear is restricted to speaking or performing in public; people with this form are less impaired in other social situations.
+~ Agoraphobia concerns escape; situational phobias involve places such as elevators or bridges; avoidant personality disorder is pervasive across social contexts.
+
+::M | Treatment of anxiety | Evaluate benzodiazepines
+Benzodiazepines provide fast relief of anxiety, but they are generally not recommended as long-term, first-line treatment mainly because:
++ they can produce tolerance, dependence and withdrawal, and may interfere with the benefits of exposure therapy
+- they take several months to have any effect
+- they cause severe weight gain and tardive dyskinesia
+- they are illegal in most countries
+= Benzodiazepines act on GABA receptors; long-term use risks dependence, sedation and dangerous interactions with alcohol, and relapse is common when they are stopped.
+~ They act quickly rather than slowly, tardive dyskinesia is associated with antipsychotics, and they are legally prescribed.
+
+::M | Risk factors | Define anxiety sensitivity
+People who believe that symptoms of anxiety, such as a pounding heart or dizziness, will lead to harmful outcomes like fainting, heart attacks or losing control are high in:
++ anxiety sensitivity
+- behavioral activation
+- emotional intelligence
+- trait optimism
+= Anxiety sensitivity, studied by Reiss, is the fear of anxiety-related sensations; high anxiety sensitivity predicts the later development of panic attacks.
+~ Behavioral activation is a depression treatment; emotional intelligence and optimism are not fear of bodily sensations.
+
+::D | Agoraphobia | Apply DSM-5-TR criteria for agoraphobia
+Which statement about agoraphobia in DSM-5-TR is accurate?
++ It requires marked fear about at least two of five types of situations (such as public transport, open spaces, enclosed places, crowds or lines, and being outside the home alone) and can be diagnosed regardless of whether panic disorder is present
+- It can be diagnosed only when panic disorder is also present
+- It requires fear of only one specific situation, such as elevators
+- It is classified as a personality disorder
+= Since DSM-5, agoraphobia has been a separate diagnosis; fear of a single situation would be better described as a specific phobia.
+~ It no longer depends on panic disorder; one situation suggests specific phobia; it is an anxiety disorder, not a personality disorder.
+
+::D | Generalized anxiety disorder | Apply Borkovec's avoidance theory of worry
+According to Borkovec's avoidance theory, chronic worry in GAD persists because:
++ verbal, abstract worrying suppresses vivid emotional imagery and physiological arousal, so worrying is negatively reinforced and emotional processing of fears is blocked
+- worry produces intense panic attacks that the person enjoys
+- worry is caused only by low intelligence
+- people with GAD never think about the future
+= Worry functions as cognitive avoidance: it dampens immediate somatic anxiety, but by preventing full emotional processing it keeps the underlying fears alive.
+~ GAD involves worry rather than panic attacks, is unrelated to intelligence and centers on future threats.
+
+::D | Biological factors | Identify the neural circuit in OCD
+Brain-imaging research most consistently implicates which circuit in obsessive-compulsive disorder?
++ A loop involving the orbitofrontal cortex, the caudate nucleus (striatum) and the thalamus
+- The occipital lobe and the primary visual cortex
+- The cerebellum and the brainstem only
+- Broca's and Wernicke's areas
+= Hyperactivity in cortico-striato-thalamo-cortical circuits, which help filter and act on impulses, is thought to make it difficult to "turn off" intrusive thoughts and urges; activity in this circuit often normalizes after successful treatment.
+~ Visual areas, the cerebellum and language areas are not the core circuitry implicated in OCD.
+
+::D | Biological factors | Identify PANDAS
+A 7-year-old suddenly develops severe obsessions, compulsions and tics shortly after a streptococcal throat infection. Researchers have proposed that such cases may reflect:
++ PANDAS, an autoimmune reaction in which antibodies against streptococcal bacteria affect the basal ganglia
+- a conditioned fear learned from the illness
+- an unconscious conflict triggered by being sick
+- a vitamin deficiency caused by antibiotics
+= Pediatric autoimmune neuropsychiatric disorders associated with streptococcal infections (PANDAS) describe abrupt-onset OCD or tic symptoms after strep infections; the concept remains debated.
+~ Conditioning, psychodynamic conflict and vitamin deficiency are not the mechanism proposed for PANDAS.
+
+::D | Obsessive-compulsive disorder | Apply the tic-related specifier
+A man with OCD has had motor tics, such as eye blinking and shoulder shrugging, since childhood. DSM-5-TR notes this by specifying:
++ tic-related obsessive-compulsive disorder
+- obsessive-compulsive disorder with poor insight
+- obsessive-compulsive personality disorder
+- Tourette's disorder instead of OCD
+= The tic-related specifier is used when a person with OCD has a current or past history of a tic disorder; this subgroup tends to have earlier onset, more males and a higher family loading of tics.
+~ The insight specifier concerns beliefs about OCD symptoms; OCPD is a personality disorder; both OCD and a tic disorder can be diagnosed when criteria for each are met.
+
+::D | Obsessive-compulsive related disorders | Distinguish hoarding from OCD
+Which feature most clearly distinguishes typical hoarding disorder from OCD with hoarding-like symptoms?
++ In hoarding disorder, saving is motivated by a perceived need for the items and distress about discarding, rather than by intrusive obsessions such as fears of contamination or harm
+- In hoarding disorder, the person always has excellent insight into the problem
+- Hoarding disorder never causes clutter
+- Hoarding disorder is diagnosed only in children
+= Hoarding disorder became a separate diagnosis in DSM-5 because, for most people who hoard, saving is not driven by classic obsessions; insight is often poor, and onset is typically in adolescence with worsening over the life span.
+~ Insight is frequently poor, clutter is a defining feature, and the disorder is most often recognized in adults.
+
+::D | Separation anxiety disorder | Apply the duration criterion
+For a diagnosis of separation anxiety disorder, DSM-5-TR requires that the fear, anxiety or avoidance last at least:
++ 4 weeks in children and adolescents, and typically 6 months or more in adults
+- 2 weeks at any age
+- 6 months in children and 2 years in adults
+- 12 months at any age
+= The shorter duration for children and adolescents reflects the impact of school refusal and family disruption; in adults, the problem usually persists for 6 months or more.
+~ The other options do not match the DSM-5-TR duration requirements.
+
+::D | Etiology of anxiety | Apply Barlow's triple vulnerability theory
+Barlow's triple vulnerability theory proposes that anxiety disorders develop from three interacting vulnerabilities. Which set lists them?
++ A generalized biological vulnerability, a generalized psychological sense that events are uncontrollable, and a specific psychological vulnerability learned from early experience
+- An oral fixation, an anal fixation and a phallic fixation
+- Low intelligence, poor diet and lack of exercise
+- A single gene, a single trauma and a single phobia
+= Barlow argues that inherited tendencies to be tense, a sense of uncontrollability shaped by early experiences, and specific learning about what is dangerous combine to produce particular anxiety disorders.
+~ Freudian fixations, lifestyle factors and single causes are not part of Barlow's theory.
+
+::D | Specific phobia | Classify specific phobia subtypes
+A woman's intense fear of thunderstorms and deep water would be classified under which specific phobia subtype?
++ Natural environment type
+- Situational type
+- Animal type
+- Blood-injection-injury type
+= DSM-5-TR subtypes are animal, natural environment (heights, storms, water), blood-injection-injury, situational (airplanes, elevators, enclosed places) and other.
+~ Situational phobias involve settings such as airplanes or elevators; animal and blood-injection-injury types involve animals or medical stimuli.
+
+::D | Anxiety disorders | Distinguish fear and anxiety
+DSM-5-TR distinguishes fear from anxiety. Which statement reflects this distinction?
++ Fear is the emotional response to real or perceived imminent threat, whereas anxiety is anticipation of future threat
+- Fear lasts for months, whereas anxiety lasts for seconds
+- Fear is always irrational, whereas anxiety is always rational
+- Fear occurs only in phobias, whereas anxiety occurs only in GAD
+= Fear is linked to surges of autonomic arousal for fight or flight, whereas anxiety is more often linked to muscle tension and vigilance in preparation for future danger; the two overlap.
+~ Neither fear nor anxiety is defined by duration or rationality, and both occur across many disorders.
+
+::D | Social anxiety disorder | Explain safety behaviors
+In Clark and Wells' model of social anxiety disorder, behaviors such as avoiding eye contact, rehearsing sentences and gripping a glass tightly to hide trembling are called safety behaviors. They maintain social anxiety because they:
++ prevent the person from learning that feared outcomes are unlikely and increase self-focused attention
+- reduce self-focused attention and correct negative beliefs
+- are a form of exposure therapy
+- are caused by a fear of contamination
+= Safety behaviors prevent disconfirmation of feared predictions, can make the person appear odd and keep attention focused inward; treatment involves dropping them during behavioral experiments.
+~ Safety behaviors increase rather than reduce self-focus, are a form of avoidance rather than exposure and are unrelated to contamination fears.

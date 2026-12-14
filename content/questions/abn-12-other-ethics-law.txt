@@ -1,0 +1,96 @@
+# SUBJECT: abnormal
+# TOPIC: Other Disorders, Ethics and Mental Health Law
+# REF: American Psychiatric Association, DSM-5-TR (2022), chapters "Elimination Disorders", "Sleep-Wake Disorders" and "Disruptive, Impulse-Control, and Conduct Disorders"
+# REF: Republic Act No. 11036, Mental Health Act (Philippines), 2018
+# REF: Tarasoff v. Regents of the University of California, 17 Cal. 3d 425 (1976)
+# REF: Comer, R. J., & Comer, J. S., Abnormal Psychology (Worth), chapter "Law, Society, and the Mental Health Profession"
+
+::E | Elimination disorders | Identify enuresis and its treatment
+A 7-year-old with no medical problems wets the bed at least twice a week and has done so for the past six months. The diagnosis, and a well-supported behavioral treatment, are:
++ enuresis; the bell-and-pad (urine alarm) method
+- encopresis; a high-fiber diet
+- separation anxiety disorder; exposure therapy
+- conduct disorder; punishment
+= Enuresis is repeated voiding of urine into the bed or clothes at least twice a week for three months (or with significant distress) in a child at least 5 years old; the urine alarm, based on conditioning, is one of the most effective treatments.
+~ Encopresis involves feces; bedwetting alone does not indicate separation anxiety or conduct disorder, and punishment is not recommended.
+
+::E | Sleep-wake disorders | Identify insomnia disorder and its first-line treatment
+For four months, a woman has had difficulty falling asleep and staying asleep at least four nights a week, despite adequate opportunity to sleep, and she feels exhausted and irritable during the day. The diagnosis, and a recommended first-line treatment, are:
++ insomnia disorder; cognitive behavioral therapy for insomnia (CBT-I)
+- narcolepsy; stimulant medication
+- obstructive sleep apnea; surgery
+- hypersomnolence disorder; bright light at night
+= Insomnia disorder requires sleep difficulty at least three nights a week for at least three months; CBT-I, which includes stimulus control, sleep restriction and cognitive restructuring, is recommended as first-line treatment.
+~ Narcolepsy involves irresistible sleep attacks; sleep apnea involves breathing interruptions during sleep; hypersomnolence involves excessive sleepiness rather than difficulty sleeping.
+
+::M | Disruptive behavior disorders | Identify oppositional defiant disorder
+For the past eight months, a 9-year-old often loses his temper, argues with adults, refuses to follow rules, deliberately annoys others and blames others for his mistakes, but he has not been aggressive to people or animals or destroyed property. The most likely diagnosis is:
++ oppositional defiant disorder
+- conduct disorder
+- antisocial personality disorder
+- intermittent explosive disorder
+= ODD is a pattern of angry or irritable mood, argumentative or defiant behavior and vindictiveness lasting at least six months, with at least four symptoms shown with at least one person who is not a sibling.
+~ Conduct disorder involves serious violations of others' rights or major rules; antisocial PD requires age 18; intermittent explosive disorder involves impulsive aggressive outbursts.
+
+::M | Philippine mental health law | Describe Republic Act 11036
+Which statement best describes the Philippine Mental Health Act of 2018 (Republic Act 11036)?
++ It establishes a rights-based national mental health policy that protects service users' rights, such as informed consent and confidentiality, integrates mental health into the general health system and promotes community-based services
+- It is the law that regulates the licensure of psychologists and psychometricians
+- It makes attempted suicide a criminal offense
+- It requires that all people with mental disorders be confined in national institutions
+= RA 11036 created the Philippine Council for Mental Health and emphasizes accessible, community-based, rights-respecting care; the licensure of psychologists and psychometricians is governed by a different law, RA 10029 (Philippine Psychology Act of 2009).
+~ Licensure falls under RA 10029; the Act does not criminalize suicide attempts and promotes community care rather than mandatory institutionalization.
+
+::M | Impulse-control disorders | Identify intermittent explosive disorder
+A 30-year-old man has frequent verbal and physical outbursts, such as screaming and punching walls, that are wildly out of proportion to minor frustrations, are not planned and are followed by regret. The most likely diagnosis is:
++ intermittent explosive disorder
+- antisocial personality disorder
+- bipolar I disorder
+- oppositional defiant disorder
+= Intermittent explosive disorder involves recurrent, impulsive, anger-based aggressive outbursts that are grossly out of proportion to the provocation and are not premeditated or committed to achieve a goal.
+~ Antisocial PD involves pervasive, often planned exploitation without remorse; bipolar I requires manic episodes; ODD is diagnosed in childhood and centers on defiance.
+
+::D | Disruptive behavior disorders | Apply the conduct disorder specifiers
+A 13-year-old has repeatedly bullied and injured other children, set fires and broken into homes since age 9. She shows no remorse, seems unconcerned about others' feelings, does not care about poor school performance and displays shallow emotions. The most complete DSM-5-TR diagnosis is conduct disorder:
++ childhood-onset type, with limited prosocial emotions
+- adolescent-onset type, with limited prosocial emotions
+- childhood-onset type, with good insight
+- adolescent-onset type, without any specifier
+= Childhood-onset type requires at least one symptom before age 10; the "with limited prosocial emotions" specifier applies when at least two callous-unemotional features (lack of remorse, callousness, lack of concern about performance, shallow affect) persist across settings for at least 12 months.
+~ Onset at age 9 indicates childhood onset; "good insight" is not a conduct disorder specifier; her callous-unemotional traits warrant the prosocial-emotions specifier.
+
+::D | Criminal law | Apply the M'Naghten rule
+Under the M'Naghten rule, a defendant may be found not guilty by reason of insanity if, because of a mental disease, at the time of the act he or she:
++ did not know the nature and quality of the act or did not know that it was wrong
+- had any diagnosable mental disorder, regardless of its effect on understanding
+- currently cannot understand the court proceedings
+- felt remorse afterward
+= The M'Naghten test (1843) focuses on cognitive understanding at the time of the offense; other standards, such as the irresistible impulse test and the ALI test, also consider capacity to control behavior.
+~ A diagnosis alone is insufficient; current understanding of proceedings concerns competence to stand trial; remorse is irrelevant to the test.
+
+::D | Criminal law | Distinguish competence to stand trial from insanity
+A defendant who was clearly psychotic at the time of a crime is now stable on medication, understands the charges and can work with her lawyer. Which statement is accurate?
++ She is likely competent to stand trial, because competence concerns her present ability to understand the proceedings and assist her attorney, while insanity concerns her mental state at the time of the offense
+- She cannot be tried because she was psychotic at the time of the crime
+- She is automatically found not guilty by reason of insanity
+- Competence and insanity are the same legal question
+= Under the Dusky standard, competence requires a rational and factual understanding of the proceedings and the ability to consult with counsel; whether she was legally insane at the time of the act is decided separately at trial.
+~ Past psychosis does not prevent trial or guarantee an insanity verdict, and the two concepts are distinct.
+
+::D | Professional ethics | Apply the duty to protect
+A client tells his psychologist that he intends to kill a named former coworker and describes a specific plan, and the psychologist judges the threat to be serious. Following the principle established in Tarasoff v. Regents of the University of California, the psychologist should:
++ take reasonable steps to protect the identifiable victim, such as warning the person and notifying authorities, even though this limits confidentiality
+- keep the information strictly confidential under all circumstances
+- end therapy immediately without taking further action
+- wait until the client actually harms someone before acting
+= Tarasoff held that when a therapist determines, or reasonably should determine, that a client poses a serious danger of violence to another, the therapist must use reasonable care to protect the intended victim; "the protective privilege ends where the public peril begins."
+~ Absolute confidentiality, abandoning the client or waiting for harm would fail the duty to protect.
+
+::D | Civil commitment | Apply principles of involuntary treatment
+In most modern mental health laws, involuntary hospitalization of a person with a mental disorder is permitted only when:
++ the person poses a serious risk of harm to self or others (or is gravely unable to care for basic needs), with due-process safeguards and use of the least restrictive alternative
+- a family member finds the person's behavior embarrassing
+- the person has any mental disorder diagnosis
+- the person refuses to take prescribed medication, even when not dangerous
+= Rights-based laws, including the Philippine Mental Health Act, emphasize voluntary, community-based care; involuntary treatment is an exception reserved for serious risk, subject to legal safeguards and review.
+~ Embarrassment, a diagnosis alone and refusing medication without danger do not justify involuntary commitment.
