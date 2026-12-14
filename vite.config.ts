@@ -52,6 +52,31 @@ function localAiGateway(): Plugin {
 }
 
 /**
+ * Preview only: sends the same response headers as production (netlify.toml), so `npm run
+ * preview` and the end-to-end tests run under the real Content-Security-Policy and
+ * cross-origin isolation. A policy that breaks a feature then fails the tests, not users.
+ */
+function netlifyHeadersInPreview(): Plugin {
+  return {
+    name: 'aflr-netlify-headers-preview',
+    async configurePreviewServer(server) {
+      const { readNetlifyHeaders, headersFor } = await import('./scripts/lib/netlify-headers.mjs');
+      const rules = readNetlifyHeaders();
+      server.middlewares.use((req, res, next) => {
+        const path = new URL(req.url ?? '/', 'http://localhost').pathname;
+        // Netlify serves the SPA fallback for unknown paths; its headers are those of the path asked for.
+        for (const [k, v] of Object.entries(headersFor(path, rules))) {
+          // HSTS and upgrade-insecure-requests are meaningless (and harmful) on http://localhost.
+          if (k === 'Strict-Transport-Security') continue;
+          res.setHeader(k, k === 'Content-Security-Policy' ? String(v).replace(/;\s*upgrade-insecure-requests/, '') : String(v));
+        }
+        next();
+      });
+    },
+  };
+}
+
+/**
  * onnxruntime-web references its 27 MB WebAssembly binary via import.meta.url, so Vite would emit
  * it into /assets. The app never loads that copy: the local-AI worker points ONNX Runtime at the
  * verified, self-hosted files in /ort (see scripts/copy-runtime-assets.mjs). Drop the duplicate.
@@ -72,6 +97,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     localAiGateway(),
+    netlifyHeadersInPreview(),
     dropBundledOrtWasm(),
     VitePWA({
       registerType: 'prompt',
@@ -148,5 +174,5 @@ export default defineConfig({
   // Cross-origin isolation enables multi-threaded WebAssembly for the offline AI model.
   // Production sends the same headers from netlify.toml.
   server: { port: 5173, headers: { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' } },
-  preview: { port: 4173, headers: { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' } },
+  preview: { port: 4173 },
 });

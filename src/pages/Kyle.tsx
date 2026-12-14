@@ -167,6 +167,7 @@ export default function Kyle() {
 
   return (
     <div className="grid h-[calc(100dvh-11rem)] min-h-[28rem] gap-4 md:h-[calc(100dvh-8.5rem)] lg:grid-cols-[16rem_1fr] xl:grid-cols-[15rem_1fr_17rem]">
+      <h1 className="sr-only">Ask KYLE</h1>
       <aside className="glass hidden flex-col overflow-y-auto p-3 lg:flex" aria-label="Chat history">{ThreadList}</aside>
 
       <section className="glass flex min-h-0 flex-col overflow-hidden" aria-label="Chat with KYLE">

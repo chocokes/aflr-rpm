@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { openApp, skipOnboarding } from './helpers';
 
 // A browser without WebGL: the 3D avatar must fall back honestly.

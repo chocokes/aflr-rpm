@@ -133,7 +133,7 @@ A **panic attack** is an abrupt surge of intense fear peaking within minutes wit
 - **Trichotillomania** (hair-pulling) and **excoriation** (skin-picking) disorder.
 
 ## Explanations
-- **Biological** — genetic vulnerability, an overactive **amygdala**, low **GABA** activity in anxiety; in OCD, a hyperactive circuit involving the **orbitofrontal cortex, caudate nucleus and thalamus**, and serotonin involvement.
+- **Biological** — genetic vulnerability, an overactive **amygdala**, reduced **GABA** inhibition implicated in anxiety; in OCD, a hyperactive circuit involving the **orbitofrontal cortex, caudate nucleus and thalamus**, and serotonin involvement.
 - **Learning** — Mowrer's **two-factor theory**: fears are acquired through classical conditioning and maintained by operant avoidance (negative reinforcement). **Preparedness** (Seligman) explains why fears of snakes and heights are learned easily.
 - **Cognitive** — catastrophic misinterpretation of bodily sensations in panic (Clark), **anxiety sensitivity**, attentional bias to threat, and **intolerance of uncertainty** in GAD.
 - **Barlow's triple vulnerability** — generalized biological vulnerability, generalized psychological vulnerability (sense of uncontrollability) and specific psychological vulnerability (learned from early experiences).

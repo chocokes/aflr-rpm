@@ -98,9 +98,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only-focusable btn btn-primary fixed left-3 top-3 z-[100]">Skip to content</a>
 
       {/* Desktop sidebar (>=1024px) */}
-      <aside className="glass fixed inset-y-3 left-3 z-40 hidden w-64 flex-col rounded-[1.4rem] p-3 lg:flex" aria-label="Primary">
+      <aside className="glass fixed inset-y-3 left-3 z-40 hidden w-64 flex-col rounded-[1.4rem] p-3 lg:flex" aria-label="Sidebar">
         <div className="px-2 pb-4 pt-2"><Brand /></div>
-        <nav className="scrollbar-thin -mx-1 flex-1 overflow-y-auto px-1">
+        <nav className="scrollbar-thin -mx-1 flex-1 overflow-y-auto px-1" aria-label="Primary">
           {groups.map((g) => (
             <div key={g.id} className="mb-3">
               <div className="px-3 pb-1 text-[0.68rem] font-bold uppercase tracking-wider text-faint">{g.label}</div>
@@ -118,7 +118,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Tablet rail (768–1023px) */}
-      <aside className="glass fixed inset-y-3 left-3 z-40 hidden w-[5.25rem] flex-col items-center gap-1 rounded-[1.4rem] py-3 md:flex lg:hidden" aria-label="Primary">
+      <nav className="glass fixed inset-y-3 left-3 z-40 hidden w-[5.25rem] flex-col items-center gap-1 rounded-[1.4rem] py-3 md:flex lg:hidden" aria-label="Primary">
         <div className="mb-2"><Brand compact /></div>
         {NAV.filter((n) => n.group === 'main').map((n) => {
           const Icon = n.icon;
@@ -132,7 +132,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <button className="mt-auto flex w-[4.25rem] flex-col items-center gap-1 rounded-xl px-1 py-2 text-[0.68rem] font-semibold text-muted hover:bg-accent-soft" onClick={() => setMoreOpen(true)} data-tour="nav-more">
           <Menu size={20} aria-hidden />More
         </button>
-      </aside>
+      </nav>
 
       <div className="md:pl-[6.25rem] lg:pl-[17.5rem]">
         {/* Top bar */}

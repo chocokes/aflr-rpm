@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { avatarState, maxMouth, openApp, skipOnboarding, speechState } from './helpers';
 
 test.describe('KYLE 3D avatar', () => {

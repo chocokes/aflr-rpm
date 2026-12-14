@@ -35,7 +35,7 @@ Gambling disorder is the only **behavioral addiction** in the main DSM-5-TR text
 
 ## Treatment
 - **Detoxification** — medically supervised withdrawal.
-- **Medications** — **methadone** and **buprenorphine** (opioid agonist treatment), **naltrexone** (blocks opioid receptors and reduces alcohol craving), **disulfiram** (Antabuse; causes illness if alcohol is consumed), **acamprosate**, nicotine replacement.
+- **Medications** — **methadone** (a full opioid agonist) and **buprenorphine** (a partial agonist) for opioid agonist treatment, **naltrexone** (blocks opioid receptors and reduces alcohol craving), **disulfiram** (Antabuse; causes illness if alcohol is consumed), **acamprosate**, nicotine replacement.
 - **Motivational interviewing** — a collaborative, nonconfrontational style that resolves **ambivalence**.
 - **Transtheoretical (stages of change) model** — precontemplation, contemplation, preparation, action, maintenance.
 - **Relapse prevention** (Marlatt and Gordon), **contingency management** (vouchers for drug-free urine samples), **CBT** and mutual-help groups such as **Alcoholics Anonymous**.
@@ -94,7 +94,7 @@ references: American Psychiatric Association, DSM-5-TR (2022); Lezak, M. D., et 
 - Others — Parkinson's disease, **Huntington's disease** (autosomal dominant; chorea), traumatic brain injury, HIV infection, prion disease, and substance/medication-induced.
 
 ## Assessment and care
-Screening tools include the **Mini-Mental State Examination (MMSE)** and the **Montreal Cognitive Assessment (MoCA)**; full **neuropsychological assessment** profiles strengths and weaknesses. Clinicians must rule out **reversible causes**, such as depression ("pseudodementia"), vitamin B12 deficiency, thyroid disease and medication effects. Cholinesterase inhibitors (such as donepezil) modestly slow symptom progression in Alzheimer's disease. Psychosocial care includes environmental modifications, memory aids, caregiver education and support for caregiver stress.
+Screening tools include the **Mini-Mental State Examination (MMSE)** and the **Montreal Cognitive Assessment (MoCA)**; full **neuropsychological assessment** profiles strengths and weaknesses. Clinicians must rule out **reversible causes**, such as depression ("pseudodementia"), vitamin B12 deficiency, thyroid disease and medication effects. Cholinesterase inhibitors (such as donepezil) give modest, temporary improvement in cognition and daily functioning in Alzheimer's disease; they do not stop the underlying disease. Psychosocial care includes environmental modifications, memory aids, caregiver education and support for caregiver stress.
 
 ### TERMS
 - Delirium :: An acute, fluctuating disturbance in attention and awareness caused by a medical condition or substance.
@@ -139,7 +139,7 @@ references: American Psychiatric Association, DSM-5-TR (2022); Republic Act 1103
 - The **Code of Ethics for Philippine Psychologists** (PAP) emphasizes respect for dignity, competent caring, integrity and professional responsibility.
 
 ## Forensic and legal concepts
-- **Insanity defense** — a legal, not clinical, concept. The **M'Naghten rule** asks whether the person, because of mental disease, did not know the nature of the act or that it was wrong. Other standards include the **irresistible impulse** test and the **ALI (Model Penal Code)** test. In the Philippines, the **Revised Penal Code** exempts an "imbecile or insane person" from criminal liability unless the act was committed during a lucid interval.
+- **Insanity defense** — a legal, not clinical, concept. The **M'Naghten rule** asks whether the person, because of mental disease, did not know the nature of the act or that it was wrong. Other standards include the **irresistible impulse** test and the **ALI (Model Penal Code)** test. In the Philippines, the **Revised Penal Code** (Art. 12) exempts "an imbecile or an insane person" from criminal liability; for an insane person the exemption does not apply if the act was committed during a lucid interval.
 - **Competence to stand trial** concerns the defendant's **present** ability to understand the proceedings and assist the lawyer (**Dusky v. United States**), whereas insanity concerns mental state **at the time of the offense**.
 - **Duty to protect (Tarasoff)** — when a client poses a serious danger of violence to an identifiable person, the therapist may have a duty to take reasonable steps to protect that person, which can override confidentiality.
 - **Civil commitment** — involuntary hospitalization usually requires a mental disorder plus danger to self or others or grave inability to care for oneself, with due process and the **least restrictive alternative**.

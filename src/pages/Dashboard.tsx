@@ -94,7 +94,7 @@ export default function Dashboard() {
       </motion.section>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-tour="dashboard-stats">
-        <Stat label="Today's questions" value={`${todayQuestions}/${settings.dailyGoalQuestions}`} hint={<ProgressBar value={pct(todayQuestions, settings.dailyGoalQuestions)} label="Daily question goal" className="mt-1.5 w-28" />} icon={<Target size={18} />} />
+        <Stat label="Today's questions" value={`${todayQuestions}/${settings.dailyGoalQuestions}`} hint={<ProgressBar value={pct(todayQuestions, settings.dailyGoalQuestions)} label="Daily question goal" className="mt-1.5 w-full max-w-28" />} icon={<Target size={18} />} />
         <Stat label="Study time today" value={`${todayMinutes} min`} hint={`Goal: ${settings.dailyGoalMinutes} min`} icon={<Timer size={18} />} tone="success" />
         <Stat label="Study streak" value={`${streak} day${streak === 1 ? '' : 's'}`} hint={streak ? 'Keep it going!' : 'Study today to start one'} icon={<Flame size={18} />} tone="warning" />
         <Stat label="Recent average" value={avgScore == null ? '—' : `${avgScore}%`} hint={`${submitted.length} exam${submitted.length === 1 ? '' : 's'} taken`} icon={<Trophy size={18} />} />

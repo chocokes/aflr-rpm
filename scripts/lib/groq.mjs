@@ -1,5 +1,6 @@
 // Minimal Groq chat-completions client for build-time QC scripts (never shipped to the browser).
-// Retries on 429/5xx using the server's suggested wait; stops on daily limits.
+// Retries on 429/5xx using the server's suggested wait. Daily (rolling 24 h) limits stop the run
+// unless the advised wait is within GROQ_MAX_DAILY_WAIT_MIN minutes (default 10).
 const API = process.env.GROQ_BASE_URL ?? 'https://api.groq.com/openai/v1/chat/completions';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -33,9 +34,11 @@ export async function groqJson(model, messages, { key = process.env.GROQ_API_KEY
       const ra = Number(res.headers.get('retry-after'));
       const m = text.match(/try again in (?:(\d+)m)?([\d.]+)s/i);
       const wait = ra ? ra * 1000 : m ? (Number(m[1] ?? 0) * 60 + Number(m[2])) * 1000 + 500 : 15000 * (attempt + 1);
-      if (/per day|RPD|TPD/i.test(text) && wait > 10 * 60_000) throw new Error(`[${model}] daily limit reached: ${text.slice(0, 200)}`);
-      log.warn(`[${model}] ${res.status}; waiting ${Math.round(wait / 1000)}s`);
-      await sleep(Math.min(wait, 15 * 60_000));
+      const maxDaily = Number(process.env.GROQ_MAX_DAILY_WAIT_MIN ?? 10) * 60_000;
+      const daily = /per day|RPD|TPD/i.test(text);
+      if (daily && wait > maxDaily) throw new Error(`[${model}] daily limit reached: ${text.slice(0, 200)}`);
+      log.warn(`[${model}] ${res.status}${daily ? ' (daily limit)' : ''}; waiting ${Math.round(wait / 1000)}s`);
+      await sleep(daily ? wait : Math.min(wait, 15 * 60_000));
       if (res.status === 429 && ++rateWaits <= 120) attempt--;
       continue;
     }

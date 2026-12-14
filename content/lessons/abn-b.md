@@ -126,7 +126,7 @@ Specifiers include **with melancholic features**, **with atypical features**, **
 - **Rapid cycling** — four or more mood episodes in a year.
 
 ## Explanations
-- **Biological** — heritability is higher for bipolar disorder than for depression; monoamine (serotonin, norepinephrine, dopamine) dysregulation; HPA-axis overactivity and high **cortisol**; circadian rhythm disruption.
+- **Biological** — heritability is higher for bipolar disorder than for depression; monoamine (serotonin, norepinephrine, dopamine) dysregulation; HPA-axis overactivity and high **cortisol** (found mainly in depression); circadian rhythm disruption.
 - **Beck's cognitive theory** — the **negative cognitive triad** (self, world, future), dysfunctional schemas and errors such as overgeneralization and selective abstraction.
 - **Learned helplessness** (Seligman) and its reformulation as **attributional style**: internal, stable and global attributions for negative events; later, **hopelessness theory** (Abramson et al.).
 - **Rumination** (Nolen-Hoeksema) helps explain why depression is more common in women.
