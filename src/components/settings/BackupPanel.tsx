@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Download, KeyRound, Lock, Upload } from 'lucide-react';
 import { BackupError, createBackup, openBackup, parseBackupFile, restorePayload, type BackupFile, type BackupPayload } from '@/lib/backup';
 import { Dialog, Spinner, useToast } from '@/components/ui';
-import { downloadBlob, formatDate } from '@/lib/utils';
+import { downloadBlob, formatDateTime } from '@/lib/utils';
 import { useApp } from '@/state/AppState';
 
 const LABELS: Record<string, string> = {
@@ -72,7 +72,7 @@ export function BackupPanel() {
 
   return (
     <div>
-      <p className="mb-3 text-sm text-muted">Your data lives only in this browser on this device. Back up regularly and use the file to move to another device. {settings.lastBackupAt ? `Last backup: ${formatDate(settings.lastBackupAt, { dateStyle: 'medium', timeStyle: 'short' } as Intl.DateTimeFormatOptions)}.` : 'No backup yet.'}</p>
+      <p className="mb-3 text-sm text-muted">Your data lives only in this browser on this device. Back up regularly and use the file to move to another device. {settings.lastBackupAt ? `Last backup: ${formatDateTime(settings.lastBackupAt)}.` : 'No backup yet.'}</p>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="glass-soft p-3">
           <h3 className="mb-2 font-semibold">Export backup</h3>
@@ -99,7 +99,7 @@ export function BackupPanel() {
         footer={preview ? <><button className="btn" onClick={() => { setPending(null); setPreview(null); }}>Cancel</button><button className={mode === 'replace' ? 'btn btn-danger' : 'btn btn-primary'} onClick={restore} disabled={busy}>{busy ? <Spinner size={16} /> : null} {mode === 'replace' ? 'Replace my data' : 'Merge into my data'}</button></> : undefined}>
         {pending && (
           <div className="space-y-3 text-sm">
-            <p className="text-muted">{pending.name} · created {formatDate(pending.file.createdAt, { dateStyle: 'medium', timeStyle: 'short' } as Intl.DateTimeFormatOptions)}{pending.file.encrypted ? ' · encrypted' : ''}</p>
+            <p className="text-muted">{pending.name} · created {formatDateTime(pending.file.createdAt)}{pending.file.encrypted ? ' · encrypted' : ''}</p>
             {!preview && pending.file.encrypted && (
               <div className="flex gap-2">
                 <input className="input" type="password" autoComplete="off" placeholder="Passphrase" value={restorePass} onChange={(e) => setRestorePass(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && unlock()} aria-label="Backup passphrase" data-autofocus />

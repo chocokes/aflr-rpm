@@ -95,6 +95,17 @@ export function originAllowed(origin: string | null, env: Env): boolean {
   return false;
 }
 
+/**
+ * The status routes (`GET …/status`) only say which providers are configured, never a key.
+ * Browsers send no Origin header on same-origin GET requests, so the deployed app's own status
+ * checks arrive without one: accept a missing Origin here, but still refuse a foreign one.
+ * Requests that use a provider are POSTs, which browsers always send with an Origin, and they
+ * must pass originAllowed.
+ */
+export function statusOriginAllowed(origin: string | null, env: Env): boolean {
+  return origin === null || originAllowed(origin, env);
+}
+
 /* ---------------- Validation ---------------- */
 export function validateBody(raw: unknown, env: Env): GatewayRequest {
   if (!raw || typeof raw !== 'object') throw new ProviderError('BAD_REQUEST', 'Body must be a JSON object', 400);
@@ -212,9 +223,10 @@ export async function handleAiRequest(request: Request, ctx: GatewayContext): Pr
   const url = new URL(request.url);
   const origin = request.headers.get('origin');
 
-  if (!originAllowed(origin, env)) return json(403, { ok: false, code: 'FORBIDDEN', message: 'Origin not allowed' });
+  const isStatus = request.method === 'GET' && url.pathname.endsWith('/status');
+  if (!(isStatus ? statusOriginAllowed(origin, env) : originAllowed(origin, env))) return json(403, { ok: false, code: 'FORBIDDEN', message: 'Origin not allowed' });
 
-  if (request.method === 'GET' && url.pathname.endsWith('/status')) {
+  if (isStatus) {
     const cfg = providerConfig(env);
     return json(200, {
       ok: true,

@@ -31,7 +31,8 @@ function walk(dir, out = []) {
 describe('security headers (netlify.toml)', () => {
   it('locks down scripts, framing, plugins and forms', () => {
     expect(csp['default-src']).toEqual(["'self'"]);
-    expect(csp['script-src']).toEqual(["'self'", "'wasm-unsafe-eval'"]);
+    // blob: is for the offline-AI worker's runtime loader (see netlify.toml); no inline or eval.
+    expect(csp['script-src']).toEqual(["'self'", "'wasm-unsafe-eval'", 'blob:']);
     expect(csp['script-src']).not.toContain("'unsafe-eval'");
     expect(csp['script-src']).not.toContain("'unsafe-inline'");
     expect(csp['object-src']).toEqual(["'none'"]);

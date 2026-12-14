@@ -16,6 +16,14 @@ describe('cloud voice gateway', () => {
     expect(await s.json()).toEqual({ ok: true, configured: false, providers: [] });
   });
 
+  it("answers the site's own status check, which browsers send without an Origin header", async () => {
+    const own = await handleTtsRequest(new Request(`${ORIGIN}/api/kyle-tts/status`), { env });
+    expect(own.status).toBe(200);
+    expect(await own.json()).toEqual({ ok: true, configured: true, providers: ['groq'] });
+    expect((await handleTtsRequest(new Request(`${ORIGIN}/api/kyle-tts/status`, { headers: { origin: 'https://evil.example' } }), { env })).status).toBe(403);
+    expect((await handleTtsRequest(req({ text: 'Hi.' }, { headers: { 'content-type': 'application/json' } }), { env })).status).toBe(403);
+  });
+
   it('rejects other origins and invalid bodies', async () => {
     expect((await handleTtsRequest(req({ text: 'Hi.' }, { headers: { origin: 'https://evil.example' } }), { env })).status).toBe(403);
     expect((await handleTtsRequest(req({ nope: 1 }), { env })).status).toBe(400);

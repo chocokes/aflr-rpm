@@ -5,7 +5,7 @@ import { APP } from '@/db/defaults';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
 import { activeDatesFrom, lastNDays, minutesByDate, studyStreak, subjectPerformance, topicPerformance } from '@/lib/analytics';
 import { isDue } from '@/lib/srs';
-import { formatDate, formatDuration, LETTERS } from '@/lib/utils';
+import { formatDate, formatDateTime, formatDuration, LETTERS } from '@/lib/utils';
 import type { ExamAttempt, Question } from '@/types';
 
 /** PDFs are generated entirely on this device; nothing is uploaded. */
@@ -112,7 +112,7 @@ export async function downloadExamReport(attempt: ExamAttempt, questions: Questi
     ['Time used', formatDuration(r.durationMs)],
     ['Outcome', r.passed ? 'PASSED (practice)' : 'NOT YET PASSED (practice)'],
     ['Rule applied', r.passRule],
-    ['Submitted', formatDate(attempt.submittedAt, { dateStyle: 'medium', timeStyle: 'short' } as Intl.DateTimeFormatOptions)],
+    ['Submitted', formatDateTime(attempt.submittedAt)],
   ], { columnStyles: { 0: { cellWidth: 150 } } });
 
   const subj = Object.entries(r.bySubject);

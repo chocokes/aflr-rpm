@@ -98,6 +98,12 @@ export function formatDate(iso?: string, opts: Intl.DateTimeFormatOptions = { mo
   return d.toLocaleDateString(undefined, opts);
 }
 
+/** Date and time, e.g. "Dec 14, 2026, 5:05 PM". (toLocaleDateString throws on timeStyle, so use this.) */
+export function formatDateTime(iso?: string): string {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
 }

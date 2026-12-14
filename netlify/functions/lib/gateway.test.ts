@@ -52,6 +52,18 @@ describe('AI gateway', () => {
     expect(text).not.toContain('AIza');
   });
 
+  it("answers the site's own status check, which browsers send without an Origin header", async () => {
+    // Browsers omit Origin on same-origin GET requests, so this is how the deployed app calls it.
+    const own = await handleAiRequest(new Request(`${SITE}/api/ai/status`), { env });
+    expect(own.status).toBe(200);
+    expect((await own.json()).providers.filter((p: { configured: boolean }) => p.configured).map((p: { id: string }) => p.id)).toEqual(['groq', 'gemini']);
+    // A foreign page is still refused, and using a provider still requires an allowed Origin.
+    expect((await handleAiRequest(new Request(`${SITE}/api/ai/status`, { headers: { origin: 'https://evil.example' } }), { env })).status).toBe(403);
+    const f = okFetch();
+    expect((await handleAiRequest(new Request(`${SITE}/api/ai`, { method: 'POST', body: JSON.stringify(ask) }), { env, fetchImpl: f as unknown as typeof fetch })).status).toBe(403);
+    expect(f).not.toHaveBeenCalled();
+  });
+
   it('refuses other origins on Netlify', async () => {
     const res = await handleAiRequest(post(ask, { origin: 'https://evil.example' }), { env, fetchImpl: okFetch() as unknown as typeof fetch });
     expect(res.status).toBe(403);

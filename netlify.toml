@@ -23,10 +23,14 @@
   status = 200
 
 # ---------- Security headers (all responses) ----------
+# script-src: 'wasm-unsafe-eval' lets WebAssembly compile (offline AI, OCR). blob: lets the offline-AI
+# worker import ONNX Runtime's loader from the SHA-256-verified copy in browser storage (Transformers.js
+# hands it over as a blob: URL), so the model loads with no network. Only code already running on
+# this site can create such a URL; inline scripts, eval and other sites' scripts stay blocked.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data: https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     # Cross-origin isolation enables multi-threaded WebAssembly for the offline AI model.
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Embedder-Policy = "require-corp"

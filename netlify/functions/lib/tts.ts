@@ -9,7 +9,7 @@
  * Sentences only (≤ 600 characters); per-IP and daily character limits bound cost. Text is
  * never logged.
  */
-import { originAllowed, type Env } from './gateway.ts';
+import { originAllowed, statusOriginAllowed, type Env } from './gateway.ts';
 
 export interface TtsContext { env: Env; clientIp?: string; fetchImpl?: typeof fetch; now?: () => number }
 type TtsProvider = 'groq' | 'other';
@@ -74,11 +74,13 @@ function explain(status: number, text: string): { code: string; message: string;
 export async function handleTtsRequest(request: Request, ctx: TtsContext): Promise<Response> {
   const env = ctx.env;
   const url = new URL(request.url);
-  if (!originAllowed(request.headers.get('origin'), env)) return json(403, { ok: false, code: 'FORBIDDEN', message: 'Origin not allowed' });
+  const isStatus = request.method === 'GET' && url.pathname.endsWith('/status');
+  const origin = request.headers.get('origin');
+  if (!(isStatus ? statusOriginAllowed(origin, env) : originAllowed(origin, env))) return json(403, { ok: false, code: 'FORBIDDEN', message: 'Origin not allowed' });
 
   const cfg = ttsConfig(env);
   const order = (['groq', 'other'] as TtsProvider[]).filter((p) => cfg[p].configured);
-  if (request.method === 'GET' && url.pathname.endsWith('/status')) {
+  if (isStatus) {
     return json(200, { ok: true, configured: order.length > 0, providers: order });
   }
   if (request.method !== 'POST') return json(405, { ok: false, code: 'BAD_REQUEST', message: 'Method not allowed' });

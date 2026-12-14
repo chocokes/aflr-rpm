@@ -26,6 +26,29 @@ test.describe('offline', () => {
     await page.getByRole('spinbutton', { name: 'Questions' }).fill('3');
     await page.getByRole('button', { name: 'Start examination' }).click();
     await expect(page.getByText('Question 1 of 3')).toBeVisible();
+    // Answer and submit offline; the score is saved on the device and survives a relaunch.
+    const choices = page.getByRole('radiogroup', { name: 'Answer choices' }).getByRole('radio');
+    for (let i = 0; i < 3; i++) {
+      await choices.nth(0).click();
+      if (i < 2) await page.getByRole('button', { name: /Next/ }).click();
+    }
+    await page.getByRole('button', { name: /Finish/ }).click();
+    await page.getByRole('button', { name: 'Submit now' }).click();
+    await expect(page).toHaveURL(/\/exams\/results\//);
+    const score = (await page.getByText(/\d+(\.\d+)?%/).first().innerText()).trim();
+    await page.reload();
+    await expect(page.getByText(score).first()).toBeVisible();
+    await page.goto('/reports');
+    await expect(page.getByRole('heading', { name: 'Examination reports' }).locator('..').getByText('Random Examination')).toBeVisible();
+
+    // Flashcards and notes work offline too.
+    await page.goto('/flashcards');
+    await expect(page.getByText(/\d+ left in this session/)).toBeVisible();
+    await page.goto('/notes');
+    await page.getByRole('button', { name: 'New note' }).click();
+    await page.getByRole('dialog', { name: 'New note' }).getByLabel('Title').fill('Written offline');
+    await page.getByRole('dialog', { name: 'New note' }).getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByText('Written offline')).toBeVisible();
 
     // HIMMEL says honestly why it cannot answer, instead of pretending.
     await page.goto('/himmel');
@@ -33,6 +56,11 @@ test.describe('offline', () => {
     await page.keyboard.press('Enter');
     await expect(page.getByText(/offline|no offline model|Download an offline model/i).first()).toBeVisible({ timeout: 20_000 });
 
+    // Back online: the app works normally and nothing written offline was lost.
     await context.setOffline(false);
+    await page.goto('/notes');
+    await expect(page.getByText('Written offline')).toBeVisible();
+    await page.goto('/reports');
+    await expect(page.getByRole('heading', { name: 'Examination reports' }).locator('..').getByText('Random Examination')).toBeVisible();
   });
 });

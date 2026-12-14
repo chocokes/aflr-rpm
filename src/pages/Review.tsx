@@ -8,7 +8,7 @@ import { invalidateKnowledge } from '@/ai/rag';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
 import { Card, Dialog, PageHeader, Stat, StatusBadge, Tabs, useToast } from '@/components/ui';
 import { shingles, jaccard } from '@/lib/import/parse';
-import { cx, downloadBlob, formatDate, LETTERS, nowIso } from '@/lib/utils';
+import { cx, downloadBlob, formatDate, formatDateTime, LETTERS, nowIso } from '@/lib/utils';
 import type { Question, QuestionSource, QuestionStatus, SubjectId } from '@/types';
 
 interface QcReport {
@@ -265,7 +265,7 @@ function ReportView({ report }: { report: QcReport | null }) {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card>
-        <p className="mb-3 text-sm text-muted">Built {formatDate(report.generatedAt, { dateStyle: 'medium', timeStyle: 'short' } as Intl.DateTimeFormatOptions)} by the content pipeline.</p>
+        <p className="mb-3 text-sm text-muted">Built {formatDateTime(report.generatedAt)} by the content pipeline.</p>
         <table className="w-full text-left text-sm"><tbody>
           {row('Target', report.target)}
           {row('Authored items', report.totalAuthored)}
