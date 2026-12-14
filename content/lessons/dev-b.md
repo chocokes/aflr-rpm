@@ -193,7 +193,7 @@ summary: How emotions emerge and become regulated, temperament types, and the th
 references: Bowlby, J., Attachment and Loss, Vol. 1 (Basic Books); Ainsworth, M. D. S., Blehar, M. C., Waters, E., & Wall, S., Patterns of Attachment (Erlbaum); Thomas, A., & Chess, S., Temperament and Development (Brunner/Mazel); Berk, L. E., Development Through the Lifespan (Pearson)
 
 ## Emotional development
-**Basic emotions** (happiness, interest, surprise, fear, anger, sadness, disgust) appear in the first year. The **social smile** appears at about 6–10 weeks, and laughter at about 3–4 months. **Stranger anxiety** commonly emerges in the second half of the first year, and **separation anxiety** peaks around the end of the first year to the middle of the second. **Self-conscious emotions** (shame, embarrassment, guilt, envy, pride) appear around 18–24 months and require self-awareness, shown in the **rouge (mirror) test**. **Social referencing** — looking to a caregiver's emotional reaction to decide how to respond to an uncertain situation — appears at about 8–10 months. **Emotional self-regulation** develops with brain maturation and caregiver support.
+**Basic emotions** (happiness, interest, surprise, fear, anger, sadness, disgust) appear in the first year. The **social smile** appears at about 6–10 weeks, and laughter at about 3–4 months. **Stranger anxiety** commonly emerges in the second half of the first year, and **separation anxiety** peaks around the end of the first year to the middle of the second. **Self-conscious emotions** require self-awareness, shown by self-recognition in the **rouge (mirror) test** at about 15–24 months. Embarrassment, empathy and envy appear soon after; the **self-evaluative** emotions (pride, shame, guilt) appear around 2½–3 years, once children know standards and rules (Lewis). **Social referencing** — looking to a caregiver's emotional reaction to decide how to respond to an uncertain situation — appears at about 8–10 months. **Emotional self-regulation** develops with brain maturation and caregiver support.
 
 ## Temperament
 Temperament is early-appearing, stable individual differences in reactivity and self-regulation.
@@ -226,7 +226,7 @@ Ainsworth's **Strange Situation** observes 1–2-year-olds through separations a
 - Social smile :: A smile evoked by the human face, appearing at about 6–10 weeks.
 - Stranger anxiety :: Wariness of unfamiliar adults in the second half of the first year.
 - Social referencing :: Using a trusted person's emotional reaction to interpret an uncertain situation.
-- Self-conscious emotions :: Emotions such as shame, guilt and pride that involve evaluating the self.
+- Self-conscious emotions :: Emotions such as embarrassment, pride, shame and guilt that need self-awareness; pride, shame and guilt also need knowledge of standards.
 - Goodness of fit :: The match between a child's temperament and the environment's demands.
 - Effortful control :: The capacity to voluntarily suppress a dominant response in favor of a less dominant one.
 - Contact comfort :: The soothing effect of soft physical contact, shown in Harlow's studies.

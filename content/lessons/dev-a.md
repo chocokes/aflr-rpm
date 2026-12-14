@@ -12,7 +12,7 @@ Developmental psychology is the scientific study of **systematic change and cont
 - **Cognitive** — thinking, memory, language, problem solving.
 - **Socioemotional** — emotions, personality, relationships, moral reasoning.
 
-Baltes' **lifespan perspective** adds that development is lifelong, multidirectional (gains and losses happen together), plastic (open to change), multidisciplinary and embedded in history and culture. Influences can be **normative age-graded** (puberty, school entry), **normative history-graded** (a pandemic, a war that a whole cohort experiences) or **nonnormative** (a rare accident, winning the lottery).
+Baltes' **lifespan perspective** adds that development is lifelong, multidimensional (biological, cognitive and socioemotional), multidirectional (gains and losses happen together), plastic (open to change), multidisciplinary and contextual (embedded in history and culture). Influences can be **normative age-graded** (puberty, school entry), **normative history-graded** (a pandemic, a war that a whole cohort experiences) or **nonnormative** (a rare accident, winning the lottery).
 
 ## The basic issues
 Most theories take a position on three debates:
@@ -39,10 +39,10 @@ Bronfenbrenner's **ecological systems theory** describes nested layers: the **mi
 - **Sequential (cross-sequential)** — follow several cohorts longitudinally; separates age, cohort and time-of-measurement effects (Schaie's Seattle Longitudinal Study).
 - **Microgenetic** — observe children intensively while a change is happening, such as learning a new strategy.
 
-Only **experiments** (random assignment plus manipulation) support causal conclusions; correlational studies show association only. Research with children requires **parental informed consent plus the child's assent**, protection from harm and confidentiality.
+**Experiments** (random assignment plus manipulation) give the strongest evidence of cause and effect; correlational studies show association and cannot by themselves establish causation. Research with children requires **parental informed consent plus the child's assent**, protection from harm and confidentiality.
 
 ### TERMS
-- Lifespan perspective :: Baltes' view that development is lifelong, multidirectional, plastic, multidisciplinary and contextual.
+- Lifespan perspective :: Baltes' view that development is lifelong, multidimensional, multidirectional, plastic, multidisciplinary and contextual.
 - Normative history-graded influence :: An event that affects a whole generation at about the same time, such as an economic depression or pandemic.
 - Cohort effect :: Differences caused by the historical period in which a group grew up rather than by age itself.
 - Cross-sectional design :: Comparing people of different ages at a single point in time.
@@ -97,10 +97,10 @@ Chromosomal abnormalities include:
 Development follows **cephalocaudal** (head to tail) and **proximodistal** (center outward) patterns.
 
 ## Teratogens and maternal factors
-A **teratogen** is any environmental agent that causes prenatal damage. Effects depend on dose, heredity, other negative influences and **timing**: structures are most vulnerable during their **critical (sensitive) period**, mostly in the embryonic period. Key teratogens include **alcohol** (fetal alcohol spectrum disorder: facial abnormalities, small head, intellectual and behavioral problems), **thalidomide** (limb deformities), **rubella** (deafness, heart and eye defects), **tobacco** (low birth weight), **mercury and lead**, and **maternal stress**. Rh incompatibility can harm a second Rh-positive fetus of an Rh-negative mother.
+A **teratogen** is any environmental agent that causes prenatal damage. Effects depend on dose, heredity, other negative influences and **timing**: each structure is most vulnerable during its **critical period**, while it is forming, so most major malformations arise in the embryonic period; later exposure more often affects growth and function. Key teratogens include **alcohol** (fetal alcohol spectrum disorder: facial abnormalities, small head, intellectual and behavioral problems), **thalidomide** (limb deformities), **rubella** (deafness, heart and eye defects), **tobacco** (low birth weight), **mercury and lead**, and **maternal stress**. Rh incompatibility can harm a second Rh-positive fetus of an Rh-negative mother.
 
 ## Birth and the newborn
-Labor has three stages: **dilation and effacement of the cervix**, **delivery of the baby** and **delivery of the placenta**. The **Apgar scale** rates appearance (color), pulse, grimace (reflex irritability), activity (muscle tone) and respiration at 1 and 5 minutes (0–2 each; 7–10 is good). **Preterm** infants are born before 37 weeks; **small-for-date** infants weigh less than expected for their gestational age and are generally at greater risk. Newborn reflexes include the **rooting, sucking, Moro (startle), palmar grasp, Babinski and stepping** reflexes; most disappear in the first months as the cortex matures. The **Brazelton Neonatal Behavioral Assessment Scale (NBAS)** evaluates newborn reflexes and responsiveness.
+Labor has three stages: **dilation and effacement of the cervix**, **delivery of the baby** and **delivery of the placenta**. The **Apgar scale** rates appearance (color), pulse, grimace (reflex irritability), activity (muscle tone) and respiration at 1 and 5 minutes (0–2 each; 7–10 is good). **Preterm** infants are born before 37 weeks; **small-for-date** (small for gestational age, SGA) infants weigh less than expected for their gestational age (below the 10th percentile) and are generally at greater risk. Newborn reflexes include the **rooting, sucking, Moro (startle), palmar grasp, Babinski and stepping** reflexes; most disappear in the first months as the cortex matures. The **Brazelton Neonatal Behavioral Assessment Scale (NBAS)** evaluates newborn reflexes and responsiveness.
 
 ### TERMS
 - Allele :: One of two or more alternative forms of a gene.

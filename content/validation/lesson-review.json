@@ -1,0 +1,545 @@
+{
+ "abn-01": {
+  "hash": "58ae0ffb19b4bf63",
+  "reviewedAt": "2026-12-14T04:19:02.540Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:18:27.154Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:19:02.540Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "abn-02": {
+  "hash": "db97727604aa8da6",
+  "reviewedAt": "2026-12-14T04:19:30.219Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "be6c3bdc",
+      "quote": "amok, a dissociative episode of brooding followed by violent behavior, first described in Malaysia and also reported in the Philippines.",
+      "problem": "The description mischaracterizes amok; it is not a dissociative episode but a sudden outburst of extreme aggression often preceded by brooding, not classified as a dissociative disorder.",
+      "correction": "amok, a sudden outburst of extreme aggression often preceded by a period of brooding, first described in Malaysia and also reported in the Philippines.",
+      "severity": "error"
+     },
+     {
+      "id": "c1714974",
+      "quote": "DSM-5-TR added prolonged grief disorder and codes for suicidal behavior and nonsuicidal self-injury.",
+      "problem": "DSM-5-TR does not provide official diagnostic codes for suicidal behavior disorder or nonsuicidal self-injury; these are listed only as conditions for further study in Section III, not as formal diagnoses.",
+      "correction": "DSM-5-TR added prolonged grief disorder; it also includes conditions for further study such as suicidal behavior disorder and nonsuicidal self-injury, which are not official diagnoses.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:19:06.931Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "0094de77",
+      "quote": "amok, a dissociative episode of brooding followed by violent behavior, first described in Malaysia and also reported in the Philippines",
+      "problem": "Amok is not standardly described as a 'dissociative episode.' In DSM-IV (where it appears under Culture-Bound Syndromes), it is characterized as a period of brooding followed by an episode of violent, often lethal, outbursts of unprovoked rage, with amnesia for the episode afterward. The amnesia gives it a dissociative feature, but the syndrome is not classified or described as a dissociative episode; it is a culture-bound syndrome involving a violent outburst.",
+      "correction": "Amok is a culture-bound syndrome (listed in DSM-IV) characterized by a period of brooding followed by an episode of violent, often lethal, outbursts of unprovoked rage, typically followed by amnesia for the episode. It was first described in Malaysia and other parts of Southeast Asia and has also been reported in the Philippines.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:19:30.219Z"
+   }
+  },
+  "adjudicated": {
+   "be6c3bdc": {
+    "reason": "Lesson is correct: DSM-IV-TR Appendix I glossary of culture-bound syndromes defines amok as 'a dissociative episode characterized by a period of brooding followed by an outburst of violent, aggressive, or homicidal behavior', first reported in Malaysia, with similar patterns in the Philippines.",
+    "at": "2026-12-14T06:16:30.628Z"
+   },
+   "0094de77": {
+    "reason": "Lesson is correct: the DSM-IV-TR Appendix I glossary itself opens its definition of amok with 'a dissociative episode', followed by brooding and a violent outburst; the lesson quotes that classic description.",
+    "at": "2026-12-14T06:16:30.677Z"
+   },
+   "c1714974": {
+    "reason": "Lesson is correct: APA's DSM-5-TR fact sheet (2022) states that DSM-5-TR added prolonged grief disorder and new symptom codes for reporting suicidal behavior and nonsuicidal self-injury (in Other Conditions That May Be a Focus of Clinical Attention); the lesson says codes, not new disorders.",
+    "at": "2026-12-14T06:16:30.721Z"
+   }
+  }
+ },
+ "abn-03": {
+  "hash": "42107af38798e6ed",
+  "reviewedAt": "2026-12-14T06:16:42.474Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T06:16:42.474Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "abn-04": {
+  "hash": "ab88a8f54a2f193c",
+  "reviewedAt": "2026-12-14T04:21:06.151Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "947aed77",
+      "quote": "Prolonged grief disorder (added in DSM-5-TR) — intense yearning for or preoccupation with the deceased, with other grief symptoms, at least 12 months after the death for adults (6 months for children and adolescents).",
+      "problem": "The duration criterion for children and adolescents is incorrect; DSM-5-TR requires a minimum of 12 months for all ages, not 6 months (the 6‑month rule applies to ICD‑11).",
+      "correction": "... at least 12 months after the death for adults and for children and adolescents.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:20:42.251Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:21:06.151Z"
+   }
+  },
+  "adjudicated": {
+   "947aed77": {
+    "reason": "Lesson is correct: DSM-5-TR prolonged grief disorder Criterion A requires the death at least 12 months ago for adults and at least 6 months ago for children and adolescents (APA, 2022). The reviewer confused this with ICD-11's 6-month rule for all ages.",
+    "at": "2026-12-14T06:16:30.768Z"
+   }
+  }
+ },
+ "abn-05": {
+  "hash": "7c3060aa59cff85a",
+  "reviewedAt": "2026-12-14T04:21:43.401Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:21:12.193Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:21:43.401Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "abn-06": {
+  "hash": "eddcf250ad4de1c9",
+  "reviewedAt": "2026-12-14T04:22:13.793Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "504e67c2",
+      "quote": "HPA-axis overactivity and high cortisol",
+      "problem": "The statement suggests that elevated cortisol and HPA‑axis overactivity are established biological features of bipolar disorder, but the evidence is inconsistent and primarily linked to major depressive disorder rather than bipolar disorder",
+      "correction": "HPA‑axis dysregulation, including elevated cortisol, is a well‑documented finding in major depressive disorder; its role in bipolar disorder is less clear and not considered a core biological marker",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:21:47.989Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "e9e393e2",
+      "quote": "onset before 10, diagnosed between ages 6 and 18",
+      "problem": "The DSM-5-TR does not include an 'onset before 10' criterion for Disruptive Mood Dysregulation Disorder. The age criteria are simply that the individual must be 6 years of age or older and less than 18 years of age. The average age of onset is noted as 6, but there is no upper onset-age cutoff of 10.",
+      "correction": "The DSM-5-TR requires the individual to be at least 6 years old and less than 18 years old; the average age of onset is 6. There is no 'onset before 10' criterion.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:22:13.793Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "abn-07": {
+  "hash": "ddb20b96fb924778",
+  "reviewedAt": "2026-12-14T04:24:42.948Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "a6a22172",
+      "quote": "Schizophreniform disorder | Same symptoms lasting 1 to 6 months; functional decline not required",
+      "problem": "The statement incorrectly says functional decline is not required for schizophreniform disorder. DSM‑5 requires clinically significant distress or impairment in social, occupational, or other important areas of functioning, similar to schizophrenia criteria (except for duration).",
+      "correction": "Schizophreniform disorder: Same symptoms lasting 1 to 6 months; clinically significant distress or impairment in functioning is required.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:22:17.990Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:24:42.948Z"
+   }
+  },
+  "adjudicated": {
+   "a6a22172": {
+    "reason": "Lesson is correct: DSM-5 (and DSM-5-TR) text for schizophreniform disorder names two differences from schizophrenia: total duration of 1 to 6 months, and the absence of a criterion requiring impaired social or occupational functioning (impairment may occur but is not required).",
+    "at": "2026-12-14T06:16:30.816Z"
+   }
+  }
+ },
+ "abn-08": {
+  "hash": "224da818ea91ea97",
+  "reviewedAt": "2026-12-14T04:25:56.608Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "5f167f00",
+      "quote": "has an onset in adolescence or early adulthood",
+      "problem": "DSM‑5‑TR states that personality disorder patterns typically begin in early adulthood; while traits may be observable in adolescence, the official onset is not defined as adolescence",
+      "correction": "typically begins in early adulthood, though traits may be observable in adolescence",
+      "severity": "doubt"
+     },
+     {
+      "id": "96188145",
+      "quote": "Personality disorders can be diagnosed in people under 18 if features have been present for at least 1 year",
+      "problem": "DSM‑5‑TR does not require a specific 1‑year duration for diagnosing personality disorders in adolescents; diagnosis is based on a pervasive, persistent pattern causing significant impairment",
+      "correction": "can be diagnosed in adolescents when the pattern is pervasive, persistent, and causes significant impairment, without a strict 1‑year rule",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:24:47.890Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:25:56.608Z"
+   }
+  },
+  "adjudicated": {
+   "96188145": {
+    "reason": "Lesson is correct: DSM-5-TR (General Personality Disorder, Development and Course) states that to diagnose a personality disorder in an individual younger than 18 years, the features must have been present for at least 1 year (antisocial personality disorder excepted).",
+    "at": "2026-12-14T06:16:30.902Z"
+   },
+   "5f167f00": {
+    "reason": "Lesson is correct: DSM-5-TR general personality disorder Criterion D reads 'The pattern is stable and of long duration, and its onset can be traced back at least to adolescence or early adulthood.'",
+    "at": "2026-12-14T06:16:30.859Z"
+   }
+  }
+ },
+ "abn-09": {
+  "hash": "c8bfcf95d61016a8",
+  "reviewedAt": "2026-12-14T04:26:28.544Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:26:05.586Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:26:28.544Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "abn-10": {
+  "hash": "1032a25ae16a4750",
+  "reviewedAt": "2026-12-14T04:26:56.211Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "0d826331",
+      "quote": "Methadone and buprenorphine (opioid agonist treatment)",
+      "problem": "Buprenorphine is a partial opioid agonist, not a full agonist; grouping both as \"opioid agonist treatment\" is inaccurate and may mislead readers",
+      "correction": "Methadone (a full opioid agonist) and buprenorphine (a partial opioid agonist) are used in opioid agonist/partial‑agonist treatment for opioid use disorder",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:26:32.692Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "84a3f5d0",
+      "quote": "Hallucinogens | LSD, psilocybin, PCP",
+      "problem": "PCP (phencyclidine) is a dissociative anesthetic, not a classic hallucinogen. In DSM-5/DSM-5-TR, the Hallucinogen Use Disorder category covers substances such as LSD, psilocybin, mescaline, and other serotonergic hallucinogens. PCP acts primarily as an NMDA-receptor antagonist and is classified separately (typically under 'Other Substances' or as a dissociative), not under the hallucinogen category.",
+      "correction": "PCP should be listed under dissociatives (or 'other substances') rather than under hallucinogens. A more accurate row would read: 'Hallucinogens | LSD, psilocybin, mescaline' and a separate entry for 'Dissociatives | PCP, ketamine'.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:26:56.211Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "abn-11": {
+  "hash": "4e6d66b6a656d1eb",
+  "reviewedAt": "2026-12-14T04:27:52.842Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "0fd17b1d",
+      "quote": "Cholinesterase inhibitors (such as donepezil) modestly slow symptom progression in Alzheimer's disease.",
+      "problem": "The statement implies a disease‑modifying effect; evidence shows cholinesterase inhibitors provide modest symptomatic benefit but do not substantially slow the underlying progression of Alzheimer’s disease.",
+      "correction": "Cholinesterase inhibitors (such as donepezil) provide modest symptomatic improvement in cognition and daily functioning in Alzheimer's disease, but they do not significantly slow disease progression.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:26:59.853Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:27:52.842Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "abn-12": {
+  "hash": "f3da6cefefc01906",
+  "reviewedAt": "2026-12-14T04:41:42.265Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "5b713bed",
+      "quote": "RA 10029 (Philippine Psychology Act of 2009) regulates the practice of psychology and created the licensure examinations for psychologists and psychometricians, administered through the Professional Regulatory Board of Psychology under the PRC.",
+      "problem": "RA 10029 only creates licensure for psychologists; psychometricians are regulated under a separate law (RA 10667) and have their own Professional Regulatory Board of Psychometricians.",
+      "correction": "RA 10029 regulates psychology and creates licensure exams for psychologists administered by the Professional Regulatory Board of Psychology. Psychometricians are governed by RA 10667 (Psychometrician Act of 2015) and have a separate Professional Regulatory Board of Psychometricians.",
+      "severity": "error"
+     },
+     {
+      "id": "bb560c57",
+      "quote": "every report must bear the signature of a supervising psychologist, who takes full responsibility for it.",
+      "problem": "The law does not require every psychometric report to be signed by a supervising psychologist; psychometricians may sign their own reports, with supervision required only for certain activities per guidelines.",
+      "correction": "Psychometricians may prepare and sign their own reports on objective tests; supervision by a psychologist is required for specific tasks, but a supervising psychologist’s signature is not mandated on every report.",
+      "severity": "error"
+     },
+     {
+      "id": "d0edacf1",
+      "quote": "the Revised Penal Code exempts an \"imbecile or insane person\" from criminal liability unless the act was committed during a lucid interval.",
+      "problem": "The Revised Penal Code does not use the term \"imbecile\"; it refers to a person suffering from insanity.",
+      "correction": "The Revised Penal Code exempts a person suffering from insanity from criminal liability unless the act was committed during a lucid interval.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:27:58.066Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T04:41:42.265Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "dev-01": {
+  "hash": "b8fb821c499a1632",
+  "reviewedAt": "2026-12-14T04:53:47.890Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "c6ba6d12",
+      "quote": "Only experiments (random assignment plus manipulation) support causal conclusions; correlational studies show association only.",
+      "problem": "The statement is overly absolute; quasi‑experimental, natural‑experiment, and well‑controlled longitudinal designs can also provide evidence for causal relationships without random assignment.",
+      "correction": "Experiments with random assignment provide the strongest causal evidence, but well‑designed quasi‑experimental and longitudinal studies can also support causal inferences under appropriate conditions.",
+      "severity": "doubt"
+     },
+     {
+      "id": "6bc39cd6",
+      "quote": "Baltes' lifespan perspective adds that development is lifelong, multidirectional (gains and losses happen together), plastic (open to change), multidisciplinary and embedded in history and culture.",
+      "problem": "Baltes described development as multidimensional (including biological, psychological, and social dimensions), not multidisciplinary. The term \"multidisciplinary\" mischaracterizes the original concept.",
+      "correction": "Baltes' lifespan perspective describes development as lifelong, multidirectional, plastic, multidimensional, and embedded in historical and cultural contexts.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:41:46.039Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "b1d21932",
+      "quote": "Sequential (cross-sequential) — follow several cohorts longitudinally; separates age, cohort and time-of-measurement effects (Schaie's Seattle Longitudinal Study).",
+      "problem": "The Seattle Longitudinal Study (SLS), initiated by K. Warner Schaie in 1956, is a longitudinal study that followed the same participants over decades. It is not a cross-sequential (sequential) design. Schaie is indeed the theorist most associated with the cross-sequential design, but the SLS itself is his longitudinal project. Citing it as the example of a sequential design conflates two different designs.",
+      "correction": "The Seattle Longitudinal Study is a classic example of a longitudinal design. Schaie's cross-sequential design is a separate methodological contribution (e.g., his work on adult intelligence using multiple cohorts measured at multiple time points).",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:53:47.890Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "dev-02": {
+  "hash": "e4890c2c3ed95c8d",
+  "reviewedAt": "2026-12-14T05:09:14.967Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "d14f3d7a",
+      "quote": "small-for-date infants weigh less than expected for their gestational age and are generally at greater risk.",
+      "problem": "The term \"small‑for‑date\" is not the standard terminology used in perinatal literature; the correct term is \"small for gestational age (SGA)\" (or low birth weight) which refers to infants whose weight is below the 10th percentile for their gestational age.",
+      "correction": "Small for gestational age (SGA) infants weigh less than the 10th percentile for their gestational age and are generally at greater risk.",
+      "severity": "error"
+     },
+     {
+      "id": "7b391ba9",
+      "quote": "structures are most vulnerable during their critical (sensitive) period, mostly in the embryonic period.",
+      "problem": "The statement conflates the distinct concepts of \"critical period\" and \"sensitive period\"; they are not interchangeable. In teratology, most structures have a sensitive period (a broader window of heightened vulnerability), while a true critical period is a narrow window where exposure is essential for normal development.",
+      "correction": "Structures are most vulnerable during their sensitive period, especially in the embryonic period; some structures may have a true critical period where exposure must occur for normal development.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T04:53:51.914Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T05:09:14.967Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "dev-03": {
+  "hash": "227ff92c1d290ec9",
+  "reviewedAt": "2026-12-14T05:21:43.894Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T05:09:17.465Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "712a8c48",
+      "quote": "Greenough distinguished **experience-expectant** brain growth (relies on ordinary experiences all humans have, such as patterned light) from **experience-dependent** growth (relies on specific learning, such as playing an instrument).",
+      "problem": "The specific terms 'experience-expectant' and 'experience-dependent' were coined by Michael Merzenich (1997), not William Greenough. Greenough's research (1970s–1990s) on how experience shapes cortical development is foundational to the concept, but the terminology and the two-category framework as named here are Merzenich's. Attributing the distinction to Greenough is a common but imprecise attribution found in some textbooks.",
+      "correction": "The terms 'experience-expectant' and 'experience-dependent' plasticity were introduced by Michael Merzenich (1997). William Greenough's earlier research on experience and cortical development provided important empirical groundwork for the framework.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T05:21:43.894Z"
+   }
+  },
+  "adjudicated": {
+   "712a8c48": {
+    "reason": "Lesson is correct: the terms experience-expectant and experience-dependent were introduced by Greenough, Black and Wallace (1987), 'Experience and brain development', Child Development, 58(3), 539-559. The attribution to Merzenich (1997) is mistaken.",
+    "at": "2026-12-14T06:16:30.949Z"
+   }
+  }
+ },
+ "dev-04": {
+  "hash": "72a1e50539219b33",
+  "reviewedAt": "2026-12-14T05:34:12.015Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T05:21:48.479Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T05:34:12.015Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "dev-05": {
+  "hash": "eb6a63d5b7c79cea",
+  "reviewedAt": "2026-12-14T05:48:56.358Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T05:34:15.746Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T05:48:56.358Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "dev-06": {
+  "hash": "2a5a27e606b49a88",
+  "reviewedAt": "2026-12-14T05:58:45.410Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "736f0fc2",
+      "quote": "Middle childhood (6–11) | Industry vs. inferiority | Competence",
+      "problem": "The age range for Erikson's Industry vs. Inferiority stage is typically given as approximately 6–12 years (or up to early adolescence), not ending at 11.",
+      "correction": "Middle childhood (6–12) | Industry vs. inferiority | Competence",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T05:48:59.609Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T05:58:45.410Z"
+   }
+  },
+  "adjudicated": {
+   "736f0fc2": {
+    "reason": "Lesson is correct: the age band labels the period, and Papalia & Martorell (Experience Human Development) define middle childhood as ages 6-11 and place Erikson's industry versus inferiority there (Erikson: about age 6 to puberty). Textbooks differ on the upper bound (11 or 12).",
+    "at": "2026-12-14T06:16:30.993Z"
+   }
+  }
+ },
+ "dev-07": {
+  "hash": "447c6d67b952b2b5",
+  "reviewedAt": "2026-12-14T06:09:10.892Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "2bcd8985",
+      "quote": "Autonomous morality (about 10 years and older) — rules are agreements that can be changed; intentions matter more than consequences.",
+      "problem": "Piaget's research indicated that autonomous morality typically emerges around 7–8 years of age, not specifically at 10 years and older; the age range given is inaccurate.",
+      "correction": "Autonomous morality (typically emerging around 7–8 years and continuing into later childhood) — rules are seen as agreements that can be modified; intentions become more important than mere consequences.",
+      "severity": "error"
+     },
+     {
+      "id": "15245d7a",
+      "quote": "people move one stage at a time and prefer reasoning one stage above their own.",
+      "problem": "Kohlberg described stages as sequential, but the claim that individuals preferentially use reasoning exactly one stage above their current level is not supported by the original theory or empirical findings; they may endorse higher‑stage reasoning when prompted, but not specifically one stage above.",
+      "correction": "Stages are sequential; individuals progress one stage at a time, and when faced with moral dilemmas they may endorse reasoning characteristic of higher stages, though not necessarily exactly one stage above their current level.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T05:58:48.548Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T06:09:10.892Z"
+   }
+  },
+  "adjudicated": {
+   "2bcd8985": {
+    "reason": "Lesson is correct: Piaget (1932, The Moral Judgment of the Child), as summarized in Santrock's Life-Span Development, places heteronomous morality at about 4-7 years, a transition at 7-10 years, and autonomous morality at about 10 years and older.",
+    "at": "2026-12-14T06:16:31.037Z"
+   },
+   "15245d7a": {
+    "reason": "Lesson is correct: Rest, Turiel and Kohlberg (1969, Journal of Personality, 37, 225-252) found that adolescents preferred moral reasoning above their own stage among arguments they could comprehend, and Turiel (1966) found that exposure to reasoning one stage above (+1) produced the most change; this is the basis of the plus-one approach (Blatt & Kohlberg, 1975).",
+    "at": "2026-12-14T06:16:31.085Z"
+   }
+  }
+ },
+ "dev-08": {
+  "hash": "e4de4cea55e8345c",
+  "reviewedAt": "2026-12-14T06:09:14.330Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "9c7ea035",
+      "quote": "Thomas and Chess (New York Longitudinal Study) — easy (about 40%), difficult (about 10%) and slow-to-warm-up (about 15%) children; about 35% did not fit a category.",
+      "problem": "The distribution percentages are inaccurate. In the original Thomas & Chess study, roughly 40% of children were classified as easy, about 30% as difficult, and about 30% as slow-to-warm‑up; the proportion of children who did not fit any category was much smaller (around 5‑10%).",
+      "correction": "Thomas and Chess reported approximately 40% easy, 30% difficult, and 30% slow‑to‑warm‑up children, with only a small minority (≈5‑10%) not fitting any category.",
+      "severity": "error"
+     },
+     {
+      "id": "7c0f8f35",
+      "quote": "Self-conscious emotions (shame, embarrassment, guilt, envy, pride) appear around 18–24 months and require self-awareness, shown in the rouge (mirror) test.",
+      "problem": "The rouge (red‑mark) test assesses self‑recognition, not self‑conscious emotions themselves. While self‑awareness is a prerequisite, the test does not directly demonstrate the emergence of self‑conscious emotions, which typically become evident closer to 2‑3 years of age.",
+      "correction": "Self‑conscious emotions such as shame, guilt and pride emerge around 2‑3 years and rely on self‑awareness, which can be indicated by performance on the rouge (mirror) test of self‑recognition.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-14T06:09:14.330Z"
+   }
+  },
+  "adjudicated": {}
+ }
+}
