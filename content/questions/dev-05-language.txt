@@ -1,0 +1,186 @@
+# SUBJECT: developmental
+# TOPIC: Language Development
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), chapter "Cognitive Development in Infancy" (language section) and later language sections
+# REF: Berk, L. E., Development Through the Lifespan (Pearson), sections on language development in infancy and childhood
+# REF: Werker, J. F., & Tees, R. C. (1984). Cross-language speech perception: Evidence for perceptual reorganization during the first year of life. Infant Behavior and Development, 7, 49–63
+# REF: Johnson, J. S., & Newport, E. L. (1989). Critical period effects in second language learning. Cognitive Psychology, 21, 60–99
+
+::E | Prelinguistic development | Identify babbling
+At about 6 months, an infant begins producing repeated consonant–vowel strings such as "ba-ba-ba" and "da-da-da." This milestone is called:
++ babbling
+- cooing
+- holophrastic speech
+- telegraphic speech
+= Babbling emerges around the middle of the first year and gradually comes to include the sounds of the infant's native language; cooing (vowel-like sounds) begins earlier, at about 2 months.
+~ Cooing consists of gurgling vowel sounds; holophrases and telegraphic speech involve real words and come later.
+
+::E | Early words | Define the holophrase
+A 14-month-old says "Milk!" while pointing at the refrigerator, meaning "I want some milk." A single word used to express a whole thought is called a:
++ holophrase
+- telegraphic sentence
+- overregularization
+- morpheme error
+= The holophrase hypothesis holds that a single word can convey the meaning of an entire sentence in early language development.
+~ Telegraphic speech uses two or more words; overregularization is misapplying a grammatical rule; the utterance contains no morpheme error.
+
+::E | Early sentences | Define telegraphic speech
+A 2-year-old says "Mommy go store" and "Doggie bark." Short, precise utterances that leave out grammatical markers and small function words are called:
++ telegraphic speech
+- babbling
+- private speech
+- child-directed speech
+= Telegraphic speech, typical of the two-word and early multiword stage, includes mainly content words (nouns and verbs) and omits articles, auxiliary verbs and inflections.
+~ Babbling has no real words; private speech is self-talk that guides behavior; child-directed speech is the way adults talk to young children.
+
+::E | Theories of language | Identify Chomsky's position
+Noam Chomsky proposed that children are born with a language acquisition device (LAD). This view holds that language development is mainly:
++ biologically prepared, with an innate sensitivity to the rules of language
+- the result of reinforcement for correct imitation
+- determined by the amount of television a child watches
+- impossible to explain without social interaction alone
+= Chomsky's nativist view proposes an innate, universal grammar that allows children to detect the rules of whatever language they hear.
+~ Reinforcement and imitation is Skinner's behaviorist position; the interactionist view stresses social input; television exposure is not a theory of language acquisition.
+
+::E | Early words | Identify overextension
+A toddler calls every man she sees "Daddy" and every round object "ball." Applying a word to a wider range of objects than adults would is called:
++ overextension
+- underextension
+- overregularization
+- fast mapping
+= Overextension is a common early word-learning error in which a word's meaning is applied too broadly, often on the basis of perceptual similarity.
+~ Underextension is applying a word too narrowly; overregularization concerns grammatical rules; fast mapping is rapid learning of a word's meaning.
+
+::E | Environmental input | Identify child-directed speech
+Caregivers often speak to infants in short sentences with a higher pitch, exaggerated intonation and frequent repetition. This style is called:
++ child-directed speech
+- telegraphic speech
+- private speech
+- recasting
+= Child-directed speech (sometimes called "motherese" or "parentese") captures infants' attention and helps them segment and learn language; it is used by adults across many cultures.
+~ Telegraphic speech and private speech are produced by children; recasting is a specific technique of rephrasing a child's utterance.
+
+::M | Early words | Identify underextension
+A 2-year-old uses the word "cat" only for the family's own cat and does not apply it to cats in picture books or in the neighborhood. This error is called:
++ underextension
+- overextension
+- overregularization
+- holophrastic speech
+= Underextension is applying a word too narrowly, so that it refers to only some members of the category it names.
+~ Overextension applies a word too broadly; overregularization involves grammatical rules; a holophrase is a one-word sentence.
+
+::M | Grammar | Identify overregularization
+A 4-year-old who used to say "went" and "feet" now says "goed" and "foots." This change shows that the child:
++ has learned general grammatical rules and is applying them to irregular words
+- is regressing in language development
+- is imitating adult speech exactly
+- has a specific language impairment
+= Overregularization shows that children are not simply imitating; they have extracted rules such as adding "-ed" for past tense and "-s" for plurals and temporarily overapply them to exceptions.
+~ The errors reflect progress in rule learning, not regression; adults rarely say "goed," so it is not imitation; overregularization is a normal phase, not a sign of impairment.
+
+::M | Vocabulary growth | Define fast mapping
+After hearing "Please hand me the chromium tray, not the blue one" only once, a preschooler correctly connects the new word "chromium" with a color. This ability is called:
++ fast mapping
+- overextension
+- babbling drift
+- metalinguistic awareness
+= Fast mapping is connecting a new word with an underlying concept after only a brief encounter; it helps explain the rapid vocabulary growth of the preschool years.
+~ Overextension is an error of applying a word too broadly; babbling drift refers to babbling taking on native-language sounds; metalinguistic awareness is thinking about language itself.
+
+::M | Vocabulary growth | Identify the vocabulary spurt
+After slowly acquiring their first 50 or so words, many toddlers rapidly accelerate the rate at which they learn new words. This vocabulary spurt typically begins at around:
++ 18 months
+- 6 months
+- 10 months
+- 4 years
+= Many children show a sharp increase in the rate of word learning at about 18 months, once their spoken vocabulary reaches about 50 words, although some children's vocabulary grows more gradually.
+~ At 6 and 10 months most infants are still babbling or have only first words; by age 4 vocabulary growth is already well underway.
+
+::M | Biological foundations | Identify Broca's area
+An adult who has suffered damage to an area of the left frontal lobe speaks slowly and with great effort, omitting grammatical words, though comprehension is relatively preserved. The damaged area is most likely:
++ Broca's area
+- Wernicke's area
+- the occipital lobe
+- the cerebellum
+= Broca's area, in the left frontal lobe, is involved in speech production and grammatical processing; damage produces Broca's (expressive) aphasia.
+~ Damage to Wernicke's area in the left temporal lobe impairs comprehension and produces fluent but meaningless speech; the occipital lobe processes vision; the cerebellum coordinates movement.
+
+::M | Environmental input | Explain joint attention and word learning
+A mother names objects at the moment her baby is already looking at them, and her baby learns words faster than infants whose mothers name objects the baby is not attending to. This finding highlights the role of:
++ joint attention
+- habituation
+- overregularization
+- deferred imitation
+= In joint attention, caregiver and infant focus on the same object; labeling objects during joint attention helps infants link words to their referents and predicts faster vocabulary growth.
+~ Habituation is reduced response to repeated stimuli; overregularization is a grammatical error; deferred imitation involves reproducing a model's behavior later.
+
+::M | Environmental input | Identify recasting
+A child says, "The dog runned away," and the parent replies, "Yes, the dog ran away, didn't he?" This adult strategy of rephrasing the child's utterance in a correct form is called:
++ recasting
+- labeling
+- overextension
+- babbling
+= Recasting is rephrasing something the child has said, often as a question or with a correct grammatical form; it provides corrective feedback without interrupting the conversation.
+~ Labeling is naming objects; overextension and babbling are characteristics of children's speech, not adult strategies.
+
+::M | Theories of language | Evaluate the behaviorist account
+Which observation most strongly challenges B. F. Skinner's view that children learn language mainly through imitation and reinforcement?
++ Children produce novel sentences and rule-based errors, such as "I goed," that they have never heard
+- Children learn the words of the language spoken around them
+- Children's vocabularies are larger when parents talk to them more
+- Children sometimes repeat words that adults say
+= Because children create sentences they have never heard and make errors adults do not model, language cannot be explained by imitation and reinforcement alone; parents also tend to reinforce truthfulness more than grammar.
+~ Learning the surrounding language, the link between input and vocabulary, and occasional repetition are all consistent with a learning account rather than contradicting it.
+
+::D | Word-learning constraints | Apply the mutual exclusivity bias
+A toddler who knows the word "cup" is shown a cup and an unfamiliar kitchen gadget and asked, "Show me the wug." She picks the gadget. She is relying on:
++ the mutual exclusivity bias, the assumption that each object has only one basic label
+- overextension of the word "cup"
+- syntactic bootstrapping from the verb in the sentence
+- the vocabulary spurt alone
+= Markman's mutual exclusivity bias leads children to assume that a new word refers to an object that does not already have a name, which helps them learn new words quickly.
+~ The child does not apply "cup" too broadly; the sentence contains no informative grammatical frame for bootstrapping; the vocabulary spurt describes a rate of learning, not a strategy.
+
+::D | Word-learning constraints | Identify syntactic bootstrapping
+A 2-year-old hears "The duck is gorping the bunny" and infers that "gorp" names an action the duck does to the bunny. Using sentence structure to infer the meaning of a new word is called:
++ syntactic bootstrapping
+- semantic bootstrapping
+- fast mapping of nouns
+- mutual exclusivity
+= Gleitman's syntactic bootstrapping proposes that children use the grammatical frame of a sentence (here, a transitive verb frame) to work out word meanings, which is especially useful for learning verbs.
+~ Semantic bootstrapping runs in the other direction, using word meanings to discover grammar; the word here is a verb rather than a noun; mutual exclusivity concerns labeling unnamed objects.
+
+::D | Sensitive periods | Interpret second-language research
+Johnson and Newport tested Chinese and Korean immigrants who had moved to the United States at different ages. Those who arrived in early childhood scored like native speakers on English grammar, while later arrivals scored progressively lower. This finding supports:
++ a sensitive period for language acquisition
+- the view that adults learn second-language grammar more easily than children
+- the claim that grammar is learned only through formal instruction
+- the view that age of arrival is unrelated to language mastery
+= Grammatical proficiency declined with age of arrival, which is consistent with a sensitive period for acquiring a language's grammar. Many researchers prefer "sensitive" to "critical" because later learning remains possible.
+~ The results show a child advantage, not an adult one; immigrants who arrived as young children acquired grammar through immersion rather than only formal instruction; age of arrival was strongly related to proficiency.
+
+::D | Speech perception | Interpret perceptual narrowing for speech
+Janet Werker found that 6- to 8-month-olds from English-speaking homes could distinguish speech sounds from Hindi and Nthlakampx, but by 10 to 12 months most could no longer do so. This shows that:
++ infants' speech perception becomes tuned to the sound contrasts of their native language late in the first year
+- infants lose their hearing ability in the second half of the first year
+- infants are born unable to perceive non-native sounds
+- exposure to a language has no effect on speech perception
+= Infants begin as "universal listeners" and, through experience, narrow their perception to the phonemic contrasts of the language around them, an example of perceptual narrowing.
+~ Hearing does not decline; younger infants could discriminate the non-native contrasts; the change depends on language exposure.
+
+::D | Pragmatics | Identify pragmatic skill
+Shatz and Gelman found that 4-year-olds used shorter, simpler sentences when explaining a toy to a 2-year-old than when explaining it to an adult. This shows developing competence in:
++ pragmatics, the appropriate use of language in social contexts
+- phonology, the sound system of language
+- morphology, the rules for combining morphemes
+- syntax, the rules for combining words into sentences
+= Pragmatics includes adjusting speech to the listener's needs; the study showed that preschoolers are less egocentric in communication than Piaget proposed.
+~ The children's adjustment concerned the social use of language, not the sound system, word formation or sentence grammar as such.
+
+::D | Measuring language | Interpret mean length of utterance
+Roger Brown used the average number of morphemes per utterance to describe children's progress in early grammar. Why is this mean length of utterance (MLU) counted in morphemes rather than words?
++ Morphemes capture grammatical markers such as "-ed" and "-s," which reflect growing grammatical complexity
+- Words are too difficult for researchers to count reliably
+- Children do not produce real words until age 3
+- Morphemes measure vocabulary size rather than grammar
+= MLU in morphemes rises as children add inflections and function words; "dogs bark" has three morphemes ("dog," "-s," "bark") but only two words, so MLU in morphemes better reflects grammatical development.
+~ Words can be counted reliably, children produce words well before age 3, and MLU indexes grammatical complexity rather than vocabulary size.

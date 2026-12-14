@@ -1,0 +1,141 @@
+# SUBJECT: developmental
+# TOPIC: Adolescence and Emerging Adulthood
+# REF: Arnett, J. J. (2000). Emerging adulthood: A theory of development from the late teens through the twenties. American Psychologist, 55, 469–480
+# REF: Steinberg, L., Adolescence (McGraw-Hill)
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), chapters "Physical and Cognitive Development in Adolescence" and "Socioemotional Development in Adolescence"
+# REF: Moffitt, T. E. (1993). Adolescence-limited and life-course-persistent antisocial behavior: A developmental taxonomy. Psychological Review, 100, 674–701
+
+::E | Views of adolescence | Identify the storm-and-stress view
+G. Stanley Hall, often called the father of the scientific study of adolescence, described this period as one of:
++ storm and stress, marked by conflict and mood swings
+- calm stability with little change
+- moral perfection and idealism without conflict
+- cognitive decline
+= Hall's storm-and-stress view held that adolescence is a turbulent time; later research (for example, Offer's studies) found that most adolescents do not experience extreme turmoil, although moodiness, conflict with parents and risk-taking do increase for many.
+~ Hall emphasized turbulence, not calm or moral perfection, and adolescence is a time of cognitive growth rather than decline.
+
+::E | Emerging adulthood | Identify Arnett's concept
+Jeffrey Arnett proposed that in many industrialized societies, the period from about 18 to 25 years is a distinct stage in which young people explore identity and are no longer adolescents but do not yet feel fully adult. He called this period:
++ emerging adulthood
+- late adolescence
+- middle adulthood
+- the psychosocial moratorium
+= Emerging adulthood is characterized by identity exploration (especially in love and work), instability, self-focus, feeling in-between and a sense of possibilities; Arnett later extended the range to about 29.
+~ Late adolescence and middle adulthood are traditional age periods, and the psychosocial moratorium is Erikson's broader concept.
+
+::E | Emerging adulthood | Recognize "feeling in-between"
+When asked whether they have reached adulthood, many 18- to 25-year-olds answer, "In some ways yes, in some ways no." Arnett describes this as which feature of emerging adulthood?
++ Feeling in-between
+- Identity foreclosure
+- Generativity
+- The imaginary audience
+= Arnett found that many emerging adults do not yet consider themselves fully adult, because the criteria they value, such as accepting responsibility for oneself and making independent decisions, are still being achieved.
+~ Foreclosure is an identity status; generativity is a midlife concern; the imaginary audience is part of adolescent egocentrism.
+
+::E | Family relationships | Evaluate attachment in adolescence
+Research on adolescents' relationships with their parents shows that:
++ secure attachment to parents is linked to better peer relationships, self-esteem and adjustment, alongside growing autonomy
+- adolescents must break all emotional ties with parents to develop normally
+- attachment to parents matters only in infancy
+- autonomy and attachment cannot coexist
+= Contemporary views see autonomy and connectedness to parents as complementary: securely attached adolescents tend to explore more confidently and show better emotional and social adjustment.
+~ Healthy development does not require severing ties; attachment remains important after infancy; autonomy develops within, not against, supportive relationships.
+
+::E | Peer relationships | Identify Sullivan's view of adolescent friendship
+Harry Stack Sullivan emphasized that in early adolescence the need for _____ intensifies, motivating teenagers to seek close friends with whom they can share thoughts and feelings.
++ intimacy
+- obedience
+- industry
+- autonomy from peers
+= Sullivan argued that friends become increasingly important for meeting needs for intimacy and self-validation in early adolescence; intimate self-disclosure in friendships increases during this period.
+~ Obedience is not the motive Sullivan described; industry is Erikson's school-age task; adolescents seek closeness with, not autonomy from, friends.
+
+::M | Adolescent brain | Apply the dual-systems model
+Steinberg's dual-systems model explains adolescent risk-taking mainly by:
++ a reward-sensitive socioemotional system that becomes highly active around puberty, while the prefrontal cognitive-control system matures gradually into the twenties
+- a prefrontal cortex that is fully mature by age 12
+- a decline in sensitivity to rewards during puberty
+- the complete absence of logical reasoning ability in adolescents
+= The gap between early-maturing reward systems (such as the ventral striatum) and later-maturing control systems in the prefrontal cortex helps explain why adolescents take more risks, especially in emotionally charged situations.
+~ The prefrontal cortex continues maturing into the twenties; reward sensitivity increases rather than declines at puberty; adolescents can reason logically, especially in calm conditions.
+
+::M | Peer relationships | Identify the peak of peer conformity
+Berndt's research on conformity to peer pressure, especially pressure to engage in antisocial behavior, found that conformity:
++ peaks in early-to-middle adolescence (around grades 8 and 9) and then declines
+- is highest in early childhood and declines steadily after age 6
+- increases steadily throughout adulthood
+- does not change with age
+= Susceptibility to peer pressure for antisocial behavior is greatest around ages 14 to 15; as autonomy and identity develop, it declines in later adolescence.
+~ The research shows a peak in early-to-middle adolescence rather than in early childhood, during adulthood or no change at all.
+
+::M | Peer relationships | Distinguish cliques and crowds
+In a high school, students are known by reputation as "jocks," "brains" or "artists," even if they do not spend time together. These reputation-based groups are called:
++ crowds
+- cliques
+- dyads
+- families of origin
+= Crowds are larger, reputation-based collectives organized around shared attitudes or activities; cliques are small groups of friends who spend time together and share close relationships.
+~ Cliques involve actual interaction among a small group; dyads are pairs; family of origin is the family one grew up in.
+
+::M | Family relationships | Describe parent–adolescent conflict
+Research on parent–adolescent conflict shows that it:
++ increases in early adolescence and usually concerns everyday issues such as chores, clothing and curfews, while most relationships remain positive
+- is usually about major moral and political disagreements
+- typically leads to a complete breakdown of family relationships
+- does not occur in families with authoritative parents
+= Moderate conflict over everyday matters is common and may serve the development of autonomy; serious, prolonged conflict is found in a minority of families.
+~ Conflict rarely concerns major values, breakdowns are uncommon, and even warm, authoritative families experience some conflict.
+
+::M | Adolescent health | Explain adolescent sleep patterns
+Many adolescents find it hard to fall asleep before late at night and to wake early for school. Research attributes this mainly to:
++ a pubertal shift in the circadian rhythm, with melatonin released later in the evening
+- laziness and lack of motivation
+- a reduced need for sleep compared with childhood
+- the end of REM sleep after puberty
+= Puberty brings a phase delay in the biological clock, so adolescents naturally become sleepy later; combined with early school start times, this leads to chronic sleep deprivation.
+~ The shift is biological rather than a matter of character; adolescents still need about 8 to 10 hours of sleep; REM sleep continues throughout life.
+
+::D | Adolescent risk-taking | Interpret the effect of peers on risk-taking
+In a simulated driving game, adolescents took far more risks when friends were watching than when they played alone, whereas adults' risk-taking changed little. This finding suggests that:
++ the presence of peers activates reward sensitivity in adolescents, increasing risky decisions
+- adolescents do not understand the dangers of risky driving
+- adults are more influenced by peers than adolescents are
+- risk-taking is unaffected by social context
+= Gardner and Steinberg found that peers increase adolescents' risky choices more than adults'; brain-imaging work shows that peers heighten activity in reward-related regions in adolescents.
+~ Adolescents often know the risks, the effect was greater for adolescents than adults, and the results show that social context matters.
+
+::D | Gender development | Apply the gender intensification hypothesis
+Hill and Lynch proposed that psychological and behavioral differences between boys and girls become greater in early adolescence. They attributed this mainly to:
++ increased socialization pressure to conform to traditional gender roles as pubertal changes make adolescents look more adult
+- the disappearance of gender identity
+- a sudden decrease in sex hormones
+- a return to Freud's phallic stage
+= The gender intensification hypothesis holds that puberty signals to parents, peers and teachers that adolescents are approaching adulthood, prompting stronger pressure toward gender-typical behavior; evidence for it is mixed.
+~ Gender identity does not disappear; sex hormones increase at puberty; the hypothesis is not psychoanalytic.
+
+::D | Delinquency | Distinguish Moffitt's two pathways
+Terrie Moffitt distinguished two groups of antisocial youth. The group whose problems begin in early childhood, are linked to neuropsychological deficits and difficult temperament, and continue into adulthood is called:
++ life-course-persistent
+- adolescence-limited
+- situational offenders
+- late bloomers
+= Moffitt's life-course-persistent group is small and shows early, stable antisocial behavior; the much larger adolescence-limited group begins offending in adolescence, often through mimicking older peers, and usually desists in early adulthood.
+~ Adolescence-limited offending begins and usually ends with adolescence; the other labels are not part of Moffitt's taxonomy.
+
+::D | Emerging adulthood | Evaluate the universality of emerging adulthood
+A major limitation of the concept of emerging adulthood is that:
++ it describes mainly young people in industrialized societies with extended education and delayed marriage, and may not apply where youth assume adult roles early
+- it applies equally to every culture and social class
+- it was proposed to describe people aged 40 to 60
+- it denies that identity exploration occurs after adolescence
+= Arnett himself noted that emerging adulthood depends on social and economic conditions that allow prolonged exploration; young people who must work full time or marry early, including many in developing countries and poorer families, may experience little of it.
+~ The concept is not culturally universal, concerns people in their late teens and twenties, and emphasizes, rather than denies, continued identity exploration.
+
+::D | Mental health in adolescence | Identify the emergence of sex differences in depression
+Before puberty, boys and girls show similar rates of depression. Research shows that by about ages 13 to 15:
++ girls become about twice as likely as boys to experience depression
+- boys become about twice as likely as girls to experience depression
+- depression disappears in both sexes
+- rates remain identical for boys and girls throughout life
+= The sex difference in depression emerges in early-to-middle adolescence and persists into adulthood; proposed explanations include hormonal changes, greater rumination, body-image concerns and more stressful life events for girls.
+~ The difference favors higher rates in girls; depression increases rather than disappears in adolescence; the rates diverge rather than remaining equal.

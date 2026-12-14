@@ -1,0 +1,231 @@
+# SUBJECT: assessment
+# TOPIC: Career, Interest and Workplace Assessment
+# REF: Holland, J. L., Making Vocational Choices: A Theory of Vocational Personalities and Work Environments (PAR)
+# REF: Cohen, R. J., & Swerdlik, M. E., Psychological Testing and Assessment (McGraw-Hill), chapter "Career Counseling and Assessment"
+# REF: Kaplan, R. M., & Saccuzzo, D. P., Psychological Testing: Principles, Applications, and Issues (Cengage), chapters on interest testing and testing in industrial settings
+# REF: Dawis, R. V., & Lofquist, L. H., A Psychological Theory of Work Adjustment (University of Minnesota Press)
+
+::E | Holland's theory | Name the RIASEC types
+Holland's theory classifies vocational personalities and work environments into six types. Which set lists them correctly?
+- Rational, Intuitive, Artistic, Sensing, Emotional, Concrete
++ Realistic, Investigative, Artistic, Social, Enterprising, Conventional
+- Realistic, Intellectual, Aesthetic, Supportive, Economic, Clerical
+- Reflective, Inquiring, Active, Sociable, Energetic, Careful
+= Holland's six types (RIASEC) are Realistic, Investigative, Artistic, Social, Enterprising and Conventional; the same six labels describe both people and work environments.
+~ The other lists mix in labels from cognitive-style and value typologies that are not part of Holland's model.
+
+::E | Holland's theory | Define congruence
+In Holland's theory, congruence refers to the:
++ degree of fit between a person's vocational type and the type of his or her work environment
+- agreement between two different interest inventories taken by the same person
+- similarity of the first two letters of a person's three-letter code
+- extent to which a person's interests stay the same over time
+= Holland predicts greater satisfaction and persistence when a person works in an environment that matches his or her type, that is, when the person-environment fit is congruent.
+~ The closeness of the first two code letters is consistency; stability over time is a separate concept.
+
+::M | Holland's theory | Apply the hexagon
+On Holland's hexagon, types that are adjacent to each other are:
+- the least similar, so a code made of adjacent letters is called undifferentiated
+- unrelated, because the hexagon only orders the types by popularity
++ the most similar, while types on opposite corners are the least similar
+- always combined into a single type when scores are tied
+= The hexagon arranges the six types so that distance reflects psychological similarity: neighbours (for example Realistic–Investigative) are most alike and opposite corners (for example Realistic–Social) are least alike.
+~ Undifferentiation describes a flat profile, not adjacency; the hexagon is a similarity model, not a popularity ranking.
+
+::D | Holland's theory | Define consistency
+A counselee's Holland code begins with two types that sit next to each other on the hexagon. In Holland's terms, this profile shows high:
+- differentiation
+- congruence
+- identity
++ consistency
+= Consistency is the degree of relatedness between the first two (or more) types in a person's code, judged by their closeness on the hexagon; adjacent types give the highest consistency.
+~ Differentiation is how sharply one type stands out from the rest; congruence is person-environment fit; identity is clarity of goals and self-perceptions.
+
+::D | Holland's theory | Interpret differentiation
+A client's scores on all six RIASEC scales are almost equal, with no clear high point. Holland would describe this profile as:
++ undifferentiated, suggesting interests that are not yet well defined
+- highly consistent, because every type is equally represented
+- highly congruent with most occupations
+- invalid, because a valid profile must contain one extreme score
+= Differentiation refers to how clearly a profile peaks. A flat profile is undifferentiated and is often associated with less crystallised vocational interests or indecision.
+~ A flat profile is not automatically invalid, and it says nothing about consistency (relations among the top letters) or about fit with a particular environment.
+
+::E | Interest inventories | Identify the Self-Directed Search
+Holland's Self-Directed Search is distinctive because it is:
+- administered only by a licensed psychologist in an interview
+- scored by comparing the person with satisfied workers in 100 occupations
+- a projective measure of unconscious career motives
++ designed to be self-administered, self-scored and self-interpreted
+= The Self-Directed Search lets people complete, score and interpret the inventory themselves, producing a three-letter Summary Code used to explore matching occupations.
+~ Comparison with satisfied workers describes empirically keyed occupational scales such as those on the Strong.
+
+::E | Holland's theory | Read a three-letter code
+In a three-letter Holland code such as "SAE", the first letter indicates the:
++ type the person most resembles
+- type the person least resembles
+- work environment the person currently occupies
+- type recommended by the counselor
+= Holland codes list the person's highest-scoring types in descending order, so the first letter is the dominant type.
+~ The code describes the person's own resemblance pattern, not the current job or a counselor's recommendation.
+
+::M | Interest inventories | Identify Strong's Occupational Scales
+On the Strong Interest Inventory, which scales compare a person's likes and dislikes with those of satisfied people working in specific occupations?
+- General Occupational Themes
+- Personal Style Scales
++ Occupational Scales
+- Basic Interest Scales
+= The Occupational Scales show how similar the respondent's interests are to those of satisfied workers in particular occupations.
+~ The General Occupational Themes are the six RIASEC types, the Basic Interest Scales cover specific interest areas, and the Personal Style Scales describe preferred ways of working, learning, leading and taking risks.
+
+::M | Interest inventories | Relate the GOTs to Holland
+The General Occupational Themes of the Strong Interest Inventory correspond to:
+- the five factors of personality
+- Super's stages of career development
+- the sixteen MBTI types
++ Holland's six RIASEC types
+= The Strong's General Occupational Themes are organised around Holland's six types, which link the inventory's detailed scales to a broad, familiar framework.
+~ The Five-Factor Model, Super's life stages and MBTI types are separate frameworks, not the basis of the GOTs.
+
+::D | Interest inventories | Explain empirical keying of the Strong
+E. K. Strong built the occupational scales of the original Strong Vocational Interest Blank mainly by:
+- asking experts which activities each occupation should enjoy
++ selecting items whose answers differed between people in an occupation and people in general
+- factor analysing items into six broad themes
+- choosing items with the highest test-retest reliability for each occupation
+= Strong's scales were criterion (empirically) keyed: an item was scored for an occupation when workers in that occupation answered it differently from a general reference sample, whether or not the item looked related to the job.
+~ Expert judgement is rational construction, factor analysis is a separate strategy, and reliability alone does not decide which items discriminate occupations.
+
+::D | Interest inventories | Evaluate ipsative scores
+Some interest inventories use forced-choice items in which the respondent picks the most and least preferred of three activities. A limitation of the resulting ipsative scores is that they:
+- cannot be scored by computer
+- always show the same profile for every respondent
++ show the relative strength of interests within a person, so comparing absolute levels between people is problematic
+- measure abilities instead of interests
+= Forced-choice formats make scores interdependent: a high score on one scale forces lower scores elsewhere. The profile shows rank order within the person, not how strong the interests are compared with other people.
+~ Ipsative scores can be machine-scored and do vary across people; the problem is their interdependence, not their content domain.
+
+::E | Career development | Associate career maturity with Super
+The idea of career maturity, a person's readiness to handle the vocational tasks expected at his or her life stage, is most closely associated with:
++ Donald Super
+- John Holland
+- Frank Parsons
+- Edward Thorndike
+= Super's life-span, life-space theory describes career development in stages and introduced vocational (career) maturity, later measured by instruments such as the Career Development Inventory.
+~ Holland's theory is a person-environment fit typology; Parsons founded early trait-and-factor vocational guidance; Thorndike is known for learning and measurement work.
+
+::M | Career development | Identify the Career Maturity Inventory author
+The Career Maturity Inventory, which assesses attitudes and competencies involved in career decision making, was developed by:
+- Lewis Terman
+- Anne Roe
++ John Crites
+- Mark Savickas alone, as a test of adult adaptability
+= John Crites developed the Career Maturity Inventory, measuring career-choice attitudes and competencies; it was later revised with Mark Savickas.
+~ Terman is known for intelligence testing, and Roe for a personality-development theory of occupational choice; Savickas co-authored a later revision rather than creating the original as an adult adaptability test.
+
+::D | Work adjustment | Distinguish satisfaction and satisfactoriness
+In Dawis and Lofquist's Theory of Work Adjustment, "satisfactoriness" refers to the:
+- worker's satisfaction with pay and working conditions
++ employer's or organisation's satisfaction with the worker's performance
+- match between the worker's interests and the job title
+- worker's intention to stay in the occupation
+= The theory distinguishes satisfaction (the worker is satisfied with the job's reinforcers) from satisfactoriness (the work environment is satisfied with the worker). Both predict tenure.
+~ The worker's own contentment is "satisfaction"; interest match and turnover intention are related ideas but not the meaning of satisfactoriness.
+
+::D | Work adjustment | Identify the measure of work needs
+Within the Theory of Work Adjustment, the instrument designed to measure the work needs and values a person seeks to have reinforced on the job is the:
+- Kuder Occupational Interest Survey
+- Career Development Inventory
+- Strong Interest Inventory
++ Minnesota Importance Questionnaire
+= The Minnesota Importance Questionnaire assesses vocational needs and values (such as achievement, autonomy and security) that are matched with the reinforcers an occupation provides.
+~ The Kuder and the Strong measure interests, and the Career Development Inventory measures career maturity.
+
+::M | Interest inventories | Know what interest scores predict
+Compared with ability tests, scores on interest inventories are generally better predictors of a person's:
+- grades in a training course
+- speed of learning job tasks
++ satisfaction and persistence in an occupation
+- performance ratings in the first month of a job
+= Interests relate more strongly to whether people choose, enjoy and stay in a field, while abilities relate more strongly to how well they perform. For this reason interest scores are not used as substitutes for ability measures.
+~ Grades, learning speed and early performance ratings depend mainly on abilities and job knowledge.
+
+::D | Interest inventories | Describe the stability of interests
+Longitudinal research on vocational interests indicates that they:
++ become increasingly stable from adolescence into adulthood, though they can still change
+- are fixed by early childhood and do not change afterward
+- change so much from year to year that adult interest scores have little meaning
+- are stable only for people with high intelligence
+= Interest scores show substantial and increasing rank-order stability after the teenage years, which is why inventories are most useful from late adolescence on; some change remains possible across adulthood.
+~ Interests are neither fixed in childhood nor random over time, and their stability is not limited to high-ability groups.
+
+::E | Interest inventories | Name the basis of the O*NET Interest Profiler
+The O*NET Interest Profiler, a free career exploration tool, organises results according to:
+- the Myers-Briggs type preferences
++ Holland's RIASEC types
+- Super's life stages
+- the Big Five personality traits
+= The Interest Profiler reports scores on the six RIASEC types and links them to occupations in the O*NET database.
+~ MBTI preferences, Super's stages and the Big Five are not the organising framework of this tool.
+
+::E | Ethics in career assessment | Use interest results appropriately
+A student asks what job she "should" take, based on her interest inventory. The most appropriate use of the results is to:
+- tell her the single occupation with the highest score as the right choice
++ use the results to help her explore options, alongside her abilities, values and circumstances
+- discourage any occupation that does not appear in her top three scores
+- treat the scores as a measure of her ability to succeed in each field
+= Interest inventories are aids to exploration and self-understanding. Decisions should integrate interests with abilities, values, opportunities and the client's own judgement.
+~ Interest scores do not dictate a single correct job, and they do not measure the ability to succeed.
+
+::E | Workplace assessment | Define an assessment center
+The defining feature of an assessment center is that it:
+- is a building where psychological tests are stored
+- relies on a single, long paper-and-pencil test
++ uses several trained assessors to rate candidates' behaviour on several dimensions across multiple exercises, including simulations
+- is used only to diagnose mental disorders in employees
+= An assessment center is a method, not a place: multiple exercises (often job simulations), multiple dimensions and multiple trained assessors whose ratings are integrated.
+~ It is neither a single test nor a clinical diagnostic procedure.
+
+::E | Workplace assessment | Identify the in-basket exercise
+In an assessment center, the exercise in which a candidate works through a set of memos, e-mails and reports and decides how to handle each one is the:
++ in-basket exercise
+- leaderless group discussion
+- structured interview
+- role-play with a difficult customer
+= The in-basket simulates managerial paperwork and taps planning, prioritising, decision making and delegation.
+~ The leaderless group discussion, interview and role-play are other common assessment-center methods with different tasks.
+
+::E | Workplace assessment | Identify the leaderless group discussion
+A group of candidates is given a problem to solve together, no one is appointed leader, and assessors observe who organises the discussion and influences others. This exercise is used mainly to assess:
+- typing speed and accuracy
++ emergent leadership and interpersonal skills
+- general intelligence alone
+- honesty and integrity
+= The leaderless group discussion lets assessors observe leadership, persuasion, cooperation and communication as they emerge in a group.
+~ It is not a measure of clerical speed, pure intelligence or integrity.
+
+::E | Workplace assessment | Distinguish types of integrity tests
+An employment test that asks applicants directly about their attitudes toward theft and about any past dishonest acts is best classified as a(n):
+- personality-based (covert) integrity test
+- projective test
+- work sample test
++ overt integrity test
+= Overt (clear-purpose) integrity tests ask openly about theft attitudes and admissions; personality-based (covert) tests infer integrity from traits such as conscientiousness and reliability.
+~ Projective tests and work samples have different formats and purposes.
+
+::E | Workplace assessment | Describe situational judgment tests
+A test that presents realistic work scenarios and asks candidates to choose or rate the best ways to respond is called a:
++ situational judgment test
+- biographical data inventory
+- vocational interest inventory
+- test of general mental ability
+= Situational judgment tests measure judgement about how to act in work situations, often in multiple-choice or rating formats.
+~ Biodata asks about past experiences, interest inventories ask about likes and dislikes, and ability tests measure reasoning or knowledge.
+
+::D | Workplace assessment | Explain why work samples predict
+Work sample tests often predict job performance well. The main explanation offered for this is that they:
+- are scored by computers and are therefore free of error
+- measure stable personality traits that do not change
++ have point-to-point correspondence with job tasks, so they sample the very behaviour to be predicted
+- are always shorter than other employment tests
+= Work samples rest on behavioural consistency: performance on tasks that closely mirror the job is the best predictor of performance on the job itself.
+~ Their strength is fidelity to the job, not freedom from error, trait measurement or brevity.

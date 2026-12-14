@@ -1,0 +1,187 @@
+# SUBJECT: developmental
+# TOPIC: Cognitive Development
+# REF: Vygotsky, L. S., Mind in Society: The Development of Higher Psychological Processes (Harvard University Press)
+# REF: Rogoff, B., Apprenticeship in Thinking: Cognitive Development in Social Context (Oxford University Press)
+# REF: Berk, L. E., Development Through the Lifespan (Pearson), sections on Vygotsky's sociocultural theory, information processing and theory of mind
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), sections on information processing in childhood
+# REF: Siegler, R. S., Emerging Minds: The Process of Change in Children's Thinking (Oxford University Press)
+
+::E | Vygotsky's sociocultural theory | Define the zone of proximal development
+Vygotsky's term for the range of tasks that a child cannot yet do alone but can accomplish with the help of a more skilled partner is the:
++ zone of proximal development
+- zone of actual development
+- sensitive period
+- schema
+= The zone of proximal development (ZPD) lies between what a child can do independently and what the child can do with guidance; Vygotsky held that instruction is most effective within this zone.
+~ Tasks the child already does alone are at the actual developmental level; a sensitive period is a time of heightened responsiveness; a schema is Piaget's unit of knowledge.
+
+::E | Vygotsky's sociocultural theory | Define scaffolding
+A father helping his daughter assemble a puzzle gives detailed hints at first, then fewer hints as she improves, and finally lets her finish on her own. This adjustment of support to the child's current level is called:
++ scaffolding
+- assimilation
+- shaping by negative reinforcement
+- equilibration
+= Scaffolding, a term introduced by Wood, Bruner and Ross and closely tied to Vygotsky's ideas, is changing the level of support as the learner's competence grows.
+~ Assimilation and equilibration are Piagetian processes; shaping refers to reinforcing successive approximations, not to adjusting guidance.
+
+::E | Vygotsky's sociocultural theory | Contrast Vygotsky with Piaget
+Compared with Piaget, Vygotsky placed much greater emphasis on:
++ social interaction and cultural tools such as language in cognitive development
+- universal stages that are the same in every culture
+- the child as a solitary scientist discovering the world alone
+- biological maturation as the sole cause of cognitive growth
+= Vygotsky viewed cognitive development as a socially mediated process in which children internalize the tools of their culture, especially language, through interaction with more skilled partners.
+~ Universal stages and the solitary child scientist are features of Piaget's theory; neither theorist attributed cognitive growth only to maturation.
+
+::M | Vygotsky's sociocultural theory | Interpret private speech
+A 5-year-old working on a hard puzzle mutters, "This piece goes here... no, turn it... there." According to Vygotsky, this private speech:
++ helps the child guide and regulate her own behavior, and it later becomes silent inner speech
+- shows egocentrism and disappears because it has no function
+- signals a language delay that needs intervention
+- is intended mainly to communicate with nearby adults
+= Vygotsky argued that private speech is a tool of self-regulation that is internalized as inner speech; research supports him: children use more private speech on difficult tasks and perform better when they do.
+~ Piaget interpreted such speech as egocentric and nonfunctional; it is normal rather than a sign of delay; it is directed to the self, not to listeners.
+
+::D | Sociocultural approaches | Identify guided participation
+Barbara Rogoff observed young Guatemalan Mayan children learning to weave by watching and gradually joining adults' everyday work, with little formal instruction. She called this shared, culturally organized learning:
++ guided participation
+- scaffolding in a laboratory task
+- programmed instruction
+- operant shaping
+= Guided participation is a broader concept than scaffolding: it refers to shared endeavors between more expert and less expert participants in everyday, culturally valued activities, without restricting the features of communication.
+~ Scaffolding usually describes adjusted adult support in a specific teaching task; programmed instruction and operant shaping are behaviorist teaching methods.
+
+::M | Vygotsky's sociocultural theory | Explain make-believe play
+Vygotsky believed that make-believe play is especially important in early childhood because:
++ children must act against impulse and follow the social rules of their pretend roles, creating a zone of proximal development
+- it allows children to practice reflexes they will need in adulthood
+- it is a way of discharging excess energy
+- it is the only setting in which children can assimilate new information
+= Vygotsky saw pretend play as a zone of proximal development in which children "act a head taller than themselves," following rules (for example, behaving as a doctor would) that strengthen self-regulation.
+~ Practicing reflexes and discharging surplus energy are older, non-Vygotskian explanations of play; assimilation is a Piagetian concept and is not limited to play.
+
+::E | Information processing | Define metacognition
+A student realizes she does not understand a paragraph and decides to reread it more slowly. Her awareness and control of her own thinking is called:
++ metacognition
+- automaticity
+- encoding
+- rehearsal
+= Metacognition is cognition about cognition: knowing about one's own thinking processes and monitoring and regulating them.
+~ Automaticity is effortless processing, encoding is getting information into memory, and rehearsal is repeating information to remember it.
+
+::E | Information processing | Define selective attention
+A third-grader focuses on the teacher's instructions while ignoring the noise of a lawn mower outside. This ability is called:
++ selective attention
+- divided attention
+- sustained attention
+- joint attention
+= Selective attention is focusing on relevant aspects of experience while ignoring irrelevant ones; it improves steadily during childhood.
+~ Divided attention is attending to more than one thing at once, sustained attention is maintaining focus over time, and joint attention is sharing focus with another person.
+
+::M | Information processing | Explain gains in processing speed
+Robert Kail found that the speed with which children perform many very different tasks increases with age at a similar rate across those tasks. This pattern suggests that faster processing is due largely to:
++ a general, biologically based change such as myelination and synaptic pruning
+- specific practice with each separate task
+- reinforcement from teachers
+- the attainment of formal operations
+= Because processing speed improved at the same rate across unrelated tasks, Kail concluded that a general factor, such as maturation of the brain, underlies the improvement.
+~ Task-specific practice or reinforcement would not produce identical rates of change across unrelated tasks; the gains appear well before formal operations.
+
+::M | Information processing | Define inhibition in executive function
+A preschooler is shown a sun card and must say "night," and a moon card and must say "day." Success on this task depends mainly on:
++ inhibitory control, the ability to suppress a strong but inappropriate response
+- long-term semantic memory
+- object permanence
+- conservation of number
+= Inhibition is a core component of executive function, along with working memory and cognitive flexibility; it improves markedly between ages 3 and 6 and continues to develop into adolescence.
+~ The task demands suppressing the prepotent label, not retrieving stored knowledge, tracking hidden objects or judging quantities.
+
+::D | Memory development | Order memory strategies
+Research on children's memory strategies indicates that they generally appear in which order across childhood and adolescence?
++ Rehearsal, then organization, then elaboration
+- Elaboration, then rehearsal, then organization
+- Organization, then elaboration, then rehearsal
+- All three appear together at about age 5
+= Rehearsal emerges early in the school years, semantic organization somewhat later, and elaboration (creating a meaningful link between items) appears later still and is used spontaneously mainly by adolescents.
+~ The other sequences reverse this order, and the strategies do not emerge together in early childhood.
+
+::M | Memory development | Identify a production deficiency
+A 5-year-old can use rehearsal to remember a list when an adult tells him to, but he does not rehearse on his own. This is called a:
++ production deficiency
+- utilization deficiency
+- control deficiency
+- retrieval failure
+= A production deficiency is failing to produce a strategy spontaneously even though the child can use it when prompted. A control deficiency is failing to execute it consistently, and a utilization deficiency is using it without yet benefiting.
+~ The child does not use the strategy spontaneously at all, so the problem is not inconsistent use, lack of benefit or a failure to retrieve stored information.
+
+::D | Memory development | Apply fuzzy-trace theory
+According to Brainerd and Reyna's fuzzy-trace theory, older children's memory advantage over younger children is largely due to their greater tendency to:
++ encode and rely on the gist, or general meaning, of information rather than only verbatim details
+- remember every word and detail exactly as presented
+- use rehearsal for every item
+- store information only in sensory memory
+= Fuzzy-trace theory proposes two memory traces, verbatim and gist. Gist traces are more durable, and older children increasingly extract and use gist, which improves their memory and reasoning.
+~ Verbatim traces fade quickly; rehearsal alone does not define the theory; sensory memory holds information for only a moment.
+
+::M | Memory development | Explain infantile amnesia
+Most adults recall few or no personal events from before about age 3. Explanations for this infantile (childhood) amnesia include:
++ immaturity of brain regions such as the prefrontal cortex and hippocampus, and the lack of a well-developed self-concept and language
+- deliberate repression of traumatic early experiences in all children
+- the absence of any learning or memory in infancy
+- the fact that infants have no senses during the first years
+= Infants clearly learn and remember, but autobiographical memories from the earliest years are rarely retained, probably because of brain immaturity and because a sense of self and language for organizing experience are still developing.
+~ Freud's repression account is not supported as a general explanation; infants learn and perceive from birth.
+
+::M | Memory development | Evaluate children's suggestibility
+Research by Ceci and Bruck on children as eyewitnesses shows that:
++ preschoolers are more susceptible than older children to suggestive questioning, especially when it is repeated by authoritative adults
+- children of all ages are equally resistant to leading questions
+- young children never report events that did not occur
+- suggestibility cannot be influenced by interviewing techniques
+= Preschoolers' reports can be distorted by repeated, leading or stereotype-inducing interviews, but neutral, open-ended interviewing improves accuracy; children can be accurate when interviewed properly.
+~ Suggestibility decreases with age, false reports can be induced, and interview technique strongly influences accuracy.
+
+::E | Theory of mind | Recognize false-belief understanding
+In a false-belief task, Sally puts a marble in a basket and leaves; Anne moves it to a box. Most children can correctly say that Sally will look in the basket by about age:
++ 4
+- 1
+- 2
+- 10
+= Passing standard false-belief tasks, which shows understanding that people act on their beliefs even when the beliefs are false, typically emerges at about 4 years.
+~ Children of 1 and 2 years usually point to the marble's actual location in standard tasks; mastery comes well before age 10.
+
+::M | Theory of mind | Identify the appearance–reality distinction
+A 3-year-old is shown a sponge painted to look like a rock. After touching it, she says it "really is a rock" and "looks like a rock." By about 6 or 7, children correctly say it looks like a rock but is really a sponge. The skill the older children show is the:
++ appearance–reality distinction
+- conservation of mass
+- deferred imitation
+- personal fable
+= Flavell's research showed that young preschoolers have difficulty distinguishing how something looks from what it really is; the distinction improves markedly during the preschool and early school years.
+~ Conservation concerns quantity after transformation; deferred imitation is imitation after a delay; the personal fable is an adolescent belief.
+
+::D | Core knowledge | Identify the core knowledge approach
+Elizabeth Spelke and others argue that infants are born with domain-specific knowledge systems for objects, number, space and agents. This view is called the:
++ core knowledge approach
+- dynamic systems approach
+- sociocultural approach
+- behaviorist approach
+= The core knowledge approach proposes that infants have innate, domain-specific foundations of knowledge that support rapid early learning; critics argue that early abilities can be explained by experience and learning.
+~ Dynamic systems theory emphasizes assembly of skills from many components; the sociocultural approach emphasizes social and cultural mediation; behaviorism rejects innate knowledge.
+
+::D | Information processing | Apply Siegler's overlapping-waves model
+When solving addition problems, a 6-year-old sometimes counts from one, sometimes counts on from the larger number, and sometimes retrieves the answer, gradually relying more on the faster strategies. Siegler's model describing this pattern is:
++ the overlapping-waves model, in which multiple strategies coexist and more efficient ones gradually win out
+- Piaget's stage model, in which one strategy is abruptly replaced by another
+- the fuzzy-trace model, in which only gist is used
+- the core knowledge model, in which strategies are innate
+= Siegler's overlapping-waves model holds that children use several strategies at once and choose among them adaptively; with experience, faster and more accurate strategies are selected more often.
+~ Abrupt stage-like replacement contradicts Siegler's findings; fuzzy-trace theory concerns memory representations; strategies are learned, not innate.
+
+::D | Neo-Piagetian theory | Identify Case's theory
+Robbie Case reinterpreted Piaget's stages in information-processing terms. According to Case, children move to higher levels of thinking mainly because:
++ more efficient processing frees working-memory capacity, allowing schemes to be combined into central conceptual structures
+- adults directly teach them the next stage's logic
+- their vocabulary doubles at each stage
+- reinforcement of correct answers changes their stage
+= Case proposed that brain development, practice and automatization free working-memory space (M-space), enabling children to combine schemes into central conceptual structures that let them think more effectively across a domain.
+~ Direct teaching, vocabulary growth and reinforcement are not the mechanisms of Case's neo-Piagetian theory.

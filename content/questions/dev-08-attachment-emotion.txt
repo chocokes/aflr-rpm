@@ -1,0 +1,277 @@
+# SUBJECT: developmental
+# TOPIC: Attachment, Emotion and Temperament
+# REF: Ainsworth, M. D. S., Blehar, M. C., Waters, E., & Wall, S., Patterns of Attachment (Erlbaum)
+# REF: Bowlby, J., Attachment and Loss, Vol. 1: Attachment (Basic Books)
+# REF: Thomas, A., & Chess, S., Temperament and Development (Brunner/Mazel)
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), chapter "Socioemotional Development in Infancy"
+# REF: Berk, L. E., Development Through the Lifespan (Pearson), chapter "Emotional and Social Development in Infancy and Toddlerhood"
+
+::E | Attachment | Define attachment
+In developmental psychology, attachment refers to:
++ a close, enduring emotional bond between two people, such as an infant and a caregiver
+- any form of learning that occurs in the first year
+- the infant's ability to recognize objects that are out of sight
+- a temporary preference for familiar toys
+= Attachment is a strong affectional tie that leads infants to seek closeness to particular people and to feel comforted in their presence, especially when distressed.
+~ Learning in general, object permanence and toy preferences are not attachment.
+
+::E | Theories of attachment | Interpret Harlow's research
+Harry Harlow found that infant monkeys spent most of their time clinging to a soft cloth "mother" rather than a wire "mother" that provided milk. This finding showed that attachment depends heavily on:
++ contact comfort rather than feeding alone
+- reinforcement from feeding
+- imprinting on the first moving object
+- the amount of time spent with peers
+= Harlow's studies challenged the drive-reduction (feeding) explanation of attachment and showed the importance of contact comfort.
+~ Feeding was available only from the wire mother, yet the monkeys preferred the cloth mother; the study did not involve imprinting on moving objects or peer contact.
+
+::E | Theories of attachment | Identify Bowlby's ethological view
+John Bowlby argued that attachment behaviors such as crying, smiling and clinging evolved because they:
++ keep infants close to caregivers, increasing their chances of survival, and the caregiver becomes a secure base for exploration
+- are learned because mothers reward them with food
+- represent fixation at the oral stage
+- appear only in cultures that value independence
+= Bowlby's ethological theory views attachment as a biologically based system that promotes proximity to a protective caregiver, who then serves as a secure base from which to explore.
+~ Bowlby rejected feeding-based learning explanations; oral fixation is a Freudian concept; attachment is universal across cultures.
+
+::M | Theories of attachment | Identify Bowlby's phases
+According to Bowlby, the phase in which an infant shows separation anxiety, protests when a familiar caregiver leaves and uses that person as a secure base, typically from about 6 to 8 months to 18 to 24 months, is the:
++ clear-cut attachment phase
+- preattachment phase
+- attachment-in-the-making phase
+- formation of a reciprocal relationship phase
+= Bowlby's phases are preattachment (birth to about 6 weeks), attachment in the making (about 6 weeks to 6–8 months), clear-cut attachment (about 6–8 months to 18 months–2 years) and formation of a reciprocal relationship (from about 18 months to 2 years on).
+~ In earlier phases infants do not yet protest separation from a specific person; in the reciprocal phase, language and representation allow toddlers to negotiate with the caregiver and protest declines.
+
+::E | Assessing attachment | Identify the Strange Situation
+Mary Ainsworth assessed the quality of infant–caregiver attachment with a laboratory procedure involving a series of brief separations from and reunions with the caregiver in the presence of a stranger. This procedure is the:
++ Strange Situation
+- visual cliff
+- still-face paradigm
+- Adult Attachment Interview
+= The Strange Situation, for infants of about 1 to 2 years, focuses especially on the infant's behavior when the caregiver returns.
+~ The visual cliff tests depth perception; the still-face paradigm tests responses to an unresponsive parent; the Adult Attachment Interview assesses adults' attachment representations.
+
+::E | Attachment patterns | Identify secure attachment
+In the Strange Situation, an infant explores the room while the mother is present, is upset when she leaves and, on her return, actively seeks contact with her and is quickly comforted. This infant is classified as:
++ securely attached
+- insecure-avoidant
+- insecure-resistant
+- disorganized-disoriented
+= Securely attached infants use the caregiver as a secure base, may or may not cry when separated, and on reunion seek contact and are readily soothed; this is the most common pattern in most samples studied.
+~ Avoidant infants ignore or avoid the caregiver on reunion; resistant infants are not easily comforted and show anger; disorganized infants show confused, contradictory behavior.
+
+::M | Attachment patterns | Identify insecure-avoidant attachment
+In the Strange Situation, an infant seems unresponsive to his mother when she is present, shows little distress when she leaves and, when she returns, looks away and does not approach her. This pattern is:
++ insecure-avoidant
+- secure
+- insecure-resistant
+- disorganized-disoriented
+= Avoidant infants avoid or ignore the caregiver, especially on reunion; this pattern has been linked to caregiving that is rejecting or emotionally unavailable.
+~ Secure infants seek contact on reunion; resistant infants seek contact but resist being comforted; disorganized infants show confused, contradictory behavior.
+
+::M | Attachment patterns | Identify insecure-resistant attachment
+An infant clings to her mother before any separation, becomes very upset when she leaves and, on reunion, alternates between clinging and angrily pushing away, remaining hard to comfort. This pattern is:
++ insecure-resistant (ambivalent)
+- insecure-avoidant
+- secure
+- disorganized-disoriented
+= Resistant (ambivalent) infants seek closeness yet resist comfort, often with anger; this pattern has been associated with inconsistent caregiving.
+~ Avoidant infants show little interest in contact; secure infants are readily comforted; disorganized infants lack a coherent strategy.
+
+::D | Attachment patterns | Identify disorganized attachment
+On reunion, an infant approaches her mother with her face turned away, then freezes with a dazed expression and cries out after being calmed. Main and Solomon described this pattern, which is especially common among maltreated infants, as:
++ disorganized-disoriented attachment
+- insecure-resistant attachment
+- insecure-avoidant attachment
+- secure attachment with high reactivity
+= Disorganized-disoriented infants show contradictory, confused behaviors on reunion, suggesting that they lack a consistent strategy for coping with stress; this pattern is linked to frightening or frightened caregiving, abuse and parents' unresolved loss or trauma.
+~ Resistant and avoidant patterns are organized, coherent strategies; secure attachment does not involve freezing and contradictory approach.
+
+::M | Influences on attachment | Identify caregiver sensitivity
+Ainsworth's home observations and later research show that the factor most consistently related to secure attachment is:
++ sensitive caregiving, responding promptly, consistently and appropriately to the infant's signals
+- the amount of time the infant spends with other infants
+- the infant's birth order
+- the use of strict feeding schedules
+= Sensitive, responsive caregiving is moderately associated with attachment security across many studies, though other influences, such as temperament and family context, also play a role.
+~ Peer contact, birth order and rigid schedules are not consistent predictors of attachment security.
+
+::D | Attachment theory | Explain internal working models
+Bowlby proposed that early attachment experiences lead children to form internal working models. These are:
++ mental representations of the caregiver's availability and of the self's worth that guide expectations in later relationships
+- detailed memories of every interaction with the caregiver
+- biological reflexes that disappear by the first birthday
+- rules about which toys to play with
+= Internal working models are cognitive–affective expectations about whether attachment figures will be available and responsive and whether the self deserves care; they help explain continuity between early attachment and later relationships.
+~ Working models are generalized expectations, not complete memories; they are not reflexes and do not concern toy preferences.
+
+::D | Assessing attachment | Interpret the Adult Attachment Interview
+In the Adult Attachment Interview, a mother describes her childhood relationships with her parents coherently, acknowledging both positive and negative experiences and reflecting on their influence. This classification is:
++ autonomous (secure), which predicts a higher likelihood that her infant will be securely attached
+- dismissing, which predicts disorganized attachment in her infant
+- preoccupied, which predicts that her infant will be securely attached
+- unresolved, which predicts that her infant will be avoidant
+= The AAI classifies adults as autonomous/secure, dismissing, preoccupied or unresolved, based mainly on the coherence of their narratives; parents' classifications predict their infants' Strange Situation classifications.
+~ Coherent, balanced narratives define the autonomous category; dismissing adults minimize attachment, preoccupied adults are entangled and confused, and unresolved adults show lapses about loss or trauma.
+
+::M | Emotional development | Identify separation protest
+An infant cries when her mother leaves her with a babysitter. Cross-cultural research shows that such separation protest typically first appears at about 7 or 8 months and:
++ peaks at about 15 months
+- peaks at about 2 months
+- never appears in cultures with shared caregiving
+- disappears permanently by 9 months
+= Separation protest follows a similar course across cultures: it appears in the second half of the first year and peaks around 15 months, reflecting growing attachment and memory for the caregiver.
+~ At 2 months infants do not yet protest separation; separation protest has been found in many cultures; it does not disappear by 9 months.
+
+::E | Emotional development | Identify stranger anxiety
+A 9-month-old who used to smile at everyone now cries and clings to his father when an unfamiliar adult approaches. This common reaction, which emerges in the second half of the first year, is called:
++ stranger anxiety
+- separation protest
+- social referencing
+- imprinting
+= Stranger anxiety, wariness or fear of unfamiliar people, becomes common in the second half of the first year; its intensity depends on temperament, past experience with strangers and the situation.
+~ Separation protest concerns the caregiver leaving; social referencing is using others' emotional cues; imprinting is an ethological concept for animals.
+
+::E | Emotional development | Identify social referencing
+A 12-month-old approaches an unfamiliar toy robot, stops and looks at her mother. When the mother smiles, the infant moves forward to touch it; when the mother looks fearful, the infant backs away. This behavior is called:
++ social referencing
+- stranger anxiety
+- joint attention without emotion
+- habituation
+= Social referencing is reading the emotional cues of others to decide how to act in an uncertain situation; it becomes common late in the first year.
+~ Stranger anxiety is fear of unfamiliar people; joint attention involves shared focus but not necessarily emotional guidance; habituation is decreased response to repetition.
+
+::E | Emotional development | Identify the social smile
+The smile that newborns sometimes show during sleep is often reflexive. A true social smile, in response to a human face or voice, usually first appears at about:
++ 6 to 10 weeks of age
+- the first day of life
+- 9 to 12 months of age
+- 2 years of age
+= The social smile emerges at about 6 to 10 weeks and encourages caregivers' affection and stimulation; laughter appears a little later, at about 3 to 4 months.
+~ Smiles on the first day are reflexive; social smiling is well established long before 9 months or 2 years.
+
+::M | Emotional development | Identify self-conscious emotions
+Emotions such as embarrassment, pride, shame and guilt emerge later than primary emotions such as joy and fear, generally in the second year and after, because they require:
++ self-awareness and an understanding of standards for behavior
+- the ability to walk independently
+- formal operational reasoning
+- language at the level of complex sentences
+= Self-conscious emotions involve injury to or enhancement of one's sense of self, so they depend on the emergence of self-recognition at about 18 to 24 months and on awareness of rules and standards.
+~ Walking is unrelated, formal operations appear in adolescence, and complex sentences are not required for these emotions to appear.
+
+::D | Emotional development | Interpret the still-face paradigm
+In Tronick's still-face procedure, a mother interacts normally with her 4-month-old and then suddenly stops responding and keeps a neutral face. Typical infant reactions, such as reduced smiling, looking away, attempts to re-engage and distress, show that:
++ young infants expect responsive social interaction and actively try to regulate it
+- infants do not notice changes in a caregiver's facial expression before 12 months
+- infants are indifferent to whether caregivers respond to them
+- the infant has developed object permanence
+= The still-face effect demonstrates that even young infants are active participants in face-to-face exchanges and become distressed when the expected reciprocity is violated.
+~ Infants clearly notice and react to the change, so they are neither unaware nor indifferent; the reaction concerns social contingency, not hidden objects.
+
+::E | Temperament | Define temperament
+Individual differences in emotional reactivity, activity level and self-regulation that appear early in life and are relatively stable are called:
++ temperament
+- attachment
+- personality disorder
+- emotional intelligence
+= Temperament refers to early-appearing, biologically based differences in reactivity and self-regulation; it is shaped over time by experience and forms a foundation for later personality.
+~ Attachment is a relationship, personality disorders are adult clinical conditions, and emotional intelligence is a set of abilities studied mainly in older individuals.
+
+::E | Temperament | Identify the easy child
+In Thomas and Chess's New York Longitudinal Study, about 40 percent of children were in a good mood most of the time, quickly established regular routines and adapted easily to new experiences. These children were classified as:
++ easy
+- difficult
+- slow-to-warm-up
+- inhibited
+= Thomas and Chess identified easy (about 40 percent), difficult (about 10 percent) and slow-to-warm-up (about 15 percent) children; the rest showed mixed characteristics.
+~ Difficult children react negatively and have irregular routines; slow-to-warm-up children are inactive and slow to adapt; "inhibited" is Kagan's term.
+
+::M | Temperament | Identify the difficult child
+A baby cries frequently and intensely, has irregular sleeping and eating patterns and reacts negatively to new situations. In Thomas and Chess's system, this baby would be classified as:
++ difficult
+- easy
+- slow-to-warm-up
+- uninhibited
+= Difficult children, about 10 percent of the NYLS sample, react negatively and intensely, have irregular routines and accept new experiences slowly; they are at higher risk of adjustment problems.
+~ Easy children are cheerful and regular; slow-to-warm-up children are mild in their reactions; "uninhibited" is Kagan's term for bold children.
+
+::M | Temperament | Identify the slow-to-warm-up child
+A toddler is inactive, shows mild negative reactions to new people and places and adjusts only gradually after repeated exposure. Thomas and Chess would classify this child as:
++ slow-to-warm-up
+- difficult
+- easy
+- disorganized
+= Slow-to-warm-up children, about 15 percent of the NYLS sample, have low activity levels, are somewhat negative and show low intensity of mood, and they adapt slowly to new experiences.
+~ Difficult children react intensely and have irregular routines; easy children adapt quickly; "disorganized" is an attachment category, not a temperament type.
+
+::D | Temperament | Apply goodness of fit
+A highly active, intense child thrives with parents who provide plenty of outdoor play and calm, consistent limits, but would struggle with parents who expect him to sit quietly for long periods. Thomas and Chess explained this pattern with the concept of:
++ goodness of fit
+- reaction range
+- internal working models
+- canalization
+= Goodness of fit is the match between a child's temperament and the demands and expectations of the environment; good fit promotes favorable adjustment, whereas poor fit increases the risk of problems.
+~ Reaction range and canalization concern genetic limits on outcomes; internal working models are attachment representations.
+
+::M | Temperament | Identify behavioral inhibition
+Jerome Kagan found that some toddlers react to unfamiliar people and objects by withdrawing and becoming quiet and wary, and they show high physiological reactivity. This temperamental style is called:
++ behavioral inhibition
+- effortful control
+- surgency
+- secure attachment
+= Kagan's inhibited children are shy and cautious with the unfamiliar; inhibition shows moderate stability over time, and supportive parenting that encourages gradual approach can reduce it.
+~ Effortful control is self-regulation; surgency (extraversion) is the opposite tendency toward approach and positive emotion; secure attachment is a relationship quality.
+
+::D | Temperament | Identify Rothbart's dimension of self-regulation
+In Rothbart's model of temperament, the dimension that includes the ability to focus and shift attention, inhibit impulsive behavior and regulate emotion is:
++ effortful control
+- negative affectivity
+- extraversion/surgency
+- rhythmicity
+= Rothbart and Bates describe three broad dimensions: extraversion/surgency, negative affectivity and effortful control; effortful control predicts better social and academic outcomes.
+~ Negative affectivity involves fear, frustration and sadness; surgency involves approach and positive emotion; rhythmicity is one of Thomas and Chess's nine dimensions.
+
+::D | Child care | Interpret the NICHD Study of Early Child Care
+The large NICHD Study of Early Child Care and Youth Development found that:
++ the quality of child care was related to children's cognitive and language outcomes, and family factors such as parental sensitivity predicted outcomes more strongly than child care did
+- any amount of nonparental care always caused insecure attachment
+- children in child care had no differences of any kind from children cared for at home
+- the number of hours in child care was unrelated to any outcome
+= The study found that higher-quality care predicted better cognitive and language skills; long hours in care were modestly associated with more behavior problems; family characteristics were the strongest predictors of development.
+~ Child care did not uniformly cause insecure attachment; some differences were found; hours in care showed small associations with behavior problems.
+
+::D | Culture and attachment | Interpret cross-cultural attachment patterns
+Cross-cultural Strange Situation studies found relatively more avoidant infants in a sample from northern Germany and more resistant infants in a sample from Japan. These differences are best explained by:
++ cultural child-rearing practices, such as encouraging early independence in Germany and rarely separating infants from mothers in Japan
+- genetic differences that make secure attachment impossible in these countries
+- the Strange Situation measuring the same stress level in every culture
+- the absence of secure attachment in non-Western cultures
+= Secure attachment is the most common pattern in nearly every culture studied, but rates of insecure patterns vary with cultural practices that affect how stressful the procedure is and what behavior is valued.
+~ Secure attachment was still common in both countries, the procedure's stressfulness differs across cultures, and the differences reflect child rearing rather than genetic barriers.
+
+::D | Early deprivation | Interpret research on institutionalized children
+Studies of children adopted from severely depriving Romanian orphanages found that those adopted before about 6 months of age largely caught up, whereas those adopted later more often showed persistent cognitive and social difficulties. This pattern supports:
++ a sensitive period in which early, responsive caregiving is especially important for development
+- the view that early experience has no lasting effects
+- the idea that adoption itself causes developmental problems
+- a fixed critical period after which no recovery is possible
+= Later-adopted children showed more lasting problems, such as cognitive deficits and indiscriminate friendliness, although many also improved, consistent with a sensitive rather than an absolute critical period.
+~ The findings show lasting effects of early deprivation; early-adopted children did well, so adoption itself was not the cause; later-adopted children also showed some recovery.
+
+::M | Emotional development | Identify display rules
+A child who receives a disappointing gift smiles and says "thank you" while feeling let down. Following cultural rules about when and how emotions should be expressed is called using:
++ emotional display rules
+- social referencing
+- stranger anxiety
+- emotional contagion
+= Display rules dictate which emotions may be shown, to whom and in what situations; children's understanding and use of them improves markedly during the preschool and school years.
+~ Social referencing uses others' cues to guide one's own behavior; stranger anxiety is fear of unfamiliar people; emotional contagion is catching another's emotion.
+
+::M | Parenting and emotion | Identify emotion coaching
+When her son is upset about losing a game, a mother helps him name his feeling, treats it as a chance to teach and discusses ways to handle frustration. Gottman calls this parenting approach:
++ emotion coaching
+- emotion dismissing
+- love withdrawal
+- power assertion
+= Emotion-coaching parents monitor children's emotions, view negative emotions as opportunities for teaching and help children label and manage them; their children tend to regulate emotions better.
+~ Emotion-dismissing parents deny, ignore or try to change negative emotions; love withdrawal and power assertion are discipline techniques.

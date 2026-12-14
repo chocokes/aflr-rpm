@@ -1,0 +1,142 @@
+# SUBJECT: developmental
+# TOPIC: Adulthood, Aging and End of Life
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), chapters on early, middle and late adulthood and "Death, Dying, and Grieving"
+# REF: Baltes, P. B., & Baltes, M. M. (1990). Psychological perspectives on successful aging: The model of selective optimization with compensation. In Successful Aging (Cambridge University Press)
+# REF: Carstensen, L. L. (2006). The influence of a sense of time on human development. Science, 312, 1913–1915
+# REF: Schaie, K. W., Developmental Influences on Adult Intelligence: The Seattle Longitudinal Study (Oxford University Press)
+# REF: Stroebe, M., & Schut, H. (1999). The dual process model of coping with bereavement. Death Studies, 23, 197–224
+
+::E | Death and dying | Order Kübler-Ross's stages
+Which sequence lists Elisabeth Kübler-Ross's proposed stages of dying in the order she described them?
++ Denial and isolation, anger, bargaining, depression, acceptance
+- Anger, denial, depression, bargaining, acceptance
+- Shock, yearning, disorganization, reorganization, acceptance
+- Bargaining, denial, anger, acceptance, depression
+= Kübler-Ross described five stages based on interviews with terminally ill patients; she later stressed that not everyone goes through all of them or in the same order.
+~ The second and fourth options are out of order; the third resembles stage descriptions of grief, not Kübler-Ross's stages.
+
+::E | Adult cognition | Distinguish crystallized and fluid intelligence
+According to Horn and Cattell, which pattern describes intelligence across adulthood?
++ Crystallized intelligence (accumulated knowledge and verbal skills) stays stable or increases, while fluid intelligence (abstract reasoning with novel problems) begins to decline in middle adulthood
+- Both crystallized and fluid intelligence decline steadily from age 20
+- Fluid intelligence increases while crystallized intelligence declines
+- Neither type of intelligence changes after adolescence
+= Crystallized abilities depend on experience and education and are maintained well into late adulthood; fluid abilities depend more on processing speed and working memory and decline earlier.
+~ The two abilities follow different courses, and fluid rather than crystallized intelligence declines first.
+
+::E | Close relationships | Apply Sternberg's triangular theory of love
+In Sternberg's triangular theory, love that includes intimacy, passion and commitment is called:
++ consummate love
+- companionate love
+- romantic love
+- fatuous love
+= Sternberg proposed that love has three components; consummate love includes all three and is the most complete form.
+~ Companionate love is intimacy plus commitment, romantic love is intimacy plus passion, and fatuous love is passion plus commitment without intimacy.
+
+::E | Theories of aging | Identify activity theory
+A theory of aging states that older adults who remain active and socially involved, replacing lost roles with new ones, tend to be more satisfied with their lives. This is:
++ activity theory
+- disengagement theory
+- the Hayflick limit
+- socioemotional selectivity theory
+= Activity theory proposes that continued involvement promotes life satisfaction; research generally supports a link between meaningful activity and well-being in later life.
+~ Disengagement theory proposes mutual withdrawal; the Hayflick limit is a biological concept; socioemotional selectivity theory emphasizes choosing emotionally meaningful relationships rather than simply staying active.
+
+::M | Socioemotional aging | Apply socioemotional selectivity theory
+An 80-year-old spends less time with casual acquaintances and more time with a few close family members and old friends, and reports greater emotional satisfaction than when she was younger. Carstensen's socioemotional selectivity theory explains this as:
++ a shift toward emotionally meaningful goals as people perceive their remaining time as limited
+- withdrawal caused by society forcing older adults out of roles
+- a sign of depression in late adulthood
+- a decline in the ability to form relationships
+= Socioemotional selectivity theory proposes that when time is perceived as limited, people prioritize emotional well-being and deliberately prune their social networks to the most rewarding relationships.
+~ The narrowing is selective and chosen, not forced withdrawal; it is associated with greater, not lower, emotional well-being; older adults retain the ability to form relationships.
+
+::M | Successful aging | Apply selective optimization with compensation
+When the concert pianist Arthur Rubinstein was in his 80s, he performed fewer pieces, practiced them more and played slower before fast passages so that they sounded faster by contrast. Baltes used this example to illustrate:
++ selective optimization with compensation
+- disengagement from valued activities
+- terminal decline
+- crystallized intelligence alone
+= In the SOC model, older adults select a smaller set of important domains, optimize performance in them through practice and compensate for losses with new strategies.
+~ Rubinstein continued performing rather than disengaging; terminal decline refers to the drop in functioning before death; the example concerns adaptive strategies, not a type of intelligence.
+
+::M | Adult cognition | Interpret the Seattle Longitudinal Study
+K. Warner Schaie's Seattle Longitudinal Study, which followed many cohorts with a sequential design, found that:
++ many intellectual abilities peak in middle adulthood, and declines appear later than cross-sectional studies had suggested
+- all intellectual abilities decline steadily from the early twenties
+- intellectual abilities never change in adulthood
+- perceptual speed improves throughout late adulthood
+= Schaie found that abilities such as verbal ability and inductive reasoning peak in middle age, whereas perceptual speed and numerical ability decline earlier; cross-sectional designs had exaggerated decline because of cohort differences.
+~ The study found differing courses for different abilities rather than uniform early decline or no change; perceptual speed declines earliest.
+
+::M | Middle adulthood | Evaluate the midlife crisis
+What does research generally show about the "midlife crisis"?
++ Only a minority of middle-aged adults experience a true crisis; for most, midlife is a period of relative stability and satisfaction
+- Nearly all adults experience a severe crisis at about age 40
+- Midlife crises occur only in women
+- Midlife is the period of lowest life satisfaction for everyone
+= Large surveys, such as the MIDUS study, find that most adults do not report a midlife crisis; when midlife turmoil occurs, it is usually linked to specific life events rather than to age itself.
+~ A universal, age-linked crisis is not supported; crises are not limited to women; satisfaction at midlife is generally moderate to high.
+
+::M | Biological aging | Explain the Hayflick limit
+Leonard Hayflick found that human cells grown in the laboratory can divide only a limited number of times before they stop. This finding underlies which theory of biological aging?
++ The cellular clock theory, later linked to the shortening of telomeres
+- Disengagement theory
+- Socioemotional selectivity theory
+- Activity theory
+= The cellular clock theory proposes that cells have a built-in limit on division; shortening of telomeres with each division helps explain the limit.
+~ Disengagement, socioemotional selectivity and activity theories are psychosocial theories of aging, not biological ones.
+
+::D | Adult cognition | Identify postformal thought
+A young adult says, "There are often several reasonable answers to a problem; the right solution depends on the context, and emotions and practical constraints matter too." This style of reasoning is described as:
++ postformal thought, which is reflective, relativistic and contextual
+- formal operational thought in its earliest form
+- preoperational egocentrism
+- concrete operational seriation
+= Researchers such as Labouvie-Vief and Perry describe adult thinking that moves beyond the absolute logic of formal operations to recognize multiple perspectives and integrate emotion and practical realities.
+~ Formal operations emphasize abstract logic with one correct answer; preoperational and concrete operational thought are childhood forms.
+
+::D | Middle adulthood | Evaluate the empty nest syndrome
+The "empty nest syndrome" predicts that parents become depressed and less satisfied when their children leave home. Research generally finds that:
++ most parents do not experience this; marital satisfaction often increases after children leave
+- nearly all mothers become clinically depressed
+- marital satisfaction always reaches its lowest point after children leave
+- fathers are the only parents who experience distress
+= Most parents adjust well to the departure of their children and many report more freedom and improved marital satisfaction; difficulties are more likely when parents' identity rested heavily on child rearing.
+~ Clinical depression is not typical; satisfaction often rises; distress, when it occurs, is not limited to fathers.
+
+::D | Theories of aging | Evaluate disengagement theory
+Cumming and Henry's disengagement theory proposed that older adults and society mutually withdraw from each other. Why is this theory now largely rejected?
++ Research shows that most older adults who remain engaged in meaningful activities and relationships are more satisfied than those who withdraw
+- It was based on studies of children rather than adults
+- It proposed that older adults become more active with age
+- It has been confirmed in every culture studied
+= Disengagement theory has little research support: continued engagement, especially in meaningful activities and close relationships, is associated with better well-being, and withdrawal is often imposed rather than chosen.
+~ The theory concerned older adults, proposed withdrawal rather than increased activity, and has not been supported across cultures.
+
+::D | Death and dying | Apply the dual-process model of bereavement
+A widow spends part of her days looking at photographs and crying for her husband, and other parts learning to manage the household finances and joining a community group. Stroebe and Schut's dual-process model views this pattern as:
++ healthy oscillation between loss-oriented and restoration-oriented coping
+- a failure to complete the stages of grief in order
+- evidence of complicated (prolonged) grief
+- denial of the loss
+= The dual-process model proposes that adaptive coping involves moving back and forth between confronting the loss and attending to life changes and new roles; neither focus alone is optimal.
+~ The model rejects a fixed sequence of stages; alternating between the two orientations is normal rather than a sign of complicated grief or denial.
+
+::D | Death and dying | Evaluate Kübler-Ross's stage model
+Which criticism of Kübler-Ross's stage model is best supported by research?
++ Dying people do not necessarily go through the stages in a fixed order, and many do not experience all of them
+- The model ignores emotional reactions to dying
+- The model was based on large experimental studies with random assignment
+- The model applies only to children
+= Later research found wide individual variation in emotional responses to dying; Kübler-Ross herself noted that the stages were not meant as a rigid sequence.
+~ The model is entirely about emotional reactions; it was based on clinical interviews, not experiments; it was developed with adult patients.
+
+::D | Late adulthood | Identify terminal decline
+Longitudinal studies of older adults show that a marked drop in cognitive performance often occurs in the years shortly before death, regardless of chronological age. This phenomenon is called:
++ terminal decline (terminal drop)
+- the Flynn effect
+- the cohort effect
+- crystallization
+= Terminal decline suggests that much of the cognitive decline seen in late life is linked to distance from death, reflecting underlying health deterioration, rather than to age alone.
+~ The Flynn effect is the rise in IQ scores across generations; cohort effects are generational differences; crystallization is not a recognized term for this drop.

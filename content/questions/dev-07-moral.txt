@@ -1,0 +1,232 @@
+# SUBJECT: developmental
+# TOPIC: Moral Development
+# REF: Kohlberg, L., Essays on Moral Development, Vol. II: The Psychology of Moral Development (Harper & Row)
+# REF: Piaget, J., The Moral Judgment of the Child (Free Press)
+# REF: Gilligan, C., In a Different Voice: Psychological Theory and Women's Development (Harvard University Press)
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), sections on moral development
+# REF: Berk, L. E., Development Through the Lifespan (Pearson), sections on moral development in childhood and adolescence
+
+::E | Kohlberg's theory | Identify Kohlberg's method
+Kohlberg studied moral development mainly by:
++ presenting moral dilemmas, such as whether Heinz should steal a drug to save his wife, and analyzing the reasoning behind people's answers
+- observing how often children cheat on tests when unsupervised
+- measuring children's physiological responses to rule violations
+- counting the number of rules children could recite
+= Kohlberg scored moral judgment by the structure of reasoning offered for a choice, not by the choice itself; the Heinz dilemma is his best-known story.
+~ Observing cheating was Hartshorne and May's approach; physiological measures and recalling rules were not Kohlberg's methods.
+
+::E | Kohlberg's theory | Name Kohlberg's three levels
+Which set correctly names Kohlberg's three levels of moral reasoning, in order?
++ Preconventional, conventional, postconventional
+- Heteronomous, autonomous, postconventional
+- Conventional, preconventional, principled
+- Egocentric, sociocentric, universal
+= Kohlberg described three levels, each with two stages: preconventional (reasoning based on punishment and reward), conventional (reasoning based on social approval and laws) and postconventional (reasoning based on self-chosen principles).
+~ Heteronomous and autonomous are Piaget's terms; the third option is out of order; the last option does not name Kohlberg's levels.
+
+::M | Kohlberg's stages | Identify stage 1 reasoning
+A child says Heinz should not steal the drug "because he'll get caught and put in jail." This reasoning reflects Kohlberg's:
++ stage 1, punishment and obedience orientation
+- stage 2, individualism and exchange
+- stage 3, interpersonal expectations
+- stage 4, social-system morality
+= In stage 1, the morality of an action is judged by its physical consequences, especially whether it is punished.
+~ Stage 2 focuses on self-interest and fair exchange; stage 3 on being seen as a good person; stage 4 on maintaining laws and social order.
+
+::M | Kohlberg's stages | Identify stage 2 reasoning
+A boy says, "Heinz should steal the drug, because if his wife lives she can cook for him; and the druggist was trying to cheat him anyway." This reasoning best fits Kohlberg's:
++ stage 2, individualism, instrumental purpose and exchange
+- stage 1, punishment and obedience orientation
+- stage 4, social-system morality
+- stage 5, social contract
+= Stage 2 reasoning is based on self-interest and fair exchange ("you scratch my back, I'll scratch yours"); right actions are those that satisfy one's own needs.
+~ The answer does not focus on avoiding punishment (stage 1), on maintaining social order (stage 4) or on individual rights within a social contract (stage 5).
+
+::E | Kohlberg's stages | Identify stage 3 reasoning
+A 14-year-old says Heinz should steal the drug "because a good husband would do anything for his wife, and people would think badly of him if he let her die." This reasoning reflects Kohlberg's:
++ stage 3, mutual interpersonal expectations (good boy/good girl orientation)
+- stage 1, punishment and obedience
+- stage 5, social contract
+- stage 6, universal ethical principles
+= In stage 3, people value trust, caring and loyalty and judge actions by whether they meet the expectations of others and earn approval.
+~ The reasoning does not focus on punishment (stage 1) or on rights and self-chosen principles (stages 5 and 6).
+
+::M | Kohlberg's stages | Identify stage 4 reasoning
+A man says Heinz should not steal "because if everyone broke the law whenever they felt it was justified, society would fall apart." This reasoning reflects Kohlberg's:
++ stage 4, social-system morality (law and order)
+- stage 3, interpersonal expectations
+- stage 2, instrumental exchange
+- stage 6, universal ethical principles
+= Stage 4 reasoning emphasizes duty, laws and maintaining the social order; laws are to be obeyed because they hold society together.
+~ Stage 3 focuses on approval in close relationships; stage 2 on self-interest; stage 6 on self-chosen universal principles that can override laws.
+
+::D | Kohlberg's stages | Identify stage 5 reasoning
+A woman argues that laws are social agreements meant to protect people's welfare and rights, so a law that forces someone to let his wife die should be changed through democratic processes, and stealing in such a case can be justified. This reflects Kohlberg's:
++ stage 5, social contract and individual rights
+- stage 4, social-system morality
+- stage 3, interpersonal expectations
+- stage 2, instrumental exchange
+= In stage 5, people view laws as flexible social contracts that should protect individual rights and the welfare of the majority; laws can be changed when they fail to serve these purposes.
+~ Stage 4 treats laws as fixed requirements to maintain order; stages 2 and 3 rely on self-interest and social approval rather than rights and social agreements.
+
+::D | Kohlberg's stages | Identify stage 6 reasoning
+A person reasons that the value of human life is a universal principle that every rational person should respect, regardless of the law, and would act on it even at great personal risk. This reflects Kohlberg's:
++ stage 6, universal ethical principles
+- stage 5, social contract
+- stage 4, social-system morality
+- stage 3, interpersonal expectations
+= Stage 6 reasoning is based on abstract, self-chosen principles of justice and human dignity that apply universally; Kohlberg found that very few people reason consistently at this stage, and it was later dropped from his scoring system.
+~ Stage 5 emphasizes democratically agreed rights and social contracts; stages 3 and 4 rely on approval and law.
+
+::E | Piaget's theory of moral development | Identify heteronomous morality
+A 5-year-old says that a boy who accidentally broke 15 cups while helping his mother is "naughtier" than a boy who broke 1 cup while sneaking cookies. Piaget would say this child shows:
++ heteronomous morality, judging wrongness by consequences
+- autonomous morality, judging wrongness by intentions
+- postconventional morality
+- the ethic of care
+= In Piaget's heteronomous stage, young children view rules as unchangeable and judge actions by their outcomes rather than by the actor's intentions.
+~ Autonomous morality considers intentions; postconventional morality is Kohlberg's highest level; the ethic of care is Gilligan's perspective.
+
+::M | Piaget's theory of moral development | Identify autonomous morality
+A 10-year-old argues that the rules of a game can be changed if all the players agree, and that a child who broke something on purpose is naughtier than one who broke more by accident. Piaget would describe this as:
++ autonomous morality
+- heteronomous morality
+- immanent justice
+- preconventional morality
+= In autonomous morality, children recognize that rules are created by people and can be changed by agreement, and they consider intentions as well as consequences.
+~ Heteronomous morality treats rules as fixed and judges by consequences; immanent justice is a belief of younger children; preconventional is a Kohlberg level.
+
+::D | Piaget's theory of moral development | Identify immanent justice
+A young child who stole a candy later trips and scrapes her knee, and says, "That happened because I was bad." Piaget called this belief:
++ immanent justice
+- reciprocal justice
+- distributive justice
+- postconventional reasoning
+= Immanent justice is the belief, typical of heteronomous morality, that if a rule is broken, punishment will follow automatically and immediately.
+~ Reciprocal and distributive justice concern fairness in exchange and in sharing resources; postconventional reasoning is a Kohlberg level.
+
+::E | Piaget's theory of moral development | Recall Piaget's method
+To study children's ideas about rules, Piaget:
++ observed children playing marbles and questioned them about the rules of the game
+- tested children's responses to the Heinz dilemma
+- measured how often children cheated on school tests
+- trained children to follow adult rules through reinforcement
+= Piaget observed and interviewed children about the rules of marbles and asked them to judge stories involving intentions and consequences.
+~ The Heinz dilemma was Kohlberg's method; cheating studies were Hartshorne and May's; Piaget did not use reinforcement training.
+
+::E | Critiques of Kohlberg | Identify Gilligan's critique
+Carol Gilligan criticized Kohlberg's theory because it:
++ emphasized a justice perspective and undervalued a care perspective focused on relationships and concern for others
+- placed too much emphasis on emotions and too little on reasoning
+- was based mainly on research with female participants
+- proposed that moral development ends in childhood
+= Gilligan argued that Kohlberg's stages, originally derived from interviews with boys and men, emphasized abstract justice and gave lower scores to reasoning based on care and responsibility in relationships.
+~ Kohlberg's theory emphasized reasoning over emotion, was based on male participants and extended moral development into adulthood.
+
+::D | Critiques of Kohlberg | Evaluate research on Gilligan's claims
+What has research generally found regarding Gilligan's claim that Kohlberg's scoring is biased against women?
++ Most studies find little or no sex difference in Kohlberg stage scores, though women may emphasize care somewhat more in real-life dilemmas
+- Women consistently score two stages lower than men on Kohlberg's dilemmas
+- Men consistently use only care reasoning and women only justice reasoning
+- No study has ever examined sex differences in moral reasoning
+= Reviews (for example, by Walker and by Jaffee and Hyde) find small or no differences in justice reasoning, with modest differences in care orientation that vary with the type of dilemma; both sexes use both orientations.
+~ Large, consistent stage differences have not been found; both sexes use both orientations; the question has been studied extensively.
+
+::M | Social domain theory | Distinguish moral and conventional rules
+Preschoolers say it would be wrong to hit another child even if there were no rule against it, but that eating with one's fingers would be fine if the teacher allowed it. Turiel's social domain theory explains this as the ability to distinguish:
++ moral rules from social-conventional rules
+- heteronomous from autonomous morality
+- preconventional from conventional reasoning
+- justice from care orientations
+= Turiel showed that even young children separate moral issues (harm, fairness, rights) from social conventions (customs such as table manners) that depend on context and authority, and from personal choices.
+~ The other distinctions come from Piaget, Kohlberg and Gilligan and do not concern the domains of social knowledge.
+
+::D | Critiques of Kohlberg | Evaluate cultural bias
+Snarey's review of cross-cultural studies of Kohlberg's theory found that:
++ stages 1 through 4 appeared across many cultures, but stage 5 reasoning was found mainly in urban, educated groups, and some cultures' moral concepts were not captured by the scoring
+- the stages appeared in reverse order in non-Western cultures
+- no culture outside the United States showed any stage beyond stage 1
+- people in collectivist societies always scored at stage 6
+= Snarey concluded that Kohlberg's early stages are found widely, but higher stages appear mostly in complex urban societies, and that communal or collectivist moral values may be underrepresented in Kohlberg's scoring.
+~ The sequence was not reversed, stages above 1 were common, and stage 6 was rarely found anywhere.
+
+::D | Moral behavior | Interpret Hartshorne and May
+Hartshorne and May observed thousands of children in situations in which they could lie, cheat or steal. Their major conclusion was that:
++ moral behavior was largely situation-specific, so a child who cheated in one situation did not necessarily cheat in another
+- children who cheated in one setting always cheated in all settings
+- moral behavior is perfectly predicted by moral reasoning stage
+- older children never cheat
+= Hartshorne and May found low consistency of honesty across situations; the likelihood of cheating depended heavily on the situation, including the risk of being caught and peer pressure.
+~ Their key finding was inconsistency across settings; they did not study Kohlberg's stages, and cheating occurred at all ages.
+
+::M | Parenting and moral development | Identify induction
+When his son grabs a toy from a playmate, a father says, "Look, she's crying because you took her toy. How would you feel if someone did that to you?" Hoffman calls this discipline technique:
++ induction
+- power assertion
+- love withdrawal
+- time-out
+= Induction explains the effects of the child's behavior on others and encourages empathy; Hoffman found it promotes internalization of moral standards more than power assertion or love withdrawal.
+~ Power assertion uses force or threats, love withdrawal withholds affection, and time-out removes the child from the situation without necessarily explaining effects on others.
+
+::M | Conscience development | Identify committed compliance
+Kochanska found that toddlers who eagerly cooperate with their mothers' requests because they share the mothers' goals, rather than only obeying when watched, are more likely to internalize rules later. This eager cooperation is called:
++ committed compliance
+- situational compliance
+- defiant compliance
+- heteronomous compliance
+= Committed compliance, which grows out of a warm, mutually responsive parent–child relationship, predicts later conscience development; situational compliance depends on ongoing parental control.
+~ Situational compliance occurs only under control; the other two terms are not part of Kochanska's distinction.
+
+::E | Prosocial behavior | Define altruism
+Behavior intended to benefit another person, motivated by concern for that person rather than by the expectation of reward, is called:
++ altruism
+- reciprocity
+- conformity
+- egocentrism
+= Altruism is an unselfish interest in helping another person; prosocial behavior more broadly includes helping, sharing and comforting.
+~ Reciprocity involves helping in exchange; conformity is going along with others; egocentrism is difficulty taking another's perspective.
+
+::D | Prosocial reasoning | Apply Eisenberg's levels
+When asked whether a child should stop playing to help a classmate who fell, a preschooler answers, "No, because then I'd miss my game. Maybe if she gives me candy." Nancy Eisenberg would classify this as which level of prosocial moral reasoning?
++ Hedonistic, self-focused orientation
+- Needs-oriented orientation
+- Approval and stereotyped orientation
+- Internalized values orientation
+= Eisenberg found that preschoolers' prosocial reasoning is often hedonistic, centered on the self; it later shifts toward recognizing others' needs, seeking approval, empathy and finally internalized values.
+~ Needs-oriented reasoning refers to the other's need without strong self-focus; approval reasoning uses stereotyped images of good people; internalized reasoning relies on self-chosen values.
+
+::M | Kohlberg's theory | Recall typical adult attainment
+Kohlberg's longitudinal research found that most adolescents and adults reason mainly at:
++ the conventional level (stages 3 and 4)
+- the preconventional level (stages 1 and 2)
+- stage 5, the social contract orientation
+- stage 6, universal ethical principles
+= Preconventional reasoning declines in adolescence, and stages 3 and 4 become dominant; only a minority of adults show stage 5 reasoning, and stage 6 is very rare.
+~ Preconventional reasoning is typical of childhood, and postconventional reasoning (stages 5 and 6) is uncommon.
+
+::M | Kohlberg's theory | Identify the causes of moral advance
+Kohlberg believed that advances in moral reasoning are promoted mainly by:
++ perspective-taking opportunities and cognitive conflict, such as peer discussions that expose people to reasoning slightly above their own
+- reinforcement from parents for obedient behavior
+- memorizing rules taught in school
+- biological maturation alone
+= Kohlberg emphasized that moral reasoning develops as people confront views that create disequilibrium and take others' perspectives; peer discussion of dilemmas (especially reasoning one stage higher) is particularly effective.
+~ Reinforcement, rote rules and maturation alone were not the mechanisms Kohlberg proposed.
+
+::D | Moral identity | Define moral identity
+Blasi proposed that people are more likely to act on their moral judgments when moral values are central to their sense of who they are. This concept is called:
++ moral identity
+- moral disengagement
+- heteronomous morality
+- social convention
+= Moral identity refers to the extent to which being a moral person is central to one's self-concept; it helps bridge the gap between moral reasoning and moral action.
+~ Moral disengagement is Bandura's term for ways people justify harmful behavior; heteronomous morality is Piaget's early stage; social convention is a domain in Turiel's theory.
+
+::E | Kohlberg's theory | Identify the focus of Kohlberg's theory
+Kohlberg's stage theory is primarily a theory of:
++ moral reasoning, how people think about right and wrong
+- moral emotions such as guilt and shame
+- moral behavior in everyday situations
+- religious belief
+= Kohlberg focused on the cognitive structure of moral judgment; critics note that reasoning does not always predict behavior and that the theory gives little attention to emotions.
+~ Moral emotions, everyday behavior and religious belief were not the central focus of Kohlberg's stages.

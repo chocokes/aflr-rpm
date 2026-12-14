@@ -1,0 +1,322 @@
+# SUBJECT: developmental
+# TOPIC: Psychosexual and Psychosocial Theories
+# REF: Erikson, E. H., Childhood and Society (W. W. Norton) and Identity: Youth and Crisis (W. W. Norton)
+# REF: Freud, S., An Outline of Psycho-Analysis (Standard Edition, Hogarth Press)
+# REF: Marcia, J. E. (1966). Development and validation of ego-identity status. Journal of Personality and Social Psychology, 3, 551–558
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), chapters on theories, the self, identity and gender
+# REF: Berk, L. E., Development Through the Lifespan (Pearson), sections on psychoanalytic theory, self-development and gender typing
+
+::E | Freud's psychosexual theory | Order the psychosexual stages
+Which sequence correctly orders Freud's psychosexual stages?
++ Oral, anal, phallic, latency, genital
+- Anal, oral, latency, phallic, genital
+- Oral, phallic, anal, genital, latency
+- Oral, anal, latency, phallic, genital
+= Freud proposed that pleasure centers on the mouth (oral, infancy), the anus (anal, toddlerhood), the genitals (phallic, about 3 to 6), then a period of repressed sexual interest (latency, middle childhood), and finally mature sexuality (genital, from puberty).
+~ Each distractor places at least one stage out of Freud's sequence.
+
+::E | Freud's psychosexual theory | Identify the superego
+In Freud's theory, the part of personality that represents internalized moral standards and acts as the conscience is the:
++ superego
+- id
+- ego
+- libido
+= The superego develops through identification with parents during the phallic stage and contains the conscience and the ego ideal.
+~ The id is the source of instinctual drives, the ego is the rational, reality-oriented part of personality, and libido is sexual energy.
+
+::M | Freud's psychosexual theory | Predict oral fixation
+According to Freud, an adult who is excessively dependent and who constantly smokes, overeats or bites his nails may be showing a fixation at the:
++ oral stage
+- anal stage
+- phallic stage
+- genital stage
+= Freud believed that too much or too little gratification of oral needs in infancy could lead to fixation, expressed in adulthood through dependency and oral habits such as smoking, overeating and nail-biting.
+~ Anal fixation is linked to orderliness or messiness; phallic fixation to unresolved Oedipal conflicts; the genital stage is the mature endpoint, not a source of fixation.
+
+::M | Freud's psychosexual theory | Relate toilet training to the anal stage
+Freud proposed that overly harsh and early toilet training could lead to an adult who is excessively orderly, stingy and stubborn. This is described as fixation at the:
++ anal stage, producing an anal-retentive personality
+- oral stage, producing an oral-aggressive personality
+- latency stage, producing a repressed personality
+- phallic stage, producing a narcissistic personality
+= In the anal stage, pleasure centers on elimination, and conflicts over toilet training may produce anal-retentive traits (orderliness, stinginess, obstinacy) or, with lax training, anal-expulsive traits (messiness, disorganization).
+~ Orderliness and stinginess are linked to the anal stage, not to the oral, latency or phallic stages.
+
+::M | Freud's psychosexual theory | Explain the resolution of the Oedipus complex
+According to Freud, a boy resolves the Oedipus complex mainly by:
++ identifying with his father, adopting his values and forming the superego
+- rejecting both parents and turning to peers
+- regressing to the oral stage
+- forming a romantic relationship with a peer
+= Fearing punishment (castration anxiety), the boy represses his desire for his mother and identifies with his father, internalizing the father's standards, which become the superego.
+~ Turning to peers and peer romance belong to later stages; regression is a defense against anxiety, not the resolution of the complex.
+
+::D | Freud's psychosexual theory | Describe girls' phallic-stage conflict in Freud's account
+In Freud's account of girls' development during the phallic stage, which concept did he propose as central to the girl's conflict?
++ Penis envy, with the conflict later labeled the Electra complex by Carl Jung
+- Castration anxiety, identical to the boy's experience
+- Trust versus mistrust in the mother
+- The imaginary audience
+= Freud argued that a girl's phallic-stage conflict involves penis envy and attraction to her father, resolved by identifying with her mother; Jung introduced the term "Electra complex," which Freud did not favor. These ideas are widely criticized as lacking evidence and reflecting cultural bias.
+~ Castration anxiety is Freud's account of the boy's conflict; trust versus mistrust is Erikson's first stage; the imaginary audience is Elkind's concept.
+
+::E | Freud's psychosexual theory | Describe the latency stage
+In Freud's theory, the latency stage of middle childhood is a period in which:
++ sexual impulses are repressed and children focus on developing social and intellectual skills
+- the Oedipus complex first appears
+- pleasure centers on toilet training
+- mature sexual relationships first develop
+= During latency (about 6 years to puberty), sexual urges are relatively dormant, and energy is channeled into school learning, skills and same-sex friendships.
+~ The Oedipus complex belongs to the phallic stage, toilet training to the anal stage and mature sexuality to the genital stage.
+
+::M | Defense mechanisms | Identify regression
+After the birth of a baby sister, a toilet-trained 5-year-old begins wetting the bed and asking for a bottle. Freudian theory would describe this as:
++ regression
+- projection
+- sublimation
+- reaction formation
+= Regression is a defense mechanism in which a person under stress returns to behavior typical of an earlier stage of development.
+~ Projection attributes one's own unacceptable impulses to others; sublimation channels impulses into socially acceptable activities; reaction formation expresses the opposite of an unacceptable impulse.
+
+::D | Freud's psychosexual theory | Distinguish the pleasure and reality principles
+A hungry toddler wants to grab a cookie at once but learns to wait until snack time to avoid a scolding. In Freud's terms, the toddler is shifting from the:
++ pleasure principle of the id toward the reality principle of the ego
+- reality principle of the ego toward the pleasure principle of the id
+- moral principle of the superego toward the pleasure principle of the id
+- latency principle toward the genital principle
+= The id seeks immediate gratification (pleasure principle), whereas the ego works to satisfy the id's needs in realistic, socially acceptable ways and can delay gratification (reality principle).
+~ The shift described is from immediate gratification toward realistic delay, which is the reverse of the second option; the superego is not governed by a "moral principle" toward impulsivity; latency and genital are stages, not principles.
+
+::D | Evaluating psychoanalytic theory | Identify a major criticism of Freud
+Which is a major criticism of Freud's psychosexual theory?
++ It was based largely on the recollections of adult patients and contains concepts that are difficult to test scientifically
+- It ignored the role of early childhood experience
+- It placed too much emphasis on the influence of culture
+- It proposed that development continues throughout the entire life span
+= Freud's theory relied heavily on case material from adult patients, overemphasized sexuality and contains constructs that are hard to measure or falsify; Erikson and others broadened the approach to include social and cultural influences.
+~ Freud emphasized, rather than ignored, early childhood; he gave little weight to culture; the claim that development continues across the life span is Erikson's emphasis, not Freud's.
+
+::E | Erikson's psychosocial theory | Identify the infancy stage
+According to Erikson, the central conflict of the first year of life is:
++ trust versus mistrust
+- autonomy versus shame and doubt
+- initiative versus guilt
+- industry versus inferiority
+= Infants who receive warm, responsive and dependable care develop a sense of trust that the world is a good and safe place.
+~ Autonomy versus shame and doubt is the toddler stage, initiative versus guilt the preschool stage and industry versus inferiority the school-age stage.
+
+::E | Erikson's psychosocial theory | Identify the toddler stage
+A 2-year-old insists on feeding and dressing herself and says "Me do it!" According to Erikson, she is working through:
++ autonomy versus shame and doubt
+- trust versus mistrust
+- initiative versus guilt
+- identity versus role confusion
+= In the second and third years, toddlers seek independence; reasonable freedom and encouragement promote autonomy, whereas overcontrol or harsh criticism promotes shame and doubt.
+~ The other stages occur at earlier or later ages and involve different issues.
+
+::E | Erikson's psychosocial theory | Identify the preschool stage
+A 4-year-old eagerly plans games, takes on pretend roles and tries new activities, though she sometimes feels bad when her plans go wrong. According to Erikson, she is in the stage of:
++ initiative versus guilt
+- industry versus inferiority
+- autonomy versus shame and doubt
+- intimacy versus isolation
+= In early childhood, children develop purposeful, goal-directed behavior; overly strict control or harsh punishment can produce excessive guilt.
+~ Industry versus inferiority comes in middle childhood, autonomy versus shame in toddlerhood and intimacy versus isolation in young adulthood.
+
+::E | Erikson's psychosocial theory | Identify the school-age stage
+According to Erikson, the major psychosocial task of children in elementary school is developing:
++ industry, a sense of competence at useful skills and tasks
+- intimacy, the capacity for close relationships
+- trust in caregivers
+- integrity, acceptance of one's life
+= In industry versus inferiority, children develop competence through schoolwork and skills; repeated failure or harsh comparison can produce feelings of inferiority.
+~ Intimacy is the young adult task, trust the infant task and integrity the task of late adulthood.
+
+::E | Erikson's psychosocial theory | Identify the adolescent stage
+Erikson described adolescence as the period of:
++ identity versus role confusion
+- intimacy versus isolation
+- industry versus inferiority
+- generativity versus stagnation
+= Adolescents explore roles, values and goals to form a coherent sense of who they are; failure to do so results in role confusion.
+~ The other crises belong to young adulthood, middle childhood and middle adulthood respectively.
+
+::E | Erikson's psychosocial theory | Identify the young adult stage
+According to Erikson, the central task of young adulthood is to form close, committed relationships; failure to do so leads to:
++ isolation
+- stagnation
+- despair
+- role confusion
+= The young adult stage is intimacy versus isolation; Erikson argued that a secure identity is needed before genuine intimacy can be achieved.
+~ Stagnation, despair and role confusion are the negative poles of the middle adult, late adult and adolescent stages.
+
+::M | Erikson's psychosocial theory | Apply generativity versus stagnation
+A 48-year-old engineer begins mentoring young employees and volunteers to coach children's sports, saying she wants to "give something back to the next generation." Erikson would say she is resolving:
++ generativity versus stagnation
+- integrity versus despair
+- intimacy versus isolation
+- industry versus inferiority
+= Generativity, the central task of middle adulthood, is concern for guiding and contributing to the next generation through parenting, mentoring, work or community service.
+~ Integrity versus despair concerns reviewing one's life in old age; intimacy is the young adult task; industry is the school-age task.
+
+::M | Erikson's psychosocial theory | Apply integrity versus despair
+A 78-year-old reviews his life and concludes that, despite mistakes, it was meaningful and worthwhile, and he faces death without great fear. Erikson would describe this as:
++ integrity
+- generativity
+- intimacy
+- autonomy
+= In integrity versus despair, older adults who accept their lives as meaningful achieve integrity; those who feel bitterness and regret experience despair.
+~ Generativity, intimacy and autonomy are the positive outcomes of other stages.
+
+::D | Erikson's psychosocial theory | Identify the virtue of the identity stage
+Erikson linked each successfully resolved stage to a basic virtue or strength. The virtue that emerges from successful resolution of identity versus role confusion is:
++ fidelity
+- hope
+- competence
+- wisdom
+= Erikson's virtues are hope (trust), will (autonomy), purpose (initiative), competence (industry), fidelity (identity), love (intimacy), care (generativity) and wisdom (integrity). Fidelity is the ability to sustain loyalties freely pledged.
+~ Hope, competence and wisdom are the virtues of the trust, industry and integrity stages.
+
+::M | Erikson's psychosocial theory | Explain the epigenetic principle
+Erikson's statement that each part of personality has its own time of special ascendancy, following a ground plan, until all parts form a functioning whole, is called the:
++ epigenetic principle
+- reality principle
+- principle of reciprocal determinism
+- orthogenetic principle
+= Erikson borrowed the epigenetic principle from embryology to describe how psychosocial strengths emerge in a sequence, each building on earlier ones.
+~ The reality principle is Freud's description of the ego; reciprocal determinism is Bandura's; the orthogenetic principle (Werner) describes development from global to differentiated.
+
+::D | Identity development | Define the psychosocial moratorium
+Erikson used the term "psychosocial moratorium" to refer to:
++ the period society allows adolescents to explore roles and values before making adult commitments
+- a permanent failure to form an identity
+- the stage of old age in which people withdraw from society
+- a legal ban on adolescent employment
+= The psychosocial moratorium is the gap between childhood security and adult autonomy in which adolescents are relatively free to experiment with roles; Marcia later used "moratorium" as the name of one identity status.
+~ Permanent failure to form an identity resembles identity diffusion; withdrawal in old age is disengagement; the term has no legal meaning in Erikson's theory.
+
+::M | Identity statuses | Identify identity achievement
+A 22-year-old explored several career options during college, tried internships in two fields and has now firmly committed to becoming a psychometrician. In Marcia's model, her status is:
++ identity achievement
+- identity foreclosure
+- identity moratorium
+- identity diffusion
+= Identity achievement describes a person who has gone through a period of exploration (crisis) and then made a commitment.
+~ Foreclosure is commitment without exploration; moratorium is exploration without commitment yet; diffusion is neither exploration nor commitment.
+
+::M | Identity statuses | Identify foreclosure
+An 18-year-old announces that he will become a lawyer because his father and grandfather were lawyers; he has never considered any other career or questioned this plan. Marcia would classify him as:
++ identity foreclosed
+- identity achieved
+- in moratorium
+- identity diffused
+= Foreclosure is commitment without exploration, usually based on parents' or authority figures' choices.
+~ Achievement requires exploration before commitment; moratorium involves active exploration without commitment; diffusion involves no commitment at all.
+
+::D | Identity statuses | Identify moratorium
+A 19-year-old is actively comparing several religious traditions and political views, reading widely and debating with friends, but has not yet settled on any of them. According to Marcia, she is in:
++ identity moratorium
+- identity diffusion
+- identity foreclosure
+- identity achievement
+= Moratorium is the status of individuals in the midst of exploration who have not yet made commitments; it is often a step toward achievement.
+~ Diffusion involves neither active exploration nor commitment; foreclosure involves commitment without exploration; achievement follows exploration with commitment.
+
+::D | Identity statuses | Identify identity diffusion
+A 20-year-old has no interest in exploring career or value choices, drifts from one activity to another and says, "I don't really care what I do." Marcia would describe this as:
++ identity diffusion
+- identity moratorium
+- identity foreclosure
+- negative identity achievement
+= Identity diffusion is the status of individuals who have neither explored meaningful alternatives nor made commitments; it is associated with apathy and poorer adjustment when it persists.
+~ Moratorium involves active exploration; foreclosure involves commitment; "negative identity achievement" is not one of Marcia's four statuses.
+
+::M | Comparing psychoanalytic theories | Contrast Erikson with Freud
+Which statement best describes how Erikson's theory differs from Freud's?
++ Erikson emphasized social and cultural influences and proposed stages that span the entire life span
+- Erikson focused only on sexual instincts as the driving force of development
+- Erikson ended development at adolescence
+- Erikson rejected the idea of developmental stages
+= Erikson expanded Freud's theory by emphasizing the ego's adaptation to social demands and by describing eight psychosocial stages from infancy to old age.
+~ Erikson de-emphasized sexual instincts, extended development across the life span and retained a stage model.
+
+::E | Gender development | Recall the emergence of gender identity
+Most children can correctly label themselves and others as boys or girls by about:
++ 2 to 3 years of age
+- 6 months of age
+- 7 to 8 years of age
+- the onset of puberty
+= Gender identity, the sense of oneself as male or female, typically emerges between about 2 and 3 years; understanding that gender is permanent comes later.
+~ Six-month-olds cannot yet label gender; by 7 or 8, children have usually already reached gender constancy; gender labeling occurs long before puberty.
+
+::M | Gender development | Order Kohlberg's gender stages
+In Kohlberg's cognitive-developmental account, the child who understands that gender stays the same even if a person wears clothes or a hairstyle typical of the other sex has achieved:
++ gender constancy
+- gender identity
+- gender stability
+- gender schema
+= Kohlberg proposed three steps: gender identity (labeling, about 2 to 3), gender stability (understanding that gender remains the same over time) and gender constancy (understanding that gender does not change with superficial alterations, at about 6 to 7).
+~ Gender identity and stability come before constancy; a gender schema is a concept from gender schema theory, not one of Kohlberg's stages.
+
+::D | Gender development | Apply gender schema theory
+A girl watches a boy play with a toy truck, labels it a "boy toy" and ignores it, but explores a new toy that she decides is "for girls." Her selective attention to gender-labeled information is best explained by:
++ gender schema theory
+- psychoanalytic identification theory
+- ethological theory
+- the reality principle
+= Gender schema theory (Bem; Martin and Halverson) holds that children form organized beliefs about what is appropriate for each gender and use them to attend to, remember and act on gender-consistent information.
+~ Identification with the same-sex parent is Freud's explanation; ethology concerns evolved behavior; the reality principle describes the ego.
+
+::M | Gender development | Apply social learning theory of gender
+A boy is praised for building with blocks and teased when he plays with dolls, and he often imitates his older brother's behavior. A social learning theorist would explain his gender-typed behavior mainly through:
++ reinforcement, punishment and observation of models
+- resolution of the Oedipus complex
+- innate gender schemas present at birth
+- a sensitive period for gender in infancy
+= Social learning (social cognitive) theory holds that gender development occurs through observing and imitating models and through being rewarded or punished for gender-typed behavior.
+~ The Oedipus complex is Freud's explanation; gender schemas are learned, not present at birth; no sensitive period for gender is part of the social learning account.
+
+::E | Self-development | Interpret the rouge test
+A researcher secretly dabs rouge on a toddler's nose and places her in front of a mirror. She touches her own nose rather than the reflection. This behavior, which typically appears at about 18 to 24 months, shows:
++ self-recognition
+- object permanence
+- stranger anxiety
+- gender constancy
+= In the mirror (rouge) test, touching one's own nose indicates that the child recognizes the image as herself, a sign of an emerging self-concept.
+~ Object permanence concerns hidden objects; stranger anxiety is wariness of unfamiliar people; gender constancy develops years later.
+
+::M | Freud's psychosexual theory | Identify the outcome of identification
+In Freud's theory, the main developmental result of a child's identification with the same-sex parent at the end of the phallic stage is the:
++ formation of the superego
+- emergence of the id
+- beginning of the oral stage
+- loss of the ego
+= By identifying with the same-sex parent, the child internalizes the parent's moral standards, which form the superego (conscience and ego ideal).
+~ The id is present at birth; the oral stage comes first in infancy; the ego continues to function and is not lost.
+
+::D | Self-development | Interpret Harter's model of self-esteem
+Susan Harter's research on school-age children found that global self-worth:
++ rests on several separate self-evaluations, such as scholastic competence, social acceptance and physical appearance, with perceived appearance most strongly related to self-worth
+- is a single global feeling that cannot be separated into domains
+- is most strongly predicted by athletic skill in every age group
+- does not change between early childhood and adolescence
+= Harter's Self-Perception Profile showed that children evaluate themselves in distinct domains; perceived physical appearance correlates most strongly with global self-worth, particularly in adolescence.
+~ Self-esteem is multidimensional rather than unitary; appearance, not athletic skill, is the strongest correlate; self-evaluations become more differentiated and realistic with age.
+
+::D | Identity development | Apply Phinney's model of ethnic identity
+A Filipino-American adolescent who had never thought much about her heritage begins learning Tagalog, asking her grandparents about their migration and reading Philippine history. In Phinney's model of ethnic identity, she is in the stage of:
++ ethnic identity search (exploration)
+- unexamined ethnic identity
+- achieved ethnic identity
+- ethnic identity foreclosure through rejection
+= Phinney described ethnic identity development as moving from an unexamined identity, through a period of search or exploration, to an achieved, secure ethnic identity; this adolescent is actively exploring.
+~ Unexamined identity involves little thought about ethnicity; achieved identity follows exploration with a confident commitment; the last option is not a stage in Phinney's model.
+
+::D | Erikson's psychosocial theory | Interpret crisis resolution
+According to Erikson, healthy resolution of the trust-versus-mistrust crisis means that the infant:
++ develops a favorable balance of trust over mistrust, while some mistrust remains adaptive
+- experiences only trust and no mistrust at all
+- develops more mistrust than trust to stay safe
+- skips the crisis entirely if caregivers are responsive
+= Erikson described each crisis as a continuum; healthy development involves a favorable ratio toward the positive pole, and some of the negative quality (such as wariness in dangerous situations) is useful.
+~ Erikson did not see pure positive outcomes as healthy, did not favor the negative pole and held that every person faces each crisis.

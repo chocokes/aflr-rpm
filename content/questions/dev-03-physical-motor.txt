@@ -1,0 +1,230 @@
+# SUBJECT: developmental
+# TOPIC: Physical and Motor Development
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), chapters "Physical Development in Infancy", "Physical and Cognitive Development in Early Childhood" and "Physical and Cognitive Development in Adolescence"
+# REF: Berk, L. E., Development Through the Lifespan (Pearson), chapters "Physical Development in Infancy and Toddlerhood" and "Physical and Cognitive Development in Adolescence"
+# REF: Gibson, E. J., & Walk, R. D. (1960). The "visual cliff." Scientific American, 202, 64–71
+
+::E | Growth patterns | Identify the cephalocaudal pattern
+At birth the head makes up about one-quarter of the body's length, and infants gain control of the head and upper body before the legs. This reflects the:
++ cephalocaudal pattern, in which growth proceeds from the top down
+- proximodistal pattern, in which growth proceeds from the center outward
+- orthogenetic principle, in which development proceeds from general to specific
+- mass-to-specific pattern of reflex development
+= The cephalocaudal pattern is the sequence in which the greatest growth and earliest control occur at the top of the body (the head) and gradually work their way down.
+~ The proximodistal pattern runs from the center of the body to the extremities; the orthogenetic principle and general-to-specific trends describe differentiation, not top-to-bottom order.
+
+::E | Growth patterns | Identify the proximodistal pattern
+Infants control their trunk and shoulders before their arms, and their arms before their fingers. This sequence illustrates the:
+- cephalocaudal pattern
++ proximodistal pattern
+- canalization principle
+- secular trend
+= The proximodistal pattern is growth and motor control that begin at the center of the body and move toward the extremities.
+~ The cephalocaudal pattern runs from head to feet; canalization concerns genetic limits on development; the secular trend refers to generational changes in growth.
+
+::M | Newborn reflexes | Identify the rooting reflex
+When a newborn's cheek is stroked near the mouth, the baby turns its head toward the touch and opens its mouth. This is the:
++ rooting reflex
+- Moro reflex
+- Babinski reflex
+- tonic neck reflex
+= The rooting reflex helps the infant find the nipple; it is one of several survival reflexes, along with sucking, that support feeding.
+~ The Moro reflex is a startle response, the Babinski reflex involves the toes, and the tonic neck reflex is the "fencer" posture when the head is turned.
+
+::M | Newborn reflexes | Identify the Moro reflex
+A loud noise causes a newborn to arch its back, throw its head back and fling out its arms and legs, then bring them in toward the body. This is the:
++ Moro reflex
+- rooting reflex
+- palmar grasp reflex
+- stepping reflex
+= The Moro (startle) reflex is a response to sudden stimulation or loss of support; it fades during the first months of life as the brain matures.
+~ Rooting involves the cheek and mouth; the palmar grasp is curling of the fingers around an object; the stepping reflex is walking-like movement when the infant is held upright on a surface.
+
+::D | Newborn reflexes | Interpret the Babinski reflex
+When the sole of an infant's foot is stroked from heel to toe, the toes fan out and the foot twists in. Which statement about this reflex is accurate?
++ It is the Babinski reflex, which normally disappears by about the end of the first year; its persistence later can signal a neurological problem
+- It is the Moro reflex, which lasts throughout life
+- It is the plantar grasp, which first appears at about two years of age
+- It is the stepping reflex, which is the direct basis of walking at nine months
+= The Babinski reflex is present at birth and normally fades between about 8 and 12 months as the nervous system matures; a Babinski response in older children or adults is a classic sign of neurological damage.
+~ The Moro reflex is a startle response that fades in early infancy; the plantar grasp is curling of the toes and is present at birth; the stepping reflex is a separate response to being held upright.
+
+::E | Motor skills | Distinguish gross and fine motor skills
+Which is an example of a fine motor skill?
++ Picking up a small piece of cereal with the thumb and forefinger
+- Crawling across the floor
+- Walking without support
+- Kicking a ball
+= Fine motor skills involve finely tuned movements of the hands and fingers, such as the pincer grasp. Gross motor skills involve large-muscle activities such as crawling, walking and kicking.
+~ Crawling, walking and kicking all depend on large muscle groups and are gross motor skills.
+
+::E | Motor skills | Recall the typical age of walking
+Most infants first walk independently at around:
++ the first birthday, with a normal range of several months either way
+- 3 to 4 months
+- 6 to 7 months
+- 20 to 24 months
+= On average, infants walk alone at about 11 to 13 months, although healthy infants vary widely, from about 9 to about 17 months.
+~ At 3 to 7 months infants are still mastering head control, sitting and rolling; most infants walk well before 20 months.
+
+::D | Theories of motor development | Apply dynamic systems theory
+Esther Thelen found that infants who had stopped making stepping movements would step again when their legs were placed in water or when they were held on a moving treadmill. These findings supported the view that motor skills:
++ emerge from the interaction of the infant's body, perception, motivation and environmental supports
+- unfold according to a fixed genetic timetable regardless of experience
+- are learned mainly through reinforcement by caregivers
+- are stored as complete motor programs in the brainstem at birth
+= Dynamic systems theory holds that infants actively assemble new motor skills from many interacting components; the "disappearing" stepping reflex returned when leg weight was reduced, showing it depended on body mass and context rather than only on brain maturation.
+~ A fixed genetic timetable is Gesell's maturational view; reinforcement alone and prewired complete programs ignore the role of body growth and context shown by Thelen's studies.
+
+::M | Brain development | Explain synaptic pruning
+During childhood, many unused connections between neurons are eliminated while frequently used ones are strengthened. This process is called:
++ synaptic pruning
+- myelination
+- neurogenesis
+- lateralization
+= The brain overproduces synapses in infancy; synaptic pruning then removes those that are seldom stimulated ("use it or lose it"), making neural networks more efficient.
+~ Myelination insulates axons; neurogenesis is the production of new neurons, which occurs mainly prenatally; lateralization is the specialization of the two hemispheres.
+
+::E | Brain development | Define myelination
+The process in which nerve fibers are coated with a fatty sheath, increasing the speed and efficiency of neural transmission, is called:
++ myelination
+- synaptogenesis
+- synaptic pruning
+- habituation
+= Myelination continues through childhood and adolescence, especially in the prefrontal cortex, and contributes to faster information processing and better motor coordination.
+~ Synaptogenesis is the formation of synapses, pruning removes unused synapses, and habituation is a form of learning.
+
+::D | Brain development | Distinguish experience-expectant and experience-dependent growth
+Greenough and colleagues proposed that some brain growth relies on ordinary experiences that nearly all infants encounter, such as seeing patterned light and hearing language. This type of brain growth is called:
++ experience-expectant brain growth
+- experience-dependent brain growth
+- activity-independent brain growth
+- maturational pruning
+= Experience-expectant growth depends on species-typical experiences that occur during sensitive periods; experience-dependent growth involves additional, individual learning experiences (such as learning to play a musical instrument) that vary across people and cultures.
+~ Experience-dependent growth involves idiosyncratic experiences; the other terms are not part of Greenough's distinction.
+
+::M | Perceptual development | Interpret the visual cliff study
+In Gibson and Walk's classic study, most crawling infants refused to cross the glass-covered "deep" side of the visual cliff even when their mothers called them. The study showed that:
++ infants who can crawl perceive depth
+- depth perception is absent until about two years of age
+- newborns fear heights from birth
+- infants cannot distinguish their mothers' voices from strangers'
+= The visual cliff demonstrated depth perception in crawling infants; later research by Campos and others showed that crawling experience itself promotes wariness of drop-offs.
+~ The study tested crawling infants of about 6 months and older, so it showed depth perception well before age two but did not show that newborns fear heights.
+
+::E | Perceptual development | Identify the least mature sense at birth
+Which sense is the least developed at birth?
++ Vision
+- Hearing
+- Taste
+- Smell
+= Newborns' visual acuity is poor and focusing and color discrimination are immature; vision improves rapidly over the first year. Hearing, taste and smell are comparatively well developed at birth.
+~ Newborns already respond to sounds and voices, prefer sweet tastes and can recognize their mother's smell.
+
+::M | Perceptual development | Interpret Fantz's preferential-looking research
+Robert Fantz showed infants pairs of stimuli and recorded how long they looked at each. Even very young infants looked longer at a face or a bull's-eye pattern than at plain red, yellow or white discs. This finding indicates that infants:
++ can discriminate patterns and prefer patterned to plain stimuli
+- cannot see anything but light and dark until three months of age
+- prefer simple, plain stimuli
+- look at stimuli at random
+= Fantz's preferential-looking method showed that if infants consistently look longer at one stimulus, they can tell the two apart; infants preferred complex, patterned stimuli such as faces.
+~ The results showed systematic preferences for patterned stimuli, which rules out random looking, a preference for plain stimuli and an inability to see patterns.
+
+::D | Perceptual development | Identify intermodal perception
+Spelke showed 4-month-olds two films side by side while a soundtrack matched only one of them; the infants looked longer at the film that matched the sound. This ability is called:
++ intermodal perception
+- size constancy
+- perceptual narrowing
+- visual accommodation
+= Intermodal perception is the ability to integrate information from two or more sensory modalities, such as sight and sound; it appears early in infancy.
+~ Size constancy is perceiving an object's size as constant despite distance; perceptual narrowing is the loss of unneeded discriminations; accommodation is the eye's focusing response.
+
+::D | Perceptual development | Identify perceptual narrowing
+Six-month-olds can tell apart the faces of individual monkeys as well as individual humans, but by nine months most infants discriminate only human faces. This change illustrates:
++ perceptual narrowing, in which experience tunes perception toward the stimuli an infant commonly encounters
+- a loss of visual acuity in the second half of the first year
+- an inborn preference for unfamiliar species
+- the onset of object permanence
+= Perceptual narrowing, also seen in speech perception, is the tuning of perceptual abilities to the faces and sounds infants regularly experience, with a decline in sensitivity to unfamiliar categories.
+~ Visual acuity improves rather than declines during this period; the change reflects experience with familiar stimuli; object permanence concerns knowledge of hidden objects, not discrimination of faces.
+
+::M | Perceptual development | Define affordances
+According to Eleanor and James Gibson, infants perceive "affordances." An affordance is:
++ an action possibility that an object or surface offers, given the perceiver's capabilities
+- a reflex that appears at birth and fades within a year
+- a mental image formed through deferred imitation
+- the reward an infant receives for exploring an object
+= In the Gibsons' ecological view, perception directly detects affordances, such as a surface that can be crawled on or a cup that can be grasped; affordances change as motor skills develop.
+~ Affordances are perceived opportunities for action, not reflexes, mental images or reinforcers.
+
+::E | Health in infancy | Reduce SIDS risk
+Which practice is most strongly recommended to reduce the risk of sudden infant death syndrome (SIDS)?
++ Placing the infant on the back to sleep
+- Placing the infant face down to sleep
+- Placing soft pillows and loose blankets in the crib
+- Keeping the infant's room very warm
+= Back sleeping on a firm surface free of soft bedding is the main recommendation for preventing SIDS; maternal smoking and overheating raise the risk.
+~ Face-down sleeping, soft bedding and overheating all increase rather than reduce SIDS risk.
+
+::D | Nutrition | Distinguish marasmus and kwashiorkor
+A 2-year-old in a famine-stricken area has a badly swollen abdomen and feet, thin hair and skin lesions, even though some calories are available. The condition, caused mainly by a deficiency of protein, is:
++ kwashiorkor
+- marasmus
+- failure to thrive due to stomach disease
+- rickets
+= Kwashiorkor results from inadequate protein, usually after weaning, and produces fluid retention (edema) that makes the abdomen and limbs swell. Marasmus is wasting of body tissues from an overall lack of calories and protein, usually in the first year.
+~ Marasmus causes a wasted rather than swollen body; failure to thrive is defined by poor growth whatever the cause; rickets is a vitamin D deficiency affecting bone.
+
+::M | Health in childhood | Define childhood obesity
+In children and adolescents, obesity is generally defined as a body mass index (BMI) at or above the:
++ 95th percentile for children of the same age and sex
+- 50th percentile for the same age and sex
+- 75th percentile for the same age and sex
+- adult cutoff of 25, regardless of age
+= Because children's body composition changes with age, BMI is compared with age- and sex-specific growth charts; at or above the 85th percentile is overweight and at or above the 95th percentile is obese.
+~ The 50th and 75th percentiles fall in the healthy range; adult BMI cutoffs do not apply to children.
+
+::E | Puberty | Compare the timing of puberty by sex
+On average, how does the timing of puberty differ between girls and boys?
++ Girls begin puberty about two years earlier than boys
+- Boys begin puberty about two years earlier than girls
+- Boys and girls begin puberty at exactly the same age
+- Girls begin puberty about five years earlier than boys
+= Girls typically show the first signs of puberty and the growth spurt about two years before boys, which is why girls are often taller than boys in early adolescence.
+~ The difference is about two years in favor of earlier onset in girls, not the reverse, not zero and not five years.
+
+::D | Puberty | Evaluate effects of early maturation
+Research on pubertal timing consistently finds that, compared with on-time peers, early-maturing girls are at greater risk of:
++ depression, eating problems, early dating and sexual activity, and substance use
+- being popular leaders with especially high self-esteem
+- delayed physical growth in adulthood only
+- unusually high academic achievement
+= Early-maturing girls look older than their peers and may be drawn into older peer groups; they show higher rates of depression, body dissatisfaction, eating problems, substance use and early sexual activity. Early maturation in boys is more often linked to positive social outcomes, though risks exist.
+~ Popularity and self-confidence are more typical of early-maturing boys; early maturation in girls is not linked to unusually high achievement or to delayed adult growth.
+
+::M | Puberty | Explain the secular trend
+Over the past century in many countries, children have reached puberty earlier and grown taller than their grandparents did. This pattern, attributed mainly to better nutrition and health, is called the:
++ secular trend
+- cephalocaudal trend
+- Flynn effect
+- adolescent growth spurt
+= The secular trend is a generational change in physical development, such as earlier menarche and greater adult height, associated with improved nutrition, health care and living conditions.
+~ The cephalocaudal pattern concerns the order of growth within a person; the Flynn effect is the rise in IQ scores over generations; the growth spurt is an individual event during puberty.
+
+::D | Puberty | Identify the hormonal axis of puberty
+Puberty is triggered when the hypothalamus releases gonadotropin-releasing hormone, which stimulates the pituitary to release hormones that cause the ovaries and testes to produce sex hormones. This system is the:
++ hypothalamic–pituitary–gonadal (HPG) axis
+- hypothalamic–pituitary–adrenal (HPA) stress axis only
+- sympathetic–adrenal medullary system
+- thyroid–parathyroid axis
+= The HPG axis regulates puberty: GnRH from the hypothalamus stimulates the pituitary to release LH and FSH, which stimulate the gonads to produce estrogens and androgens.
+~ The HPA axis mainly regulates the stress response (although the adrenal glands contribute to adrenarche); the sympathetic–adrenal system controls fight-or-flight arousal; the thyroid axis regulates metabolism.
+
+::M | Sleep in infancy | Describe newborn sleep
+Compared with adults, newborns:
++ sleep about 16 to 17 hours a day, and about half of their sleep is REM sleep
+- sleep about 8 hours a day, with very little REM sleep
+- sleep about 12 hours a day in one consolidated nighttime period
+- spend almost no time in REM sleep until adolescence
+= Newborns sleep for most of the day in short periods, and REM sleep makes up roughly half of their sleep, compared with about one-fifth in adults. REM sleep may provide stimulation that supports brain development.
+~ Newborns sleep much more than 8 hours, rarely in one consolidated period, and spend a larger share of sleep in REM than adults do.

@@ -1,0 +1,231 @@
+# SUBJECT: developmental
+# TOPIC: Cognitive Development
+# REF: Piaget, J., & Inhelder, B., The Psychology of the Child (Basic Books)
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), chapters on cognitive development in infancy, early and middle childhood, and adolescence
+# REF: Berk, L. E., Development Through the Lifespan (Pearson), chapters on Piaget's theory across childhood and adolescence
+# REF: Baillargeon, R. (1987). Object permanence in 3½- and 4½-month-old infants. Developmental Psychology, 23, 655–664
+
+::E | Piaget's basic concepts | Define a schema
+In Piaget's theory, an organized pattern of action or thought that a child uses to make sense of experience, such as a "grasping" pattern or a concept of "dog," is called a:
++ schema (scheme)
+- reflex
+- habit
+- conditioned response
+= Schemas are the basic building blocks of thinking in Piaget's theory; they begin as action patterns in infancy and become increasingly mental and organized.
+~ Reflexes are inborn responses, habits are repeated learned behaviors, and conditioned responses are learned associations; none is Piaget's general unit of knowledge.
+
+::E | Piaget's basic concepts | Identify assimilation
+A toddler who knows the word "bird" sees an airplane in the sky and calls it a "bird." In Piaget's terms, the toddler is:
++ assimilating the airplane into an existing schema
+- accommodating the schema to fit the airplane
+- showing object permanence
+- showing conservation
+= Assimilation is using existing schemas to interpret new experiences, even when the fit is imperfect.
+~ Accommodation would mean changing the schema to fit the new object; object permanence and conservation are unrelated concepts.
+
+::M | Piaget's basic concepts | Identify accommodation
+After calling every four-legged animal "dog," a child learns that some of them are "cats" because they meow and climb trees, and the child creates a new category. Piaget would call this change:
++ accommodation
+- assimilation
+- organization
+- centration
+= Accommodation is the modification of existing schemas, or the creation of new ones, to fit new information that does not fit current understanding.
+~ Assimilation fits new information into existing schemas without changing them; organization links schemas into larger systems; centration is focusing on one feature of a situation.
+
+::M | Piaget's basic concepts | Explain equilibration
+According to Piaget, a child moves from one stage of thought to the next mainly through:
++ equilibration, in which cognitive conflict prompts a shift toward a more satisfying balance between assimilation and accommodation
+- reinforcement by adults for correct answers
+- direct instruction in the next stage's concepts
+- an increase in vocabulary size alone
+= Equilibration is the mechanism that drives development: when children experience disequilibrium, they revise their schemas until a new, more stable equilibrium is reached.
+~ Piaget de-emphasized reinforcement and direct teaching in favor of the child's active construction of knowledge; vocabulary growth alone does not produce stage change.
+
+::E | Piaget's stages | Order Piaget's stages
+Which sequence correctly orders Piaget's stages of cognitive development?
++ Sensorimotor, preoperational, concrete operational, formal operational
+- Preoperational, sensorimotor, formal operational, concrete operational
+- Sensorimotor, concrete operational, preoperational, formal operational
+- Concrete operational, preoperational, sensorimotor, formal operational
+= The stages run from sensorimotor (birth to about 2 years) to preoperational (about 2 to 7), concrete operational (about 7 to 11) and formal operational (about 11 onward).
+~ Each distractor places at least one stage out of its invariant order.
+
+::E | Sensorimotor stage | Define object permanence
+An infant searches under a blanket for a toy she watched being hidden there. She is demonstrating:
++ object permanence
+- conservation
+- egocentrism
+- animism
+= Object permanence is the understanding that objects continue to exist even when they cannot be seen, heard or touched; Piaget saw it as a key achievement of the sensorimotor stage.
+~ Conservation, egocentrism and animism are concepts from the preoperational and concrete operational periods.
+
+::D | Sensorimotor stage | Identify primary circular reactions
+A 2-month-old accidentally gets her thumb into her mouth, enjoys sucking it and then tries repeatedly to get it back there. Piaget called this kind of behavior a:
++ primary circular reaction
+- secondary circular reaction
+- tertiary circular reaction
+- coordination of secondary circular reactions
+= Primary circular reactions (about 1 to 4 months) are attempts to repeat chance events centered on the infant's own body.
+~ Secondary circular reactions involve effects on objects in the environment; tertiary reactions involve deliberate variation and experimentation; coordination of secondary reactions involves intentional, goal-directed sequences.
+
+::M | Sensorimotor stage | Identify secondary circular reactions
+A 6-month-old discovers that kicking makes the mobile over his crib move and then kicks again and again to keep it moving. This is a:
++ secondary circular reaction
+- primary circular reaction
+- tertiary circular reaction
+- deferred imitation
+= Secondary circular reactions (about 4 to 8 months) are repetitions of actions that produce interesting effects on objects or people in the environment.
+~ Primary circular reactions involve the infant's own body; tertiary reactions involve varying actions to see what happens; deferred imitation is reproducing an absent model's behavior later.
+
+::D | Sensorimotor stage | Identify tertiary circular reactions
+A 15-month-old drops a spoon from her high chair, then throws it, then drops a cup and a piece of bread, watching closely how each falls differently. Piaget would describe this as a:
++ tertiary circular reaction
+- secondary circular reaction
+- primary circular reaction
+- symbolic function
+= Tertiary circular reactions (about 12 to 18 months) are deliberate variations on actions to explore their consequences; Piaget saw them as the beginning of curiosity and experimentation.
+~ Secondary reactions repeat the same interesting effect rather than varying it; primary reactions center on the infant's own body; the symbolic function belongs to the preoperational period.
+
+::D | Sensorimotor stage | Explain the A-not-B error
+A 9-month-old repeatedly finds a toy hidden under cloth A. When the toy is then hidden under cloth B while the infant watches, the infant still searches under cloth A. This A-not-B error indicates that:
++ the infant's understanding of object permanence is not yet complete
+- the infant has fully mastered object permanence
+- the infant has entered the preoperational stage
+- the infant has no memory for objects at all
+= Piaget attributed the A-not-B error, common at about 8 to 12 months, to an incomplete understanding of object permanence; later researchers also link it to immature memory and difficulty inhibiting a previously rewarded response.
+~ Full mastery would mean searching at B; the infant is still in the sensorimotor stage; searching at A shows some memory for the object.
+
+::M | Sensorimotor stage | Recognize deferred imitation
+A 20-month-old who watched a playmate throw a tantrum the day before reproduces the tantrum at home. In Piaget's theory, this deferred imitation shows that the child:
++ can form mental representations of absent events
+- has mastered conservation
+- has entered the formal operational stage
+- is showing a primary circular reaction
+= Deferred imitation, imitating actions after a delay, requires mental representation, which Piaget placed at the end of the sensorimotor stage (about 18 to 24 months); later research suggests it emerges even earlier.
+~ Conservation and formal operations come much later; primary circular reactions involve repeating chance actions on one's own body.
+
+::E | Preoperational stage | Identify egocentrism
+In Piaget's three-mountains task, a 4-year-old is asked to pick the picture showing what a doll on the other side of the model sees. The child picks the picture of her own view. This error reflects:
++ egocentrism
+- animism
+- object permanence
+- hypothetical-deductive reasoning
+= Preoperational egocentrism is the inability to distinguish one's own perspective from someone else's.
+~ Animism is attributing life to inanimate objects; object permanence is a sensorimotor achievement; hypothetical-deductive reasoning belongs to formal operations.
+
+::E | Preoperational stage | Identify animism
+A 3-year-old says the sun is "sleeping" behind the clouds and that her toy car is "sad" because it was left outside. This illustrates:
++ animism
+- centration
+- seriation
+- transitivity
+= Animism, the belief that inanimate objects have lifelike qualities such as feelings and intentions, is characteristic of preoperational thought.
+~ Centration is focusing on one feature; seriation and transitivity are concrete operational skills.
+
+::M | Preoperational stage | Explain failure to conserve
+A 5-year-old watches water poured from a short, wide glass into a tall, thin glass and insists the tall glass now has more water. Piaget explained this mainly by:
++ centration, focusing on the height of the water while ignoring the width
+- object permanence, which has not yet developed
+- the imaginary audience
+- a lack of attention to the task
+= Preoperational children center on one salient dimension and do not coordinate height and width, so they fail conservation tasks. They also do not mentally reverse the pouring.
+~ Object permanence is already present by this age; the imaginary audience is an adolescent phenomenon; the error is systematic, not a matter of inattention.
+
+::M | Preoperational stage | Identify the intuitive thought substage
+A 5-year-old asks an endless stream of "why" questions and confidently explains events using primitive reasoning, though she cannot say how she knows. In Santrock's description of Piaget's theory, she is in the:
++ intuitive thought substage of the preoperational stage
+- symbolic function substage of the preoperational stage
+- concrete operational stage
+- coordination of secondary circular reactions substage
+= Santrock divides preoperational thought into the symbolic function substage (about 2 to 4 years), marked by mental representation and pretend play, and the intuitive thought substage (about 4 to 7 years), marked by primitive reasoning and many "why" questions.
+~ The symbolic function substage comes earlier; concrete operational children reason logically about concrete events; secondary circular reactions occur in infancy.
+
+::D | Preoperational stage | Define irreversibility
+A preschooler watches a ball of clay rolled into a long sausage and says it has more clay. When asked whether it could be rolled back into the original ball, he still says the sausage has more. Piaget would point to the child's:
++ irreversibility, an inability to mentally reverse a series of steps
+- animism, the belief that the clay is alive
+- transitivity, the ability to combine relations logically
+- personal fable
+= Reversibility, mentally undoing an action, is one of the operations that allows concrete operational children to conserve; preoperational children lack it.
+~ Animism and the personal fable are unrelated to this reasoning error, and transitivity is a concrete operational skill the child has not yet acquired.
+
+::M | Concrete operational stage | Identify seriation
+An 8-year-old is given ten sticks of different lengths and quickly arranges them from shortest to longest. This ability is called:
++ seriation
+- class inclusion
+- conservation
+- egocentrism
+= Seriation, ordering items along a quantitative dimension such as length or weight, is a concrete operational skill.
+~ Class inclusion concerns relations between a whole category and its subclasses; conservation concerns invariance across transformations; egocentrism is a preoperational limitation.
+
+::D | Concrete operational stage | Identify transitive inference
+A child is told that Stick A is longer than Stick B and Stick B is longer than Stick C. Without seeing A and C together, she concludes that A is longer than C. This shows:
++ transitivity
+- seriation by trial and error
+- hypothetical-deductive reasoning
+- centration
+= Transitivity is the ability to logically combine relations to reach a conclusion; Piaget placed it in the concrete operational stage, when children reason about concrete materials.
+~ Seriation is physically ordering items; hypothetical-deductive reasoning involves abstract hypotheses; centration is a preoperational limitation.
+
+::D | Concrete operational stage | Identify class inclusion
+A child is shown 12 red flowers and 4 white flowers and is asked, "Are there more red flowers or more flowers?" A 5-year-old answers "more red flowers," while an 8-year-old answers "more flowers." The older child has mastered:
++ class inclusion
+- object permanence
+- conservation of liquid
+- the imaginary audience
+= Class inclusion is the ability to consider the relation between a whole class and its subclasses at the same time; preoperational children center on the larger subclass.
+~ Object permanence is mastered in infancy, conservation of liquid involves transformations of amount, and the imaginary audience is an adolescent belief.
+
+::D | Concrete operational stage | Define horizontal décalage
+A child conserves liquid and number at about age 7 but does not conserve weight until a few years later, even though the logic is similar. Piaget called this uneven development within a stage:
++ horizontal décalage
+- vertical décalage
+- equilibration
+- reversibility
+= Horizontal décalage describes the gradual mastery of logically similar tasks at different ages within the concrete operational stage; it suggests that concrete operational thought is tied to specific situations.
+~ Vertical décalage refers to the reappearance of a problem at a higher stage; equilibration is the mechanism of change; reversibility is one of the operations that makes conservation possible.
+
+::E | Formal operational stage | Identify abstract reasoning
+Which stage is the first in which individuals can reason systematically about hypothetical and abstract possibilities, such as "What if people had no need to sleep?"
++ Formal operational
+- Concrete operational
+- Preoperational
+- Sensorimotor
+= Formal operational thought, beginning at about age 11, is abstract, idealistic and logical; adolescents can reason about possibilities that are not tied to concrete reality.
+~ Concrete operational children reason logically only about concrete events; earlier stages lack logical operations.
+
+::M | Formal operational stage | Recognize hypothetical-deductive reasoning
+In Piaget's pendulum problem, an adolescent changes one factor at a time, such as string length, weight or release height, while holding the others constant, to find what determines how fast the pendulum swings. This approach shows:
++ hypothetical-deductive reasoning
+- transitivity
+- intuitive thought
+- centration
+= Hypothetical-deductive reasoning involves forming hypotheses and systematically testing them, isolating variables to deduce the solution (here, string length); Piaget saw it as the hallmark of formal operational thought.
+~ Transitivity is a concrete operational skill; intuitive thought and centration are preoperational characteristics.
+
+::E | Adolescent egocentrism | Identify the imaginary audience
+A 14-year-old refuses to go to school because of a small pimple, convinced that everyone will stare at her all day. Elkind would call this belief the:
++ imaginary audience
+- personal fable
+- false belief
+- centration effect
+= The imaginary audience is adolescents' belief that others are as preoccupied with them as they are with themselves, producing heightened self-consciousness.
+~ The personal fable is a sense of uniqueness and invulnerability; false belief concerns theory of mind; centration is a preoperational limitation.
+
+::M | Adolescent egocentrism | Identify the personal fable
+A 16-year-old believes that no one has ever felt love as deeply as he does and that he will not crash even when driving recklessly. This illustrates:
++ the personal fable
+- the imaginary audience
+- animism
+- conventional morality
+= The personal fable, part of Elkind's description of adolescent egocentrism, is a sense of personal uniqueness and invincibility that may contribute to risk-taking.
+~ The imaginary audience concerns feeling watched; animism is a preoperational belief; conventional morality is a Kohlberg level.
+
+::D | Evaluating Piaget | Interpret violation-of-expectation research
+Baillargeon showed 3½- to 4½-month-olds a screen that rotated back through the space occupied by a hidden box. Infants looked longer at this "impossible" event than at a possible one. This kind of research suggests that:
++ infants may understand that hidden objects continue to exist earlier than Piaget proposed
+- object permanence develops only after 18 months
+- young infants cannot remember objects for even a few seconds
+- Piaget overestimated infants' cognitive abilities
+= Violation-of-expectation studies suggest that young infants have some knowledge of object permanence long before they search for hidden objects, so Piaget may have underestimated infant competence. The interpretation of looking-time data remains debated.
+~ The findings point to earlier, not later, understanding; longer looking at the impossible event implies the infant remembered the hidden box; the criticism is that Piaget underestimated infants.

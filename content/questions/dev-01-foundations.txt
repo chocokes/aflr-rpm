@@ -1,0 +1,275 @@
+# SUBJECT: developmental
+# TOPIC: Foundations and Research Methods
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), chapter "Introduction" and the section on research in life-span development
+# REF: Berk, L. E., Development Through the Lifespan (Pearson), chapters "History, Theory, and Research Strategies"
+# REF: Papalia, D. E., & Martorell, G., Experience Human Development (McGraw-Hill), chapters on theory and research
+
+::E | Domains of development | Identify the three broad domains
+Developmental psychologists commonly group the changes that occur across the life span into three broad domains. Which set names them?
++ Physical, cognitive and socioemotional
+- Sensory, perceptual and motor
+- Genetic, prenatal and postnatal
+- Conscious, preconscious and unconscious
+= Major texts organize development into physical (biological), cognitive and socioemotional (psychosocial) processes, and stress that the three domains constantly interact.
+~ Sensory and motor changes belong within physical development; genetic, prenatal and postnatal describe sources or periods; conscious, preconscious and unconscious are Freud's levels of awareness.
+
+::E | Contextual influences | Define history-graded influences
+Influences that are common to people of a particular generation because of shared historical circumstances, such as growing up during a war or a pandemic, are called:
++ normative history-graded influences
+- normative age-graded influences
+- nonnormative life events
+- epigenetic influences
+= Baltes distinguished normative age-graded influences (similar for people of the same age, such as puberty or school entry), normative history-graded influences (shared by a generation) and nonnormative life events (unusual events in one person's life).
+~ Age-graded influences follow chronological age rather than historical era; nonnormative events are individual and unusual; epigenetic influences concern how experience regulates gene expression.
+
+::M | Contextual influences | Classify a nonnormative life event
+Which situation is the clearest example of a nonnormative life event?
++ A 12-year-old's family suddenly wins a large lottery prize
+- A 6-year-old enters Grade 1
+- A 50-year-old woman goes through menopause
+- A whole cohort of students shifts to online classes during a pandemic
+= Nonnormative life events are unusual occurrences that have a major impact on a particular person's life and are not experienced by most people at a predictable time.
+~ School entry and menopause are normative age-graded influences; a pandemic shared by a generation is a normative history-graded influence.
+
+::E | Life-span perspective | Recognize Baltes' assumptions
+Which statement reflects Paul Baltes' life-span perspective on development?
++ Development is lifelong, multidirectional, plastic, multidisciplinary and contextual
+- Development is complete by the end of adolescence, after which only decline occurs
+- Development follows one fixed path that is identical in every culture
+- Development is determined almost entirely by early childhood experience
+= Baltes held that no age period dominates development, that it involves both growth and decline (multidirectionality), that capacities can change (plasticity), and that it is embedded in historical and cultural contexts studied by many disciplines.
+~ The other statements contradict the life-span view's emphasis on lifelong change, multidirectionality and context.
+
+::M | Life-span perspective | Apply the concept of plasticity
+A 70-year-old who joins a memory-training program and measurably improves her recall illustrates which characteristic of development?
+- Canalization
++ Plasticity
+- A cohort effect
+- A critical period
+= Plasticity is the capacity for change. Training studies by Baltes and Willis showed that older adults' cognitive skills can improve with practice, although plasticity tends to decline with age.
+~ Canalization is the narrowing of developmental pathways by genetic influence; a cohort effect is a difference due to generation; a critical period is a fixed window in which an experience must occur.
+
+::E | Developmental issues | Relate stage theories to discontinuity
+Theories that describe development as a sequence of qualitatively distinct stages, such as Piaget's, take which position on the continuity–discontinuity issue?
++ Development is discontinuous, involving changes in kind
+- Development is continuous, involving only gradual changes in amount
+- Development is determined entirely by nature
+- Development is stable, so early traits persist unchanged
+= Stage theories propose qualitative, step-like changes in which new ways of thinking or behaving appear at each stage, so they emphasize discontinuity.
+~ Gradual quantitative change is the continuity view; nature–nurture and stability–change are separate developmental issues.
+
+::E | Developmental issues | Identify the nature–nurture issue
+A researcher asks whether a child's strong verbal ability comes mainly from inherited characteristics or from a language-rich home. This question concerns which developmental issue?
++ Nature versus nurture
+- Continuity versus discontinuity
+- Stability versus change
+- Active versus passive development
+= The nature–nurture issue concerns the relative contributions of biological inheritance and environmental experience; most current views emphasize that the two interact.
+~ Continuity and stability concern the form and persistence of change, not its source; the active–passive issue concerns whether children shape their own development.
+
+::M | Developmental issues | Identify the stability–change issue
+A longitudinal study asks whether shy toddlers tend to become shy adults or whether shyness usually fades with later experience. The study addresses which issue?
++ Stability versus change
+- Nature versus nurture
+- Continuity versus discontinuity
+- Active versus passive development
+= The stability–change issue asks whether people remain much as they were earlier in life or become different; Kagan's work on inhibited temperament is a classic example.
+~ Nature–nurture concerns the sources of development; continuity–discontinuity concerns whether change is gradual or step-like; the active–passive issue concerns the child's role in shaping development.
+
+::E | Ecological systems theory | Identify the microsystem
+In Bronfenbrenner's ecological theory, the settings in which a child directly interacts with others, such as the family, classroom and peer group, make up the:
++ microsystem
+- mesosystem
+- exosystem
+- macrosystem
+= The microsystem is the innermost level: the settings and face-to-face relationships in which the person directly participates.
+~ The mesosystem is the set of links among microsystems; the exosystem includes settings the child is not part of that still affect the child; the macrosystem is the overarching culture.
+
+::M | Ecological systems theory | Identify a mesosystem link
+A child's school performance improves after her parents and teacher begin meeting regularly to coordinate homework routines. Bronfenbrenner would place this parent–teacher connection in the:
+- microsystem
++ mesosystem
+- exosystem
+- chronosystem
+= The mesosystem consists of the connections between the child's microsystems, such as links between home and school.
+~ The family and the classroom are each microsystems, but the relationship between them is the mesosystem; the exosystem involves settings the child does not enter; the chronosystem concerns timing over the life course.
+
+::D | Ecological systems theory | Classify an exosystem influence
+A mother's employer introduces flexible working hours, and as a result she spends more relaxed time with her son in the evenings. For the son, the employer's policy operates at the level of the:
+- microsystem
+- mesosystem
++ exosystem
+- macrosystem
+= The exosystem includes social settings in which the child does not participate directly, such as a parent's workplace, local government or community agencies, that nonetheless affect the child's experiences.
+~ The workplace is part of the mother's microsystem, not the son's; the mesosystem links settings the child is in; the macrosystem refers to broad cultural values and laws.
+
+::M | Ecological systems theory | Identify the macrosystem
+Cultural values such as family loyalty and respect for elders, which shape child-rearing practices across many Filipino families, belong to Bronfenbrenner's:
++ macrosystem
+- exosystem
+- mesosystem
+- microsystem
+= The macrosystem is the outermost layer: the cultural values, beliefs, customs and laws that influence every other level of the ecological system.
+~ The other levels describe particular settings or the links among them, not the shared culture in which they are embedded.
+
+::D | Ecological systems theory | Apply the chronosystem
+Researchers report that the negative effects of parental divorce on children often peak in the first year after the divorce, and that the effects differ with the child's age at the time. In Bronfenbrenner's theory, the role of timing belongs to the:
++ chronosystem
+- macrosystem
+- exosystem
+- mesosystem
+= The chronosystem adds the dimension of time: the patterning of environmental events and transitions over the life course and their sociohistorical circumstances. The timing of divorce effects is a standard example.
+~ The macrosystem is culture, the exosystem is settings the child does not enter, and the mesosystem is the links between microsystems; none of them is defined by timing.
+
+::E | Research designs | Identify the cross-sectional design
+A researcher compares the memory span of groups of 5-, 10- and 15-year-olds, all tested during the same month. This is a:
++ cross-sectional design
+- longitudinal design
+- sequential design
+- microgenetic design
+= A cross-sectional design compares people of different ages at a single point in time.
+~ A longitudinal design follows the same people over time; a sequential design combines the two approaches; a microgenetic design observes the same individuals intensively while a change is happening.
+
+::M | Research designs | Recognize cohort effects
+The main limitation of a cross-sectional design is that the age differences it finds may be confounded with:
++ cohort effects, because the age groups were born and raised in different eras
+- practice effects from repeated testing
+- selective attrition of participants over time
+- the high cost of following people for decades
+= Because each age group is a different birth cohort, differences may reflect generational experiences such as schooling, nutrition or technology rather than age itself.
+~ Practice effects, attrition and cost are drawbacks of longitudinal designs.
+
+::M | Research designs | Identify a longitudinal limitation
+Which problem is most characteristic of longitudinal designs?
++ Selective attrition, in which participants who drop out differ systematically from those who remain
+- Inability to describe how individuals change over time
+- Confounding of age differences with cohort differences within a single wave of testing
+- Inability to study the stability of traits
+= Longitudinal studies follow the same people over time. Their drawbacks include cost, time, non-random attrition, practice effects from repeated testing and findings that may apply only to one cohort.
+~ Describing individual change and studying stability are strengths of longitudinal designs; confounding age with cohort in one wave of testing is the cross-sectional problem.
+
+::D | Research designs | Identify the sequential design
+A team tests 6-, 8- and 10-year-olds this year and then retests each group every two years for four years. This combination of cross-sectional and longitudinal approaches is called a:
++ sequential (cohort-sequential) design
+- microgenetic design
+- time-lag design
+- case-control design
+= Sequential designs follow several cohorts longitudinally, so researchers can separate age changes from cohort effects and compare cross-sectional with longitudinal findings.
+~ Microgenetic studies observe change intensively over a short period; time-lag designs compare people of the same age from different cohorts measured at different times; case-control designs compare people with and without a condition.
+
+::D | Research designs | Identify the microgenetic method
+To learn exactly how children discover a new addition strategy, a researcher gives the same children many arithmetic problems in sessions over a few weeks, tracking each trial while the change is occurring. This is the:
++ microgenetic method
+- cross-sectional method
+- cohort-sequential method
+- clinical interview method
+= The microgenetic method, associated with Robert Siegler, involves dense observation of the same individuals during a period of rapid change so that the process of change itself can be seen.
+~ Cross-sectional and cohort-sequential designs compare ages or cohorts over longer spans; Piaget's clinical interview is a flexible questioning method, not dense repeated observation.
+
+::E | Research methods | Interpret a correlation
+A study finds that the number of books in the home is positively correlated with children's reading scores. Which conclusion is justified?
++ Children from homes with more books tend to have higher reading scores
+- Adding books to a home will cause reading scores to rise
+- Higher reading scores cause parents to buy more books
+- There is no real relationship between the two variables
+= Correlation shows that two variables are related, not that one causes the other; a third variable such as parental education could explain both.
+~ Causal claims in either direction require an experiment; a positive correlation does indicate a relationship.
+
+::M | Research methods | Identify the independent variable
+Researchers randomly assign preschoolers to watch either an aggressive or a nonaggressive video and then count how often each child hits a toy doll. The independent variable is:
++ the type of video watched
+- the number of times the child hits the doll
+- the children's age
+- the random assignment procedure
+= The independent variable is the factor the experimenter manipulates; the number of hits is the dependent variable that is measured.
+~ Age was not manipulated, and random assignment is the procedure used to make the groups equivalent, not a variable.
+
+::D | Research methods | Choose structured observation
+A researcher wants to compare how often 4-year-olds help an adult who "accidentally" drops a box of crayons, but such helping rarely occurs naturally on the playground. The most efficient method is:
++ structured observation, in which the situation is set up so that every child has the same opportunity to show the behavior
+- naturalistic observation on the playground for several months
+- a self-report questionnaire completed by the children
+- a case study of one child who often helps others
+= Structured observation creates the same situation for each participant, so a rarely occurring behavior can be observed and compared. Naturalistic observation captures everyday behavior but cannot ensure that every child has an equal chance to display it.
+~ Preschoolers cannot complete self-report questionnaires reliably, and a single case study allows no comparison across children.
+
+::E | Research methods | Define the case study
+An in-depth examination of a single individual, often combining interviews, observations and test scores, is called a:
++ case study
+- cross-sectional survey
+- experiment
+- meta-analysis
+= A case study gives a rich description of one person and is useful for rare conditions, though its findings may not generalize to others.
+~ Surveys and experiments involve groups; a meta-analysis statistically combines the results of many studies.
+
+::M | Research ethics | Apply consent and assent with children
+A researcher wants to interview 10-year-olds about bullying at school. Ethically, the researcher should obtain:
++ informed consent from a parent or guardian and the child's own assent
+- only the child's verbal assent, because the child is the participant
+- only the school principal's approval, because the study takes place at school
+- no consent at all, provided the interview is anonymous
+= For minors, researchers obtain informed consent from a parent or guardian and, when the child can understand, the child's assent; children may withdraw at any time.
+~ School approval does not replace parental consent, a child's assent alone is insufficient for a minor, and anonymity does not remove the need for consent.
+
+::D | Research ethics | Apply debriefing with young children
+In a study of self-control, preschoolers are asked not to peek at a toy while the researcher leaves the room, and a hidden camera records their behavior. Which step is most important after each session?
++ Debriefing the child in age-appropriate terms and making sure the child does not leave feeling bad about peeking
+- Telling parents which children peeked so they can discipline them
+- Never revealing the hidden camera, to protect the validity of future sessions
+- Repeating the procedure until every child succeeds in not peeking
+= When concealment or deception is used, researchers must debrief participants and protect them from harm; with young children the aim is to ensure they leave without guilt or distress. Individual results remain confidential.
+~ Reporting individual results to parents breaches confidentiality, withholding debriefing entirely is not acceptable, and repeated testing to force success adds stress without scientific purpose.
+
+::E | Ethological theory | Identify imprinting
+Konrad Lorenz found that newly hatched goslings followed the first moving object they saw, even when that object was Lorenz himself. This rapid, innate form of learning is called:
++ imprinting
+- habituation
+- classical conditioning
+- scaffolding
+= Imprinting is learning that occurs within a limited period early in life and involves attachment to the first moving object seen; it is a central idea in ethological theory.
+~ Habituation is decreased response to a repeated stimulus, classical conditioning pairs stimuli over trials, and scaffolding is adult support for learning.
+
+::M | Ethological theory | Distinguish sensitive and critical periods
+Many developmentalists prefer the term "sensitive period" to "critical period" when describing human development because a sensitive period:
++ is an optimal time for a capacity to emerge, but some development can still occur outside it
+- is a fixed window after which the capacity can never develop
+- applies only to physical development, not to psychological development
+- occurs only during the prenatal period
+= A critical period is a fixed span in which an experience must occur for normal development. A sensitive period is a time of special responsiveness with less sharply defined boundaries, so later development remains possible, though it may be harder.
+~ A fixed, closing window describes the critical period; sensitive periods apply to psychological capacities such as language and attachment and are not limited to prenatal life.
+
+::D | Learning theories | Apply reciprocal determinism
+According to Bandura's social cognitive theory, a child's behavior, personal factors (such as beliefs and self-efficacy) and environment:
++ influence one another reciprocally
+- are determined entirely by reinforcement from the environment
+- unfold according to a genetic timetable
+- operate independently, so each must be studied separately
+= Bandura's reciprocal determinism holds that behavior, personal and cognitive factors, and the environment interact bidirectionally: a child's self-efficacy shapes behavior, which changes the environment, which in turn alters the child's beliefs.
+~ Reinforcement alone is the radical behaviorist position; a genetic timetable describes maturational theory; the three factors are interdependent rather than independent.
+
+::M | Infancy research methods | Interpret dishabituation
+An infant looks at a picture of a cat for a long time at first, then for shorter and shorter periods on repeated presentations. When a picture of a dog appears, looking time increases sharply. The increase shows:
++ dishabituation, suggesting the infant can discriminate the dog from the cat
+- habituation, suggesting the infant cannot tell the two pictures apart
+- imprinting on the first picture seen
+- conservation of the cat's identity
+= Habituation is a decrease in response to a repeated stimulus; dishabituation (recovery) is renewed interest in a new stimulus, which indicates that the infant perceives the difference.
+~ The decline in looking was habituation, but the renewed looking is recovery; imprinting and conservation are unrelated concepts.
+
+::D | Ecological systems theory | Identify the bioecological model
+In his later work, Bronfenbrenner revised his theory to give a larger role to biological dispositions and to the regular, enduring person–environment interactions he called proximal processes. The revised theory is known as the:
++ bioecological model
+- dynamic systems model
+- transactional model
+- epigenetic model
+= The bioecological model (often summarized as Process–Person–Context–Time) adds the person's biological characteristics and emphasizes proximal processes as the engines of development.
+~ Dynamic systems theory (Thelen), the transactional model (Sameroff) and the epigenetic view (Gottlieb) are separate frameworks.
+
+::D | Contemporary theories | Identify Gottlieb's epigenetic view
+Gilbert Gottlieb's epigenetic view of development holds that:
++ development results from an ongoing, bidirectional exchange between heredity and all levels of the environment
+- genes provide a fixed blueprint that the environment cannot alter
+- the environment alone determines which traits appear
+- development ends once the genetic program has been expressed in childhood
+= Gottlieb emphasized bidirectional influences: genes affect behavior and the environment, and the environment, including the person's own behavior, affects gene activity throughout development.
+~ A fixed blueprint ignores environmental influence, pure environmentalism ignores genes, and the view applies across the whole life span.

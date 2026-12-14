@@ -1,0 +1,277 @@
+# SUBJECT: developmental
+# TOPIC: Family, Peers and Socialization
+# REF: Baumrind, D. (1971). Current patterns of parental authority. Developmental Psychology Monographs, 4(1, Pt. 2)
+# REF: Maccoby, E. E., & Martin, J. A. (1983). Socialization in the context of the family: Parent–child interaction. In P. H. Mussen (Ed.), Handbook of Child Psychology, Vol. 4 (Wiley)
+# REF: Hetherington, E. M., & Kelly, J., For Better or for Worse: Divorce Reconsidered (W. W. Norton)
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), chapters on families, peers and socioemotional development in childhood
+# REF: Berk, L. E., Development Through the Lifespan (Pearson), chapters on emotional and social development in early and middle childhood
+
+::E | Parenting styles | Identify authoritative parenting
+Parents who are warm and responsive, set clear and consistent limits, explain their rules and encourage their children's growing independence are using which style in Baumrind's typology?
++ Authoritative
+- Authoritarian
+- Permissive (indulgent)
+- Neglectful (uninvolved)
+= Authoritative parenting combines high warmth with high, reasoned control; in many studies it is associated with self-reliance, social competence and achievement.
+~ Authoritarian parents are controlling but low in warmth; permissive parents are warm but make few demands; neglectful parents are low in both.
+
+::E | Parenting styles | Identify authoritarian parenting
+A father demands strict obedience, rarely explains his rules ("Because I said so"), shows little warmth and relies on punishment. In Baumrind's typology, his style is:
++ authoritarian
+- authoritative
+- permissive
+- neglectful
+= Authoritarian parenting is restrictive and punitive, with high control and low warmth; children of authoritarian parents in Western samples are often anxious, less socially competent and poorer communicators.
+~ Authoritative parents are warm and explain their rules; permissive parents make few demands; neglectful parents are uninvolved.
+
+::E | Parenting styles | Identify permissive parenting
+Parents who are very loving and accepting but make few demands, rarely set limits and let their children do almost whatever they want are described as:
++ permissive (indulgent)
+- authoritarian
+- authoritative
+- neglectful
+= Permissive (indulgent) parents are high in warmth and low in control; their children often have difficulty with self-control and may be demanding and egocentric.
+~ Authoritarian and authoritative parents both exercise control; neglectful parents are low in warmth as well as control.
+
+::M | Parenting styles | Identify neglectful parenting
+Maccoby and Martin added a fourth style to Baumrind's typology: parents who are emotionally detached, provide little supervision and are largely uninvolved in their children's lives. This style:
++ is neglectful (uninvolved) parenting and is associated with the poorest child outcomes
+- is authoritative parenting and is associated with the best outcomes
+- is permissive parenting and is associated with high self-control
+- is authoritarian parenting and is associated with secure attachment
+= Neglectful parenting is low in both warmth and control; it is linked to poor self-control, low self-esteem, academic problems and, in adolescence, delinquency.
+~ The other styles each involve warmth, control or both; neglectful parenting is uniquely uninvolved.
+
+::M | Culture and parenting | Interpret cultural variations in parenting
+Ruth Chao argued that labeling traditional Chinese parenting as "authoritarian" is misleading because its strict control is:
++ combined with deep parental involvement and devotion, a concept of "training" that children may experience as caring
+- always accompanied by rejection and hostility
+- identical in meaning across all cultures
+- unrelated to children's school achievement
+= Chao proposed that Chinese parents' control reflects a culturally rooted concept of training (chiao shun) embedded in a supportive relationship, so it does not carry the same meaning or effects as authoritarian parenting in Western samples.
+~ Chao's point was that control is not necessarily hostile, that its meaning varies with culture and that this style is often associated with high achievement.
+
+::M | Parenting in middle childhood | Define coregulation
+As children enter middle childhood, parents increasingly exercise general oversight while letting children take charge of moment-to-moment decisions, such as how to manage homework. This transitional form of supervision is called:
++ coregulation
+- psychological control
+- induction
+- scaffolding
+= Maccoby described coregulation as a shared arrangement in which parents and children cooperate, preparing children for greater self-regulation in adolescence.
+~ Psychological control manipulates children's emotions; induction is a discipline technique that explains effects on others; scaffolding adjusts support during a specific task.
+
+::D | Divorce | Interpret Hetherington's findings
+E. Mavis Hetherington's long-term studies of divorced families concluded that:
++ most children eventually adapt well, although a larger minority of children from divorced families (roughly a quarter) than from nondivorced families (roughly a tenth) show serious adjustment problems
+- nearly all children of divorce develop lasting psychological disorders
+- divorce has no measurable effect on any children
+- children adjust best when parental conflict continues after divorce
+= Hetherington found that the first year or two after divorce is often difficult, but most children recover; a minority show lasting problems, and continued conflict between parents is especially harmful.
+~ Lasting disorder is not the typical outcome, divorce does have effects for some children, and ongoing conflict worsens adjustment.
+
+::M | Divorce | Identify the role of parental conflict
+Research comparing children from high-conflict intact families with children from divorced families suggests that:
++ high levels of parental conflict harm children, and children may fare better after a divorce that ends intense, ongoing conflict
+- conflict between parents has no effect if the parents stay married
+- divorce always harms children more than any level of marital conflict
+- children are unaware of conflict between their parents
+= Marital conflict, especially when it is frequent, intense, poorly resolved and involves the child, is a major risk factor; leaving a high-conflict marriage can benefit children, whereas divorce ending a low-conflict marriage may be harder for them.
+~ Conflict affects children whether or not parents stay together; children are often very aware of it; divorce is not always worse than staying in conflict.
+
+::D | Family influences | Explain the nonshared environment
+Behavior-genetic research shows that siblings raised in the same home are often quite different in personality. Plomin and Daniels explained this mainly by:
++ the nonshared environment, the experiences unique to each child, such as different treatment by parents, different peers and different teachers
+- the shared environment, which makes siblings more similar
+- passive gene–environment correlation alone
+- the fact that siblings share no genes
+= Experiences that differ between siblings, such as differential parental treatment, birth-order roles, friendships and life events, account for much of the environmental influence on personality.
+~ The shared environment tends to make siblings more alike; passive correlation does not explain sibling differences; full siblings share on average about half of their segregating genes.
+
+::E | Play | Identify parallel play
+Two 3-year-olds sit side by side in a sandbox, each filling a bucket with similar toys, but they do not interact or share. Parten called this:
++ parallel play
+- cooperative play
+- associative play
+- onlooker behavior
+= In parallel play, children play alongside each other with similar materials but do not try to influence one another's play.
+~ Cooperative play is organized with shared goals; associative play involves interaction and sharing without a common goal; onlooker behavior is watching others play without joining.
+
+::E | Play | Identify cooperative play
+A group of 5-year-olds plays "restaurant," with one child as the cook, one as the waiter and two as customers, working toward a shared story. Parten would call this:
++ cooperative play
+- parallel play
+- solitary play
+- associative play
+= Cooperative play is the most socially advanced category: children have a sense of group identity, assign roles and pursue a shared goal.
+~ Parallel and solitary play involve no interaction; associative play involves interaction without organized roles or shared goals.
+
+::M | Play | Distinguish associative and onlooker play
+A 4-year-old borrows crayons from the child next to her and chats with him, but each child draws a different picture with no shared plan. Parten would classify this as:
++ associative play
+- cooperative play
+- onlooker behavior
+- unoccupied behavior
+= Associative play involves social interaction, such as sharing materials and conversation, but little organization or common goal.
+~ Cooperative play has shared goals and roles; onlooker behavior is watching without participating; unoccupied behavior is not playing at all.
+
+::M | Peer status | Describe rejected children
+Sociometric research shows that rejected children, who receive many "like least" nominations and few "like most" nominations, are:
++ at higher risk for later problems such as delinquency and dropping out, especially when they are aggressive
+- typically well adjusted and simply shy
+- usually the most popular leaders in the class
+- unaffected by their peers' dislike
+= Rejected children, especially rejected-aggressive children, are at risk for academic failure, delinquency and other problems; rejected-withdrawn children are at risk for loneliness and victimization.
+~ Being shy but well adjusted is more typical of neglected children; rejected children are not popular; peer rejection has real consequences.
+
+::D | Peer status | Identify controversial children
+A child receives many "like most" nominations and also many "like least" nominations from classmates. This child would be classified as:
++ controversial
+- neglected
+- rejected
+- average
+= Controversial children are both liked and disliked; they may be disruptive and aggressive yet also helpful, cooperative and socially skilled at times.
+~ Neglected children receive few nominations of either kind; rejected children receive mostly negative nominations; average children receive moderate numbers of both.
+
+::E | Peer status | Identify neglected children
+A quiet boy is rarely named by classmates as either a best friend or someone they dislike. Sociometric researchers would classify him as:
++ neglected
+- rejected
+- controversial
+- popular
+= Neglected children are seldom nominated at all; although they may be shy, they are usually not at high risk for serious adjustment problems.
+~ Rejected children receive many negative nominations, controversial children many of both kinds, and popular children many positive nominations.
+
+::M | Peer status | Identify the sociometric method
+A researcher asks each child in a class to name three classmates they like most and three they like least, then classifies children as popular, rejected, neglected, controversial or average. This technique is called:
++ sociometric nomination
+- naturalistic observation
+- the Strange Situation
+- the clinical interview
+= Sociometric techniques assess peer acceptance by having children nominate or rate classmates; Coie and Dodge's classification uses positive and negative nominations.
+~ Naturalistic observation records behavior without nominations; the Strange Situation assesses attachment; the clinical interview is Piaget's questioning method.
+
+::M | Peer relations | Identify features of bullying
+According to Olweus, bullying is distinguished from ordinary peer conflict by:
++ repeated, intentional harm directed at a victim who has less power
+- a single argument between friends of equal status
+- playful rough-and-tumble play that both children enjoy
+- disagreement over the rules of a game
+= Bullying involves intentional harm, repetition and a power imbalance; victims are often anxious, socially withdrawn and lacking friends who can protect them.
+~ Isolated conflicts between equals, mutually enjoyed rough play and disagreements about rules lack the repeated, intentional power imbalance that defines bullying.
+
+::D | Aggression | Identify relational aggression
+A 10-year-old girl tells her friends not to sit with a classmate and spreads a rumor that the classmate cheats. Crick and Grotpeter would describe this behavior as:
++ relational aggression
+- instrumental physical aggression
+- prosocial behavior
+- rough-and-tumble play
+= Relational aggression harms others by damaging their relationships or social standing, through exclusion, gossip and rumors; girls use it more than physical aggression, though boys also use it.
+~ Physical aggression involves bodily harm; prosocial behavior benefits others; rough-and-tumble play is playful and not intended to harm.
+
+::E | Aggression | Interpret the Bobo doll study
+In Bandura's Bobo doll study, children who watched an adult hit and kick an inflatable doll later behaved more aggressively toward the doll than children who had not watched the model. This study demonstrated:
++ observational learning
+- classical conditioning
+- imprinting
+- operant extinction
+= Bandura showed that children can acquire new behaviors simply by observing a model, without being directly reinforced themselves.
+~ Classical conditioning pairs stimuli, imprinting is an ethological concept for animals, and extinction is the weakening of a learned response.
+
+::M | Family influences | Evaluate outcomes for children of same-sex parents
+Research comparing children raised by lesbian or gay parents with children raised by heterosexual parents has generally found:
++ few or no differences in adjustment, gender development and peer relationships
+- consistently poorer mental health among children of same-sex parents
+- that children of same-sex parents cannot form secure attachments
+- that parenting quality is unrelated to child outcomes in any family type
+= Studies, including work by Charlotte Patterson and Susan Golombok, find that children of lesbian and gay parents develop similarly to other children; family processes such as warmth and conflict matter more than parents' sexual orientation.
+~ Systematic deficits have not been found, attachment security does not depend on parents' sexual orientation, and parenting quality matters in all family types.
+
+::M | Family influences | Evaluate maternal employment
+Research on the effects of mothers working outside the home generally finds that:
++ maternal employment in itself is not harmful; outcomes depend on factors such as the quality of child care, the mother's satisfaction and the family's resources
+- children of employed mothers always have insecure attachments
+- maternal employment always lowers children's school achievement
+- children of employed mothers are less likely to hold flexible views of gender roles
+= Effects depend on the circumstances: satisfying work, adequate income and good child care are associated with positive outcomes, and daughters of employed mothers often hold more flexible gender-role views.
+~ Research does not support uniform harm to attachment or achievement, and maternal employment is associated with more, not less, flexible gender-role attitudes.
+
+::D | Family influences | Explain coercive family cycles
+Patterson found that in some families, a child whines and defies a parent's request, the parent gives in, and the child stops whining, so both are rewarded and the cycle repeats and escalates. This pattern is called:
++ a coercive family cycle, maintained by negative reinforcement
+- an authoritative parenting cycle, maintained by warmth
+- a secure attachment cycle, maintained by sensitivity
+- coregulation, maintained by shared decision making
+= In coercive cycles, the parent's giving in is negatively reinforced by the end of the child's aversive behavior, and the child's aversive behavior is positively reinforced by getting his way; over time both escalate, contributing to antisocial behavior.
+~ Authoritative parenting, secure attachment and coregulation describe positive, cooperative relationships rather than escalating coercion.
+
+::E | Play | Identify sociodramatic play
+Preschoolers who act out roles together, such as playing house or pretending to be firefighters, are engaging in:
++ sociodramatic play
+- functional play
+- solitary play
+- onlooker behavior
+= Sociodramatic play is make-believe play with others; it supports perspective taking, language, self-regulation and understanding of social roles.
+~ Functional play involves simple repetitive motor actions; solitary play is playing alone; onlooker behavior is watching without joining.
+
+::D | Aggression | Identify the hostile attribution bias
+An aggressive boy is accidentally bumped in the lunch line and immediately concludes that the other child did it on purpose. Dodge described this tendency as:
++ the hostile attribution bias
+- the fundamental attribution error toward oneself
+- the imaginary audience
+- relational aggression
+= Dodge's social information-processing research shows that aggressive children are more likely to interpret ambiguous actions as hostile, which leads them to retaliate.
+~ The fundamental attribution error concerns explaining others' behavior by traits; the imaginary audience is an adolescent belief; relational aggression is a type of harmful behavior, not an interpretive bias.
+
+::E | Gender and peers | Identify gender segregation
+From about age 3 and especially in middle childhood, children around the world show a strong preference for playing with peers of their own sex. This pattern is called:
++ gender segregation
+- gender constancy
+- gender intensification
+- androgyny
+= Gender segregation in play emerges in the preschool years and is strongest in middle childhood; same-sex groups then reinforce gender-typed behavior.
+~ Gender constancy is understanding that gender is permanent; gender intensification is increased gender-typing in early adolescence; androgyny is combining masculine and feminine traits.
+
+::M | Child maltreatment | Identify the most common form of maltreatment
+In countries that keep national statistics, such as the United States, which form of child maltreatment is reported most often among substantiated cases?
++ Neglect
+- Physical abuse
+- Sexual abuse
+- Psychological (emotional) abuse
+= Neglect, the failure to meet a child's basic needs for food, shelter, supervision, health care or education, accounts for the majority of substantiated maltreatment cases.
+~ Physical, sexual and emotional abuse are serious but less frequently substantiated than neglect.
+
+::D | Child maltreatment | Evaluate the intergenerational transmission of abuse
+Kaufman and Zigler's review of the "cycle of abuse" concluded that among parents who were abused as children:
++ about one-third abuse their own children, so most do not
+- virtually all abuse their own children
+- none are at increased risk of abusing their children
+- the risk depends only on genetic factors
+= Being abused increases the risk of becoming an abusive parent, but about two-thirds do not; supportive relationships and help with past experiences reduce the risk.
+~ The cycle is not inevitable, the risk is elevated above the general population, and environmental and relationship factors matter.
+
+::D | Resilience | Identify protective factors
+Ann Masten describes resilience as "ordinary magic." Which set of factors is most consistently linked to resilience in children facing adversity?
++ A close relationship with a caring adult, good cognitive and self-regulation skills, and supportive schools and communities
+- Rare genetic gifts that only a few children possess
+- Complete protection from all stress during childhood
+- Wealth alone, regardless of relationships
+= Resilience usually arises from common adaptive systems, such as attachment relationships, self-regulation, problem-solving and effective schools, rather than from extraordinary qualities.
+~ Masten's point is that resilience is ordinary, not rare; some manageable challenge can build coping; money helps but does not substitute for relationships and skills.
+
+::D | Monitoring | Interpret research on parental knowledge
+Stattin and Kerr found that parents' knowledge of their adolescents' whereabouts and activities, which predicts lower delinquency, comes mainly from:
++ the adolescent's willingness to disclose information to parents
+- strict rules and surveillance imposed by parents
+- teachers' reports
+- electronic tracking devices
+= Parental knowledge depends largely on youth disclosure, which is more likely in warm, trusting relationships; parental control and solicitation contributed less than expected.
+~ Rules and surveillance predicted knowledge less well than disclosure; teacher reports and tracking were not the sources studied.
+
+::E | Discipline | Evaluate physical punishment
+Large reviews of research on spanking and other physical punishment have found that it is associated with:
++ increased child aggression and poorer parent–child relationships, with no evidence of long-term benefits
+- improved long-term self-control in all children
+- higher moral reasoning scores
+- secure attachment
+= Meta-analyses (for example, by Gershoff) link physical punishment to more aggression, antisocial behavior and mental health problems; it models aggression and may produce only short-term compliance.
+~ Research does not show long-term benefits for self-control, moral reasoning or attachment.

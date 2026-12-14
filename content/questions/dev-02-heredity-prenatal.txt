@@ -1,0 +1,275 @@
+# SUBJECT: developmental
+# TOPIC: Heredity, Prenatal Development and Birth
+# REF: Santrock, J. W., Life-Span Development (McGraw-Hill), chapters "Biological Beginnings" and "Physical Development in Infancy" (birth section)
+# REF: Berk, L. E., Development Through the Lifespan (Pearson), chapters "Genetic and Environmental Foundations" and "Prenatal Development, Birth, and the Newborn Baby"
+# REF: Scarr, S., & McCartney, K. (1983). How people make their own environments: A theory of genotype → environment effects. Child Development, 54, 424–435
+
+::E | Genetic foundations | Distinguish genotype and phenotype
+A person's observable and measurable characteristics, such as height, eye color and personality traits, make up the person's:
++ phenotype
+- genotype
+- karyotype
+- allele
+= The phenotype is the expression of the genotype in observable characteristics, shaped by both genes and environment.
+~ The genotype is the genetic material itself; a karyotype is a picture of a person's chromosomes; an allele is one of the alternative forms of a gene.
+
+::E | Genetic foundations | Recall the human chromosome count
+In the typical human body cell, chromosomes are arranged in:
++ 23 pairs, one member of each pair from each parent
+- 46 pairs, half from each parent
+- 23 single chromosomes inherited from the mother
+- 22 pairs, all of which determine sex
+= Body cells contain 46 chromosomes in 23 pairs; 22 pairs are autosomes and the 23rd pair, the sex chromosomes, is XX in females and XY in males.
+~ Forty-six is the total number of chromosomes, not pairs; each parent contributes one chromosome of every pair; only the 23rd pair determines sex.
+
+::E | Genetic foundations | Explain identical twinning
+Monozygotic (identical) twins develop when:
++ a single fertilized egg splits into two separate clusters of cells early in development
+- two eggs are released and fertilized by two different sperm
+- one egg is fertilized by two sperm at the same moment
+- the mother inherits a gene for twinning from her own mother
+= Monozygotic twins come from one zygote that divides, so they share the same genotype. Dizygotic (fraternal) twins come from two eggs fertilized by two sperm and are as genetically alike as ordinary siblings.
+~ Two eggs and two sperm produce fraternal twins; fertilization by two sperm does not produce viable twins; a familial tendency affects the chance of fraternal, not identical, twinning.
+
+::M | Patterns of inheritance | Compute recessive-trait probability
+Both parents are carriers of the recessive gene for phenylketonuria (PKU) but do not have the disorder. For each pregnancy, what is the chance that the child will have PKU?
++ 25 percent
+- 50 percent
+- 75 percent
+- 0 percent, because neither parent is affected
+= Each carrier parent has one dominant and one recessive allele. The child has a 1-in-4 chance of inheriting the recessive allele from both parents (and having PKU), a 2-in-4 chance of being a carrier and a 1-in-4 chance of inheriting neither recessive allele.
+~ Fifty percent is the chance of being a carrier; 75 percent is the chance of not having the disorder; carriers can pass on the recessive allele even though they are unaffected.
+
+::M | Chromosomal abnormalities | Identify Down syndrome
+A child has an extra copy of chromosome 21, a round face with a flattened nasal bridge, an extra fold of skin over the eyelids and mild to moderate intellectual disability. The condition is:
++ Down syndrome, whose risk rises with maternal age
+- Turner syndrome, whose risk rises with paternal age
+- Klinefelter syndrome, caused by an extra X chromosome
+- fragile X syndrome, caused by a recessive autosomal gene
+= Down syndrome (trisomy 21) is the most common chromosomal cause of intellectual disability; the risk increases sharply with the mother's age.
+~ Turner syndrome is a missing or partly deleted X chromosome in a female; Klinefelter syndrome is XXY in males; fragile X involves an abnormality on the X chromosome, not an autosomal recessive gene.
+
+::D | Chromosomal abnormalities | Distinguish sex-chromosome disorders
+A girl is unusually short, has a webbed neck and is found to lack normal ovarian development. Testing reveals that one X chromosome is missing. Which condition is this?
++ Turner syndrome
+- Klinefelter syndrome
+- XYY syndrome
+- Down syndrome
+= Turner syndrome (45,X or XO) occurs in females missing all or part of one X chromosome; common features are short stature, a webbed neck, underdeveloped ovaries and infertility, and some girls have difficulty with spatial skills.
+~ Klinefelter (XXY) and XYY syndromes occur in males; Down syndrome involves an extra chromosome 21, not a sex chromosome.
+
+::D | Chromosomal abnormalities | Identify fragile X syndrome
+Which condition is the most common inherited cause of intellectual disability and, because it involves an abnormality of the X chromosome, usually affects males more severely than females?
++ Fragile X syndrome
+- Down syndrome
+- Turner syndrome
+- Phenylketonuria
+= Fragile X syndrome results from an expanded repeat in a gene on the X chromosome. Males have only one X, so they are affected more often and more severely; females have a second X that can partly compensate.
+~ Down syndrome is the most common chromosomal cause but is usually not inherited; Turner syndrome affects only females; PKU is an autosomal recessive metabolic disorder that is preventable with diet.
+
+::M | Patterns of inheritance | Identify polygenic inheritance
+Traits such as height and intelligence vary continuously across people rather than falling into a few distinct categories. This pattern is best explained by:
++ polygenic inheritance, in which many genes contribute to the trait
+- dominant–recessive inheritance of a single gene
+- genomic imprinting of one parent's allele
+- a single mutation passed through the X chromosome
+= Polygenic traits are influenced by many genes, each with a small effect, together with the environment, which produces a continuous distribution of phenotypes.
+~ Single-gene dominant–recessive, imprinting and X-linked patterns tend to produce distinct categories of outcome rather than continuous variation.
+
+::D | Behavior genetics | Interpret heritability correctly
+A textbook reports that the heritability of a trait in a particular population is about .50. Which interpretation is correct?
++ About half of the differences among individuals in that population on the trait are associated with genetic differences
+- Half of each person's level of the trait comes from genes and half from the environment
+- The trait cannot be changed by environmental intervention
+- Any difference between two ethnic groups on the trait must also be half genetic
+= Heritability is a population statistic: the proportion of variance in a trait among individuals in a specific population associated with genetic variation. It does not apply to individuals, does not mean a trait is fixed, and cannot explain differences between groups.
+~ Each distractor reflects a common misinterpretation: applying heritability to individuals, treating it as unchangeability, or extending it to group differences.
+
+::D | Gene–environment correlation | Identify niche-picking
+An adolescent with a natural talent for music joins the school band, seeks out friends who play instruments and spends weekends at music workshops. Scarr and McCartney would call this which type of gene–environment correlation?
++ Active (niche-picking)
+- Passive
+- Evocative
+- Reaction range
+= In active, or niche-picking, correlations, people seek environments that fit their genetic dispositions. This type becomes more important with age as young people gain control over their surroundings.
+~ Passive correlations arise when parents provide both genes and a matching home; evocative correlations arise when a child's traits elicit responses from others; reaction range is the range of phenotypes a genotype allows.
+
+::M | Gene–environment correlation | Identify evocative correlation
+A cheerful, sociable baby smiles at everyone and, as a result, receives more attention and play from adults than a fussy baby does. This illustrates:
++ evocative gene–environment correlation
+- passive gene–environment correlation
+- active gene–environment correlation
+- canalization
+= Evocative correlations occur when a child's genetically influenced characteristics elicit particular responses from the environment, which then strengthen the original disposition.
+~ Passive correlations come from parents' genes and the home they provide; active correlations involve the child seeking environments; canalization is the genetic restriction of a trait's range of outcomes.
+
+::D | Epigenetics | Explain DNA methylation
+Studies show that severe early stress can attach methyl groups to certain genes and reduce their activity without altering the DNA sequence. This finding illustrates:
++ epigenetic regulation of gene expression by experience
+- a new mutation created by stress
+- a change in the genotype inherited by every body cell
+- a chromosomal abnormality such as a trisomy
+= Epigenetics refers to changes in gene expression that do not change the DNA sequence. Methylation is one mechanism and shows how environments influence whether and how strongly genes are expressed.
+~ Mutations, genotype changes and trisomies alter genetic material itself, whereas methylation changes only how the existing genes are read.
+
+::E | Prenatal periods | Order the prenatal periods
+Which sequence correctly orders the three periods of prenatal development?
++ Germinal, embryonic, fetal
+- Embryonic, germinal, fetal
+- Fetal, embryonic, germinal
+- Germinal, fetal, embryonic
+= The germinal period covers about the first two weeks after conception (through implantation), the embryonic period lasts until about week 8, and the fetal period runs from about week 9 until birth.
+~ The other sequences place the periods out of order.
+
+::E | Prenatal periods | Identify the period of organogenesis
+During which prenatal period are the major organs and body structures formed, making it the time of greatest vulnerability to structural damage from teratogens?
++ Embryonic period
+- Germinal period
+- Fetal period
+- Neonatal period
+= Organogenesis takes place in the embryonic period (roughly weeks 3 to 8), so teratogens are most likely to cause major structural defects then.
+~ Exposure during the germinal period more often results in loss of the zygote than in specific defects; the fetal period is mainly growth and refinement, so damage then is usually less severe; the neonatal period follows birth.
+
+::M | Prenatal health | Prevent neural tube defects
+Adequate folic acid intake before conception and early in pregnancy is recommended mainly because it lowers the risk of:
++ neural tube defects such as spina bifida and anencephaly
+- Rh incompatibility
+- Down syndrome
+- fetal alcohol spectrum disorder
+= The neural tube closes early in the embryonic period; folic acid supplementation substantially reduces the risk of defects caused by incomplete closure.
+~ Rh incompatibility is a blood-type mismatch, Down syndrome is a chromosomal error, and fetal alcohol spectrum disorder is caused by alcohol exposure; folic acid prevents none of them.
+
+::E | Teratogens | Define a teratogen
+Any environmental agent that causes damage during the prenatal period, such as alcohol, certain drugs, radiation or some infections, is called a:
++ teratogen
+- mutagen
+- allele
+- placenta
+= Teratogens are environmental agents that can harm the developing embryo or fetus; their effects depend on dose, timing, heredity and other factors.
+~ A mutagen changes DNA, an allele is a form of a gene, and the placenta is the organ that exchanges nutrients and wastes between mother and fetus.
+
+::M | Teratogens | Recognize fetal alcohol spectrum disorders
+A child born to a mother who drank heavily during pregnancy has widely spaced eyes, short eyelid openings, a thin upper lip, a small head and attention and learning problems. The most likely diagnosis falls within:
++ fetal alcohol spectrum disorders
+- Rh incompatibility
+- phenylketonuria
+- Turner syndrome
+= Fetal alcohol spectrum disorders (FASD) range from full fetal alcohol syndrome, with these facial features plus growth and brain abnormalities, to milder cognitive and behavioral effects; no amount of alcohol in pregnancy is known to be safe.
+~ Rh incompatibility affects fetal blood cells, PKU is a metabolic disorder, and Turner syndrome is a sex-chromosome disorder.
+
+::D | Teratogens | Apply the timing principle
+In the early 1960s, mothers who took the sedative thalidomide during the period when the embryo's arms and legs were forming often gave birth to babies with severely deformed limbs, while exposure later in pregnancy had different or milder effects. This history best illustrates that:
++ the effect of a teratogen depends on when in development exposure occurs
+- teratogens affect all organs equally regardless of timing
+- drugs cross the placenta only during the fetal period
+- the dose of a teratogen is unrelated to its harm
+= Each organ system has a sensitive period when it is most vulnerable; thalidomide caused limb deformities when taken during limb formation, illustrating the timing principle of teratology.
+~ Damage depends on timing and on dose; many drugs cross the placenta throughout pregnancy.
+
+::M | Teratogens | Identify the effects of rubella
+A woman contracts rubella (German measles) in the first trimester of pregnancy. Which outcomes are her baby at greatest risk for?
++ Deafness, eye cataracts, heart defects and intellectual disability
+- Limb deformities and missing fingers
+- An extra chromosome 21
+- Excessive birth weight and early puberty
+= Rubella during the embryonic period carries a high risk of deafness, cataracts, heart defects and intellectual disability; vaccination before pregnancy prevents it.
+~ Limb deformities are linked to thalidomide; trisomy 21 is a chromosomal error, not an infection effect; high birth weight and early puberty are not rubella effects.
+
+::D | Prenatal health | Explain Rh incompatibility
+Rh incompatibility is most likely to endanger the fetus when:
++ an Rh-negative mother carries an Rh-positive fetus in a later pregnancy, after her body has produced antibodies
+- an Rh-positive mother carries an Rh-negative fetus in her first pregnancy
+- both parents are Rh-negative
+- the mother is Rh-positive and the father is Rh-negative
+= If an Rh-negative mother is exposed to an Rh-positive baby's blood, usually at delivery, she produces antibodies that can attack the red blood cells of a later Rh-positive fetus. An injection of Rh immune globulin (RhoGAM) prevents the antibodies from forming.
+~ Danger arises only when the mother is Rh-negative and the fetus Rh-positive, and the first pregnancy is usually spared because antibodies have not yet formed.
+
+::E | Prenatal periods | Identify the age of viability
+The "age of viability," the point at which a baby born early has a chance of surviving with intensive care, is reached at about:
++ 22 to 26 weeks after conception
+- 8 weeks after conception
+- 14 weeks after conception
+- 36 weeks after conception
+= Survival outside the womb becomes possible at about 22 to 26 weeks, when the lungs and brain are mature enough; babies born at the low end of this range often face serious health problems.
+~ At 8 and 14 weeks the fetus cannot survive outside the womb; 36 weeks is close to full term, well past the threshold.
+
+::E | Newborn assessment | Identify the Apgar scale
+Immediately after birth, a nurse rates the newborn's heart rate, respiratory effort, muscle tone, body color and reflex irritability at one minute and again at five minutes. This is the:
++ Apgar scale
+- Brazelton Neonatal Behavioral Assessment Scale
+- Bayley Scales of Infant Development
+- Denver Developmental Screening Test
+= The Apgar scale, developed by Virginia Apgar, gives a quick rating of 0 to 2 on each of five signs; a total of 7 or higher indicates that the baby is in good physical condition.
+~ The Brazelton scale assesses behavior and neurological status in more detail days after birth; the Bayley and Denver are developmental tests used later in infancy and childhood.
+
+::M | Newborn assessment | Distinguish the NBAS from the Apgar
+How does the Brazelton Neonatal Behavioral Assessment Scale (NBAS) differ from the Apgar scale?
++ The NBAS assesses reflexes, neurological development and responses to people and objects, typically within the first days after birth
+- The NBAS is a one-minute check of heart rate and breathing done in the delivery room
+- The NBAS measures intelligence and predicts later IQ precisely
+- The NBAS is used only for babies born preterm
+= The Apgar is a quick check of physical condition at birth, whereas the NBAS is a more detailed evaluation, usually done within 24 to 36 hours, of the newborn's neurological status, reflexes, state changes and social responsiveness.
+~ The quick delivery-room check is the Apgar; neither scale measures intelligence; the NBAS is used with full-term babies too, and a related scale (NNNS) is used for at-risk infants.
+
+::D | Birth complications | Distinguish preterm and small-for-date infants
+A baby is born at 39 weeks but weighs well below what is expected for that length of pregnancy. This baby is best described as:
++ small for date (small for gestational age)
+- preterm but appropriate for gestational age
+- postterm
+- of normal birth weight
+= Preterm infants are born before 37 weeks, whereas small-for-date infants weigh less than expected for their gestational age, whether born early or at term. Small-for-date babies are often at greater risk because their low weight reflects poor prenatal growth.
+~ At 39 weeks the baby is full-term, not preterm or postterm, and the low weight rules out normal birth weight.
+
+::M | Care of low-birth-weight infants | Identify kangaroo care
+A preterm newborn is held upright, wearing only a diaper, against the parent's bare chest for long periods each day. This practice, linked to better temperature regulation, breathing, weight gain and breastfeeding, is called:
++ kangaroo care
+- the Leboyer method
+- swaddling
+- rooming-in
+= Kangaroo care is skin-to-skin contact between parent and infant; it is widely recommended for preterm and low-birth-weight babies and improves physiological stability and parent–infant bonding.
+~ The Leboyer method concerns a gentle delivery environment; swaddling wraps the infant in cloth; rooming-in keeps the baby in the mother's hospital room.
+
+::M | Birth complications | Define anoxia
+During a difficult delivery, the umbilical cord is squeezed and the baby's oxygen supply is cut off for several minutes. The term for this inadequate oxygen supply, which can cause brain damage, is:
++ anoxia
+- jaundice
+- teratogenesis
+- neonatal abstinence
+= Anoxia is an insufficient supply of oxygen to the infant; prolonged anoxia during birth can damage the brain, which is why fetal monitoring and quick intervention matter in complicated deliveries.
+~ Jaundice is a buildup of bilirubin; teratogenesis is prenatal damage from environmental agents; neonatal abstinence refers to withdrawal symptoms in newborns exposed to drugs.
+
+::M | Labor and delivery | Identify the longest stage of labor
+The first stage of labor, usually the longest, is characterized by:
++ uterine contractions that dilate the cervix to about 10 centimeters
+- the delivery of the placenta and fetal membranes
+- the baby's head moving through the birth canal and emerging
+- contractions that stop entirely while the baby rests
+= In the first stage, contractions gradually dilate the cervix; the second stage is the birth of the baby, and the third stage is delivery of the placenta (afterbirth).
+~ Delivery of the placenta is the third stage and the baby's emergence is the second stage; contractions do not stop during labor.
+
+::D | Prenatal diagnosis | Compare CVS and amniocentesis
+A couple at high risk for a genetic disorder wants prenatal results as early as possible. Compared with amniocentesis, chorionic villus sampling (CVS):
++ can be done earlier in pregnancy, usually around 10 to 12 weeks, but carries a slightly higher risk of miscarriage
+- can be done only in the third trimester
+- examines amniotic fluid rather than placental tissue
+- is completely free of risk to the pregnancy
+= CVS samples tissue from the chorion (part of the placenta) at about 10 to 12 weeks; amniocentesis samples amniotic fluid, usually at about 15 to 18 weeks. CVS gives earlier results but slightly higher risk.
+~ CVS is a first-trimester procedure, it uses placental tissue rather than fluid, and no invasive prenatal test is risk-free.
+
+::E | Conception | Define the zygote
+The single cell formed when a sperm fertilizes an ovum is called a:
++ zygote
+- blastocyst
+- embryo
+- gamete
+= The zygote contains 46 chromosomes, 23 from each parent, and begins dividing almost immediately.
+~ A blastocyst is the later hollow ball of cells; the embryo is the organism from about week 3 to week 8; gametes are the sperm and egg themselves.
+
+::E | Teratogens | Identify effects of maternal smoking
+Which outcome is most consistently linked to cigarette smoking during pregnancy?
++ Low birth weight, along with higher risks of preterm birth and sudden infant death syndrome
+- Down syndrome
+- Missing or shortened limbs
+- Higher-than-average birth weight
+= Nicotine constricts blood vessels and reduces oxygen and nutrients reaching the fetus; maternal smoking is associated with low birth weight, prematurity, miscarriage and SIDS.
+~ Down syndrome is a chromosomal error; limb defects are associated with thalidomide; smoking lowers rather than raises birth weight.
