@@ -222,7 +222,7 @@
  },
  "abn-10": {
   "hash": "76d45caded1ef9d2",
-  "reviewedAt": "2026-12-14T06:40:32.190Z",
+  "reviewedAt": "2026-12-14T06:52:34.994Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [
@@ -235,134 +235,117 @@
      }
     ],
     "checkedAt": "2026-12-14T06:40:32.190Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "58a6f10c",
+      "quote": "Hallucinogens | LSD, psilocybin, PCP",
+      "problem": "PCP (phencyclidine) is a dissociative anesthetic (NMDA-receptor antagonist), not a hallucinogen. In DSM-5/DSM-5-TR it is not classified under the Hallucinogen Use Disorder category (which lists LSD, psilocybin, mescaline, peyote as examples). PCP falls under 'Other Substance Use Disorder' or is classified as a dissociative.",
+      "correction": "PCP should be listed under dissociatives (or 'other substances'), not hallucinogens. A correct row would be: Hallucinogens – LSD, psilocybin, mescaline, peyote; and a separate entry for dissociatives – PCP, ketamine.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T06:52:34.994Z"
    }
   },
   "adjudicated": {}
  },
  "abn-11": {
-  "hash": "4e6d66b6a656d1eb",
-  "reviewedAt": "2026-12-14T04:27:52.842Z",
+  "hash": "19d1d0fbfa444f23",
+  "reviewedAt": "2026-12-14T07:02:00.360Z",
   "models": {
    "openai/gpt-oss-120b": {
-    "flags": [
-     {
-      "id": "0fd17b1d",
-      "quote": "Cholinesterase inhibitors (such as donepezil) modestly slow symptom progression in Alzheimer's disease.",
-      "problem": "The statement implies a disease‑modifying effect; evidence shows cholinesterase inhibitors provide modest symptomatic benefit but do not substantially slow the underlying progression of Alzheimer’s disease.",
-      "correction": "Cholinesterase inhibitors (such as donepezil) provide modest symptomatic improvement in cognition and daily functioning in Alzheimer's disease, but they do not significantly slow disease progression.",
-      "severity": "doubt"
-     }
-    ],
-    "checkedAt": "2026-12-14T04:26:59.853Z"
+    "flags": [],
+    "checkedAt": "2026-12-14T06:52:40.290Z"
    },
    "qwen/qwen3.8-27b": {
     "flags": [],
-    "checkedAt": "2026-12-14T04:27:52.842Z"
+    "checkedAt": "2026-12-14T07:02:00.360Z"
    }
   },
   "adjudicated": {}
  },
  "abn-12": {
-  "hash": "f3da6cefefc01906",
-  "reviewedAt": "2026-12-14T04:41:42.265Z",
+  "hash": "2b121eff8a435d03",
+  "reviewedAt": "2026-12-14T07:14:00.658Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [
      {
-      "id": "5b713bed",
-      "quote": "RA 10029 (Philippine Psychology Act of 2009) regulates the practice of psychology and created the licensure examinations for psychologists and psychometricians, administered through the Professional Regulatory Board of Psychology under the PRC.",
-      "problem": "RA 10029 only creates licensure for psychologists; psychometricians are regulated under a separate law (RA 10667) and have their own Professional Regulatory Board of Psychometricians.",
-      "correction": "RA 10029 regulates psychology and creates licensure exams for psychologists administered by the Professional Regulatory Board of Psychology. Psychometricians are governed by RA 10667 (Psychometrician Act of 2015) and have a separate Professional Regulatory Board of Psychometricians.",
-      "severity": "error"
-     },
-     {
-      "id": "bb560c57",
-      "quote": "every report must bear the signature of a supervising psychologist, who takes full responsibility for it.",
-      "problem": "The law does not require every psychometric report to be signed by a supervising psychologist; psychometricians may sign their own reports, with supervision required only for certain activities per guidelines.",
-      "correction": "Psychometricians may prepare and sign their own reports on objective tests; supervision by a psychologist is required for specific tasks, but a supervising psychologist’s signature is not mandated on every report.",
-      "severity": "error"
-     },
-     {
-      "id": "d0edacf1",
-      "quote": "the Revised Penal Code exempts an \"imbecile or insane person\" from criminal liability unless the act was committed during a lucid interval.",
-      "problem": "The Revised Penal Code does not use the term \"imbecile\"; it refers to a person suffering from insanity.",
-      "correction": "The Revised Penal Code exempts a person suffering from insanity from criminal liability unless the act was committed during a lucid interval.",
+      "id": "32f4d292",
+      "quote": "every report must bear the signature of a supervising psychologist, who takes full responsibility for it",
+      "problem": "RA 10029 does not require psychometrician reports to be signed by a supervising psychologist; psychometricians may independently prepare and sign their own reports on objective tests",
+      "correction": "Psychometricians may administer, score, interpret, and report results of objective tests and sign their own reports without a supervising psychologist’s signature, provided they do not diagnose or provide psychotherapy",
       "severity": "error"
      }
     ],
-    "checkedAt": "2026-12-14T04:27:58.066Z"
+    "checkedAt": "2026-12-14T07:02:08.680Z"
    },
    "qwen/qwen3.8-27b": {
-    "flags": [],
-    "checkedAt": "2026-12-14T04:41:42.265Z"
+    "flags": [
+     {
+      "id": "617e4080",
+      "quote": "at least twice a week for 3 months",
+      "problem": "The DSM-5-TR criterion for enuresis specifies a frequency of at least three times per week, not twice per week.",
+      "correction": "The enuresis must occur at least three times per week for at least three consecutive months.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T07:14:00.658Z"
    }
   },
   "adjudicated": {}
  },
  "dev-01": {
-  "hash": "b8fb821c499a1632",
-  "reviewedAt": "2026-12-14T04:53:47.890Z",
+  "hash": "ee6a67ae14737dd0",
+  "reviewedAt": "2026-12-14T07:25:51.766Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [
      {
-      "id": "c6ba6d12",
-      "quote": "Only experiments (random assignment plus manipulation) support causal conclusions; correlational studies show association only.",
-      "problem": "The statement is overly absolute; quasi‑experimental, natural‑experiment, and well‑controlled longitudinal designs can also provide evidence for causal relationships without random assignment.",
-      "correction": "Experiments with random assignment provide the strongest causal evidence, but well‑designed quasi‑experimental and longitudinal studies can also support causal inferences under appropriate conditions.",
-      "severity": "doubt"
+      "id": "79977481",
+      "quote": "Baltes' lifespan perspective adds that development is lifelong, multidimensional (biological, cognitive and socioemotional), multidirectional (gains and losses happen together), plastic (open to change), multidisciplinary and contextual (embedded in history and culture).",
+      "problem": "The original Baltes' five principles are multidimensional, multidirectional, plastic, contextual, and historical (or historical‑contextual). \"Multidisciplinary\" is not listed as one of Baltes' core principles.",
+      "correction": "Baltes' lifespan perspective describes development as lifelong, multidimensional, multidirectional, plastic, contextual, and historical (historical‑contextual).",
+      "severity": "error"
      },
      {
-      "id": "6bc39cd6",
-      "quote": "Baltes' lifespan perspective adds that development is lifelong, multidirectional (gains and losses happen together), plastic (open to change), multidisciplinary and embedded in history and culture.",
-      "problem": "Baltes described development as multidimensional (including biological, psychological, and social dimensions), not multidisciplinary. The term \"multidisciplinary\" mischaracterizes the original concept.",
-      "correction": "Baltes' lifespan perspective describes development as lifelong, multidirectional, plastic, multidimensional, and embedded in historical and cultural contexts.",
-      "severity": "error"
-     }
-    ],
-    "checkedAt": "2026-12-14T04:41:46.039Z"
-   },
-   "qwen/qwen3.8-27b": {
-    "flags": [
-     {
-      "id": "b1d21932",
-      "quote": "Sequential (cross-sequential) — follow several cohorts longitudinally; separates age, cohort and time-of-measurement effects (Schaie's Seattle Longitudinal Study).",
-      "problem": "The Seattle Longitudinal Study (SLS), initiated by K. Warner Schaie in 1956, is a longitudinal study that followed the same participants over decades. It is not a cross-sequential (sequential) design. Schaie is indeed the theorist most associated with the cross-sequential design, but the SLS itself is his longitudinal project. Citing it as the example of a sequential design conflates two different designs.",
-      "correction": "The Seattle Longitudinal Study is a classic example of a longitudinal design. Schaie's cross-sequential design is a separate methodological contribution (e.g., his work on adult intelligence using multiple cohorts measured at multiple time points).",
+      "id": "1e013a74",
+      "quote": "a critical period is a fixed window in which a capacity must develop (Lorenz's imprinting in geese)",
+      "problem": "Imprinting in geese is more accurately described as a sensitive period—an optimal but not absolutely required window—whereas a true critical period implies that development will be permanently impaired if the experience does not occur.",
+      "correction": "A critical period is a fixed window during which a specific experience is essential for typical development; imprinting in geese is usually considered a sensitive period, where learning is optimal but not strictly required.",
       "severity": "doubt"
      }
     ],
-    "checkedAt": "2026-12-14T04:53:47.890Z"
+    "checkedAt": "2026-12-14T07:14:04.949Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T07:25:51.766Z"
    }
   },
   "adjudicated": {}
  },
  "dev-02": {
-  "hash": "e4890c2c3ed95c8d",
-  "reviewedAt": "2026-12-14T05:09:14.967Z",
+  "hash": "60fa76d23058d38b",
+  "reviewedAt": "2026-12-14T07:40:57.061Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [
      {
-      "id": "d14f3d7a",
-      "quote": "small-for-date infants weigh less than expected for their gestational age and are generally at greater risk.",
-      "problem": "The term \"small‑for‑date\" is not the standard terminology used in perinatal literature; the correct term is \"small for gestational age (SGA)\" (or low birth weight) which refers to infants whose weight is below the 10th percentile for their gestational age.",
-      "correction": "Small for gestational age (SGA) infants weigh less than the 10th percentile for their gestational age and are generally at greater risk.",
-      "severity": "error"
-     },
-     {
-      "id": "7b391ba9",
-      "quote": "structures are most vulnerable during their critical (sensitive) period, mostly in the embryonic period.",
-      "problem": "The statement conflates the distinct concepts of \"critical period\" and \"sensitive period\"; they are not interchangeable. In teratology, most structures have a sensitive period (a broader window of heightened vulnerability), while a true critical period is a narrow window where exposure is essential for normal development.",
-      "correction": "Structures are most vulnerable during their sensitive period, especially in the embryonic period; some structures may have a true critical period where exposure must occur for normal development.",
-      "severity": "error"
+      "id": "70671c5e",
+      "quote": "Age of viability about 22–26 weeks",
+      "problem": "The lower bound of fetal viability is generally considered around 24 weeks gestation; 22 weeks is below the typical clinical threshold for viability in most references.",
+      "correction": "Age of viability is typically around 24–26 weeks gestation",
+      "severity": "doubt"
      }
     ],
-    "checkedAt": "2026-12-14T04:53:51.914Z"
+    "checkedAt": "2026-12-14T07:25:56.529Z"
    },
    "qwen/qwen3.8-27b": {
     "flags": [],
-    "checkedAt": "2026-12-14T05:09:14.967Z"
+    "checkedAt": "2026-12-14T07:40:57.061Z"
    }
   },
   "adjudicated": {}
@@ -493,27 +476,96 @@
   }
  },
  "dev-08": {
-  "hash": "e4de4cea55e8345c",
-  "reviewedAt": "2026-12-14T06:09:14.330Z",
+  "hash": "4e7c084e1c6c2636",
+  "reviewedAt": "2026-12-14T07:52:32.663Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [
      {
-      "id": "9c7ea035",
-      "quote": "Thomas and Chess (New York Longitudinal Study) — easy (about 40%), difficult (about 10%) and slow-to-warm-up (about 15%) children; about 35% did not fit a category.",
-      "problem": "The distribution percentages are inaccurate. In the original Thomas & Chess study, roughly 40% of children were classified as easy, about 30% as difficult, and about 30% as slow-to-warm‑up; the proportion of children who did not fit any category was much smaller (around 5‑10%).",
-      "correction": "Thomas and Chess reported approximately 40% easy, 30% difficult, and 30% slow‑to‑warm‑up children, with only a small minority (≈5‑10%) not fitting any category.",
+      "id": "b5a6a704",
+      "quote": "**Thomas and Chess (New York Longitudinal Study)** — **easy** (about 40%), **difficult** (about 10%) and **slow-to-warm-up** (about 15%) children; about 35% did not fit a category.",
+      "problem": "The percentages are inaccurate. The original NLS reported roughly 40% easy, 30% difficult, 15% slow‑to‑warm‑up, and about 15% unclassifiable.",
+      "correction": "...easy (≈40%), difficult (≈30%), slow‑to‑warm‑up (≈15%); about 15% did not fit a category.",
       "severity": "error"
      },
      {
-      "id": "7c0f8f35",
-      "quote": "Self-conscious emotions (shame, embarrassment, guilt, envy, pride) appear around 18–24 months and require self-awareness, shown in the rouge (mirror) test.",
-      "problem": "The rouge (red‑mark) test assesses self‑recognition, not self‑conscious emotions themselves. While self‑awareness is a prerequisite, the test does not directly demonstrate the emergence of self‑conscious emotions, which typically become evident closer to 2‑3 years of age.",
-      "correction": "Self‑conscious emotions such as shame, guilt and pride emerge around 2‑3 years and rely on self‑awareness, which can be indicated by performance on the rouge (mirror) test of self‑recognition.",
+      "id": "f44ed489",
+      "quote": "**Self-conscious emotions**: Embarrassment, empathy and envy appear soon after; the **self-evaluative** emotions (pride, shame, guilt) appear around 2½–3 years, once children know standards and rules (Lewis).",
+      "problem": "Empathy is not a self‑conscious emotion; it is an other‑oriented affective response and does not require the same self‑awareness as embarrassment, pride, shame, or guilt.",
+      "correction": "Self‑conscious emotions such as embarrassment, pride, shame, and guilt emerge after self‑recognition; empathy (an other‑oriented emotion) develops earlier and is not classified as a self‑conscious emotion.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T07:41:02.385Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "b556ac1b",
+      "quote": "Adult attachment can be assessed with the Adult Attachment Interview, whose classifications (autonomous, dismissing, preoccupied, unresolved) correspond to infant patterns.",
+      "problem": "The 'unresolved' (or 'unresolved for trauma or loss') category in the AAI does not correspond to any infant Strange Situation pattern. Only autonomous, dismissing, and preoccupied map onto the secure, avoidant, and resistant infant patterns, respectively. 'Unresolved' is a separate marker that can be superimposed on any of the other three and reflects unresolved loss or traumatic experience, not an infant attachment style.",
+      "correction": "The AAI yields classifications of autonomous, dismissing, and preoccupied (which correspond to the secure, avoidant, and resistant infant patterns) plus an additional 'unresolved' marker for unresolved loss or trauma that is not a direct counterpart of an infant pattern.",
       "severity": "doubt"
      }
     ],
-    "checkedAt": "2026-12-14T06:09:14.330Z"
+    "checkedAt": "2026-12-14T07:52:32.663Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "dev-09": {
+  "hash": "21672ea88c3455a1",
+  "reviewedAt": "2026-12-14T08:03:20.257Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "dd8f6df5",
+      "quote": "Coregulation: Shared oversight in which parents supervise while children make more day-to-day decisions.",
+      "problem": "The definition given is inaccurate. In developmental psychology, coregulation refers to the dynamic, reciprocal process by which caregivers and children jointly regulate emotions and behavior through responsive interaction and scaffolding, not merely parental supervision while children make daily decisions.",
+      "correction": "Coregulation is the process through which caregivers and children mutually regulate emotions and behavior, with the caregiver providing responsive support and scaffolding that helps the child develop self‑regulation skills.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T07:52:35.575Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T08:03:20.257Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "dev-10": {
+  "hash": "d5e3b03846c041d2",
+  "reviewedAt": "2026-12-14T08:12:02.302Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T08:03:23.279Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T08:12:02.302Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "dev-11": {
+  "hash": "941d557da293514f",
+  "reviewedAt": "2026-12-14T08:12:07.674Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "db80c4b1",
+      "quote": "Kübler-Ross described five reactions of dying patients: denial, anger, bargaining, depression and acceptance.",
+      "problem": "The model is mischaracterized; Kübler-Ross described five *stages* of grief (originally observed in terminally ill patients), not \"reactions,\" and it is not limited to dying patients nor a universally fixed sequence.",
+      "correction": "Kübler-Ross described five stages of grief—denial, anger, bargaining, depression, and acceptance—originally observed in terminally ill patients, though the model has been applied more broadly and is not a fixed sequence for all individuals.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-14T08:12:07.674Z"
    }
   },
   "adjudicated": {}
