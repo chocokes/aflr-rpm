@@ -236,8 +236,10 @@ const report = {
 // Version = content only (timestamps excluded) so rebuilding unchanged content doesn't force a re-seed.
 const version = sha(JSON.stringify([questions.map(({ createdAt, reviewedAt, ...q }) => q), lessons]), 12);
 mkdirSync('public/data', { recursive: true });
-writeFileSync('public/data/questions.json', JSON.stringify(questions));
-writeFileSync('public/data/lessons.json', JSON.stringify(lessons));
+const questionsJson = JSON.stringify(questions);
+const lessonsJson = JSON.stringify(lessons);
+writeFileSync('public/data/questions.json', questionsJson);
+writeFileSync('public/data/lessons.json', lessonsJson);
 writeFileSync('public/data/qc-report.json', JSON.stringify(report, null, 1));
 writeFileSync('public/data/manifest.json', JSON.stringify({
   version,
@@ -245,6 +247,8 @@ writeFileSync('public/data/manifest.json', JSON.stringify({
   questions: `/data/questions.json?v=${version}`,
   lessons: `/data/lessons.json?v=${version}`,
   counts: { questions: questions.length, lessons: lessons.length, bySubject },
+  // Uncompressed sizes, so the first-launch screen can show real download progress.
+  bytes: { questions: Buffer.byteLength(questionsJson), lessons: Buffer.byteLength(lessonsJson) },
 }, null, 1));
 writeFileSync('docs/QC_REPORT.md', renderMarkdown(report));
 

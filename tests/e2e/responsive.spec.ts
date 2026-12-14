@@ -6,15 +6,17 @@ import { MOCK_SPEECH } from './helpers';
  * testing on the physical devices (see docs/TESTING_REPORT.md).
  */
 const SIZES = [
-  { name: 'iPhone SE', width: 375, height: 667, mobile: true },
-  { name: 'iPhone 15', width: 393, height: 852, mobile: true },
-  { name: 'iPhone 15 Pro Max', width: 430, height: 932, mobile: true },
+  { name: 'iPhone SE (1st gen)', width: 320, height: 568, mobile: true },
   { name: 'Android small', width: 360, height: 800, mobile: true },
+  { name: 'iPhone 14/15', width: 390, height: 844, mobile: true },
   { name: 'Android (Pixel/Galaxy)', width: 412, height: 915, mobile: true },
-  { name: 'iPad mini portrait', width: 768, height: 1024, mobile: true },
-  { name: 'iPad Air landscape', width: 1180, height: 820, mobile: true },
+  { name: 'iPhone Pro Max', width: 430, height: 932, mobile: true },
+  { name: 'iPad portrait', width: 768, height: 1024, mobile: true },
   { name: 'iPad Pro 12.9 portrait', width: 1024, height: 1366, mobile: true },
+  { name: 'iPad Air landscape', width: 1180, height: 820, mobile: true },
+  { name: 'Laptop 1280', width: 1280, height: 800, mobile: false },
   { name: 'Windows laptop', width: 1366, height: 768, mobile: false },
+  { name: 'Laptop 1440', width: 1440, height: 900, mobile: false },
   { name: 'Windows desktop', width: 1920, height: 1080, mobile: false },
 ];
 

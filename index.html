@@ -5,22 +5,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>AFLR RPm — The RPm Journey</title>
     <meta name="description" content="Your journey to becoming a Registered Psychometrician. Local-first board exam review with KYLE, your AI Psychology Study Companion." />
-    <meta name="theme-color" content="#070b1f" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f3ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#071B49" />
+    <meta name="application-name" content="AFLR RPm" />
     <meta name="color-scheme" content="dark light" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="AFLR RPm" />
-    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <meta name="msapplication-TileColor" content="#071B49" />
+    <meta name="msapplication-TileImage" content="/icons/icon-144.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Launch screen. Shown while the app loads; React replaces it with the same screen showing
+         real start-up progress. Inline styles only (the CSP allows no inline scripts). -->
+    <style>
+      .aflr-splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,32px);padding:24px;overflow:hidden;color:#e6ebff;text-align:center;font-family:'Inter Variable',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:radial-gradient(55% 42% at 50% 40%,rgba(70,96,255,.26),transparent 70%),radial-gradient(38% 32% at 64% 60%,rgba(150,82,255,.2),transparent 72%),radial-gradient(34% 30% at 34% 64%,rgba(34,190,255,.12),transparent 72%),#050D24}
+      .aflr-splash__mark{position:relative;width:min(46vw,210px);aspect-ratio:1}
+      .aflr-splash__glow{position:absolute;inset:-26%;border-radius:50%;background:radial-gradient(circle,rgba(96,112,255,.55),rgba(146,84,255,.24) 46%,transparent 70%);filter:blur(16px);animation:aflr-glow 3.2s ease-in-out infinite alternate}
+      .aflr-splash__logo{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 18px 40px rgba(16,24,110,.65));animation:aflr-in .7s cubic-bezier(.2,.8,.2,1) both}
+      .aflr-splash__progress{width:min(68vw,260px);height:6px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+      .aflr-splash__bar{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#38bdf8,#6366f1 55%,#a855f7);box-shadow:0 0 12px rgba(120,110,255,.8);transition:width .2s ease-out}
+      .aflr-splash__bar--busy{width:34%;animation:aflr-busy 1.3s ease-in-out infinite}
+      .aflr-splash__label{margin:0;min-height:1.4em;font-size:14px;line-height:1.4;color:rgba(230,235,255,.8)}
+      .aflr-splash__error{max-width:22rem;margin:0;font-size:14px;line-height:1.5;color:#fecaca}
+      .aflr-splash__note{max-width:22rem;margin:0;font-size:12.5px;line-height:1.5;color:rgba(230,235,255,.7)}
+      .aflr-splash__retry{min-height:44px;padding:10px 22px;border:1px solid rgba(255,255,255,.3);border-radius:14px;color:#fff;font-family:inherit;font-size:14px;font-weight:600;line-height:1;background:linear-gradient(135deg,#4f6bff,#8b5cf6);box-shadow:0 8px 24px rgba(90,80,255,.45),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer}
+      .aflr-splash__retry:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+      @keyframes aflr-in{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+      @keyframes aflr-glow{from{opacity:.6;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
+      @keyframes aflr-busy{from{transform:translateX(-105%)}to{transform:translateX(300%)}}
+      @media (prefers-reduced-motion:reduce){.aflr-splash *{animation:none!important;transition:none!important}.aflr-splash__bar--busy{width:100%;opacity:.45}}
+      .reduce-motion .aflr-splash *{animation:none!important;transition:none!important}
+      .reduce-motion .aflr-splash__bar--busy{width:100%;opacity:.45}
+    </style>
     <!-- Applies the saved theme before first paint (external file keeps the CSP free of inline scripts). -->
     <script src="/theme-init.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="aflr-splash" data-testid="splash">
+        <div class="aflr-splash__mark">
+          <div class="aflr-splash__glow"></div>
+          <img class="aflr-splash__logo" src="/icons/icon-384.png" srcset="/icons/icon-192.png 192w, /icons/icon-384.png 384w, /icons/icon-512.png 512w" sizes="(max-width: 456px) 46vw, 210px" width="210" height="210" alt="AFLR RPm — Study Smarter. Achieve Higher." />
+        </div>
+        <div class="aflr-splash__progress" role="progressbar" aria-label="Loading AFLR RPm"><div class="aflr-splash__bar aflr-splash__bar--busy"></div></div>
+        <p class="aflr-splash__label" role="status">Loading app…</p>
+      </div>
+    </div>
     <noscript>AFLR RPm needs JavaScript enabled to run.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

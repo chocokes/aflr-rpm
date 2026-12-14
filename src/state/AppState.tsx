@@ -2,13 +2,29 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/db';
 import { defaultProfile, defaultSettings } from '@/db/defaults';
-import { ensureContent } from '@/db/content';
+import { ensureContent, type ContentStep } from '@/db/content';
 import type { Profile, Settings, ThemePref } from '@/types';
+
+/** Progress of the real start-up work (no timers): `value` runs from 0 to 1. */
+export interface BootProgress { label: string; value: number }
+
+// Share of the bar each start-up step occupies. The download step only runs when the study
+// materials are new or changed; otherwise the bar goes straight from "checking" to done.
+const STEP_RANGE: Record<'open' | ContentStep, [number, number, string]> = {
+  open: [0, 0.15, 'Opening your study space…'],
+  check: [0.15, 0.25, 'Checking study materials…'],
+  download: [0.25, 0.85, 'Downloading study materials…'],
+  save: [0.85, 0.98, 'Saving to this device…'],
+};
+function stepProgress(step: keyof typeof STEP_RANGE, fraction = 0): BootProgress {
+  const [from, to, label] = STEP_RANGE[step];
+  return { label, value: from + (to - from) * Math.max(0, Math.min(1, fraction)) };
+}
 
 interface AppState {
   ready: boolean;
   bootError: string | null;
-  bootStatus: string;
+  bootProgress: BootProgress;
   profile: Profile;
   settings: Settings;
   online: boolean;
@@ -40,7 +56,7 @@ export function applyTheme(pref: ThemePref, reduceMotion = false): 'dark' | 'lig
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [bootError, setBootError] = useState<string | null>(null);
-  const [bootStatus, setBootStatus] = useState('Preparing your study space…');
+  const [bootProgress, setBootProgress] = useState<BootProgress>(() => stepProgress('open'));
   const [bootKey, setBootKey] = useState(0);
   const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
   const [systemDark, setSystemDark] = useState(systemPrefersDark());
@@ -53,6 +69,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     (async () => {
       try {
         setBootError(null);
+        setBootProgress(stepProgress('open'));
         await db.open();
         await db.transaction('rw', db.profile, db.settings, async () => {
           if (!(await db.profile.get('me'))) await db.profile.put(defaultProfile());
@@ -60,8 +77,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           // Merge so settings added in later versions get defaults.
           await db.settings.put({ ...defaultSettings(), ...(s ?? {}) });
         });
-        await ensureContent((s) => !cancelled && setBootStatus(s));
-        if (!cancelled) setReady(true);
+        await ensureContent((step, fraction) => { if (!cancelled) setBootProgress(stepProgress(step, fraction)); });
+        if (!cancelled) {
+          setBootProgress({ label: 'Ready', value: 1 });
+          setReady(true);
+        }
       } catch (err) {
         console.error(err);
         if (!cancelled) setBootError(err instanceof Error ? err.message : String(err));
@@ -103,7 +123,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const value: AppState = {
     ready: ready && !!profile && !!settings,
     bootError,
-    bootStatus,
+    bootProgress,
     profile: profile ?? defaultProfile(),
     settings: effectiveSettings,
     online,

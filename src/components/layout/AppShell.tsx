@@ -14,7 +14,7 @@ import { useKyleSpeechSettings } from '@/kyle/speech/useKyleSpeech';
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <img src="/icons/favicon.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-xl shadow-[var(--shadow-glow)]" />
+      <img src="/icons/icon-96.png" srcSet="/icons/icon-96.png 1x, /icons/icon-144.png 1.5x, /icons/icon-192.png 2x" alt="" width={40} height={40} className="h-10 w-10 shrink-0 drop-shadow-[0_4px_14px_rgba(99,102,241,0.55)]" />
       {!compact && (
         <div className="min-w-0 leading-tight">
           <div className="font-display text-[1.05rem] font-extrabold tracking-tight">{APP.name}</div>

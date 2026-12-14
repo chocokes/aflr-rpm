@@ -1,14 +1,14 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion, useIsPresent } from 'framer-motion';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppStateProvider, useApp } from '@/state/AppState';
 import { AppShell } from '@/components/layout/AppShell';
-import { KyleAvatar, Spinner, ToastProvider, useToast } from '@/components/ui';
+import { Spinner, ToastProvider, useToast } from '@/components/ui';
 import { PwaUpdatePrompt } from '@/components/PwaUpdatePrompt';
 import { Onboarding } from '@/components/onboarding/Onboarding';
 import { BackupReminder } from '@/components/BackupReminder';
 import { useStudyTimer } from '@/lib/studyTimer';
 import { useReminders } from '@/lib/planner';
-import { APP } from '@/db/defaults';
 
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
 const Subjects = lazy(() => import('@/pages/Subjects'));
@@ -30,27 +30,55 @@ const SettingsPage = lazy(() => import('@/pages/Settings'));
 const Help = lazy(() => import('@/pages/Help'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
+/**
+ * Launch screen: the official app icon over deep navy, with progress that follows the real
+ * start-up work (database, study materials). It disappears the moment the app is ready.
+ * index.html shows the same screen before this code loads; the entrance animation continues
+ * from where that static copy got to instead of restarting.
+ */
 function BootScreen() {
-  const { bootError, bootStatus, retryBoot } = useApp();
+  const { bootError, bootProgress, retryBoot } = useApp();
+  const isPresent = useIsPresent();
+  // performance.now() ≈ time since the static launch screen first painted.
+  const [elapsed] = useState(() => Math.round(performance.now()));
+  const pct = Math.round(bootProgress.value * 100);
   return (
-    <div className="grid min-h-dvh place-items-center p-6">
-      <div className="glass flex max-w-sm flex-col items-center gap-4 p-8 text-center">
-        <KyleAvatar size={88} />
-        <div>
-          <div className="font-display text-2xl font-extrabold">{APP.name}</div>
-          <div className="text-sm text-muted">{APP.subtitle}</div>
-        </div>
-        {bootError ? (
-          <>
-            <p className="text-sm text-danger" role="alert">We couldn't finish setting up: {bootError}</p>
-            <p className="text-xs text-muted">The first launch needs an internet connection to download the study materials. After that, AFLR RPm works offline.</p>
-            <button className="btn btn-primary" onClick={retryBoot}>Try again</button>
-          </>
-        ) : (
-          <div className="flex items-center gap-2 text-sm text-muted"><Spinner /> {bootStatus}</div>
-        )}
+    <motion.div
+      className="aflr-splash"
+      data-testid="splash"
+      style={{ pointerEvents: isPresent ? 'auto' : 'none' }}
+      initial={false}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.22, ease: 'easeOut' }}
+    >
+      <div className="aflr-splash__mark">
+        <div className="aflr-splash__glow" style={{ animationDelay: `-${elapsed}ms` }} />
+        <img
+          className="aflr-splash__logo"
+          style={{ animationDelay: `-${elapsed}ms` }}
+          src="/icons/icon-384.png"
+          srcSet="/icons/icon-192.png 192w, /icons/icon-384.png 384w, /icons/icon-512.png 512w"
+          sizes="(max-width: 456px) 46vw, 210px"
+          width={210}
+          height={210}
+          alt="AFLR RPm — Study Smarter. Achieve Higher."
+        />
       </div>
-    </div>
+      {bootError ? (
+        <>
+          <p className="aflr-splash__error" role="alert">We couldn't finish setting up: {bootError}</p>
+          <p className="aflr-splash__note">The first launch needs an internet connection to download the study materials. After that, AFLR RPm works offline.</p>
+          <button type="button" className="aflr-splash__retry" onClick={retryBoot}>Try again</button>
+        </>
+      ) : (
+        <>
+          <div className="aflr-splash__progress" role="progressbar" aria-label="Loading AFLR RPm" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+            <div className="aflr-splash__bar" style={{ width: `${pct}%` }} />
+          </div>
+          <p className="aflr-splash__label" role="status">{bootProgress.label}</p>
+        </>
+      )}
+    </motion.div>
   );
 }
 
@@ -63,7 +91,15 @@ function Shell() {
   const toast = useToast();
   useStudyTimer();
   useReminders(ready && settings.notifications, toast);
-  if (!ready) return <BootScreen />;
+  return (
+    <MotionConfig reducedMotion={settings.reduceMotion ? 'always' : 'user'}>
+      {ready && <ReadyApp />}
+      <AnimatePresence>{!ready && <BootScreen key="boot" />}</AnimatePresence>
+    </MotionConfig>
+  );
+}
+
+function ReadyApp() {
   return (
     <>
       <AppShell>

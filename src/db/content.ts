@@ -8,6 +8,34 @@ export interface ContentManifest {
   questions: string;
   lessons: string;
   counts: { questions: number; lessons: number; bySubject: Record<string, number> };
+  /** Uncompressed byte sizes of the content files (absent in manifests built before v0.9). */
+  bytes?: { questions: number; lessons: number };
+}
+
+/** A real initialisation step; `fraction` is how much of that step is done (when measurable). */
+export type ContentStep = 'check' | 'download' | 'save';
+export type ContentProgress = (step: ContentStep, fraction?: number) => void;
+
+/**
+ * Reads a JSON response while counting bytes, so the first launch can show real download progress.
+ * `expected` is the uncompressed size from the manifest (the stream yields decompressed bytes).
+ */
+async function readJsonWithProgress<T>(res: Response, expected: number | undefined, onBytes: (n: number) => void): Promise<T> {
+  if (!res.body || !expected) return (await res.json()) as T;
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.byteLength;
+    onBytes(received);
+  }
+  const all = new Uint8Array(received);
+  let offset = 0;
+  for (const c of chunks) { all.set(c, offset); offset += c.byteLength; }
+  return JSON.parse(new TextDecoder().decode(all)) as T;
 }
 
 const ALLOWED_POOL_STATUSES = new Set(['VERIFIED', 'AI_GENERATED']);
@@ -26,7 +54,8 @@ export async function fetchManifest(): Promise<ContentManifest> {
  * User data (attempts, stats, reviews, imported questions, flashcard progress) is never touched.
  * Works offline once the service worker has cached /data/*.
  */
-export async function ensureContent(onStatus?: (s: string) => void): Promise<{ version: string; updated: boolean }> {
+export async function ensureContent(onProgress?: ContentProgress): Promise<{ version: string; updated: boolean }> {
+  onProgress?.('check');
   const current = await getMeta<string>('contentVersion');
   let manifest: ContentManifest;
   try {
@@ -39,21 +68,29 @@ export async function ensureContent(onStatus?: (s: string) => void): Promise<{ v
   if (current === manifest.version && bankCount === manifest.counts.questions) {
     return { version: current, updated: false };
   }
-  onStatus?.('Downloading study materials…');
+  onProgress?.('download', 0);
+  const sizes = manifest.bytes;
+  const total = sizes ? sizes.questions + sizes.lessons : 0;
+  const got = { questions: 0, lessons: 0 };
+  const tick = (key: keyof typeof got) => (n: number) => {
+    got[key] = n;
+    if (total) onProgress?.('download', Math.min(1, (got.questions + got.lessons) / total));
+  };
   const [questions, lessons] = await Promise.all([
     fetch(manifest.questions).then((r) => {
       if (!r.ok) throw new Error(`Question bank unavailable (${r.status})`);
-      return r.json() as Promise<Question[]>;
+      return readJsonWithProgress<Question[]>(r, sizes?.questions, tick('questions'));
     }),
     fetch(manifest.lessons).then((r) => {
       if (!r.ok) throw new Error(`Lessons unavailable (${r.status})`);
-      return r.json() as Promise<Lesson[]>;
+      return readJsonWithProgress<Lesson[]>(r, sizes?.lessons, tick('lessons'));
     }),
   ]);
+  onProgress?.('download', 1);
   if (questions.length !== manifest.counts.questions) {
     throw new Error(`Question bank integrity check failed: expected ${manifest.counts.questions}, got ${questions.length}`);
   }
-  onStatus?.('Saving to this device…');
+  onProgress?.('save');
   await db.transaction('rw', [db.questions, db.lessons, db.flashcards, db.meta], async () => {
     const ids = new Set(questions.map((q) => q.id));
     const oldBank = await db.questions.where('source').equals('bank').primaryKeys();

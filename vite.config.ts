@@ -102,7 +102,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['icons/*.png', 'icons/*.svg', 'kyle/*', 'theme-init.js'],
+      // Everything needed offline is matched by workbox.globPatterns below (no duplicates).
+      includeManifestIcons: false,
       manifest: {
         id: '/',
         name: 'AFLR RPm — The RPm Journey',
@@ -112,26 +113,32 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         display_override: ['window-controls-overlay', 'standalone'],
+        // 'any' rather than 'portrait-primary': the app must work on iPad and Windows, where
+        // landscape is the normal way to hold or use the device (tablet landscape is tested).
         orientation: 'any',
-        background_color: '#060a1c',
-        theme_color: '#070b1f',
+        background_color: '#050D24',
+        theme_color: '#071B49',
         categories: ['education', 'productivity'],
         lang: 'en-PH',
+        // Official AFLR RPm app icon (public/assets/aflr-app-icon-master.png, resized by
+        // scripts/generate-icons.mjs). Maskable variants keep the artwork inside the safe zone.
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icons/maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-          { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          ...[72, 96, 128, 144, 152, 167, 180, 192, 384, 512].map((s) => ({ src: `/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any' })),
+          { src: '/icons/icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+          { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
         shortcuts: [
-          { name: 'Start an exam', url: '/exams', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
-          { name: 'Ask KYLE', url: '/kyle', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Start an exam', url: '/exams', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
+          { name: 'Ask KYLE', url: '/kyle', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
         ],
       },
       workbox: {
         // App shell + study content are precached so the core app works offline.
         globPatterns: ['**/*.{js,mjs,css,html,svg,png,webp,ico,woff2}', 'data/*.json'],
-        globIgnores: ['ort/**', 'tesseract/**', 'pdfjs/**', '**/*.map', '**/*-ext-*.woff2', '**/*-cyrillic*.woff2', '**/*-greek*.woff2', '**/*-vietnamese*.woff2'],
+        globIgnores: [
+          // The 2 MB master artwork, and icons only the OS reads when installing (not needed offline).
+          'assets/aflr-app-icon-master.png', 'icons/icon-maskable-*.png', 'icons/icon-{72,128,152,167,180}.png', 'apple-touch-icon.png',
+          'ort/**', 'tesseract/**', 'pdfjs/**', '**/*.map', '**/*-ext-*.woff2', '**/*-cyrillic*.woff2', '**/*-greek*.woff2', '**/*-vietnamese*.woff2'],
         // Content files are requested as /data/x.json?v=<version>; match them to the precache.
         ignoreURLParametersMatching: [/^v$/, /^utm_/, /^fbclid$/],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
