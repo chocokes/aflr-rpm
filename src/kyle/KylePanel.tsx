@@ -103,6 +103,12 @@ export function KyleVoiceControls({ snap, subtitles, onSubtitles, size = 'md', c
           {subtitles ? <Captions size={icon} /> : <CaptionsOff size={icon} />}
         </button>
       )}
+      <label className="flex items-center gap-1 text-xs text-muted" title="Volume">
+        <span className="sr-only">Volume</span>
+        <input type="range" min={0} max={1} step={0.05} value={settings.voiceVolume ?? 1} aria-label="HIMMEL’s volume" data-testid="kyle-volume"
+          className={cx('accent-[var(--accent)]', size === 'sm' ? 'w-14' : 'w-20')}
+          onChange={(e) => { const v = Number(e.target.value); kyleSpeech.setVolume(v); void updateSettings({ voiceVolume: v }); }} />
+      </label>
       <label className="flex items-center text-xs text-muted">
         <span className="sr-only">Speech speed</span>
         <select className={cx('select !w-auto !py-0.5 text-xs', size === 'sm' ? '!min-h-8' : '!min-h-9')} value={settings.voiceRate || 1} aria-label="Speech speed"

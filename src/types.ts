@@ -107,7 +107,14 @@ export interface Settings {
   voiceEnabled: boolean;
   voiceURI?: string;
   voiceRate: number;
+  /** 1 = the voice's own pitch. Kept between 0.85 and 1.1 (medium to medium-low). */
   voicePitch: number;
+  /** 0–1. */
+  voiceVolume?: number;
+  /** Use a Filipino voice listed as male for sentences in Filipino, when the device has one. */
+  voiceFilipino?: boolean;
+  /** Settings migrations for the voice (2: male-voice defaults). */
+  voiceProfile?: number;
   reduceMotion: boolean;
   shuffleChoices: boolean;
   dailyGoalQuestions: number;

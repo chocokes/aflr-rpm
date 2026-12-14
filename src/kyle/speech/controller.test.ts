@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { jawOpen } from '@/kyle/visemes';
-import { SpeechController } from './controller';
+import { prosodyFor, SpeechController } from './controller';
 
 /** A speech engine double that fires start / word boundary / end events on fake timers. */
 function installSpeech({ boundaries = true } = {}) {
   const timers: ReturnType<typeof setTimeout>[] = [];
   const spoken: string[] = [];
+  const utterances: any[] = [];
   let current: any = null;
   const synth = {
     speaking: false,
@@ -17,6 +18,7 @@ function installSpeech({ boundaries = true } = {}) {
     speak(u: any) {
       current = u;
       spoken.push(u.text);
+      utterances.push({ text: u.text, voice: u.voice?.name ?? null, lang: u.lang, rate: u.rate, pitch: u.pitch, volume: u.volume });
       synth.speaking = true;
       let t = 20;
       timers.push(setTimeout(() => u.onstart?.({}), t));
@@ -35,11 +37,11 @@ function installSpeech({ boundaries = true } = {}) {
       u?.onerror?.({ error: 'interrupted' });
     },
   };
-  class Utterance { text: string; rate = 1; pitch = 1; lang = 'en-US'; voice = null; constructor(t: string) { this.text = t; } }
+  class Utterance { text: string; rate = 1; pitch = 1; volume = 1; lang = 'en-US'; voice = null; constructor(t: string) { this.text = t; } }
   Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
   (globalThis as any).SpeechSynthesisUtterance = Utterance;
   (window as any).SpeechSynthesisUtterance = Utterance;
-  return { synth, spoken };
+  return { synth, spoken, utterances };
 }
 
 const mouth = (c: SpeechController) => jawOpen(c.frame(performance.now()).weights);
@@ -157,5 +159,88 @@ describe('SpeechController (cloud voice)', () => {
     c.play();
     expect(c.getSnapshot().engine).toBe('device');
     expect(f).not.toHaveBeenCalled();
+  });
+});
+
+describe('SpeechController (HIMMEL’s male voice)', () => {
+  const james = { name: 'Microsoft James Online (Natural) - English (Philippines)', lang: 'en-PH', voiceURI: 'james', localService: false, default: false } as SpeechSynthesisVoice;
+  const angelo = { name: 'Microsoft Angelo Online (Natural) - Filipino (Philippines)', lang: 'fil-PH', voiceURI: 'angelo', localService: false, default: false } as SpeechSynthesisVoice;
+
+  it('speaks with the configured voice at its own pitch, volume and speed', async () => {
+    const { utterances } = installSpeech();
+    const c = new SpeechController();
+    c.configure({ voice: james, volume: 0.6, rate: 1 });
+    c.load('Here is a plain statement.', { intent: 'neutral' });
+    c.play();
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(utterances[0]).toMatchObject({ voice: james.name, lang: 'en-PH', pitch: 1, volume: 0.6, rate: 1 });
+    expect(c.getSnapshot().voiceName).toBe(james.name);
+  });
+
+  it('uses the Filipino voice for Filipino sentences and the main voice for English ones', async () => {
+    const { utterances } = installSpeech();
+    const c = new SpeechController();
+    c.configure({ voice: james, filipinoVoice: angelo });
+    c.load('Kaya mo yan, galingan mo sa pagsusulit. Now, reliability means consistency.');
+    c.play();
+    await vi.advanceTimersByTimeAsync(8000);
+    expect(utterances.map((u: any) => u.voice)).toEqual([angelo.name, james.name]);
+  });
+
+  it('says respelled text but highlights the word as shown in the subtitles', async () => {
+    const { utterances } = installSpeech();
+    const c = new SpeechController();
+    c.configure({ voice: james });
+    c.load('Future RPm, ang mga sagot.');
+    c.play();
+    await vi.advanceTimersByTimeAsync(20 + 5 + 300 + 1);
+    expect(utterances[0].text).toBe('Future R P M, ang manga sagot.');
+    const seg = c.getSnapshot().segments[0];
+    expect(seg.spoken).toBe('Future RPm, ang mga sagot.');
+    // Second word event: the voice says "R"; the subtitles highlight "RPm,".
+    const w = c.getSnapshot().word!;
+    expect(seg.spoken.slice(w.start, w.end)).toBe('RPm');
+  });
+
+  it('delivers explanations a little slower and encouragement a little brighter, within the pitch range', async () => {
+    const { utterances } = installSpeech();
+    const c = new SpeechController();
+    c.configure({ voice: james, pitch: 1.1, rate: 1 });
+    c.load('Great job, you passed!', { intent: 'celebration' });
+    c.play();
+    await vi.advanceTimersByTimeAsync(3000);
+    c.load('Validity is about what a test measures.', { intent: 'explanation' });
+    c.play();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(utterances[0].rate).toBeCloseTo(prosodyFor('celebration').rate);
+    expect(utterances[0].pitch).toBe(1.1); // clamped: never above the male range set in settings
+    expect(utterances[1].rate).toBeCloseTo(prosodyFor('explanation').rate);
+    expect(utterances[1].pitch).toBe(1.1);
+  });
+
+  it('volume changes apply to the next sentence and are reported in the snapshot', async () => {
+    const { utterances } = installSpeech();
+    const c = new SpeechController();
+    c.load('First sentence here. Second sentence here.');
+    c.play();
+    await vi.advanceTimersByTimeAsync(200);
+    c.setVolume(0.3);
+    expect(c.getSnapshot().volume).toBe(0.3);
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(utterances.map((u: any) => u.volume)).toEqual([1, 0.3]);
+  });
+
+  it('mute keeps the mouth closed and nothing is spoken; unmute speaks again', async () => {
+    const { spoken } = installSpeech();
+    const c = new SpeechController();
+    c.load('One sentence.');
+    c.setMuted(true);
+    c.play();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(c.getSnapshot().engine).toBe('text');
+    expect(jawOpen(c.frame().weights)).toBe(0);
+    c.setMuted(false);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(spoken).toEqual(['One sentence.']);
   });
 });

@@ -28,7 +28,10 @@ export function defaultSettings(): Settings {
     saveChatHistory: true,
     voiceEnabled: true,
     voiceRate: 1,
-    voicePitch: 1.08,
+    voicePitch: 1,
+    voiceVolume: 1,
+    voiceFilipino: true,
+    voiceProfile: 2,
     reduceMotion: false,
     shuffleChoices: true,
     dailyGoalQuestions: 40,
@@ -51,4 +54,21 @@ export function defaultSettings(): Settings {
 export function dashboardHeadline(fullName: string): string {
   const name = fullName.trim() || 'Examinee';
   return `FUTURE ${name.toUpperCase()}, RPm.`;
+}
+
+/**
+ * Saved settings merged over the defaults (so settings added later get defaults), brought up to
+ * date without losing the person's choices. Voice profile 2 (HIMMEL's male voice): the old
+ * default pitch of 1.08 raised every voice slightly; it becomes the voice's own pitch (1.0), and
+ * any pitch outside the new 0.85–1.1 range is brought into it.
+ */
+export function mergeSettings(stored?: Partial<Settings> | null): Settings {
+  const out: Settings = { ...defaultSettings(), ...(stored ?? {}) };
+  const profile = stored ? (stored.voiceProfile ?? 1) : 2;
+  if (profile < 2) {
+    if (out.voicePitch === 1.08 || !Number.isFinite(out.voicePitch)) out.voicePitch = 1;
+    out.voicePitch = Math.min(1.1, Math.max(0.85, out.voicePitch));
+  }
+  out.voiceProfile = 2;
+  return out;
 }

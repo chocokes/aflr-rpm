@@ -51,12 +51,18 @@ The rate limits are counted in the function's memory. Netlify may run several in
 
 ## Cloud voice (`/api/kyle-tts`, optional)
 
-Without these variables HIMMEL speaks with the device's built-in voice, which works offline and costs nothing. A provider is used only when both its model **and** voice are set; no voice is assumed.
+Without these variables HIMMEL speaks with the device's built-in voice, which works offline and costs nothing. The cloud voice is opt-in: a provider is used only when its **voice** is set (an AI key alone never turns it on).
+
+HIMMEL speaks with a male voice. The cloud voice gives the same male voice on every device, which device voices cannot (Android's Chrome, for example, does not let a page choose a male voice). The voice provider is separate from the AI chat providers: changing the chat provider never changes the voice.
+
+A voice that the provider's documentation lists as **female** is refused: `/api/kyle-tts/status` reports `"code": "VOICE_NOT_MALE"`, and the app keeps using the device voice. Groq's `canopylabs/orpheus-v1-english` lists `austin`, `daniel` and `troy` as male and `autumn`, `diana` and `hannah` as female. Voices the server does not know are allowed and shown as "gender not listed".
+
+Check what a voice actually sounds like before you choose it: with the Groq key in your shell, `node scripts/voice-check.mjs --groq austin daniel troy` requests a sample sentence from each voice and reports its measured median pitch (adult men typically speak at about 85–180 Hz). In the app, **Settings → HIMMEL's voice → Cloud voice → Preview** measures the pitch of the audio it plays.
 
 | Variable | Default | Notes |
 |---|---|---|
-| `GROQ_TTS_MODEL` | – | e.g. `canopylabs/orpheus-v1-english`. The Groq account admin must first accept the model's terms in the Groq console, otherwise Groq answers `model_terms_required`. Uses `GROQ_API_KEY`. |
-| `GROQ_TTS_VOICE` | – | A voice name offered by that model. |
+| `GROQ_TTS_VOICE` | – | Turns the Groq cloud voice on. A male voice of the model, e.g. `troy`, `daniel` or `austin`. Uses `GROQ_API_KEY`. |
+| `GROQ_TTS_MODEL` | `canopylabs/orpheus-v1-english` | The Groq account admin must first accept the model's terms in the Groq console (console.groq.com → Playground → this model), otherwise Groq answers `model_terms_required` and HIMMEL uses the device voice. |
 | `GROQ_TTS_FORMAT` | `wav` | |
 | `OTHER_TTS_BASE_URL` | – | Any OpenAI-compatible `/audio/speech` API. |
 | `OTHER_TTS_API_KEY` | – | |

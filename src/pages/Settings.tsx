@@ -1,21 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { AlertTriangle, Bot, Box, Database, HardDrive, Monitor, Moon, Palette, PlayCircle, Route as RouteIcon, Sun, Trash2, User, Volume2 } from 'lucide-react';
+import { AlertTriangle, Bot, Box, Database, HardDrive, Monitor, Moon, Palette, PlayCircle, Route as RouteIcon, Sun, Trash2, User } from 'lucide-react';
 import { db } from '@/db/db';
 import { dashboardHeadline } from '@/db/defaults';
 import { getRouter } from '@/ai/router';
 import { TUTOR_MODE_LABEL, useKyleStatus } from '@/ai/status';
-import { Card, Dialog, PageHeader, ProgressBar, Toggle, useConfirm, useToast } from '@/components/ui';
+import { Dialog, PageHeader, ProgressBar, Toggle, useConfirm, useToast } from '@/components/ui';
 import { ModelManager } from '@/components/settings/ModelManager';
 import { BackupPanel } from '@/components/settings/BackupPanel';
 import { replayIntro, replayTour } from '@/components/onboarding/Onboarding';
 import { eraseEverything } from '@/lib/backup';
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/lib/storage';
-import { loadVoices, pickKyleVoice, scoreVoice, speechSupported } from '@/lib/voice';
-import { kyleSpeech } from '@/kyle/speech/controller';
-import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
-import { KyleSpeechStatus } from '@/kyle/KylePanel';
+import { VoiceSection } from '@/components/settings/VoiceSettings';
+import { Section } from '@/components/settings/Section';
 import { KyleAvatar3D, type AvatarStatus } from '@/kyle/avatar/KyleAvatar3D';
 import { fetchAvatarManifest, isApproved, type AvatarManifest } from '@/kyle/avatar/manifest';
 import { formatMB } from '@/kyle/avatar/capabilities';
@@ -23,16 +21,6 @@ import { cx, formatBytes } from '@/lib/utils';
 import { useApp } from '@/state/AppState';
 import type { ReactNode } from 'react';
 import type { ThemePref, TutorLanguage } from '@/types';
-
-function Section({ id, icon, title, children, description }: { id?: string; icon: ReactNode; title: string; description?: ReactNode; children: ReactNode }) {
-  return (
-    <Card className="scroll-mt-24" {...(id ? { id } : {})}>
-      <h2 className="section-title flex items-center gap-2"><span className="text-accent">{icon}</span>{title}</h2>
-      {description && <p className="mt-1 text-sm text-muted">{description}</p>}
-      <div className="mt-3">{children}</div>
-    </Card>
-  );
-}
 
 export default function SettingsPage() {
   const { hash } = useLocation();
@@ -114,64 +102,6 @@ function StudySection() {
         <label><span className="label">Daily minutes</span><input className="input" type="number" min={5} max={720} value={settings.dailyGoalMinutes} onChange={(e) => updateSettings({ dailyGoalMinutes: Math.max(5, Number(e.target.value) || 5) })} /></label>
         <label><span className="label">Daily questions</span><input className="input" type="number" min={5} max={500} value={settings.dailyGoalQuestions} onChange={(e) => updateSettings({ dailyGoalQuestions: Math.max(5, Number(e.target.value) || 5) })} /></label>
         <label><span className="label">Backup reminder (days)</span><input className="input" type="number" min={1} max={60} value={settings.backupReminderDays} onChange={(e) => updateSettings({ backupReminderDays: Math.min(60, Math.max(1, Number(e.target.value) || 7)) })} /></label>
-      </div>
-    </Section>
-  );
-}
-
-/* ---------------- Voice ---------------- */
-function VoiceSection() {
-  const { settings, updateSettings, profile, online } = useApp();
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [cloud, setCloud] = useState<'checking' | 'available' | 'unavailable'>('checking');
-  const supported = speechSupported();
-  const snap = useKyleSpeech();
-  useEffect(() => {
-    loadVoices().then((v) => setVoices(v.filter((x) => scoreVoice(x) > -100).sort((a, b) => scoreVoice(b) - scoreVoice(a))));
-    return () => { if (kyleSpeech.getSnapshot().sourceId === 'settings-test') kyleSpeech.stop(); };
-  }, []);
-  useEffect(() => {
-    if (!online) { setCloud('unavailable'); return; }
-    let alive = true;
-    fetch('/api/kyle-tts/status').then((r) => (r.ok ? r.json() : null)).then((j: { configured?: boolean } | null) => alive && setCloud(j?.configured ? 'available' : 'unavailable')).catch(() => alive && setCloud('unavailable'));
-    return () => { alive = false; };
-  }, [online]);
-  const auto = pickKyleVoice(voices);
-  const localOnly = settings.aiMode === 'local-only';
-  function test() {
-    kyleSpeech.load(`Hi ${profile.nickname || 'there'}! I'm Himmel, your AI study companion. Ready to review?`, { sourceId: 'settings-test', intent: 'greeting', autoplay: true });
-  }
-  return (
-    <Section id="voice" icon={<Volume2 size={18} />} title="HIMMEL's voice" description="By default HIMMEL uses the voices built into your device (works offline). Voices sound different on each device and some need internet.">
-      <div className="flex flex-col gap-3">
-        <Toggle checked={settings.voiceEnabled} onChange={(v) => updateSettings({ voiceEnabled: v })} label="HIMMEL speaks aloud" description="When off, HIMMEL shows subtitles only and his mouth stays still." />
-        <Toggle checked={!!settings.kyleAutoSpeak} onChange={(v) => updateSettings({ kyleAutoSpeak: v })} label="Read chat replies aloud automatically" />
-        <fieldset>
-          <legend className="label">Voice source</legend>
-          <div className="flex flex-wrap gap-2" role="radiogroup">
-            <button role="radio" aria-checked={(settings.voiceSource ?? 'device') === 'device'} className={cx('btn btn-sm', (settings.voiceSource ?? 'device') === 'device' && 'btn-primary')} onClick={() => updateSettings({ voiceSource: 'device' })}>Device voice</button>
-            <button role="radio" aria-checked={settings.voiceSource === 'cloud'} disabled={cloud !== 'available' || localOnly} className={cx('btn btn-sm', settings.voiceSource === 'cloud' && 'btn-primary')} onClick={() => updateSettings({ voiceSource: 'cloud' })}>Cloud voice</button>
-          </div>
-          <p className="mt-1 text-xs text-muted">
-            {localOnly ? 'Local AI Only mode is on, so the cloud voice is never used.'
-              : cloud === 'checking' ? 'Checking whether this site has a cloud voice…'
-              : cloud === 'available' ? 'Cloud voice: sentences are sent to the site’s server to be voiced. If it fails, HIMMEL switches to the device voice.'
-              : 'No cloud voice is configured on this site’s server (or you are offline), so the device voice is used.'}
-          </p>
-        </fieldset>
-        {!supported ? <p className="text-sm text-muted">This browser has no built-in speech engine. HIMMEL shows subtitles instead{cloud === 'available' && !localOnly ? ' unless the cloud voice is selected' : ''}.</p> : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <label className="sm:col-span-3"><span className="label">Device voice</span>
-              <select className="select" value={settings.voiceURI ?? ''} onChange={(e) => updateSettings({ voiceURI: e.target.value || undefined })}>
-                <option value="">Automatic{auto ? ` (${auto.name})` : ''}</option>
-                {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang}{v.localService ? '' : ' · online'}</option>)}
-              </select></label>
-            <label><span className="label">Speed {settings.voiceRate.toFixed(2)}×</span><input type="range" className="w-full accent-[var(--accent)]" min={0.7} max={1.5} step={0.05} value={settings.voiceRate} onChange={(e) => updateSettings({ voiceRate: Number(e.target.value) })} /></label>
-            <label><span className="label">Pitch {settings.voicePitch.toFixed(2)}</span><input type="range" className="w-full accent-[var(--accent)]" min={0.8} max={1.4} step={0.02} value={settings.voicePitch} onChange={(e) => updateSettings({ voicePitch: Number(e.target.value) })} /></label>
-            <div className="flex items-end"><button className="btn w-full" onClick={test} data-testid="settings-test-voice"><Volume2 size={16} /> Test voice</button></div>
-          </div>
-        )}
-        {snap.sourceId === 'settings-test' && <KyleSpeechStatus snap={snap} />}
       </div>
     </Section>
   );

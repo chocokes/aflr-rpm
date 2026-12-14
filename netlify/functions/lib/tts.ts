@@ -2,10 +2,18 @@
  * HIMMEL cloud voice: text-to-speech through the server, so API keys never reach the browser.
  *
  * Providers (first configured wins, then the next on failure):
- *  - groq:  GROQ_API_KEY + GROQ_TTS_MODEL + GROQ_TTS_VOICE (OpenAI-compatible /audio/speech)
+ *  - groq:  GROQ_API_KEY + GROQ_TTS_VOICE (+ GROQ_TTS_MODEL, default canopylabs/orpheus-v1-english)
  *  - other: OTHER_TTS_BASE_URL + OTHER_TTS_API_KEY + OTHER_TTS_MODEL + OTHER_TTS_VOICE
  *
- * No voice name is assumed: a provider is only "configured" when its voice is set explicitly.
+ * The cloud voice is opt-in: a provider is only "configured" when its voice is set explicitly
+ * (an AI key alone never turns it on). HIMMEL is a male voice, so a voice that the provider's
+ * documentation lists as female is refused (status explains why) and the app keeps using the
+ * device voice. Voices the table below does not know are allowed and reported as "unlisted";
+ * scripts/voice-check.mjs measures what a voice actually sounds like.
+ *
+ * This is separate from the AI text providers (ai.ts): the voice provider and voice are their
+ * own settings, and changing the chat provider never changes the voice.
+ *
  * Sentences only (≤ 600 characters); per-IP and daily character limits bound cost. Text is
  * never logged.
  */
@@ -15,14 +23,29 @@ export interface TtsContext { env: Env; clientIp?: string; fetchImpl?: typeof fe
 type TtsProvider = 'groq' | 'other';
 
 const MAX_CHARS = 600;
+export const DEFAULT_GROQ_TTS_MODEL = 'canopylabs/orpheus-v1-english';
+
+/**
+ * Voice genders as the providers document them. Groq's Orpheus English voices: autumn, diana
+ * and hannah are listed as female; austin, daniel and troy as male (Groq / Canopy Labs model
+ * documentation, as summarised in SignalWire's Groq TTS docs).
+ */
+const LISTED_VOICES: Record<string, Record<string, 'male' | 'female'>> = {
+  'canopylabs/orpheus-v1-english': { austin: 'male', daniel: 'male', troy: 'male', autumn: 'female', diana: 'female', hannah: 'female' },
+};
+
+export function listedVoiceGender(model?: string, voice?: string): 'male' | 'female' | 'unlisted' {
+  if (!model || !voice) return 'unlisted';
+  return LISTED_VOICES[model]?.[voice.toLowerCase()] ?? 'unlisted';
+}
 
 export function ttsConfig(env: Env) {
   return {
     groq: {
-      configured: !!(env.GROQ_API_KEY && env.GROQ_TTS_MODEL && env.GROQ_TTS_VOICE),
+      configured: !!(env.GROQ_API_KEY && env.GROQ_TTS_VOICE),
       baseUrl: 'https://api.groq.com/openai/v1',
       key: env.GROQ_API_KEY,
-      model: env.GROQ_TTS_MODEL,
+      model: env.GROQ_TTS_MODEL || DEFAULT_GROQ_TTS_MODEL,
       voice: env.GROQ_TTS_VOICE,
       format: env.GROQ_TTS_FORMAT || 'wav',
     },
@@ -79,9 +102,18 @@ export async function handleTtsRequest(request: Request, ctx: TtsContext): Promi
   if (!(isStatus ? statusOriginAllowed(origin, env) : originAllowed(origin, env))) return json(403, { ok: false, code: 'FORBIDDEN', message: 'Origin not allowed' });
 
   const cfg = ttsConfig(env);
-  const order = (['groq', 'other'] as TtsProvider[]).filter((p) => cfg[p].configured);
+  const set = (['groq', 'other'] as TtsProvider[]).filter((p) => cfg[p].configured);
+  // A voice the provider lists as female is not HIMMEL's voice: leave it out and say why.
+  const refused = set.filter((p) => listedVoiceGender(cfg[p].model, cfg[p].voice) === 'female');
+  const order = set.filter((p) => !refused.includes(p));
   if (isStatus) {
-    return json(200, { ok: true, configured: order.length > 0, providers: order });
+    return json(200, {
+      ok: true,
+      configured: order.length > 0,
+      providers: order,
+      voices: order.map((p) => ({ provider: p, model: cfg[p].model, voice: cfg[p].voice, listedGender: listedVoiceGender(cfg[p].model, cfg[p].voice) })),
+      ...(refused.length ? { issues: refused.map((p) => ({ provider: p, code: 'VOICE_NOT_MALE', message: `The ${p} voice "${cfg[p].voice}" is listed by the provider as a female voice. HIMMEL uses a male voice: choose one listed as male (for ${DEFAULT_GROQ_TTS_MODEL}: austin, daniel or troy).` })) } : {}),
+    });
   }
   if (request.method !== 'POST') return json(405, { ok: false, code: 'BAD_REQUEST', message: 'Method not allowed' });
   if (!order.length) return json(503, { ok: false, code: 'NOT_CONFIGURED', message: 'No cloud voice is configured on the server' });

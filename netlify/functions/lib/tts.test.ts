@@ -7,19 +7,54 @@ const req = (body: unknown, init: RequestInit = {}) => new Request(`${ORIGIN}/ap
 
 beforeEach(() => resetTtsLimits());
 
+const status = (e: Record<string, string>) => handleTtsRequest(new Request(`${ORIGIN}/api/kyle-tts/status`), { env: { URL: ORIGIN, ...e } }).then((r) => r.json() as Promise<any>);
+
+describe('cloud voice: HIMMEL’s male voice', () => {
+  it('defaults the Groq model to Orpheus English when only the voice is set, and reports the voice as listed male', async () => {
+    const s = await status({ GROQ_API_KEY: 'k', GROQ_TTS_VOICE: 'troy' });
+    expect(s).toMatchObject({ configured: true, providers: ['groq'], voices: [{ provider: 'groq', model: 'canopylabs/orpheus-v1-english', voice: 'troy', listedGender: 'male' }] });
+    const f = vi.fn(async (_u: string, init: RequestInit) => {
+      expect(JSON.parse(String(init.body))).toMatchObject({ model: 'canopylabs/orpheus-v1-english', voice: 'troy' });
+      return new Response(new Uint8Array([1, 2]), { status: 200, headers: { 'content-type': 'audio/wav' } });
+    });
+    const r = await handleTtsRequest(req({ text: 'Hi.' }), { env: { URL: ORIGIN, GROQ_API_KEY: 'k', GROQ_TTS_VOICE: 'troy' }, fetchImpl: f as unknown as typeof fetch });
+    expect(r.status).toBe(200);
+    expect(f).toHaveBeenCalledOnce();
+  });
+
+  it('refuses a voice the provider lists as female, says why, and never calls the provider', async () => {
+    const s = await status({ GROQ_API_KEY: 'gsk_never_shown', GROQ_TTS_VOICE: 'Hannah' });
+    expect(s.configured).toBe(false);
+    expect(s.providers).toEqual([]);
+    expect(s.issues[0]).toMatchObject({ provider: 'groq', code: 'VOICE_NOT_MALE' });
+    expect(s.issues[0].message).toMatch(/austin, daniel or troy/);
+    expect(JSON.stringify(s)).not.toContain('gsk_never_shown');
+    const f = vi.fn();
+    const r = await handleTtsRequest(req({ text: 'Hi.' }), { env: { URL: ORIGIN, GROQ_API_KEY: 'k', GROQ_TTS_VOICE: 'hannah' }, fetchImpl: f as unknown as typeof fetch });
+    expect(r.status).toBe(503);
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it('falls back to the other provider when the Groq voice is refused', async () => {
+    const s = await status({ GROQ_API_KEY: 'k', GROQ_TTS_VOICE: 'autumn', OTHER_TTS_BASE_URL: 'https://tts.example/v1', OTHER_TTS_API_KEY: 'o', OTHER_TTS_MODEL: 'm', OTHER_TTS_VOICE: 'v' });
+    expect(s.providers).toEqual(['other']);
+    expect(s.voices[0]).toMatchObject({ provider: 'other', listedGender: 'unlisted' });
+  });
+});
+
 describe('cloud voice gateway', () => {
-  it('reports not configured without a model AND a voice (no voice name is assumed)', async () => {
+  it('reports not configured without a voice (an AI key alone never turns the cloud voice on)', async () => {
     const r = await handleTtsRequest(req({ text: 'Hi.' }), { env: { URL: ORIGIN, GROQ_API_KEY: 'k', GROQ_TTS_MODEL: 'm' } });
     expect(r.status).toBe(503);
     expect(((await r.json()) as { code: string }).code).toBe('NOT_CONFIGURED');
     const s = await handleTtsRequest(new Request(`${ORIGIN}/api/kyle-tts/status`, { headers: { origin: ORIGIN } }), { env: { URL: ORIGIN } });
-    expect(await s.json()).toEqual({ ok: true, configured: false, providers: [] });
+    expect(await s.json()).toEqual({ ok: true, configured: false, providers: [], voices: [] });
   });
 
   it("answers the site's own status check, which browsers send without an Origin header", async () => {
     const own = await handleTtsRequest(new Request(`${ORIGIN}/api/kyle-tts/status`), { env });
     expect(own.status).toBe(200);
-    expect(await own.json()).toEqual({ ok: true, configured: true, providers: ['groq'] });
+    expect(await own.json()).toEqual({ ok: true, configured: true, providers: ['groq'], voices: [{ provider: 'groq', model: 'canopylabs/orpheus-v1-english', voice: 'test-voice', listedGender: 'unlisted' }] });
     expect((await handleTtsRequest(new Request(`${ORIGIN}/api/kyle-tts/status`, { headers: { origin: 'https://evil.example' } }), { env })).status).toBe(403);
     expect((await handleTtsRequest(req({ text: 'Hi.' }, { headers: { 'content-type': 'application/json' } }), { env })).status).toBe(403);
   });

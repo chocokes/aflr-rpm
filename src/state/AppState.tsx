@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/db';
-import { defaultProfile, defaultSettings } from '@/db/defaults';
+import { defaultProfile, defaultSettings, mergeSettings } from '@/db/defaults';
 import { ensureContent, type ContentStep } from '@/db/content';
 import type { Profile, Settings, ThemePref } from '@/types';
 
@@ -75,7 +75,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           if (!(await db.profile.get('me'))) await db.profile.put(defaultProfile());
           const s = await db.settings.get('app');
           // Merge so settings added in later versions get defaults.
-          await db.settings.put({ ...defaultSettings(), ...(s ?? {}) });
+          await db.settings.put(mergeSettings(s));
         });
         await ensureContent((step, fraction) => { if (!cancelled) setBootProgress(stepProgress(step, fraction)); });
         if (!cancelled) {

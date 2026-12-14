@@ -11,8 +11,14 @@
  *  - cloud:  audio from the server gateway (/api/kyle-tts). Real pause/resume, and the mouth
  *    follows the audio signal.
  *  - text:   voice muted; subtitles advance at reading pace and the mouth stays closed.
+ *
+ * HIMMEL's voice is male (see src/lib/voice.ts for how device voices are chosen). Sentences
+ * detected as Filipino use a Filipino voice when the device has one listed as male. Delivery
+ * follows intent: a little slower and steadier when explaining, a little brighter when
+ * encouraging (device voices only; changes stay small so the voice stays the same person).
  */
-import { speakable, toSegments } from '@/lib/voice';
+import { DEFAULT_PITCH, clampPitch, detectLanguage, respell, speakable, toSegments, type Respelled, type SentenceLanguage } from '@/lib/voice';
+import { PitchTracker } from '@/lib/pitch';
 import { amplitudeToWeights, emptyWeights, estimateWordMs, VisemeTimeline, type LipSyncMode, type VisemeWeights } from '@/kyle/visemes';
 import { expressionForIntent, inferIntent, type Expression, type Intent } from '@/kyle/expressions';
 
@@ -29,7 +35,8 @@ export const SPEECH_STATE_LABEL: Record<SpeechState, string> = {
   error: 'Voice error',
 };
 
-export interface Segment { text: string; spoken: string; paragraph: number; intent: Intent; expression: Expression }
+/** `spoken` is what the subtitles show; the voice says a respelled form of it (see respell()). */
+export interface Segment { text: string; spoken: string; paragraph: number; intent: Intent; expression: Expression; lang: SentenceLanguage }
 
 export interface SpeechSnapshot {
   state: SpeechState;
@@ -41,6 +48,14 @@ export interface SpeechSnapshot {
   word: { start: number; end: number } | null;
   muted: boolean;
   rate: number;
+  volume: number;
+  /** The device voice used for the current sentence (name), when the device engine is speaking. */
+  voiceName: string | null;
+  /**
+   * Median pitch measured from the audio actually played, in Hz. Only the cloud voice can be
+   * measured: device speech does not pass through the page's audio graph.
+   */
+  measuredPitchHz: number | null;
   expression: Expression;
   error: string | null;
   notice: string | null;
@@ -52,8 +67,12 @@ export interface SpeechSnapshot {
 
 export interface SpeechConfig {
   voice?: SpeechSynthesisVoice;
+  /** Voice for sentences detected as Filipino (undefined: use `voice`). */
+  filipinoVoice?: SpeechSynthesisVoice;
   pitch?: number;
   rate?: number;
+  /** 0–1. */
+  volume?: number;
   muted?: boolean;
   /** Prefer the cloud voice (only used when `cloudAllowed`). */
   preferCloud?: boolean;
@@ -61,7 +80,29 @@ export interface SpeechConfig {
   cloudAllowed?: boolean;
 }
 
-export interface LoadOptions { intent?: Intent; sourceId?: string; autoplay?: boolean; idleExpression?: Expression }
+export interface LoadOptions {
+  intent?: Intent; sourceId?: string; autoplay?: boolean; idleExpression?: Expression;
+  /** Measure the pitch of the audio as it plays (cloud voice only), for the voice preview. */
+  measurePitch?: boolean;
+  /** Voice preview: speak with this engine (and device voice) even when the voice is muted. */
+  preview?: { engine: 'device' | 'cloud'; voice?: SpeechSynthesisVoice };
+}
+
+/** Small, intent-based changes in delivery for device voices. */
+export function prosodyFor(intent: Intent): { rate: number; pitch: number } {
+  switch (intent) {
+    case 'celebration': return { rate: 1.06, pitch: 0.04 };
+    case 'encouragement':
+    case 'greeting':
+    case 'correct': return { rate: 1.03, pitch: 0.02 };
+    case 'explanation':
+    case 'guidance':
+    case 'thinking': return { rate: 0.96, pitch: 0 };
+    case 'concern':
+    case 'incorrect': return { rate: 0.95, pitch: -0.02 };
+    default: return { rate: 1, pitch: 0 };
+  }
+}
 
 type Listener = () => void;
 
@@ -71,10 +112,16 @@ const now = () => (typeof performance !== 'undefined' ? performance.now() : Date
 export class SpeechController {
   private listeners = new Set<Listener>();
   private snap: SpeechSnapshot = {
-    state: 'idle', engine: 'device', lipSync: 'none', segments: [], index: 0, word: null, muted: false, rate: 1,
-    expression: 'friendly', error: null, notice: null, sourceId: null, loadId: 0,
+    state: 'idle', engine: 'device', lipSync: 'none', segments: [], index: 0, word: null, muted: false, rate: 1, volume: 1,
+    voiceName: null, measuredPitchHz: null, expression: 'friendly', error: null, notice: null, sourceId: null, loadId: 0,
   };
-  private cfg: SpeechConfig = { pitch: 1.08, rate: 1, muted: false, preferCloud: false, cloudAllowed: false };
+  private cfg: SpeechConfig = { pitch: DEFAULT_PITCH, rate: 1, volume: 1, muted: false, preferCloud: false, cloudAllowed: false };
+  private measure = false;
+  private preview: LoadOptions['preview'] = undefined;
+  private pitchTracker = new PitchTracker();
+  private pitchTimer: ReturnType<typeof setInterval> | null = null;
+  private pitchAnalyser: AnalyserNode | null = null;
+  private gain: GainNode | null = null;
   private run = 0;
   private timeline = new VisemeTimeline();
   private idleExpression: Expression = 'friendly';
@@ -98,8 +145,9 @@ export class SpeechController {
   configure(cfg: SpeechConfig) {
     const prevMuted = this.cfg.muted;
     this.cfg = { ...this.cfg, ...cfg };
-    const patch: Partial<SpeechSnapshot> = { rate: this.cfg.rate ?? 1, muted: !!this.cfg.muted };
+    const patch: Partial<SpeechSnapshot> = { rate: this.cfg.rate ?? 1, muted: !!this.cfg.muted, volume: this.volume() };
     this.set(patch);
+    this.applyVolume();
     if (cfg.muted !== undefined && cfg.muted !== prevMuted && (this.snap.state === 'speaking' || this.snap.state === 'preparing')) {
       this.play(this.snap.index);
     }
@@ -109,6 +157,8 @@ export class SpeechController {
   setFetch(f: typeof fetch) { this.fetchImpl = f; }
 
   private pickEngine(): SpeechEngine {
+    if (this.preview?.engine === 'cloud' && this.cfg.cloudAllowed && !this.cloudFailed) return 'cloud';
+    if (this.preview?.engine === 'device' && hasSpeech()) return 'device';
     if (this.cfg.muted) return 'text';
     if (this.cfg.preferCloud && this.cfg.cloudAllowed && !this.cloudFailed) return 'cloud';
     if (hasSpeech()) return 'device';
@@ -123,10 +173,16 @@ export class SpeechController {
       // The context hint applies to the opening sentence; later sentences use their own wording.
       const intent = inferIntent(s.text, i === 0 ? hint : undefined);
       if (i === 0) hint = undefined;
-      return { text: s.text, spoken: speakable(s.text), paragraph: s.paragraph, intent, expression: expressionForIntent(intent) };
+      const spoken = speakable(s.text);
+      return { text: s.text, spoken, paragraph: s.paragraph, intent, expression: expressionForIntent(intent), lang: detectLanguage(spoken) };
     });
     this.idleExpression = opts.idleExpression ?? 'friendly';
+    this.measure = !!opts.measurePitch;
+    this.preview = opts.preview;
+    if (opts.preview?.engine === 'cloud') this.cloudFailed = false; // a preview tries the cloud voice again
+    this.pitchTracker.reset();
     this.set({
+      measuredPitchHz: null, voiceName: null,
       segments, index: 0, word: null, state: 'idle', error: null, notice: null, sourceId: opts.sourceId ?? null,
       loadId: this.snap.loadId + 1, expression: segments[0]?.expression ?? this.idleExpression, engine: this.pickEngine(), lipSync: 'none',
     });
@@ -191,6 +247,30 @@ export class SpeechController {
 
   setMuted(muted: boolean) { this.configure({ muted }); }
 
+  /** Volume 0–1. Cloud audio changes at once; device voices from the next sentence. */
+  setVolume(volume: number) {
+    this.cfg.volume = volume;
+    this.set({ volume: this.volume() });
+    this.applyVolume();
+  }
+
+  private volume() { return Math.min(1, Math.max(0, this.cfg.volume ?? 1)); }
+  private applyVolume() {
+    const v = this.volume();
+    if (this.gain) this.gain.gain.value = v;
+    else if (this.audio) this.audio.volume = v;
+  }
+
+  /** The device voice for a sentence: the Filipino voice for Filipino sentences, when there is one. */
+  private deviceVoiceFor(seg: Segment): SpeechSynthesisVoice | undefined {
+    if (this.preview?.voice) return this.preview.voice;
+    return seg.lang === 'fil' && this.cfg.filipinoVoice ? this.cfg.filipinoVoice : this.cfg.voice;
+  }
+
+  private sayFor(seg: Segment, filipinoVoice: boolean): Respelled {
+    return respell(seg.spoken, { lang: seg.lang, filipinoVoice });
+  }
+
   /** Mouth shape for the current instant. Neutral unless speech is actually playing. */
   frame(t = now()): { weights: VisemeWeights; talking: boolean } {
     if (this.snap.state !== 'speaking') return { weights: emptyWeights(), talking: false };
@@ -221,6 +301,7 @@ export class SpeechController {
     this.run++;
     this.cancelDevice();
     this.clearTextTimer();
+    this.stopPitch();
     this.timeline.clear();
     if (this.audio) { this.audio.pause(); this.audio.removeAttribute('src'); this.audio.load(); }
   }
@@ -229,12 +310,14 @@ export class SpeechController {
   private clearTextTimer() { if (this.textTimer) { clearTimeout(this.textTimer); this.textTimer = null; } }
 
   private fail(message: string) {
+    this.stopPitch();
     this.timeline.clear();
     this.set({ state: 'error', error: message, word: null, expression: this.idleExpression });
   }
 
   private finish(id: number) {
     if (id !== this.run) return;
+    this.stopPitch();
     this.timeline.clear();
     this.set({ state: 'idle', word: null, index: this.snap.segments.length - 1, expression: this.idleExpression });
   }
@@ -259,11 +342,17 @@ export class SpeechController {
   private speakDeviceSegment(id: number, seg: Segment): Promise<'end' | 'cancel' | 'error'> {
     return new Promise((resolve) => {
       if (!seg.spoken) return resolve('end');
-      const u = new SpeechSynthesisUtterance(seg.spoken);
-      if (this.cfg.voice) u.voice = this.cfg.voice;
-      u.lang = this.cfg.voice?.lang ?? 'en-US';
-      u.rate = this.cfg.rate ?? 1;
-      u.pitch = this.cfg.pitch ?? 1.08;
+      const voice = this.deviceVoiceFor(seg);
+      const say = this.sayFor(seg, !!voice && /^(fil|tl)\b/i.test(voice.lang));
+      const pros = prosodyFor(seg.intent);
+      const rate = (this.cfg.rate ?? 1) * pros.rate;
+      const u = new SpeechSynthesisUtterance(say.said);
+      if (voice) u.voice = voice;
+      u.lang = voice?.lang ?? 'en-US';
+      u.rate = rate;
+      u.pitch = clampPitch((this.cfg.pitch ?? DEFAULT_PITCH) + pros.pitch);
+      u.volume = this.volume();
+      this.set({ voiceName: voice?.name ?? null });
       let settled = false;
       let gotBoundary = false;
       let estimateTimer: ReturnType<typeof setTimeout> | null = null;
@@ -282,7 +371,7 @@ export class SpeechController {
         // estimated schedule for this sentence, and say so in the lip-sync label.
         estimateTimer = setTimeout(() => {
           if (!gotBoundary && id === this.run && !settled) {
-            this.timeline.addSentenceEstimate(seg.spoken, started, this.cfg.rate ?? 1);
+            this.timeline.addSentenceEstimate(say.said, started, rate);
             this.set({ lipSync: 'text-estimated' });
           }
         }, 350);
@@ -291,10 +380,10 @@ export class SpeechController {
         if (id !== this.run || e.name !== 'word') return;
         gotBoundary = true;
         const start = e.charIndex;
-        const len = e.charLength || (seg.spoken.slice(start).match(/^[^\s]+/)?.[0].length ?? 1);
-        const word = seg.spoken.slice(start, start + len);
-        this.timeline.addWord(word, now(), estimateWordMs(word, this.cfg.rate ?? 1));
-        this.set({ word: { start, end: start + len } });
+        const len = e.charLength || (say.said.slice(start).match(/^[^\s]+/)?.[0].length ?? 1);
+        const word = say.said.slice(start, start + len);
+        this.timeline.addWord(word, now(), estimateWordMs(word, rate));
+        this.set({ word: say.toShown(start, start + len) });
       };
       u.onend = () => done('end');
       u.onerror = (e) => done(e.error === 'interrupted' || e.error === 'canceled' ? 'cancel' : 'error');
@@ -328,12 +417,40 @@ export class SpeechController {
         this.analyser = this.audioCtx.createAnalyser();
         this.analyser.fftSize = 1024;
         this.analyser.smoothingTimeConstant = 0.5;
+        // A longer window for pitch (male voices go down to ~85 Hz, a 12 ms period).
+        this.pitchAnalyser = this.audioCtx.createAnalyser();
+        this.pitchAnalyser.fftSize = 2048;
+        this.gain = this.audioCtx.createGain();
+        // The mouth and the pitch meter read the signal before the volume control, so a quiet
+        // volume does not make HIMMEL's mouth move less.
         src.connect(this.analyser);
-        this.analyser.connect(this.audioCtx.destination);
+        src.connect(this.pitchAnalyser);
+        src.connect(this.gain);
+        this.gain.connect(this.audioCtx.destination);
       }
     } catch {
       this.analyser = null; // audio still plays; the mouth stays neutral (no fake movement)
+      this.pitchAnalyser = null;
+      this.gain = null;
     }
+    this.applyVolume();
+  }
+
+  private startPitch() {
+    if (!this.measure || !this.pitchAnalyser || !this.audioCtx || this.pitchTimer) return;
+    const a = this.pitchAnalyser;
+    const rate = this.audioCtx.sampleRate;
+    const buf = new Float32Array(a.fftSize);
+    this.pitchTimer = setInterval(() => {
+      if (!this.audio || this.audio.paused) return;
+      a.getFloatTimeDomainData(buf);
+      this.pitchTracker.push(buf, rate);
+    }, 40);
+  }
+
+  private stopPitch() {
+    if (this.pitchTimer) { clearInterval(this.pitchTimer); this.pitchTimer = null; }
+    if (this.measure && this.pitchTracker.voicedFrames) this.set({ measuredPitchHz: this.pitchTracker.result() });
   }
 
   private async fetchCloudAudio(text: string): Promise<string> {
@@ -371,10 +488,10 @@ export class SpeechController {
       let url: string;
       try {
         if (this.snap.state !== 'speaking') this.set({ state: 'preparing' });
-        url = await this.fetchCloudAudio(seg.spoken);
+        url = await this.fetchCloudAudio(this.sayFor(seg, false).said);
         // Prefetch the next sentence while this one plays.
         const next = this.snap.segments[i + 1];
-        if (next?.spoken) void this.fetchCloudAudio(next.spoken).catch(() => undefined);
+        if (next?.spoken) void this.fetchCloudAudio(this.sayFor(next, false).said).catch(() => undefined);
       } catch (e) {
         if (id !== this.run) return;
         // Fall back to the device voice for the rest of this session and say so.
@@ -387,7 +504,7 @@ export class SpeechController {
       const r = await new Promise<'end' | 'error' | 'cancel'>((resolve) => {
         const a = this.audio!;
         const cleanup = () => { a.onended = null; a.onerror = null; a.onplaying = null; a.onpause = null; };
-        a.onplaying = () => { if (id === this.run) this.set({ state: 'speaking' }); };
+        a.onplaying = () => { if (id === this.run) { this.set({ state: 'speaking' }); this.startPitch(); } };
         a.onended = () => { cleanup(); resolve('end'); };
         a.onerror = () => { cleanup(); resolve('error'); };
         a.src = url;

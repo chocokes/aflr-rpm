@@ -43,10 +43,26 @@ The story also appears in the app under **Help → Why the name HIMMEL?**
   to have his memories or experiences.
 - No quoted or imitated dialogue from the anime, and no claimed affiliation with it.
 
-## Speech
+## Voice
 
-`speakable()` in `src/lib/voice.ts` reads the all-caps name as the name "Himmel", for the device
-voice and the cloud voice. Subtitles show the text as written.
+HIMMEL speaks with an adult male voice: warm and friendly, medium to medium-low pitch, calm when
+teaching and a little brighter when encouraging. Everything he says goes through one speech
+controller (`src/kyle/speech/controller.ts`), so the intro, chat, lessons guidance, exam
+encouragement and help all use the same voice.
+
+- **Device voice** (`src/lib/voice.ts`, `src/lib/voiceCatalog.ts`): voices listed as male by their
+  makers first (Microsoft, Apple, Google), natural before standard, English (Philippines) first.
+  Voices listed as female or child, and novelty voices, are never chosen automatically. Sentences
+  in Filipino use a Filipino male voice when the device has one. Pitch 1.0 by default (the
+  voice's own), limited to 0.85–1.1.
+- **Cloud voice** (optional, `netlify/functions/lib/tts.ts`): one male voice on every device. A
+  voice the provider lists as female is refused. The voice provider is separate from the AI chat
+  provider.
+- **Pronunciation:** `speakable()` reads the all-caps name as "Himmel"; `respell()` spells out
+  RPm, PRC, DSM-5-TR and similar terms, reads symbols (α, χ², ≥) and reads Filipino "mga" and "ng"
+  correctly with English voices. Subtitles show the text as written.
+- **Honesty:** the app never calls a voice "male" from its name. It shows what the voice's maker
+  lists, offers a preview, and measures the pitch of cloud audio it plays.
 
 ## The rename from KYLE (December 2026)
 

@@ -71,6 +71,21 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 
 Gateway checks run live: foreign origin refused (403); unconfigured provider reports `NOT_CONFIGURED`; the status route lists providers without keys.
 
+## Voice testing (HIMMEL's male voice)
+
+| What | How | Result |
+|---|---|---|
+| Choosing a male device voice | Unit (`voice.test`): voice lists in the formats Edge on Windows, Safari on iPhone, Chrome desktop and Chrome on Android report. Picks Microsoft James (English, Philippines) on Edge, Andrew without it, Daniel or Aaron on iPhone, "Google UK English Male" on Chrome desktop; never a voice listed as female, child or novelty; an unlisted voice on Android. | Pass (selection logic) |
+| Same voice everywhere HIMMEL speaks | Browser (`voice.spec`, speech-engine double with the Edge voice list): first-launch intro, chat reply read aloud, Help guidance and exam-result encouragement are all spoken with the same voice; no voice listed as female is ever used; Filipino sentences use Microsoft Angelo (Filipino). | Pass, desktop and phone layouts |
+| Voice settings | Browser: male voices listed with "Listed as male voice by Microsoft"; other voices only on request and labelled; preview without choosing; chosen voice and volume kept after reload; warning and setup steps when no voice is listed as male (iPhone, Android, Windows, Mac wording) | Pass |
+| Speed, pitch, volume, pause, resume, stop, mute | Unit (`controller.test`): pitch stays between 0.85 and 1.1, intent-based delivery, volume per sentence, mute keeps the mouth closed; existing pause/resume/stop tests | Pass |
+| Pronunciation | Unit: RPm, PRC, BLEPP, DSM-5-TR, ICD-11, MMPI-2, WAIS-IV, α, χ², r², ≥, "e.g.", and "mga"/"ng" for English voices; subtitles keep the original text and highlight the right word | Pass |
+| Pitch measurement | Unit (`pitch.test`): voice-like signals at 95–240 Hz measured within 2 %; silence and noise rejected. CLI on espeak-ng speech: male voice 96–100 Hz, the same voice lowered 78 Hz, female variant 196–214 Hz. | Pass |
+| Cloud voice, real audio in the browser | Browser (`voice.spec`): the server voice is replaced by two real speech recordings; the browser plays them through the app's audio graph, the mouth follows the audio, and the preview reports the measured pitch: the low recording in the male range, the high one above it | Pass, desktop and phone layouts |
+| Server voice rules | Unit (`tts.test`): model defaults to Orpheus English; a voice listed as female is refused without calling the provider; status reports the voice and its listed gender, never a key | Pass |
+| Groq cloud voice, live | `scripts/voice-check.mjs --groq` | **Blocked**: Groq answers `model_terms_required` until the account admin accepts the model's terms |
+| How the voices sound on real devices | — | **Not tested**: needs listening on each device |
+
 ## Offline testing
 
 `offline.spec` (desktop Chromium), following the required steps:
