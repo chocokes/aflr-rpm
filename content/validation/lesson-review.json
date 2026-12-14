@@ -67,11 +67,15 @@
  },
  "abn-03": {
   "hash": "42107af38798e6ed",
-  "reviewedAt": "2026-12-14T06:16:42.474Z",
+  "reviewedAt": "2026-12-14T06:24:18.602Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [],
     "checkedAt": "2026-12-14T06:16:42.474Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T06:24:18.602Z"
    }
   },
   "adjudicated": {}
@@ -120,32 +124,12 @@
   "adjudicated": {}
  },
  "abn-06": {
-  "hash": "eddcf250ad4de1c9",
-  "reviewedAt": "2026-12-14T04:22:13.793Z",
+  "hash": "31aae5ebd6362531",
+  "reviewedAt": "2026-12-14T06:24:22.995Z",
   "models": {
    "openai/gpt-oss-120b": {
-    "flags": [
-     {
-      "id": "504e67c2",
-      "quote": "HPA-axis overactivity and high cortisol",
-      "problem": "The statement suggests that elevated cortisol and HPA‑axis overactivity are established biological features of bipolar disorder, but the evidence is inconsistent and primarily linked to major depressive disorder rather than bipolar disorder",
-      "correction": "HPA‑axis dysregulation, including elevated cortisol, is a well‑documented finding in major depressive disorder; its role in bipolar disorder is less clear and not considered a core biological marker",
-      "severity": "doubt"
-     }
-    ],
-    "checkedAt": "2026-12-14T04:21:47.989Z"
-   },
-   "qwen/qwen3.8-27b": {
-    "flags": [
-     {
-      "id": "e9e393e2",
-      "quote": "onset before 10, diagnosed between ages 6 and 18",
-      "problem": "The DSM-5-TR does not include an 'onset before 10' criterion for Disruptive Mood Dysregulation Disorder. The age criteria are simply that the individual must be 6 years of age or older and less than 18 years of age. The average age of onset is noted as 6, but there is no upper onset-age cutoff of 10.",
-      "correction": "The DSM-5-TR requires the individual to be at least 6 years old and less than 18 years old; the average age of onset is 6. There is no 'onset before 10' criterion.",
-      "severity": "doubt"
-     }
-    ],
-    "checkedAt": "2026-12-14T04:22:13.793Z"
+    "flags": [],
+    "checkedAt": "2026-12-14T06:24:22.995Z"
    }
   },
   "adjudicated": {}
