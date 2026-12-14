@@ -125,11 +125,15 @@
  },
  "abn-06": {
   "hash": "31aae5ebd6362531",
-  "reviewedAt": "2026-12-14T06:24:22.995Z",
+  "reviewedAt": "2026-12-14T06:40:26.545Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [],
     "checkedAt": "2026-12-14T06:24:22.995Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-14T06:40:26.545Z"
    }
   },
   "adjudicated": {}
@@ -217,32 +221,20 @@
   "adjudicated": {}
  },
  "abn-10": {
-  "hash": "1032a25ae16a4750",
-  "reviewedAt": "2026-12-14T04:26:56.211Z",
+  "hash": "76d45caded1ef9d2",
+  "reviewedAt": "2026-12-14T06:40:32.190Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [
      {
-      "id": "0d826331",
-      "quote": "Methadone and buprenorphine (opioid agonist treatment)",
-      "problem": "Buprenorphine is a partial opioid agonist, not a full agonist; grouping both as \"opioid agonist treatment\" is inaccurate and may mislead readers",
-      "correction": "Methadone (a full opioid agonist) and buprenorphine (a partial opioid agonist) are used in opioid agonist/partial‑agonist treatment for opioid use disorder",
+      "id": "be540e2c",
+      "quote": "Shepard Siegel: Conditioned compensatory responses and drug tolerance.",
+      "problem": "The name is misspelled; the correct name is Sheldon J. Siegel (often cited as Sheldon Siegel).",
+      "correction": "Sheldon J. Siegel: Conditioned compensatory responses and drug tolerance.",
       "severity": "error"
      }
     ],
-    "checkedAt": "2026-12-14T04:26:32.692Z"
-   },
-   "qwen/qwen3.8-27b": {
-    "flags": [
-     {
-      "id": "84a3f5d0",
-      "quote": "Hallucinogens | LSD, psilocybin, PCP",
-      "problem": "PCP (phencyclidine) is a dissociative anesthetic, not a classic hallucinogen. In DSM-5/DSM-5-TR, the Hallucinogen Use Disorder category covers substances such as LSD, psilocybin, mescaline, and other serotonergic hallucinogens. PCP acts primarily as an NMDA-receptor antagonist and is classified separately (typically under 'Other Substances' or as a dissociative), not under the hallucinogen category.",
-      "correction": "PCP should be listed under dissociatives (or 'other substances') rather than under hallucinogens. A more accurate row would read: 'Hallucinogens | LSD, psilocybin, mescaline' and a separate entry for 'Dissociatives | PCP, ketamine'.",
-      "severity": "doubt"
-     }
-    ],
-    "checkedAt": "2026-12-14T04:26:56.211Z"
+    "checkedAt": "2026-12-14T06:40:32.190Z"
    }
   },
   "adjudicated": {}
