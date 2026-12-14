@@ -25,6 +25,7 @@ export async function generatePlan(opts: { days: number; minutesPerDay: number; 
   const start = opts.startDate ?? addDays(new Date(), 1);
   const exam = opts.examDate ? parseLocalDate(opts.examDate) : null;
   const now = new Date().toISOString();
+  let studySince = 0;
   for (let i = 0; i < opts.days; i++) {
     const d = addDays(start, i);
     const date = localDate(d);
@@ -40,7 +41,12 @@ export async function generatePlan(opts: { days: number; minutesPerDay: number; 
     const s = weights.find((w) => w.id === pick)!;
     const studyMin = Math.round(opts.minutesPerDay * 0.65);
     items.push({ id: uid('plan'), date, title: `Study ${s.name}: lessons + flashcards`, kind: 'study', subject: pick, minutes: studyMin, done: false, createdAt: now });
-    const isWeekEnd = (i + 1) % 7 === 0;
+    // Weekly mixed exam: on the last study day before the rest day (after at least 3 study
+    // days), or every 7th study day when no rest day is set.
+    studySince++;
+    const nextIsRest = addDays(d, 1).getDay() === opts.restWeekday;
+    const isWeekEnd = nextIsRest ? studySince >= 3 : studySince >= 7;
+    if (isWeekEnd) studySince = 0;
     items.push(isWeekEnd
       ? { id: uid('plan'), date, title: 'Weekly mixed exam (50 items, timed)', kind: 'exam', minutes: opts.minutesPerDay - studyMin, done: false, createdAt: now }
       : { id: uid('plan'), date, title: `Practice quiz: ${s.name}`, kind: 'review', subject: pick, minutes: opts.minutesPerDay - studyMin, done: false, createdAt: now });

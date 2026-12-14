@@ -1,7 +1,7 @@
 import { db, USER_QUESTION_SOURCES, USER_TABLES, type UserTable } from '@/db/db';
 import { invalidateQuestionCache } from '@/db/content';
 import { invalidateKnowledge } from '@/ai/rag';
-import type { Question } from '@/types';
+import type { Question, ReviewLogEntry, StudyLogEntry } from '@/types';
 
 /**
  * Backup format
@@ -170,13 +170,44 @@ export async function restorePayload(p: BackupPayload, mode: 'replace' | 'merge'
       let list = rows as Record<string, unknown>[];
       // Keep this device's content bookkeeping so bank content is not re-seeded unnecessarily.
       if (name === 'meta') list = list.filter((r) => !String(r.key).startsWith('content'));
-      if ((name === 'studyLog' || name === 'reviewLog') && mode === 'merge') list = list.map(({ id: _id, ...rest }) => rest);
+      if (mode === 'merge' && name === 'studyLog') {
+        await mergeStudyLog(list as unknown as StudyLogEntry[]);
+        continue;
+      }
+      if (mode === 'merge' && name === 'reviewLog') {
+        // Append-only event log: an event already on this device (same question, action and time) is skipped.
+        const seen = new Set((await db.reviewLog.toArray()).map(reviewKey));
+        list = list.filter((r) => !seen.has(reviewKey(r as unknown as ReviewLogEntry))).map(({ id: _id, ...rest }) => rest);
+      }
       if (list.length) await db.table(name).bulkPut(list);
     }
     if (p.userQuestions.length) await db.questions.bulkPut(p.userQuestions);
   });
   invalidateQuestionCache();
   invalidateKnowledge();
+}
+
+const reviewKey = (r: ReviewLogEntry) => `${r.questionId}|${r.action}|${r.at}`;
+
+/**
+ * The study log holds one row per day and activity. When merging, the larger of the two values
+ * is kept for each day and activity, so restoring the same backup twice never inflates totals.
+ */
+async function mergeStudyLog(rows: StudyLogEntry[]): Promise<void> {
+  const local = await db.studyLog.toArray();
+  const byKey = new Map(local.map((r) => [`${r.date}|${r.kind}`, r]));
+  for (const { id: _id, ...r } of rows) {
+    const k = `${r.date}|${r.kind}`;
+    const cur = byKey.get(k);
+    if (!cur) {
+      const id = await db.studyLog.add(r);
+      byKey.set(k, { ...r, id });
+    } else if (r.minutes > cur.minutes || (r.questions ?? 0) > (cur.questions ?? 0)) {
+      const next = { ...cur, minutes: Math.max(cur.minutes, r.minutes), questions: Math.max(cur.questions ?? 0, r.questions ?? 0) };
+      await db.studyLog.put(next);
+      byKey.set(k, next);
+    }
+  }
 }
 
 /* ---------- erase ---------- */
