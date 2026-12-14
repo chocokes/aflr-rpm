@@ -6,7 +6,7 @@ Honest status as of this release. Each item says what is missing, why, and what 
 
 | Blocker | Effect | What closes it |
 |---|---|---|
-| **Not deployed.** Pushing to GitHub failed from the build environment (no valid GitHub credentials there), and the Netlify API is not reachable from it. | No production URL exists. HTTPS, PWA installation from the live site and push-to-deploy are **unverified**. | Push the repository and connect it to Netlify ([DEPLOYMENT.md](DEPLOYMENT.md)), then run the verification checklist there. |
+| **Not deployed to Netlify yet.** The code is on GitHub (`chocokes/aflr-rpm`, branch `main`), but the site has not been connected to a Netlify account, and the Netlify API is not reachable from the build environment. | No production URL exists. HTTPS, PWA installation from the live site and push-to-deploy are **unverified**. | Connect the repository to Netlify and set the environment variables ([DEPLOYMENT.md](DEPLOYMENT.md)), then run the verification checklist there. Every push to `main` then deploys. |
 | **No real-device testing.** No iPhone, iPad, Android phone or Windows PC was available. | iOS, iPadOS, Android and Windows are **not** marked as passed. Layout was checked at 12 screen sizes in desktop Chromium emulation only. | Run [the device checklist](TESTING_REPORT.md#real-devices) on each device and record the results. |
 | **Gemini not tested live.** The build environment's Gemini credential is sent as an OAuth `Authorization` header, which Google rejects for API keys (HTTP 401). | The Gemini code path is covered by unit tests with recorded responses, not by a live call. | Set `GEMINI_API_KEY` in Netlify and ask HIMMEL a question with Groq disabled, or fix the build environment's credential (header `x-goog-api-key`). |
 | **"Other provider" not tested live.** None was configured. | Same: unit tests only. | Configure `OTHER_AI_*` and test. |
@@ -28,6 +28,7 @@ Honest status as of this release. Each item says what is missing, why, and what 
   - Multi-threaded WebAssembly needs the cross-origin isolation headers in `netlify.toml`.
 - **3D avatar:** checked with software WebGL (SwiftShader) only; real-phone performance is unknown. The app falls back to the 2D portrait when WebGL is missing or the context is lost.
 - **Speech:** automated tests use a simulated speech engine (the headless browser has no voices). Spoken output has not been listened to on a real device.
+- **On-screen keyboards in the HIMMEL chat:** simulated, because a headless browser has none. Android Chrome's behaviour (the page shrinks, with `interactive-widget=resizes-content`) is simulated by shrinking the viewport, and iOS Safari's (only the visual viewport shrinks) with a stand-in `visualViewport`. Both pass, but keyboards with suggestion bars, split keyboards, Samsung Internet and in-app browsers have not been tried on real phones.
 
 ## AI quality
 

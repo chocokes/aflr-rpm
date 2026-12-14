@@ -75,8 +75,10 @@ export function KyleSubtitles({ snap, className, lines = 2 }: { snap: SpeechSnap
 
 /* ---------------------------- Voice controls ---------------------------- */
 
-export function KyleVoiceControls({ snap, subtitles, onSubtitles, size = 'md', className }: {
+export function KyleVoiceControls({ snap, subtitles, onSubtitles, size = 'md', className, minimal = false }: {
   snap: SpeechSnapshot; subtitles?: boolean; onSubtitles?: (v: boolean) => void; size?: 'sm' | 'md'; className?: string;
+  /** Play/pause, stop and mute only (speed and volume stay in Settings and the large panel). */
+  minimal?: boolean;
 }) {
   const { settings, updateSettings } = useApp();
   const has = snap.segments.length > 0;
@@ -92,17 +94,20 @@ export function KyleVoiceControls({ snap, subtitles, onSubtitles, size = 'md', c
       ) : (
         <button className={btn} onClick={() => kyleSpeech.play(0)} disabled={!has} aria-label="Play" title="Play" data-testid="kyle-play"><Play size={icon} /></button>
       )}
-      <button className={btn} onClick={() => kyleSpeech.replay()} disabled={!has} aria-label="Replay from the start" title="Replay" data-testid="kyle-replay"><RotateCcw size={icon} /></button>
-      <button className={btn} onClick={() => kyleSpeech.stop()} disabled={!(isActive(snap.state) || snap.state === 'paused')} aria-label="Stop" title="Stop" data-testid="kyle-stop"><Square size={icon - 3} /></button>
+      {!minimal && <button className={btn} onClick={() => kyleSpeech.replay()} disabled={!has} aria-label="Replay from the start" title="Replay" data-testid="kyle-replay"><RotateCcw size={icon} /></button>}
+      {(!minimal || isActive(snap.state) || snap.state === 'paused') && (
+        <button className={btn} onClick={() => kyleSpeech.stop()} disabled={!(isActive(snap.state) || snap.state === 'paused')} aria-label="Stop" title="Stop" data-testid="kyle-stop"><Square size={icon - 3} /></button>
+      )}
       <button className={btn} onClick={() => void updateSettings({ voiceEnabled: muted })} aria-pressed={muted}
         aria-label={muted ? 'Unmute HIMMEL’s voice' : 'Mute HIMMEL’s voice (subtitles only)'} title={muted ? 'Voice off' : 'Voice on'} data-testid="kyle-mute">
         {muted ? <VolumeX size={icon} /> : <Volume2 size={icon} />}
       </button>
-      {onSubtitles && (
+      {onSubtitles && !minimal && (
         <button className={btn} onClick={() => onSubtitles(!subtitles)} aria-pressed={!!subtitles} aria-label={subtitles ? 'Hide subtitles' : 'Show subtitles'} title="Subtitles">
           {subtitles ? <Captions size={icon} /> : <CaptionsOff size={icon} />}
         </button>
       )}
+      {!minimal && <>
       <label className="flex items-center gap-1 text-xs text-muted" title="Volume">
         <span className="sr-only">Volume</span>
         <input type="range" min={0} max={1} step={0.05} value={settings.voiceVolume ?? 1} aria-label="HIMMEL’s volume" data-testid="kyle-volume"
@@ -116,6 +121,7 @@ export function KyleVoiceControls({ snap, subtitles, onSubtitles, size = 'md', c
           {RATES.map((r) => <option key={r} value={r}>{r}×</option>)}
         </select>
       </label>
+      </>}
     </div>
   );
 }
@@ -153,9 +159,11 @@ export interface KylePanelProps {
   /** Text shown when nothing has been spoken yet. */
   hint?: ReactNode;
   debugId?: string;
+  /** Compact variant as a single slim row (phones): smaller avatar, one subtitle line, essential controls. */
+  dense?: boolean;
 }
 
-export function KylePanel({ variant = 'compact', expression, title, minimizable = false, className, hint, debugId }: KylePanelProps) {
+export function KylePanel({ variant = 'compact', expression, title, minimizable = false, className, hint, debugId, dense = false }: KylePanelProps) {
   const snap = useKyleSpeech();
   const { settings, updateSettings } = useApp();
   const [subs, setSubs] = useSubtitlesPref();
@@ -168,6 +176,24 @@ export function KylePanel({ variant = 'compact', expression, title, minimizable 
     </button>
   );
   const nothingYet = snap.segments.length === 0 || snap.state === 'idle' && snap.index === 0 && !snap.word && snap.loadId === 0;
+
+  if (dense && variant === 'compact') {
+    const talking = isActive(snap.state) || snap.state === 'paused';
+    return (
+      <section className={cx('glass-soft flex items-center gap-2.5 px-2.5 py-1.5', className)} aria-label="HIMMEL" data-testid="kyle-panel" data-variant="dense">
+        <KyleAvatar3D size={minimized ? 34 : 44} framing="portrait" bindSpeech expression={expression} onStatus={setAvatar} debugId={debugId} />
+        <div className="min-w-0 flex-1">
+          {/* Idle: just a short hint. Speaking: state and the current subtitle line. */}
+          {talking || snap.state === 'error' ? <KyleSpeechStatus snap={snap} avatar={avatar} className="min-w-0 flex-nowrap overflow-hidden" compact /> : (
+            <div className="truncate text-xs text-muted">{minimized ? 'HIMMEL' : (hint ?? 'HIMMEL')}</div>
+          )}
+          {!minimized && talking && subs && <KyleSubtitles snap={snap} lines={1} className="mt-0.5 !text-[0.82rem]" />}
+        </div>
+        {!minimized && <KyleVoiceControls snap={snap} size="sm" minimal className="shrink-0 flex-nowrap !gap-0" />}
+        {toggleMin}
+      </section>
+    );
+  }
 
   if (minimized || variant === 'compact') {
     return (

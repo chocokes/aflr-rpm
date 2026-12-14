@@ -86,6 +86,23 @@ Gateway checks run live: foreign origin refused (403); unconfigured provider rep
 | Groq cloud voice, live | `scripts/voice-check.mjs --groq` | **Blocked**: Groq answers `model_terms_required` until the account admin accepts the model's terms |
 | How the voices sound on real devices | — | **Not tested**: needs listening on each device |
 
+## HIMMEL chat layout (phones, tablets, keyboards)
+
+`chat-layout.spec` (desktop Chromium with phone emulation: touch and mobile viewport). The chat page
+now fills exactly the visible height (`100dvh` minus the measured top bar and bottom navigation);
+only the message list scrolls.
+
+| What | Sizes | Result |
+|---|---|---|
+| Composer and Send button fully visible and clickable, never under the bottom navigation; the page itself never scrolls; after three long answers the message list scrolls and keeps at least 28 % of the screen | 360×740, 412×915, 375×667, 390×844, 768×1024, 1024×768, 1366×768 | Pass |
+| Multi-line input grows up to a quarter of the screen (at most 160 px), stays clear of the navigation, and is sent with its line breaks | same 7 sizes | Pass |
+| Android keyboard (page resizes, simulated by shrinking the viewport to 440 px): navigation steps aside, composer above the keyboard, Enter makes a new line on touch keyboards, layout restored when the keyboard closes | 360×740 | Pass |
+| iOS keyboard (only the visual viewport shrinks, simulated with a stand-in `visualViewport`): same checks | 390×844 | Pass |
+| Compact header (≤ 100 px) keeps name, subtitle, avatar, language and AI status; the avatar is a one-row strip (≤ 64 px) on phones; Local AI Only, read-aloud and the offline-model card (with its Download link) are in a collapsible options panel; nothing is lost | 360×740 | Pass |
+
+Screenshots were also checked at 360 px (light and dark, keyboard open, options open) and on a
+768 px tablet. Real phones were **not** used: see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
 ## Offline testing
 
 `offline.spec` (desktop Chromium), following the required steps:
@@ -126,6 +143,8 @@ None were available, so none are marked as passed. Fill in this table when testi
 
 | Found by | Bug | Fix |
 |---|---|---|
+| `chat-layout.spec` | **The bottom navigation stayed on screen above the keyboard.** The rule hiding it was in the components layer, which Tailwind's `flex` utility overrides. | The keyboard rules are unlayered CSS. |
+| `chat-layout.spec` (full run) | When the iOS keyboard closed, the chat kept the keyboard-time height for a frame because the navigation was re-measured only after it reappeared, so the composer briefly sat under the navigation. | While the keyboard is open the layout ignores the navigation in CSS, and the last measured navigation height is kept, so nothing waits for a measurement. |
 | Gateway review while writing this report | **Online AI would not have worked on Netlify.** Browsers send no `Origin` header on same-origin GET requests, so the gateway refused the app's own status check (403), and HIMMEL concluded no provider was configured. Same for the voice status. | Status routes accept a missing `Origin` (they reveal no keys); a foreign origin and all provider calls still need an allowed origin. Regression tests added. |
 | `local-ai.spec` | **The offline model could not load in a browser.** Transformers.js imports ONNX Runtime's loader from a `blob:` URL, which the CSP blocked. It had only been verified in Node before. | `script-src` allows `blob:` (only code already on the site can create one). |
 | `study-tools.spec` | **Settings crashed after any backup**, and exam PDF reports and restore failed: `toLocaleDateString` throws on `timeStyle`. | New `formatDateTime` helper with a unit test. |

@@ -111,8 +111,8 @@ test.describe('HIMMEL’s male voice (device voices)', () => {
     await skipOnboarding(page);
 
     await page.goto('/himmel');
-    await page.getByRole('textbox').first().fill('What is test-retest reliability?');
-    await page.getByRole('textbox').first().press('Enter');
+    await page.getByRole('textbox', { name: 'Message HIMMEL' }).fill('What is test-retest reliability?');
+    await page.getByRole('button', { name: 'Send message' }).click();
     await expect(page.getByText('Test-retest reliability is the consistency')).toBeVisible();
     let n = (await utterances(page)).length;
     await page.getByTestId('kyle-listen').last().click();

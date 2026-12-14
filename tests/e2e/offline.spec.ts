@@ -52,8 +52,8 @@ test.describe('offline', () => {
 
     // HIMMEL says honestly why it cannot answer, instead of pretending.
     await page.goto('/himmel');
-    await page.getByRole('textbox').first().fill('What is reliability?');
-    await page.keyboard.press('Enter');
+    await page.getByRole('textbox', { name: 'Message HIMMEL' }).fill('What is reliability?');
+    await page.getByRole('button', { name: 'Send message' }).click();
     await expect(page.getByText(/offline|no offline model|Download an offline model/i).first()).toBeVisible({ timeout: 20_000 });
 
     // Back online: the app works normally and nothing written offline was lost.

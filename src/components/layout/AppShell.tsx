@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, Moon, Sun, Monitor, WifiOff, Wifi } from 'lucide-react';
@@ -7,7 +7,8 @@ import { useApp } from '@/state/AppState';
 import { Dialog, KyleAvatar } from '@/components/ui';
 import { TUTOR_MODE_LABEL, useKyleStatus } from '@/ai/status';
 import { APP } from '@/db/defaults';
-import { cx } from '@/lib/utils';
+import { cx, useMediaQuery } from '@/lib/utils';
+import { useAppViewport } from '@/lib/viewport';
 import type { ThemePref } from '@/types';
 import { kyleSpeech } from '@/kyle/speech/controller';
 import { useKyleSpeechSettings } from '@/kyle/speech/useKyleSpeech';
@@ -107,6 +108,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   ];
   const current = NAV.find((n) => (n.to === '/' ? location.pathname === '/' : location.pathname.startsWith(n.to)));
   const inExam = location.pathname.startsWith('/exams/take/');
+  // Pages that fill the screen exactly (chat): no extra bottom padding, sized by measurement.
+  const fill = location.pathname.startsWith('/himmel');
+  const topBarRef = useRef<HTMLElement>(null);
+  const bottomNavRef = useRef<HTMLElement>(null);
+  const isPhone = useMediaQuery('(max-width: 767px)');
+  useAppViewport(topBarRef, bottomNavRef, !inExam && isPhone);
   useKyleSpeechSettings();
   // HIMMEL never talks over an exam, and speech does not follow the user to another page.
   useEffect(() => { kyleSpeech.stop(); }, [location.pathname]);
@@ -154,7 +161,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="md:pl-[6.25rem] lg:pl-[17.5rem]">
         {/* Top bar */}
-        <header className="safe-top sticky top-0 z-30 px-3 pt-3 sm:px-5 lg:pr-6">
+        <header ref={topBarRef} className="safe-top sticky top-0 z-30 px-3 pt-3 sm:px-5 lg:pr-6">
           <div className="glass flex min-h-14 items-center justify-between gap-2 rounded-[1.25rem] px-3 py-2 sm:px-4">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="md:hidden"><Brand compact /></div>
@@ -169,14 +176,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main id="main" className={cx('mx-auto w-full max-w-[1400px] px-3 pb-28 pt-4 sm:px-5 md:pb-10 lg:pr-6')} tabIndex={-1}>
+        <main id="main" className={cx('mx-auto w-full max-w-[1400px] px-3 pt-4 sm:px-5 lg:pr-6', fill ? 'pb-0' : 'pb-28 md:pb-10')} data-fill={fill || undefined} tabIndex={-1}>
           {children}
         </main>
       </div>
 
       {/* Mobile bottom nav (<768px) */}
       {!inExam && (
-        <nav className="glass-strong safe-bottom fixed inset-x-2 bottom-2 z-40 flex items-stretch justify-around rounded-[1.5rem] px-1 pt-1 md:hidden" aria-label="Primary">
+        <nav ref={bottomNavRef} className="mobile-bottom-nav glass-strong safe-bottom fixed inset-x-2 bottom-2 z-40 flex items-stretch justify-around rounded-[1.5rem] px-1 pt-1 md:hidden" aria-label="Primary">
           {NAV.filter((n) => MOBILE_PRIMARY.includes(n.to)).map((n) => {
             const Icon = n.icon;
             return (

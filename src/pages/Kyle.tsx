@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookMarked, Cpu, Download, History, MessageSquarePlus, Pause, Play, Send, ShieldCheck, Square, Trash2, Volume2 } from 'lucide-react';
+import { BookMarked, Cpu, Download, History, MessageSquarePlus, Pause, Play, Send, ShieldCheck, SlidersHorizontal, Square, Trash2, Volume2 } from 'lucide-react';
 import { db } from '@/db/db';
 import { useApp } from '@/state/AppState';
 import { Dialog, KyleAvatar, Spinner, Toggle, useConfirm } from '@/components/ui';
@@ -39,7 +39,11 @@ export default function Kyle() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [extra, setExtra] = useState<Hit[] | undefined>();
   const abortRef = useRef<AbortController | null>(null);
-  const endRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const isPhone = useMediaQuery('(max-width: 639px)');
+  // On touch keyboards Enter makes a new line; the Send button sends.
+  const isTouch = useMediaQuery('(pointer: coarse)');
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const threads = useLiveQuery(() => db.chats.orderBy('updatedAt').reverse().limit(50).toArray(), [], []);
   const wide = useMediaQuery('(min-width: 1280px)');
@@ -79,7 +83,17 @@ export default function Kyle() {
     })();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [messages]);
+  // Keep the newest message in view. Scrolls the message list only, never the page.
+  useEffect(() => { const el = listRef.current; if (el && messages.length) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); }, [messages]);
+  // The composer grows with its text, up to about a quarter of the screen, then scrolls.
+  useLayoutEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    const max = Math.max(56, Math.min(Math.round(window.innerHeight * 0.25), 160));
+    el.style.height = `${Math.min(el.scrollHeight + 2, max)}px`;
+    el.style.overflowY = el.scrollHeight + 2 > max ? 'auto' : 'hidden';
+  }, [input]);
 
   async function openThread(id: string) {
     const msgs = await db.chatMessages.where('threadId').equals(id).sortBy('createdAt');
@@ -165,56 +179,74 @@ export default function Kyle() {
     </div>
   );
 
+  const localOnly = settings.aiMode === 'local-only';
   return (
-    <div className="grid h-[calc(100dvh-11rem)] min-h-[28rem] gap-4 md:h-[calc(100dvh-8.5rem)] lg:grid-cols-[16rem_1fr] xl:grid-cols-[15rem_1fr_17rem]">
+    <div className="page-fill grid gap-4 lg:grid-cols-[16rem_1fr] xl:grid-cols-[15rem_1fr_17rem]" data-testid="chat-page">
       <h1 className="sr-only">Ask HIMMEL</h1>
-      <aside className="glass hidden flex-col overflow-y-auto p-3 lg:flex" aria-label="Chat history">{ThreadList}</aside>
+      <aside className="glass hidden min-h-0 flex-col overflow-y-auto p-3 lg:flex" aria-label="Chat history">{ThreadList}</aside>
 
-      <section className="glass flex min-h-0 flex-col overflow-hidden" aria-label="Chat with HIMMEL">
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <KyleAvatar size={40} />
-            <div className="min-w-0">
-              <div className="font-display font-bold">HIMMEL</div>
-              <div className="truncate text-xs text-muted">Your Personal AI Psychology Study Companion · AI created by Kyle Pontipedra</div>
+      <section className="glass flex min-h-0 min-w-0 flex-col overflow-hidden" aria-label="Chat with HIMMEL">
+        {/* Header: name and subtitle on one row; status, language and actions on a second row on phones. */}
+        <header className="shrink-0 border-b border-line px-3 py-2 sm:px-4" data-testid="chat-header">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <div className="flex min-w-0 flex-1 basis-48 items-center gap-2.5">
+              <KyleAvatar size={isPhone ? 34 : 40} />
+              <div className="min-w-0">
+                <div className="font-display font-bold leading-tight">HIMMEL</div>
+                <div className="truncate text-xs text-muted" title="Your Personal AI Psychology Study Companion · AI created by Kyle Pontipedra">Your Personal AI Psychology Study Companion · AI created by Kyle Pontipedra</div>
+              </div>
             </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <KyleStatusChip compact />
-            <label className="sr-only" htmlFor="kyle-lang">Reply language</label>
-            <select id="kyle-lang" className="select !min-h-9 !w-auto !py-1 text-sm" value={settings.language} onChange={(e) => updateSettings({ language: e.target.value as TutorLanguage })}>
-              {(['en', 'fil', 'taglish'] as TutorLanguage[]).map((l) => <option key={l} value={l}>{langLabel[l]}</option>)}
-            </select>
-            <button className="btn btn-sm lg:hidden" onClick={() => setHistoryOpen(true)} aria-label="Chat history"><History size={15} /></button>
+            <div className="flex min-w-0 items-center gap-1.5 max-sm:w-full">
+              <KyleStatusChip compact />
+              {localOnly && <span className="chip chip-muted shrink-0 max-sm:hidden" data-testid="chat-local-only">Local AI Only</span>}
+              <label className="sr-only" htmlFor="kyle-lang">Reply language</label>
+              <select id="kyle-lang" className="select !min-h-9 !w-auto !py-1 text-sm max-sm:ml-auto" value={settings.language} onChange={(e) => updateSettings({ language: e.target.value as TutorLanguage })}>
+                {(['en', 'fil', 'taglish'] as TutorLanguage[]).map((l) => <option key={l} value={l}>{langLabel[l]}</option>)}
+              </select>
+              <button className={cx('btn btn-sm btn-icon !min-h-9 !w-9', optionsOpen && 'bg-accent-soft')} onClick={() => setOptionsOpen((o) => !o)}
+                aria-expanded={optionsOpen} aria-controls="chat-options" aria-label="Chat options" title="Chat options" data-testid="chat-options-toggle"><SlidersHorizontal size={15} /></button>
+              <button className="btn btn-sm btn-icon !min-h-9 !w-9 lg:hidden" onClick={() => setHistoryOpen(true)} aria-label="Chat history" title="Chat history"><History size={15} /></button>
+            </div>
           </div>
         </header>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line px-4 py-1.5">
-          <Toggle label="Local AI Only" description={settings.aiMode === 'local-only' ? 'Nothing leaves this device.' : 'Auto: Groq → Gemini → other → offline model.'}
-            checked={settings.aiMode === 'local-only'} onChange={(v) => updateSettings({ aiMode: v ? 'local-only' : 'auto' })} />
-          <Toggle label="Read replies aloud" description={settings.voiceEnabled ? 'HIMMEL speaks each new answer.' : 'Voice is off — subtitles only.'}
-            checked={!!settings.kyleAutoSpeak} onChange={(v) => updateSettings({ kyleAutoSpeak: v })} />
-        </div>
-        {!wide && (
-          <div className="border-b border-line px-3 py-2">
-            <KylePanel variant="compact" minimizable debugId="chat-compact" hint="Press Listen under an answer to hear it." />
+        {/* Options: collapsible so the conversation keeps the room on small screens. */}
+        {optionsOpen && (
+          <div id="chat-options" className="hide-with-keyboard max-h-[45%] shrink-0 overflow-y-auto border-b border-line px-3 py-1 sm:px-4" data-testid="chat-options">
+            <div className="grid gap-x-6 sm:grid-cols-2">
+              <Toggle label="Local AI Only" description={localOnly ? 'Nothing leaves this device.' : 'Auto: Groq → Gemini → other → offline model.'}
+                checked={localOnly} onChange={(v) => updateSettings({ aiMode: v ? 'local-only' : 'auto' })} />
+              <Toggle label="Read replies aloud" description={settings.voiceEnabled ? 'HIMMEL speaks each new answer.' : 'Voice is off — subtitles only.'}
+                checked={!!settings.kyleAutoSpeak} onChange={(v) => updateSettings({ kyleAutoSpeak: v })} />
+            </div>
+            <div className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-line px-3 py-2 text-xs" data-testid="chat-offline-model">
+              <Cpu size={14} className="shrink-0 text-accent" />
+              <span className="min-w-0 flex-1">{installed ? 'Offline AI model installed — HIMMEL can answer without internet.' : 'No offline AI model yet. HIMMEL needs internet until you download one.'}</span>
+              <Link className="btn btn-sm !min-h-8" to="/settings#kyle-ai">{installed ? 'Manage' : <><Download size={13} /> Download</>}</Link>
+            </div>
           </div>
         )}
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-5" aria-live="polite">
+        {!wide && (
+          <div className="hide-with-keyboard hide-when-short shrink-0 border-b border-line px-2 py-1.5 sm:px-3">
+            <KylePanel variant="compact" dense={isPhone} minimizable debugId="chat-compact" hint={isPhone ? 'Tap Listen on any answer' : 'Press Listen under an answer to hear it.'} />
+          </div>
+        )}
+
+        <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 sm:px-5 sm:py-4" aria-live="polite" data-testid="chat-messages">
           {empty ? (
-            <div className="mx-auto flex max-w-xl flex-col items-center gap-4 py-6 text-center">
-              <KyleAvatar size={96} />
+            <div className="mx-auto flex max-w-xl flex-col items-center gap-3 py-2 text-center sm:gap-4 sm:py-6">
+              <KyleAvatar size={isPhone ? 56 : 96} />
               <div>
-                <div className="font-display text-xl font-bold">Hi {profile.nickname || 'there'}! What shall we study today?</div>
+                <div className="font-display text-lg font-bold sm:text-xl">Hi {profile.nickname || 'there'}! What shall we study today?</div>
                 <p className="mt-1 text-sm text-muted">I'll use your built-in lessons and question bank first, and tell you when I'm going beyond them.</p>
               </div>
               {!online && !installed && (
                 <div className="glass-soft flex items-start gap-2 p-3 text-left text-sm"><Download size={16} className="mt-0.5 shrink-0 text-warning" />
                   <span>You're offline and no offline model is installed. <Link className="font-semibold text-accent" to="/settings#kyle-ai">Download one</Link> to chat without internet.</span></div>
               )}
-              <div className="grid grid-cols-1 w-full gap-2 sm:grid-cols-2">
-                {QUICK.map((q) => <button key={q} className="glass-soft px-3 py-2.5 text-left text-sm hover:bg-accent-soft" onClick={() => send(q)}>{q}</button>)}
+              <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+                {QUICK.map((q) => <button key={q} className="glass-soft px-3 py-2 text-left text-sm hover:bg-accent-soft sm:py-2.5" onClick={() => send(q)}>{q}</button>)}
               </div>
             </div>
           ) : (
@@ -255,21 +287,21 @@ export default function Kyle() {
                   </div>
                 </li>
               ))}
-              <div ref={endRef} />
             </ol>
           )}
         </div>
 
-        <form className="border-t border-line p-3" onSubmit={(e) => { e.preventDefault(); void send(); }}>
+        <form className="shrink-0 border-t border-line px-3 pb-3 pt-2.5 md:pb-[max(0.75rem,env(safe-area-inset-bottom))]" onSubmit={(e) => { e.preventDefault(); void send(); }} data-testid="chat-composer">
           {extra && <div className="mb-2 text-xs text-muted">Context attached: <b>{extra[0]?.title}</b> <button type="button" className="text-accent" onClick={() => setExtra(undefined)}>remove</button></div>}
           <div className="flex items-end gap-2">
             <label className="sr-only" htmlFor="kyle-input">Message HIMMEL</label>
-            <textarea id="kyle-input" ref={inputRef} className="textarea !min-h-12 max-h-40 flex-1" rows={1} value={input} maxLength={4000}
+            <textarea id="kyle-input" ref={inputRef} className="textarea !min-h-11 min-w-0 flex-1 resize-none !py-2.5 leading-snug" rows={1} value={input} maxLength={4000}
               placeholder="Ask HIMMEL anything about psychology…" onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(); } }} />
+              onFocus={() => setTimeout(() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight }), 350)}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !isTouch) { e.preventDefault(); void send(); } }} />
             {busy
-              ? <button type="button" className="btn btn-danger btn-icon" onClick={() => abortRef.current?.abort()} aria-label="Stop generating"><Square size={18} /></button>
-              : <button type="submit" className="btn btn-primary btn-icon" disabled={!input.trim()} aria-label="Send message"><Send size={18} /></button>}
+              ? <button type="button" className="btn btn-danger btn-icon shrink-0" onClick={() => abortRef.current?.abort()} aria-label="Stop generating"><Square size={18} /></button>
+              : <button type="submit" className="btn btn-primary btn-icon shrink-0" disabled={!input.trim()} aria-label="Send message"><Send size={18} /></button>}
           </div>
         </form>
       </section>
