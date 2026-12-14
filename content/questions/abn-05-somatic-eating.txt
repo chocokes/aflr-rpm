@@ -6,7 +6,7 @@
 # REF: Lock, J., & Le Grange, D., Treatment Manual for Anorexia Nervosa: A Family-Based Approach (Guilford)
 
 ::E | Somatic symptom disorders | Identify somatic symptom disorder
-For more than a year, a man has had real back and stomach pain. He spends hours each day researching his symptoms, is convinced they signal a serious illness despite normal test results and has stopped working. The most likely diagnosis is:
+For more than a year, a man has had severe, distressing back and stomach pain that is the focus of his daily life. He spends hours each day researching his symptoms, is convinced they signal a serious illness despite normal test results and has stopped working. The most likely diagnosis is:
 + somatic symptom disorder
 - illness anxiety disorder
 - conversion disorder

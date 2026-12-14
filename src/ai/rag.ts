@@ -1,6 +1,6 @@
 import { db } from '@/db/db';
 import { getAllQuestions, getContentVersion, isExamEligible } from '@/db/content';
-import type { SubjectId } from '@/types';
+import type { Lesson, SubjectId } from '@/types';
 
 export type KnowledgeKind = 'lesson' | 'term' | 'theorist' | 'question' | 'import';
 export interface KDoc { id: string; title: string; text: string; kind: KnowledgeKind; verified: boolean; subject?: SubjectId; link?: string }
@@ -95,16 +95,22 @@ function chunk(text: string, size = 900): string[] {
   return out;
 }
 
+/** Lessons count as checked app content only after independent review or human sign-off. */
+export function isLessonVetted(l: Pick<Lesson, 'status'>): boolean {
+  return l.status === 'VERIFIED' || l.status === 'AI_GENERATED';
+}
+
 let cache: { key: string; index: Bm25Index } | null = null;
 
 export async function buildKnowledgeDocs(): Promise<KDoc[]> {
   const [lessons, questions, imports] = await Promise.all([db.lessons.toArray(), getAllQuestions(), db.imports.filter((i) => i.useInKnowledge).toArray()]);
   const docs: KDoc[] = [];
   for (const l of lessons) {
-    docs.push({ id: `lesson:${l.id}`, title: l.title, text: l.summary, kind: 'lesson', verified: true, subject: l.subject, link: `/lessons/${l.id}` });
-    l.sections.forEach((s, i) => docs.push({ id: `lesson:${l.id}#${i}`, title: `${l.title} — ${s.heading}`, text: s.body, kind: 'lesson', verified: true, subject: l.subject, link: `/lessons/${l.id}` }));
-    for (const t of l.keyTerms) docs.push({ id: `term:${l.id}:${t.term}`, title: t.term, text: t.definition, kind: 'term', verified: true, subject: l.subject, link: `/lessons/${l.id}` });
-    for (const t of l.theorists) docs.push({ id: `theorist:${l.id}:${t.name}`, title: t.name, text: t.contribution, kind: 'theorist', verified: true, subject: l.subject, link: `/lessons/${l.id}` });
+    const verified = isLessonVetted(l);
+    docs.push({ id: `lesson:${l.id}`, title: l.title, text: l.summary, kind: 'lesson', verified, subject: l.subject, link: `/lessons/${l.id}` });
+    l.sections.forEach((s, i) => docs.push({ id: `lesson:${l.id}#${i}`, title: `${l.title} — ${s.heading}`, text: s.body, kind: 'lesson', verified, subject: l.subject, link: `/lessons/${l.id}` }));
+    for (const t of l.keyTerms) docs.push({ id: `term:${l.id}:${t.term}`, title: t.term, text: t.definition, kind: 'term', verified, subject: l.subject, link: `/lessons/${l.id}` });
+    for (const t of l.theorists) docs.push({ id: `theorist:${l.id}:${t.name}`, title: t.name, text: t.contribution, kind: 'theorist', verified, subject: l.subject, link: `/lessons/${l.id}` });
   }
   for (const q of questions) {
     if (q.source !== 'bank' || !isExamEligible(q, false)) continue;

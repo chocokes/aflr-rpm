@@ -104,6 +104,8 @@ export function contentHash(item) {
  *   topics: Topic A; Topic B
  *   summary: ...
  *   references: Ref 1; Ref 2
+ *   status: VERIFIED        (optional; only after human expert review, and only with reviewer:)
+ *   reviewer: Name, credentials
  *   ## Section heading
  *   markdown-ish body (paragraphs, "- " bullets, "1. " lists, **bold**)
  *   ### TERMS        -> "- Term :: definition"
@@ -130,12 +132,12 @@ export function parseLessonFile(text, file) {
     let m;
     if ((m = line.match(/^===\s*LESSON\s+(\S+)/))) {
       flush();
-      cur = { id: m[1], subject: '', order: 0, title: '', summary: '', topics: [], sections: [], keyTerms: [], theorists: [], examples: [], references: [], readingMinutes: 0 };
+      cur = { id: m[1], subject: '', order: 0, title: '', summary: '', topics: [], sections: [], keyTerms: [], theorists: [], examples: [], references: [], readingMinutes: 0, status: 'REVIEW_REQUIRED', reviewer: '' };
       mode = 'header';
       return;
     }
     if (!cur) { if (line.trim()) errors.push(`${file}:${i + 1}: text outside lesson`); return; }
-    if (mode === 'header' && (m = line.match(/^(subject|order|title|topics|summary|references):\s*(.*)$/))) {
+    if (mode === 'header' && (m = line.match(/^(subject|order|title|topics|summary|references|status|reviewer):\s*(.*)$/))) {
       const [, k, v] = m;
       if (k === 'order') cur.order = Number(v);
       else if (k === 'topics' || k === 'references') cur[k] = v.split(';').map((s) => s.trim()).filter(Boolean);
@@ -178,6 +180,11 @@ export function loadLessonSources(dir = 'content/lessons') {
     errors.push(...r.errors);
   }
   return { lessons, errors };
+}
+
+/** Hash of everything a reader sees in a lesson; any edit invalidates its review. */
+export function lessonHash(l) {
+  return sha(JSON.stringify([l.title, l.summary, l.topics, l.sections, l.keyTerms, l.theorists, l.examples, l.references]), 16);
 }
 
 /** Word 3-gram shingles for near-duplicate detection. */

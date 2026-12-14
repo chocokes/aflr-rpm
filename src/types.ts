@@ -76,6 +76,11 @@ export interface Lesson {
   examples: string[];
   references: string[];
   readingMinutes: number;
+  /** REVIEW_REQUIRED until two independent models reviewed this exact text with no open flags (AI_GENERATED), or a human expert signed it off (VERIFIED). */
+  status?: QuestionStatus;
+  reviewer?: string;
+  contentHash?: string;
+  review?: { models: string[]; openFlags: number; fresh: boolean };
 }
 
 export interface Profile {

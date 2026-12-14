@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Bookmark, BookmarkCheck, Bot, CheckCircle2, ChevronLeft, ChevronRight, Circle, ClipboardCheck, Lightbulb, NotebookPen, Users } from 'lucide-react';
+import { Bookmark, BookmarkCheck, Bot, CheckCircle2, ChevronLeft, ChevronRight, Circle, ClipboardCheck, Lightbulb, NotebookPen, ShieldAlert, ShieldCheck, Users } from 'lucide-react';
 import { db } from '@/db/db';
 import { SUBJECT_MAP } from '@/data/subjects';
 import { Card, Dialog, useToast } from '@/components/ui';
@@ -10,7 +10,20 @@ import { saveNote, setLessonComplete, toggleBookmark, touchLesson } from '@/lib/
 import { createAttempt } from '@/lib/exam/service';
 import { defaultConfig } from '@/lib/exam/generator';
 import { useApp } from '@/state/AppState';
+import type { Lesson } from '@/types';
 import NotFound from './NotFound';
+
+const LESSON_STATUS_NOTE: Partial<Record<NonNullable<Lesson['status']>, string>> = {
+  VERIFIED: 'This lesson is original study material for AFLR RPm, written with AI assistance from the cited textbooks and reviewed by the human expert named above.',
+  AI_GENERATED: 'This lesson is original study material for AFLR RPm, written with AI assistance from the cited textbooks. Independent AI models from other families checked it for factual errors, but no human expert has reviewed it yet.',
+  REVIEW_REQUIRED: 'This lesson is original study material for AFLR RPm, written with AI assistance from the cited textbooks. It has not yet passed independent review, so double-check anything important against your textbook.',
+};
+
+function LessonStatusChip({ status = 'REVIEW_REQUIRED', reviewer }: { status?: Lesson['status']; reviewer?: string }) {
+  if (status === 'VERIFIED') return <span data-testid="lesson-status" className="chip chip-success" title={reviewer ? `Reviewed by ${reviewer}` : undefined}><ShieldCheck size={12} /> Expert-reviewed</span>;
+  if (status === 'AI_GENERATED') return <span data-testid="lesson-status" className="chip" title="Checked by independent AI models; not yet reviewed by a human expert"><ShieldCheck size={12} /> AI-checked · expert review pending</span>;
+  return <span data-testid="lesson-status" className="chip chip-warning" title="Not yet independently reviewed"><ShieldAlert size={12} /> Review pending</span>;
+}
 
 export default function LessonView() {
   const { lessonId = '' } = useParams();
@@ -60,7 +73,10 @@ export default function LessonView() {
       <header className="glass p-5 sm:p-7">
         <h1 className="page-title">{lesson.title}</h1>
         <p className="mt-2 text-muted">{lesson.summary}</p>
-        <div className="mt-3 flex flex-wrap gap-1.5">{lesson.topics.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          <LessonStatusChip status={lesson.status} reviewer={lesson.reviewer} />
+          {lesson.topics.map((t) => <span key={t} className="chip">{t}</span>)}
+        </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <button className={completed ? 'btn' : 'btn btn-primary'} onClick={async () => { await setLessonComplete(lesson.id, lesson.subject, !completed); toast(completed ? 'Marked as not complete' : 'Lesson completed — nice work!', 'success'); }}>
             {completed ? <CheckCircle2 size={16} className="text-success" /> : <Circle size={16} />} {completed ? 'Completed' : 'Mark complete'}
@@ -123,7 +139,7 @@ export default function LessonView() {
       <Card as="div" className="text-xs text-muted">
         <div className="mb-1 font-semibold text-ink">References</div>
         <ul className="list-disc pl-5">{lesson.references.map((r) => <li key={r}>{r}</li>)}</ul>
-        <p className="mt-2">Lesson text is original study material written for AFLR RPm and summarises standard textbook content. Always check your school's syllabus and the latest PRC Table of Specifications.</p>
+        <p className="mt-2">{LESSON_STATUS_NOTE[lesson.status ?? 'REVIEW_REQUIRED'] ?? LESSON_STATUS_NOTE.REVIEW_REQUIRED} Always check your school's syllabus and the latest PRC Table of Specifications.</p>
       </Card>
 
       <nav className="flex justify-between gap-2" aria-label="Lesson navigation">

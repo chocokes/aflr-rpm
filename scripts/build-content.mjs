@@ -5,7 +5,7 @@
 //   AFLR_STRICT_COUNT=1                        -> also fail unless exactly 1,500 valid questions
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
-  contentHash, jaccard, loadLessonSources, loadQuestionSources, normalize, questionId, sha, shingles,
+  contentHash, jaccard, lessonHash, loadLessonSources, loadQuestionSources, normalize, questionId, sha, shingles,
 } from './lib/content-format.mjs';
 
 const TAXONOMY = JSON.parse(readFileSync(new URL('./taxonomy.json', import.meta.url), 'utf8'));
@@ -20,6 +20,8 @@ const hardErrors = [];
 const warnings = [];
 
 /* ---------------- Lessons ---------------- */
+const lessonReviewPath = 'content/validation/lesson-review.json';
+const lessonReview = existsSync(lessonReviewPath) ? JSON.parse(readFileSync(lessonReviewPath, 'utf8')) : {};
 const { lessons, errors: lessonErrors } = loadLessonSources();
 hardErrors.push(...lessonErrors);
 const lessonIds = new Set();
@@ -29,6 +31,22 @@ for (const l of lessons) {
   if (!SUBJECTS.includes(l.subject)) hardErrors.push(`Lesson ${l.id}: unknown subject ${l.subject}`);
   for (const t of l.topics) if (!TAXONOMY[l.subject]?.topics[t]) hardErrors.push(`Lesson ${l.id}: unknown topic "${t}"`);
   if (!l.title || !l.summary || !l.sections.length) hardErrors.push(`Lesson ${l.id}: missing title/summary/sections`);
+  // Lesson status mirrors the question pipeline. VERIFIED is reserved for human
+  // expert review recorded in the source file. AI_GENERATED means independent
+  // models from other families reviewed this exact text and every flag they
+  // raised was either fixed (changing the hash) or adjudicated in writing.
+  if (!['REVIEW_REQUIRED', 'VERIFIED'].includes(l.status)) hardErrors.push(`Lesson ${l.id}: status must be REVIEW_REQUIRED or VERIFIED in source`);
+  if (l.status === 'VERIFIED' && !l.reviewer) hardErrors.push(`Lesson ${l.id}: VERIFIED requires a reviewer: line`);
+  l.contentHash = lessonHash(l);
+  if (l.status !== 'VERIFIED') {
+    const r = lessonReview[l.id];
+    const fresh = r && r.hash === l.contentHash;
+    const open = fresh ? Object.values(r.models ?? {}).flatMap((m) => m.flags ?? []).filter((f) => !r.adjudicated?.[f.id]) : [];
+    const reviewedBy = fresh ? Object.keys(r.models ?? {}) : [];
+    l.status = fresh && reviewedBy.length >= 2 && !open.length ? 'AI_GENERATED' : 'REVIEW_REQUIRED';
+    l.review = { models: reviewedBy, openFlags: open.length, fresh: !!fresh };
+    if (!fresh) warnings.push(`Lesson ${l.id}: no independent review for the current text`);
+  }
 }
 lessons.sort((a, b) => SUBJECTS.indexOf(a.subject) - SUBJECTS.indexOf(b.subject) || a.order - b.order);
 

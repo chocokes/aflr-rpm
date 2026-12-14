@@ -7,7 +7,7 @@ import { useApp } from '@/state/AppState';
 import { Dialog, KyleAvatar, Spinner, Toggle, useConfirm } from '@/components/ui';
 import { Markdown } from '@/components/Markdown';
 import { KyleStatusChip } from '@/components/layout/AppShell';
-import { KIND_LABEL, type Hit } from '@/ai/rag';
+import { isLessonVetted, KIND_LABEL, type Hit } from '@/ai/rag';
 import { AiError } from '@/ai/router';
 import { getQuestionsByIds } from '@/db/content';
 import { cx, LETTERS, nowIso, uid, useMediaQuery } from '@/lib/utils';
@@ -63,7 +63,7 @@ export default function Kyle() {
         const l = await db.lessons.get(lessonId);
         if (l) {
           setInput(`Explain the key ideas of "${l.title}" in simple terms, with an example I can remember for the board exam.`);
-          setExtra([{ id: `lesson:${l.id}`, title: l.title, text: `${l.summary} ${l.sections.map((s) => s.body).join(' ').slice(0, 1200)}`, kind: 'lesson', verified: true, score: 99, link: `/lessons/${l.id}` }]);
+          setExtra([{ id: `lesson:${l.id}`, title: l.title, text: `${l.summary} ${l.sections.map((s) => s.body).join(' ').slice(0, 1200)}`, kind: 'lesson', verified: isLessonVetted(l), score: 99, link: `/lessons/${l.id}` }]);
         }
       } else if (questionId) {
         const [q] = await getQuestionsByIds([questionId]);
