@@ -396,3 +396,27 @@ html[data-keyboard='open'] .hide-with-keyboard { display: none; }
 html[data-keyboard='open'] .page-fill { height: calc(var(--app-h) - var(--top-bar-h, 4.5rem) - 1.75rem); }
 /* Very short screens (landscape phones): keep the conversation visible. */
 @media (max-height: 520px) { .hide-when-short { display: none; } }
+
+/* ---- HIMMEL's introduction: avatar beside or above the transcript ---- */
+/* Phones and smaller tablets: stacked (compact avatar on top, transcript fills the rest).
+   Desktops, and phones held sideways: two columns. Heights come from the viewport (dvh). */
+.intro-panel { height: var(--app-h); border-radius: 0; }
+/* A floating card where there is room around it; full screen on phones (also held sideways). */
+@media (min-width: 640px) and (min-height: 601px) {
+  .intro-backdrop { align-items: center; padding: 1rem; }
+  .intro-panel { height: min(calc(var(--app-h) - 2rem), 56rem); border-radius: 1.25rem; }
+}
+.intro-body { display: flex; flex-direction: column; }
+.intro-avatar { width: 100%; max-width: 12rem; height: min(20dvh, 10rem); margin-inline: auto; transition: height 0.25s ease, width 0.25s ease, max-width 0.25s ease; }
+.intro-avatar[data-expanded] { max-width: 22rem; height: min(44dvh, 24rem); }
+@media (min-width: 640px) and (min-height: 700px) { .intro-avatar { height: min(24dvh, 13rem); } }
+@media (min-width: 1024px), (orientation: landscape) and (max-height: 600px) {
+  .intro-body { flex-direction: row; }
+  .intro-avatar, .intro-avatar[data-expanded] { height: auto; margin: 0; max-width: none; align-self: stretch; }
+  .intro-avatar { width: clamp(8rem, 28%, 15rem); }
+  .intro-avatar[data-expanded] { width: clamp(11rem, 45%, 26rem); }
+}
+@media (prefers-reduced-motion: reduce) { .intro-avatar { transition: none; } }
+/* Compact playback controls on phones: 40px buttons so the whole row fits a 360px screen. */
+.intro-controls .btn-icon { min-height: 2.5rem; min-width: 2.5rem; padding: 0.35rem; }
+

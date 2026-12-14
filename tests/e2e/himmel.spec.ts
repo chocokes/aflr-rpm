@@ -21,12 +21,14 @@ test.describe('HIMMEL identity', () => {
     await openApp(page);
     const intro = page.getByTestId('kyle-intro');
     await expect(intro.getByRole('heading', { name: 'Meet HIMMEL' })).toBeVisible();
-    await expect(intro).toContainText("I'm Himmel, your personal AI Psychology Study Companion here in AFLR RPm.");
-    await expect(intro).toContainText('I was created by Kyle Pontipedra');
-    await expect(intro).toContainText('— Himmel 💙');
+    await expect(intro).toContainText('Hi, Anne! Finally, we meet!');
     await intro.getByRole('button', { name: /Play introduction/ }).click();
     await expect.poll(() => page.evaluate(() => (window.speechSynthesis as unknown as { log: string[] }).log.join(' ')), { timeout: 15_000 })
       .toContain("I'm Himmel, your personal AI Psychology Study Companion");
+    // The whole text is on screen (checked word for word in intro.spec.ts).
+    await expect(intro).toContainText("I'm Himmel, your personal AI Psychology Study Companion here in AFLR RPm.");
+    await expect(intro).toContainText('I was created by Kyle Pontipedra');
+    await expect(intro).toContainText('— Himmel 💙');
     expect(leftoverKyle(await intro.innerText())).toEqual([]);
   });
 

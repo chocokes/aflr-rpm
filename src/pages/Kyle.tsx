@@ -16,6 +16,7 @@ import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { markdownToSpeech } from '@/kyle/speech/plainText';
 import { KylePanel } from '@/kyle/KylePanel';
 import { VerseNotes } from '@/components/chat/VerseNotes';
+import { introCue, introParagraphs, introText, isIntroReplayRequest, isVerseParagraph } from '@/components/onboarding/introText';
 import type { ChatMessage, TutorLanguage } from '@/types';
 
 const QUICK = [
@@ -55,7 +56,9 @@ export default function Kyle() {
   useEffect(() => () => kyleSpeech.setIdleExpression('friendly'), []);
 
   function listen(m: UiMessage) {
-    kyleSpeech.load(markdownToSpeech(m.content), { sourceId: m.id, autoplay: true, idleExpression: 'friendly' });
+    // The official introduction is read exactly as written, with its hand-set face and gesture cues.
+    if (m.official === 'intro') kyleSpeech.load(m.content, { sourceId: m.id, autoplay: true, intent: 'greeting', idleExpression: 'friendly', cueFor: (s) => introCue(s) });
+    else kyleSpeech.load(markdownToSpeech(m.content), { sourceId: m.id, autoplay: true, idleExpression: 'friendly' });
   }
   const installed = useLiveQuery(() => db.aiModels.where('status').equals('installed').count(), [], 0);
 
@@ -128,6 +131,16 @@ export default function Kyle() {
     const tid = threadId ?? uid('chat');
     if (!threadId) setThreadId(tid);
     const userMsg: UiMessage = { id: uid('m'), threadId: tid, role: 'user', content: text, createdAt: nowIso() };
+    // "Introduce yourself": answered with the official introduction itself, the same with every
+    // provider and offline, never with a version written by a model.
+    if (isIntroReplayRequest(text)) {
+      const intro: UiMessage = { id: uid('m'), threadId: tid, role: 'assistant', content: introText(profile.nickname?.trim() || profile.fullName.trim().split(/\s+/)[0]), createdAt: nowIso(), official: 'intro' };
+      setMessages((m) => [...m, userMsg, intro]);
+      setInput('');
+      void persist(userMsg, text).then(() => persist(intro, text));
+      if (settings.kyleAutoSpeak) listen(intro);
+      return;
+    }
     const pendingId = uid('m');
     const history = messages.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.content }));
     setMessages((m) => [...m, userMsg, { id: pendingId, threadId: tid, role: 'assistant', content: '', createdAt: nowIso(), streaming: true }]);
@@ -260,14 +273,26 @@ export default function Kyle() {
                       <div className="flex items-center gap-2 text-sm text-muted"><Spinner size={14} /> HIMMEL is thinking…</div>
                     ) : (
                       <>
-                        <Markdown text={m.content} />
-                        {!m.error && !m.streaming && <VerseNotes text={m.content} />}
+                        {m.official === 'intro' ? (
+                          <div className="space-y-3 leading-relaxed" data-testid="chat-official-intro">
+                            {introParagraphs(m.content).map((p, i, all) => (
+                              <p key={i} className={cx(isVerseParagraph(p) && 'border-l-[3px] border-[var(--accent)] pl-3 font-semibold', i === all.length - 1 && p.startsWith('—') && 'text-right font-display font-bold')}>{p}</p>
+                            ))}
+                          </div>
+                        ) : <Markdown text={m.content} />}
+                        {!m.error && !m.streaming && !m.official && <VerseNotes text={m.content} />}
                         {m.errorCode === 'LOCAL_MODEL_REQUIRED' && <Link className="btn btn-sm mt-2" to="/settings#kyle-ai"><Download size={14} /> Get the offline model</Link>}
-                        {!m.error && !m.streaming && m.provider && (
+                        {!m.error && !m.streaming && (m.provider || m.official) && (
                           <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2 text-[0.7rem] text-muted">
                             <ListenButton m={m} speechSource={speech.sourceId} speechState={speech.state} onListen={() => listen(m)} />
-                            <span className="chip chip-muted">{m.provider === 'local' ? <Cpu size={11} /> : null}{m.provider === 'local' ? 'On-device' : `Online · ${m.provider}`}{m.model ? ` · ${m.model}` : ''}</span>
-                            <span>AI-generated — double-check important facts.</span>
+                            {m.official ? (
+                              <span className="chip chip-muted" data-testid="chat-official-chip">HIMMEL’s official introduction · fixed text, not AI-generated</span>
+                            ) : (
+                              <>
+                                <span className="chip chip-muted">{m.provider === 'local' ? <Cpu size={11} /> : null}{m.provider === 'local' ? 'On-device' : `Online · ${m.provider}`}{m.model ? ` · ${m.model}` : ''}</span>
+                                <span>AI-generated — double-check important facts.</span>
+                              </>
+                            )}
                           </div>
                         )}
                         {!!m.sources?.length && !m.streaming && (

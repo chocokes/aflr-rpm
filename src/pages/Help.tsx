@@ -51,7 +51,7 @@ export default function Help() {
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          <button className="btn" onClick={replayIntro}><PlayCircle size={16} /> Replay HIMMEL’s introduction</button>
+          <button className="btn" onClick={replayIntro}><PlayCircle size={16} /> Replay Introduction</button>
           <button className="btn" onClick={replayTour}><RouteIcon size={16} /> Replay app walkthrough</button>
         </div>
       </Card>

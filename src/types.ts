@@ -329,6 +329,8 @@ export interface ChatMessage {
   model?: string;
   sources?: { id: string; title: string; kind: string; verified: boolean }[];
   error?: boolean;
+  /** Fixed text from the app, not written by a model ('intro': HIMMEL's official introduction). */
+  official?: 'intro';
 }
 
 export interface ReviewLogEntry {

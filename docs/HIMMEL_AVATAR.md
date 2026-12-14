@@ -88,7 +88,7 @@ breathing, slow head drift and nods driven by rises in the actual lip-sync signa
 
 | Place | Size | Speech |
 |---|---|---|
-| First-launch introduction | Large, upper body | The intro text, with word-highlighted subtitles |
+| First-launch introduction | Compact above the text on phones (“Show HIMMEL larger” on request); a side column on desktops and phones held sideways | The whole official introduction on screen; the sentence being spoken (and the word, when the voice reports it) highlighted; hand-set face and gesture cues per sentence |
 | Ask HIMMEL (chat) | Large side panel (≥1280 px) or compact strip | Listen on any answer; optional “read replies aloud”; thinking pose while an answer is prepared |
 | Exam results | Compact | Encouragement (happy if passed, encouraging if not) on request |
 | Help | Compact | Short spoken guide on request |

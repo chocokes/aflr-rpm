@@ -82,6 +82,8 @@ export interface SpeechConfig {
 
 export interface LoadOptions {
   intent?: Intent; sourceId?: string; autoplay?: boolean; idleExpression?: Expression;
+  /** Hand-set cues for fixed scripts (the introduction): the intent and face for a sentence. */
+  cueFor?: (sentence: string, index: number) => { intent: Intent; expression?: Expression } | undefined;
   /** Measure the pitch of the audio as it plays (cloud voice only), for the voice preview. */
   measurePitch?: boolean;
   /** Voice preview: speak with this engine (and device voice) even when the voice is muted. */
@@ -171,10 +173,11 @@ export class SpeechController {
     let hint = opts.intent;
     const segments: Segment[] = toSegments(text).map((s, i) => {
       // The context hint applies to the opening sentence; later sentences use their own wording.
-      const intent = inferIntent(s.text, i === 0 ? hint : undefined);
+      const cue = opts.cueFor?.(s.text, i);
+      const intent = cue?.intent ?? inferIntent(s.text, i === 0 ? hint : undefined);
       if (i === 0) hint = undefined;
       const spoken = speakable(s.text);
-      return { text: s.text, spoken, paragraph: s.paragraph, intent, expression: expressionForIntent(intent), lang: detectLanguage(spoken) };
+      return { text: s.text, spoken, paragraph: s.paragraph, intent, expression: cue?.expression ?? expressionForIntent(intent), lang: detectLanguage(spoken) };
     });
     this.idleExpression = opts.idleExpression ?? 'friendly';
     this.measure = !!opts.measurePitch;

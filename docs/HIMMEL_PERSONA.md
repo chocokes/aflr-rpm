@@ -134,6 +134,44 @@ encouragement and help all use the same voice.
 - **Honesty:** the app never calls a voice "male" from its name. It shows what the voice's maker
   lists, offers a preview, and measures the pitch of cloud audio it plays.
 
+## Official introduction (fixed text)
+
+HIMMEL's first-launch introduction was written by Kyle Pontipedra and is shown exactly as written:
+same words, punctuation, paragraph breaks, emoji and Bible verse (Philippians 4:13, which is word
+for word the app's World English Bible text). It lives in
+`src/components/onboarding/introText.ts` as `OFFICIAL_INTRO`. A second copy,
+`tests/fixtures/official-intro.txt`, is kept apart from the app code; unit and e2e tests compare
+the two character for character, and compare what is on screen with it.
+
+- **Never generated.** No AI provider writes or rewrites it, so it is the same with Groq, Gemini,
+  another provider or the on-device model. Typing "Introduce yourself" (or "Magpakilala ka",
+  "Replay your introduction" and similar whole-message requests) in the chat shows the official
+  text as a HIMMEL message marked "fixed text, not AI-generated", without calling any AI. It stays
+  in the chat history, so a provider that continues the conversation sees it unchanged. The
+  persona tells every model that the introduction is fixed and that it must not write its own.
+- **Name.** The text greets Anne, the default profile. If someone else uses the app, only the three
+  places that say "Anne" use their nickname; nothing else changes.
+- **When it appears.** Once, on the first launch, before the walkthrough. Someone who was welcomed
+  before this introduction existed sees it once, the first time they open HIMMEL's chat. The
+  completion is saved on the device only (IndexedDB `meta` → `onboarding`: `introCompletedAt`,
+  `introVersion`, `introSkipped`).
+- **Replay.** Settings → HIMMEL AI → **Replay Introduction** (also on the Help page). A replay
+  starts speaking at once (the button press lets the browser play sound) and does not restart the
+  walkthrough.
+- **Screen.** The whole text is on screen from the start, as HIMMEL's chat messages with paragraph
+  spacing, so it can be read with the sound off. While he speaks, the sentence he is saying is
+  highlighted and kept in view (unless the reader has just scrolled), and the word too when the
+  voice reports word timing. A label says how the subtitles are timed; estimated timing is shown
+  as estimated. Phones get a compact avatar (with a "Show HIMMEL larger" button) above the
+  transcript; desktops and phones held sideways get two columns.
+- **Voice and avatar.** It is read in full through the shared speech controller, so it uses
+  HIMMEL's configured male voice, and the avatar's mouth follows the speech. Each sentence has a
+  hand-set cue (`introCue`) for his face and gesture: a wave on "Hi, Anne!" and on the signature,
+  an open-hand gesture while he introduces himself and lists the subjects, encouraging faces for
+  the reassurance and the verse, a curious face for "So, what do you say?", and a thumbs up for
+  "I'll be cheering for you" and "Let's make that RPm dream a reality!". "AFLR" is spelled out and
+  "Philippians 4:13" is read as "Philippians chapter 4, verse 13"; emoji are not read aloud.
+
 ## The rename from KYLE (December 2026)
 
 Everything a user sees or hears now says HIMMEL. That covers labels, status messages, the

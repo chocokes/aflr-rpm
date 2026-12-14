@@ -9,7 +9,7 @@ import { TUTOR_MODE_LABEL, useKyleStatus } from '@/ai/status';
 import { Dialog, PageHeader, ProgressBar, Toggle, useConfirm, useToast } from '@/components/ui';
 import { ModelManager } from '@/components/settings/ModelManager';
 import { BackupPanel } from '@/components/settings/BackupPanel';
-import { replayIntro, replayTour } from '@/components/onboarding/Onboarding';
+import { ONBOARDING_META_KEY, replayIntro, replayTour, type OnboardingState } from '@/components/onboarding/Onboarding';
 import { eraseEverything } from '@/lib/backup';
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/lib/storage';
 import { VoiceSection } from '@/components/settings/VoiceSettings';
@@ -17,7 +17,7 @@ import { Section } from '@/components/settings/Section';
 import { KyleAvatar3D, type AvatarStatus } from '@/kyle/avatar/KyleAvatar3D';
 import { fetchAvatarManifest, isApproved, type AvatarManifest } from '@/kyle/avatar/manifest';
 import { formatMB } from '@/kyle/avatar/capabilities';
-import { cx, formatBytes } from '@/lib/utils';
+import { cx, formatBytes, formatDate } from '@/lib/utils';
 import { useApp } from '@/state/AppState';
 import type { ReactNode } from 'react';
 import type { ThemePref, TutorLanguage } from '@/types';
@@ -65,7 +65,6 @@ function ProfileSection() {
       <p className="mt-3 text-xs text-muted">Dashboard headline: <b className="text-gradient">{dashboardHeadline(form.fullName)}</b></p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button className="btn btn-primary" disabled={!dirty || !form.fullName.trim()} onClick={async () => { await updateProfile({ fullName: form.fullName.trim(), nickname: form.nickname.trim() || form.fullName.trim().split(' ')[0], school: form.school?.trim() || undefined, examDate: form.examDate }); toast('Profile saved.', 'success'); }}>Save profile</button>
-        <button className="btn" onClick={replayIntro}><PlayCircle size={16} /> Replay HIMMEL’s introduction</button>
         <button className="btn" onClick={replayTour}><RouteIcon size={16} /> Replay walkthrough</button>
       </div>
     </Section>
@@ -175,6 +174,7 @@ function AiSection() {
           </select></label>
         <div><span className="label">Status</span><div className="glass-soft px-3 py-2.5 text-sm">{TUTOR_MODE_LABEL[status.mode]}{status.model ? ` · ${status.model}` : ''}</div></div>
       </div>
+      <IntroSetting />
       <FaithSetting />
       <Toggle checked={settings.aiMode === 'local-only'} onChange={(v) => updateSettings({ aiMode: v ? 'local-only' : 'auto' })} label="Local AI Only"
         description="HIMMEL never contacts online AI services. Questions and imported text stay on this device. Requires the offline model below." />
@@ -197,6 +197,24 @@ function AiSection() {
       <ModelManager />
       {confirmNode}
     </Section>
+  );
+}
+
+/** HIMMEL's official introduction: when it was first shown, and a way to hear it again. */
+function IntroSetting() {
+  const { settings } = useApp();
+  const st = useLiveQuery(async () => (await db.meta.get(ONBOARDING_META_KEY))?.value as OnboardingState | undefined, []);
+  return (
+    <div className="glass-soft mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5" data-testid="intro-setting">
+      <div className="min-w-0 flex-1 basis-56 text-sm">
+        <b>HIMMEL's introduction</b>
+        <span className="mt-0.5 block text-xs text-muted" data-testid="intro-setting-status">
+          {st?.introCompletedAt ? `Shown on ${formatDate(st.introCompletedAt)}${st.introSkipped ? ' (skipped before the end)' : ''}.` : 'Not shown yet.'}
+          {' '}{settings.voiceEnabled ? 'HIMMEL reads it aloud in his voice, with subtitles.' : 'Voice is off, so it plays as subtitles only.'}
+        </span>
+      </div>
+      <button className="btn" onClick={replayIntro} data-testid="replay-introduction"><PlayCircle size={16} /> Replay Introduction</button>
+    </div>
   );
 }
 

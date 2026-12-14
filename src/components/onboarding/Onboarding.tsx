@@ -1,24 +1,36 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Play, RotateCcw, SkipForward, Volume2, VolumeX } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Play, RotateCcw, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import { getMeta, setMeta } from '@/db/db';
 import { useApp } from '@/state/AppState';
 import { KyleAvatar } from '@/components/ui';
 import { APP } from '@/db/defaults';
-import { cx } from '@/lib/utils';
+import { cx, useMediaQuery } from '@/lib/utils';
 import { speechSupported } from '@/lib/voice';
-import { kyleSpeech } from '@/kyle/speech/controller';
+import { kyleSpeech, type Segment, type SpeechSnapshot } from '@/kyle/speech/controller';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { KyleSpeechStatus, KyleVoiceControls, splitByWord } from '@/kyle/KylePanel';
 import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
-import { introText } from './introText';
+import { INTRO_VERSION, introCue, introMessages, introParagraphs, introText, isVerseParagraph } from './introText';
 
-interface OnboardingState { introCompletedAt?: string; tourCompletedAt?: string; tourSkipped?: boolean }
-const META_KEY = 'onboarding';
+/** Saved on this device only (IndexedDB "meta" table, key "onboarding"). */
+export interface OnboardingState {
+  /** When the introduction was first completed (listened to the end, or skipped). */
+  introCompletedAt?: string;
+  /** Which official introduction was last shown (INTRO_VERSION); missing for the earlier one. */
+  introVersion?: number;
+  /** The last showing was skipped before the end. */
+  introSkipped?: boolean;
+  introLastShownAt?: string;
+  tourCompletedAt?: string;
+  tourSkipped?: boolean;
+}
+export const ONBOARDING_META_KEY = 'onboarding';
+const META_KEY = ONBOARDING_META_KEY;
 
-/** Replays from Settings → Profile or Help. */
+/** Replays from Settings → HIMMEL AI, Settings → Profile or Help. */
 export function replayIntro() { window.dispatchEvent(new CustomEvent('aflr:onboarding', { detail: 'intro' })); }
 export function replayTour() { window.dispatchEvent(new CustomEvent('aflr:onboarding', { detail: 'tour' })); }
 
@@ -59,7 +71,9 @@ function findTarget(ids: string[]): HTMLElement | null {
 
 export function Onboarding() {
   const [phase, setPhase] = useState<'none' | 'intro' | 'tour'>('none');
+  const [replay, setReplay] = useState(false);
   const [state, setState] = useState<OnboardingState | null>(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     let alive = true;
@@ -67,13 +81,27 @@ export function Onboarding() {
       if (!alive) return;
       const st = s ?? {};
       setState(st);
+      // First launch: the introduction, then the walkthrough.
       if (!st.introCompletedAt) setPhase('intro');
       else if (!st.tourCompletedAt) setPhase('tour');
     });
-    const onReplay = (e: Event) => setPhase((e as CustomEvent).detail === 'tour' ? 'tour' : 'intro');
+    const onReplay = (e: Event) => {
+      const tour = (e as CustomEvent).detail === 'tour';
+      setReplay(!tour);
+      setPhase(tour ? 'tour' : 'intro');
+    };
     window.addEventListener('aflr:onboarding', onReplay);
     return () => { alive = false; window.removeEventListener('aflr:onboarding', onReplay); };
   }, []);
+
+  // Someone who was welcomed before the official introduction existed sees it once, the first
+  // time they open HIMMEL's chat (not on whatever page the app happens to open on).
+  useEffect(() => {
+    if (state?.introCompletedAt && (state.introVersion ?? 0) < INTRO_VERSION && phase === 'none' && pathname === '/himmel') {
+      setReplay(false);
+      setPhase('intro');
+    }
+  }, [state, phase, pathname]);
 
   const save = useCallback(async (patch: OnboardingState) => {
     const next = { ...(await getMeta<OnboardingState>(META_KEY)), ...patch };
@@ -86,9 +114,12 @@ export function Onboarding() {
     <>
       {phase === 'intro' && (
         <IntroOverlay
-          onDone={async () => {
+          autoplay={replay}
+          onDone={async (skipped) => {
             const first = !state.introCompletedAt;
-            await save({ introCompletedAt: new Date().toISOString() });
+            const now = new Date().toISOString();
+            await save({ introCompletedAt: state.introCompletedAt ?? now, introVersion: INTRO_VERSION, introSkipped: skipped, introLastShownAt: now });
+            setReplay(false);
             setPhase(first && !state.tourCompletedAt ? 'tour' : 'none');
           }}
         />
@@ -107,93 +138,192 @@ export function Onboarding() {
 
 /* ------------------------------ Intro ------------------------------ */
 
-function IntroOverlay({ onDone }: { onDone: () => void }) {
-  const { profile, settings, updateSettings } = useApp();
-  const text = useMemo(() => introText(profile.nickname?.trim() || profile.fullName.split(' ')[0] || 'there'), [profile.nickname, profile.fullName]);
-  const snap = useKyleSpeech();
-  const [started, setStarted] = useState(false);
-  const activeRef = useRef<HTMLSpanElement>(null);
-  const supported = speechSupported();
+/** How the subtitles follow the voice right now, said plainly (estimated timing is labelled as such). */
+function subtitleSync(snap: SpeechSnapshot, started: boolean): { label: string; detail: string; estimated: boolean } | null {
+  if (!started) return null;
+  if (snap.engine === 'text') return { label: 'Voice off · timed to reading speed', detail: 'Subtitles only: each sentence is shown for an estimated reading time.', estimated: true };
+  if (snap.engine === 'cloud') return { label: 'Sentence timing from the audio', detail: 'Each sentence is highlighted while its audio plays.', estimated: false };
+  if (snap.lipSync === 'text-estimated') return { label: 'Estimated word timing', detail: 'This voice reports no word timing: sentences follow the voice, words are not highlighted.', estimated: true };
+  if (snap.lipSync === 'text-timed') return { label: 'Word timing from the voice', detail: 'Each word is highlighted when the voice reports it.', estimated: false };
+  return null;
+}
 
-  // The intro is spoken through the shared controller, so the avatar's mouth follows it.
+/**
+ * HIMMEL's official introduction. The whole text is on screen from the start, as a chat from
+ * HIMMEL, so it can be read with or without sound; while he speaks, the sentence he is saying
+ * is highlighted and kept in view. The words always come from the fixed official text
+ * (introText.ts), never from an AI model.
+ */
+function IntroOverlay({ onDone, autoplay }: { onDone: (skipped: boolean) => void; autoplay: boolean }) {
+  const { profile, settings, updateSettings } = useApp();
+  const text = useMemo(() => introText(profile.nickname?.trim() || profile.fullName.trim().split(/\s+/)[0]), [profile.nickname, profile.fullName]);
+  const paragraphs = useMemo(() => introParagraphs(text), [text]);
+  const messages = useMemo(() => introMessages(paragraphs.length), [paragraphs.length]);
+  const messageOf = useMemo(() => { const m: number[] = []; messages.forEach((ps, mi) => ps.forEach((p) => { m[p] = mi; })); return m; }, [messages]);
+  const snap = useKyleSpeech();
+  const reduceMotion = useReducedMotion();
+  const [started, setStarted] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [reachedEnd, setReachedEnd] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef<HTMLSpanElement>(null);
+  const userScrolledAt = useRef(0);
+  const supported = speechSupported();
+  const isPhone = useMediaQuery('(max-width: 639px)');
+  const isShort = useMediaQuery('(max-height: 600px)');
+  const compact = isPhone || isShort;
+
+  // Spoken through the shared controller (the configured voice), so the avatar's mouth, face and
+  // gestures follow each sentence. The face and gesture for each sentence are hand-set cues.
   useEffect(() => {
-    kyleSpeech.load(text, { sourceId: 'intro', intent: 'greeting', idleExpression: 'friendly' });
+    kyleSpeech.load(text, { sourceId: 'intro', intent: 'greeting', idleExpression: 'friendly', cueFor: (s) => introCue(s) });
     setStarted(false);
+    // Browsers allow sound only after the person has interacted with the page. A replay follows
+    // a button press (and so does opening the chat), so HIMMEL starts straight away; on the very
+    // first launch the Play button starts him.
+    const activated = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive === true;
+    if (autoplay || activated) { setStarted(true); kyleSpeech.play(0); }
     return () => kyleSpeech.stop();
-  }, [text]);
+  }, [text, autoplay]);
 
   const mine = snap.sourceId === 'intro';
   const segments = mine ? snap.segments : [];
   const index = mine ? snap.index : 0;
   const running = mine && (snap.state === 'speaking' || snap.state === 'preparing' || snap.state === 'resuming' || snap.state === 'paused');
-  const ended = mine && started && snap.state === 'idle' && index === segments.length - 1;
+  const ended = mine && started && snap.state === 'idle' && segments.length > 0 && index === segments.length - 1;
+  const currentMessage = running ? messageOf[segments[index]?.paragraph ?? 0] ?? 0 : -1;
+  const sync = subtitleSync(snap, started && running);
 
-  useEffect(() => { activeRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [index]);
+  // Keep the sentence being spoken in view, unless the reader has just scrolled to read elsewhere.
+  useEffect(() => {
+    const box = scrollRef.current;
+    const el = activeRef.current;
+    if (!box || !el || !running || Date.now() - userScrolledAt.current < 4000) return;
+    const b = box.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (r.top < b.top + 8 || r.bottom > b.bottom - 8) {
+      box.scrollTo({ top: Math.max(0, box.scrollTop + (r.top - b.top) - b.height / 3), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  }, [index, running, reduceMotion]);
+
+  // Has the reader seen the end (the signature)? Then closing is not "skipping".
+  const checkEnd = useCallback(() => {
+    const box = scrollRef.current;
+    if (box && box.scrollTop + box.clientHeight >= box.scrollHeight - 12) setReachedEnd(true);
+  }, []);
+  useEffect(() => { checkEnd(); }, [checkEnd, expanded]);
+  const markUserScroll = () => { userScrolledAt.current = Date.now(); };
 
   const start = () => { setStarted(true); kyleSpeech.play(0); };
-  const finish = () => { kyleSpeech.stop(); onDone(); };
+  const finish = () => { kyleSpeech.stop(); onDone(!(ended || reachedEnd)); };
 
-  const paragraphs = useMemo(() => {
-    const out: { seg: (typeof segments)[number]; i: number }[][] = [];
+  // Sentences of each paragraph, with their index in the speech, for highlighting.
+  const segsByParagraph = useMemo(() => {
+    const out: { seg: Segment; i: number }[][] = [];
     segments.forEach((seg, i) => { (out[seg.paragraph] ??= []).push({ seg, i }); });
     return out;
   }, [segments]);
 
+  /** A paragraph rendered from the official text itself; spoken sentences are wrapped for highlighting. */
+  const renderParagraph = (para: string, pi: number) => {
+    const parts: React.ReactNode[] = [];
+    let at = 0;
+    for (const { seg, i } of segsByParagraph[pi] ?? []) {
+      const pos = para.indexOf(seg.text, at);
+      if (pos < 0) break;
+      if (pos > at) parts.push(<Fragment key={`g${i}`}>{para.slice(at, pos)}</Fragment>);
+      const current = started && running && i === index;
+      const split = current && snap.word && snap.state === 'speaking' ? splitByWord(seg.text, seg.spoken, snap.word) : null;
+      parts.push(
+        <span key={i} ref={current ? activeRef : undefined} data-current={current || undefined} data-sentence={i}
+          className={cx('rounded transition-colors', current && 'bg-accent-soft text-ink')}>
+          {split ? <>{split[0]}<mark className="rounded bg-[var(--accent)] px-0.5 text-white">{split[1]}</mark>{split[2]}</> : seg.text}
+        </span>,
+      );
+      at = pos + seg.text.length;
+    }
+    if (at < para.length) parts.push(<Fragment key="tail">{para.slice(at)}</Fragment>);
+    const verse = isVerseParagraph(para);
+    const signature = pi === paragraphs.length - 1 && para.startsWith('—');
+    return (
+      <p key={pi} data-testid="intro-paragraph" data-verse={verse || undefined}
+        className={cx(verse && 'border-l-[3px] border-[var(--accent)] pl-3 font-semibold', signature && 'text-right font-display font-bold')}>
+        {parts}
+      </p>
+    );
+  };
+
   return createPortal(
-    <motion.div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/55 p-0 backdrop-blur-md sm:items-center sm:p-4"
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} role="dialog" aria-modal="true" aria-labelledby="kyle-intro-title" data-testid="kyle-intro">
-      <motion.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1 }}
-        className="glass-strong relative flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-b-none sm:rounded-b-[1.25rem]">
-        <div className="border-b border-line px-4 py-3 sm:px-5">
-          <h2 id="kyle-intro-title" className="font-display text-xl font-extrabold">Meet {APP.tutor}</h2>
-          <p className="text-sm text-muted">{APP.tutorDescription}</p>
-          <p className="mt-0.5 text-xs text-faint">HIMMEL is an AI tutor created by {APP.creator} — not a real person.</p>
+    <motion.div className="intro-backdrop fixed inset-0 z-[100] flex items-stretch justify-center bg-black/55 backdrop-blur-md"
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} role="dialog" aria-modal="true" aria-labelledby="kyle-intro-title" aria-describedby="kyle-intro-note" data-testid="kyle-intro">
+      <motion.div initial={reduceMotion ? false : { y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1 }}
+        className="glass-strong intro-panel relative flex w-full max-w-4xl flex-col overflow-hidden" data-testid="intro-panel">
+        {/* A. Compact header */}
+        <div className={cx('safe-top shrink-0 border-b border-line px-4 pb-2 pt-2.5 sm:px-5', compact ? 'flex flex-wrap items-baseline gap-x-3' : 'sm:py-3')}>
+          <h2 id="kyle-intro-title" className="font-display text-lg font-extrabold leading-tight sm:text-xl">Meet {APP.tutor}</h2>
+          <p className="text-xs text-muted sm:text-sm">{APP.tutorDescription}</p>
+          <p id="kyle-intro-note" className="mt-0.5 text-[0.72rem] text-muted sm:text-xs">{compact ? `An AI tutor created by ${APP.creator} — not a real person.` : `HIMMEL is an AI tutor created by ${APP.creator} — not a real person.`}</p>
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col sm:flex-row">
-          {/* Large animated HIMMEL */}
-          <div className="relative mx-auto h-[min(34dvh,17rem)] w-full max-w-[15rem] shrink-0 sm:my-auto sm:h-[24rem] sm:w-60 sm:max-w-none">
+        <div className="intro-body min-h-0 flex-1">
+          {/* B. Avatar: compact by default, larger on request */}
+          <div className="intro-avatar relative shrink-0" data-expanded={expanded || undefined} data-testid="intro-avatar">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,var(--accent-soft),transparent_70%)]" aria-hidden />
             <KyleAvatar3D size="fill" round={false} framing="upper" bindSpeech expression="friendly" allowConsentPrompt debugId="intro" />
+            <button className="glass-soft absolute right-1.5 top-1.5 z-10 grid h-9 w-9 place-items-center rounded-full text-muted hover:text-ink" onClick={() => setExpanded((e) => !e)}
+              aria-pressed={expanded} aria-label={expanded ? 'Make HIMMEL smaller' : 'Show HIMMEL larger'} title={expanded ? 'Smaller' : 'Larger'} data-testid="intro-avatar-expand">
+              {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+            </button>
           </div>
 
-          {/* Synchronized subtitles: the sentence being spoken is highlighted, and the word when the voice reports it. */}
-          <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-5 py-4 text-[0.98rem] leading-relaxed" aria-live="off" data-testid="intro-transcript">
-            {paragraphs.map((p, pi) => (
-              <p key={pi} className="mb-3">
-                {p.map(({ seg, i }) => {
-                  const current = started && i === index && (running || ended);
-                  const parts = current && snap.word && snap.state === 'speaking' ? splitByWord(seg.text, seg.spoken, snap.word) : null;
-                  return (
-                    <span key={i} ref={i === index ? activeRef : undefined}
-                      className={cx('rounded px-0.5 transition-colors', current ? 'bg-accent-soft text-ink' : started && !ended && i > index ? 'text-muted' : '')}>
-                      {parts ? <>{parts[0]}<mark className="rounded bg-[var(--accent)] px-0.5 text-white">{parts[1]}</mark>{parts[2]}</> : seg.text}{' '}
-                    </span>
-                  );
-                })}
-              </p>
-            ))}
-          </div>
+          {/* C. The whole introduction, as HIMMEL's chat messages; the sentence he is saying is highlighted. */}
+          <section className="flex min-h-0 min-w-0 flex-1 flex-col" aria-labelledby="intro-transcript-title">
+            <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-0.5 border-b border-line px-4 py-1.5 text-[0.72rem] text-muted sm:border-b-0 sm:pt-3">
+              <span id="intro-transcript-title" className="font-semibold text-ink">What HIMMEL is saying</span>
+              {sync && (
+                <span className={cx('chip !py-0 text-[0.68rem]', sync.estimated ? 'chip-warning' : 'chip-muted')} title={sync.detail} data-testid="intro-sync" data-estimated={sync.estimated || undefined}>
+                  {sync.label}<span className="sr-only">. {sync.detail}</span>
+                </span>
+              )}
+            </div>
+            <div ref={scrollRef} className="scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 pt-2 sm:px-4" data-testid="intro-chat"
+              onScroll={checkEnd} onWheel={markUserScroll} onTouchMove={markUserScroll} onKeyDown={markUserScroll} tabIndex={0} aria-label="Introduction transcript">
+              <ol className="flex flex-col gap-2.5 text-[0.98rem] leading-relaxed text-ink" data-testid="intro-transcript" data-current-message={currentMessage}>
+                {messages.map((ps, mi) => (
+                  <motion.li key={mi} initial={reduceMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: Math.min(mi, 6) * 0.04 }}
+                    className="flex items-end gap-2" data-testid="intro-message">
+                    <span className={cx('shrink-0 max-[379px]:hidden', mi !== messages.length - 1 && 'invisible')} aria-hidden><KyleAvatar size={28} ring={false} /></span>
+                    <div className={cx('glass-soft min-w-0 max-w-full flex-1 space-y-3 break-words rounded-2xl rounded-bl-md px-3.5 py-2.5 sm:flex-initial sm:px-4', mi === currentMessage && 'ring-1 ring-[var(--accent)]')}>
+                      {ps.map((pi) => renderParagraph(paragraphs[pi], pi))}
+                    </div>
+                  </motion.li>
+                ))}
+              </ol>
+            </div>
+          </section>
         </div>
-        <div className="sr-only" aria-live="polite">{running && snap.state !== 'paused' ? segments[index]?.text : ''}</div>
+        {/* Read out by screen readers only when HIMMEL's voice is off (otherwise the voice is already speaking). */}
+        <div className="sr-only" aria-live="polite">{running && snap.engine === 'text' && snap.state !== 'paused' ? segments[index]?.text : ''}</div>
 
-        <div className="safe-bottom border-t border-line p-3 sm:p-4">
-          {!supported && <p className="mb-2 text-xs text-muted">Voice playback isn’t available in this browser, so the introduction is shown as text.</p>}
-          {supported && settings.voiceEnabled && <p className="mb-2 text-xs text-faint">Voice: {snap.engine === 'cloud' ? 'HIMMEL cloud voice' : 'this device’s voice'} — voices differ between devices.</p>}
-          {started && <KyleSpeechStatus snap={snap} className="mb-2" />}
-          <div className="flex flex-wrap items-center gap-2">
+        {/* D. Playback controls: one row where there is room, two on narrow phones. */}
+        <div className={cx('safe-bottom shrink-0 border-t border-line px-3 py-2 sm:px-4', !compact && 'sm:py-3', compact && 'intro-controls')}>
+          {!supported && <p className="mb-1.5 text-xs text-muted">Voice playback isn’t available in this browser, so the introduction is shown as text.</p>}
+          {supported && settings.voiceEnabled && !compact && <p className="mb-1.5 text-xs text-muted">Voice: {snap.engine === 'cloud' ? 'HIMMEL cloud voice' : 'this device’s voice'} — voices differ between devices.</p>}
+          {started && !compact && <KyleSpeechStatus snap={snap} className="mb-1.5" />}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
             {!started && <button className="btn btn-primary" onClick={start} data-autofocus data-testid="intro-play"><Play size={16} /> Play introduction</button>}
-            {started && <KyleVoiceControls snap={snap} />}
+            {started && <KyleVoiceControls snap={snap} size={compact ? 'sm' : 'md'} />}
             {!started && (
               <button className="btn btn-ghost btn-icon" onClick={() => void updateSettings({ voiceEnabled: !settings.voiceEnabled })} aria-pressed={!settings.voiceEnabled}
                 aria-label={settings.voiceEnabled ? 'Turn voice off (subtitles only)' : 'Turn voice on'} title={settings.voiceEnabled ? 'Voice on' : 'Subtitles only'}>
                 {settings.voiceEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
               </button>
             )}
-            <div className="ml-auto flex gap-2">
+            <div className="ml-auto flex min-w-0 items-center gap-2">
+              {started && compact && <KyleSpeechStatus snap={snap} compact />}
               {ended
                 ? <button className="btn btn-primary" onClick={finish} data-testid="intro-continue">Let’s go! <ChevronRight size={16} /></button>
-                : <button className="btn btn-ghost" onClick={finish} data-testid="intro-skip"><SkipForward size={16} /> Skip introduction</button>}
+                : <button className={cx('btn btn-ghost whitespace-nowrap', compact && 'btn-sm')} onClick={finish} data-testid="intro-skip"><SkipForward size={16} /> {reachedEnd && !running ? 'Close introduction' : 'Skip introduction'}</button>}
             </div>
           </div>
         </div>
@@ -201,7 +331,6 @@ function IntroOverlay({ onDone }: { onDone: () => void }) {
     </motion.div>,
     document.body,
   );
-
 }
 
 /* --------------------------- Walkthrough --------------------------- */

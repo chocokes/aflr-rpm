@@ -138,11 +138,27 @@ const letters = (s: string) => s.split('').join(' ');
 
 interface Rule { re: RegExp; say: (m: RegExpExecArray, ctx: { lang: SentenceLanguage; filipinoVoice: boolean }) => string | null }
 
+/** Bible book names, for reading references such as "Philippians 4:13" aloud. */
+const BIBLE_BOOKS = [
+  'Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy', 'Joshua', 'Judges', 'Ruth', '[12] Samuel', '[12] Kings', '[12] Chronicles',
+  'Ezra', 'Nehemiah', 'Esther', 'Job', 'Psalms?', 'Proverbs', 'Ecclesiastes', 'Song of (?:Songs|Solomon)', 'Isaiah', 'Jeremiah',
+  'Lamentations', 'Ezekiel', 'Daniel', 'Hosea', 'Joel', 'Amos', 'Obadiah', 'Jonah', 'Micah', 'Nahum', 'Habakkuk', 'Zephaniah', 'Haggai',
+  'Zechariah', 'Malachi', 'Matthew', 'Mark', 'Luke', '[123] John', 'John', 'Acts', 'Romans', '[12] Corinthians', 'Galatians', 'Ephesians',
+  'Philippians', 'Colossians', '[12] Thessalonians', '[12] Timothy', 'Titus', 'Philemon', 'Hebrews', 'James', '[12] Peter', 'Jude', 'Revelation',
+].join('|');
+
 /**
  * Respellings applied only to what the voice says (never to subtitles). Each rule matches a
  * whole token, so the word being spoken can be mapped back to the subtitle text.
  */
 const RULES: Rule[] = [
+  // The app's name: "AFLR" is spelled out (some voices try to say it as a word).
+  { re: /\bAFLR\b/y, say: () => 'A F L R' },
+  // Bible references: "Philippians 4:13" → "Philippians chapter 4, verse 13" (voices read 4:13 as a time).
+  {
+    re: new RegExp(`\\b(${BIBLE_BOOKS}) (\\d{1,3}):(\\d{1,3})(?:[-\u2010-\u2014](\\d{1,3}))?\\b`, 'y'),
+    say: (m) => `${m[1]} chapter ${m[2]}, ${m[4] ? `verses ${m[3]} to ${m[4]}` : `verse ${m[3]}`}`,
+  },
   // Credentials and agencies, spelled out: RPm, RPsy, PRC, BLEPP, DSM-5-TR, ICD-11, MMPI-2, WAIS-IV…
   { re: /\bRPm\b|\bRPM\b/y, say: () => 'R P M' },
   { re: /\bRPsy\b/y, say: () => 'R Psy' },

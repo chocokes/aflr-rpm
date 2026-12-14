@@ -51,7 +51,7 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | PDF generation | Progress, subject and study reports, and an exam report: real `%PDF` files (`study-tools.spec`) | Pass |
 | Backup and restore | Plain and encrypted backups restore a deleted note; a wrong passphrase is refused (`study-tools.spec`); merge rules, tamper detection (`backup.test`) | Pass |
 | Planner | Rest days, subject weighting, exam-day stop, valid iCalendar export (`planner.test`) | Pass (logic; page loads in the sweeps) |
-| HIMMEL identity | Intro text and speech, no tutor "KYLE" on any page, name origin, old `/kyle` links (`himmel.spec`, `persona.test`) | Pass |
+| HIMMEL identity | Official introduction (see below), no tutor "KYLE" on any page, name origin, old `/kyle` links (`himmel.spec`, `intro.spec`, `persona.test`) | Pass |
 | 3D avatar | Lip sync follows speech, pause and resume, mute, greeting, never during exams, 2D fallback without WebGL (`kyle-avatar*.spec`) | Pass (software WebGL) |
 | App icon and launch screen | Manifest, icon sizes and alpha, favicons, real progress, reduced motion (`app-icon.spec`) | Pass |
 
@@ -86,6 +86,25 @@ Gateway checks run live: foreign origin refused (403); unconfigured provider rep
 | Server voice rules | Unit (`tts.test`): model defaults to Orpheus English; a voice listed as female is refused without calling the provider; status reports the voice and its listed gender, never a key | Pass |
 | Groq cloud voice, live | `scripts/voice-check.mjs --groq` | **Blocked**: Groq answers `model_terms_required` until the account admin accepts the model's terms |
 | How the voices sound on real devices | — | **Not tested**: needs listening on each device |
+
+## HIMMEL's official introduction
+
+`introText.test` and `controller.test` (unit), `intro.spec` (browser, desktop 1280×860 and Pixel 7 layouts, with a speech-engine double that reports Microsoft James as the voice and gives word timing).
+
+| What | How | Result |
+|---|---|---|
+| Exact text | Unit: the text in the app equals `tests/fixtures/official-intro.txt` character for character: 16 paragraphs, straight quotes, 😊 and 💙, the verse and "— Himmel 💙". The verse equals the app's checked WEB text of Philippians 4:13. Browser: the whole text is on screen before anything plays, as 10 chat messages that keep the paragraph breaks (at least 8 px between paragraphs). | Pass |
+| Name | "Anne" is the default; another nickname replaces only the name. | Pass (unit) |
+| Read aloud in full | Browser: every sentence is spoken in order with the male voice, from "Hi, Anne!" to "Himmel". Unit: "AFLR RPm" is read as letters, "Philippians 4:13" as "Philippians chapter 4, verse 13", and emojis are not read. | Pass |
+| Live subtitles | Browser: the sentence being read is highlighted and scrolled into view in the transcript, and the word being said is marked when the voice reports word timing. A label says which timing is used: "Word timing from the voice", or, with the voice off, "Voice off · timed to reading speed", marked as estimated. | Pass for the device voice and with the voice off. Not covered by a browser test: the cloud voice's "Sentence timing from the audio" label, and the 4-second pause of the auto-scroll after scrolling by hand. |
+| 3D avatar in sync | Browser, sampled on every animation frame: the mouth opens while speaking and closes at the end; HIMMEL waves at "Hi, Anne!", presents at "I'm Himmel", gives a thumbs up at the celebration lines; his faces are friendly, happy, encouraging, curious and excited, never concerned. | Pass (software WebGL) |
+| Shown once | Browser: finishing saves the completion on the device (IndexedDB, introduction version 1); after a reload it is not shown on the dashboard or in the chat. Someone who used the app before this introduction existed sees it once, the first time they open HIMMEL's chat. | Pass |
+| Replay | Browser: Settings → HIMMEL AI → **Replay Introduction** plays it again straight away (keeping the first date shown, without the walkthrough). Typing "Introduce yourself" in the chat shows the exact text, labelled "fixed text, not AI-generated", without calling any AI provider; it can be read aloud and stays in the chat history after a reload. | Pass |
+| Voice off | Browser: the whole text is readable with no audio; closing early is saved as skipped. | Pass |
+| Small Android phone, 360×640 | Browser: every paragraph, scrolled into view, is inside the transcript and not covered by the avatar or the controls; the verse and signature are reachable; no sideways scrolling; avatar, transcript and controls do not overlap; the transcript is more than 200 px tall. | Pass (emulated) |
+| Screen turns and size changes | Browser: 360×640 → 640×360 → 412×915 → 360×640: the screen still fits, Skip stays on screen, the transcript keeps room and the last paragraph can be reached. | Pass (emulated) |
+
+Screenshots were also checked at 360×640, 640×360, on a 768×1024 tablet and on desktop. Real phones were **not** used.
 
 ## HIMMEL chat layout (phones, tablets, keyboards)
 
@@ -158,6 +177,9 @@ None were available, so none are marked as passed. Fill in this table when testi
 
 | Found by | Bug | Fix |
 |---|---|---|
+| `intro.spec` | **The first-launch test could not catch a real-browser problem.** Playwright marks every new page as already clicked, so the introduction started speaking at once in tests, while real browsers block speech until the first tap. | The speech double now tracks taps like a real browser; the test presses Play as a person must. |
+| `intro.spec` screenshots | On phones, the avatar and controls left too little room for the text, and at 640 px and wider a message bubble grew wider than the space beside its avatar. | A compact header, a smaller avatar (with an expand button), compact controls, and bubbles that shrink to fit. |
+| `intro.spec` | Closing the walkthrough right after the introduction, then reloading at once, could reopen the walkthrough: the save had not finished. | The test waits for the save, as a person reloading seconds later would. |
 | Live faith run on `gpt-oss-120b` | **Unasked verses in study answers, and a remembered verse labelled with the wrong translation.** The persona said "only when the guidance allows", but when a message had no guidance the model added a verse from memory. | Every message now carries explicit guidance; with no checked verse offered, the model is told to quote none, even from memory, and never to label remembered words "(WEB)". |
 | Live faith run | Models write verse ranges with a non-breaking hyphen ("4:6‑7"), which the reference reader did not accept. | Accepted; unit test added. |
 | `chat-layout.spec` | **The bottom navigation stayed on screen above the keyboard.** The rule hiding it was in the components layer, which Tailwind's `flex` utility overrides. | The keyboard rules are unlayered CSS. |

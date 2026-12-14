@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { jawOpen } from '@/kyle/visemes';
 import { prosodyFor, SpeechController } from './controller';
+import { OFFICIAL_INTRO, introCue } from '@/components/onboarding/introText';
 
 /** A speech engine double that fires start / word boundary / end events on fake timers. */
 function installSpeech({ boundaries = true } = {}) {
@@ -69,6 +70,31 @@ describe('SpeechController (device voice)', () => {
     expect(spoken).toEqual(['Hello there friend.', 'Second sentence here.']);
     expect(c.getSnapshot().state).toBe('idle');
     expect(mouth(c)).toBe(0);
+  });
+
+  it('reads the whole official introduction in order, with the hand-set face for each sentence', async () => {
+    const { spoken } = installSpeech();
+    const c = new SpeechController();
+    c.load(OFFICIAL_INTRO, { sourceId: 'intro', intent: 'greeting', idleExpression: 'friendly', cueFor: (s) => introCue(s) });
+    const segs = c.getSnapshot().segments;
+    expect(segs.length).toBeGreaterThan(20);
+    for (const seg of segs) expect([seg.intent, seg.expression]).toEqual([introCue(seg.text)!.intent, introCue(seg.text)!.expression]);
+    // Record the face shown while each sentence is spoken.
+    const faceAt = new Map<number, string>();
+    const off = c.subscribe(() => { const s = c.getSnapshot(); if (s.state === 'speaking') faceAt.set(s.index, s.expression); });
+    c.play();
+    await vi.advanceTimersByTimeAsync(10 * 60_000);
+    off();
+    expect(spoken).toHaveLength(segs.length);
+    expect(spoken[0]).toBe('Hi, Anne!');
+    expect(spoken).toContain('As Philippians chapter 4, verse 13 reminds us:');
+    expect(spoken).toContain('"I can do all things through Christ who strengthens me."');
+    expect(spoken[spoken.length - 1]).toBe('Himmel');
+    expect([...faceAt.keys()].sort((a, b) => a - b)).toEqual(segs.map((_, i) => i));
+    segs.forEach((seg, i) => expect(faceAt.get(i)).toBe(seg.expression));
+    expect(c.getSnapshot().state).toBe('idle');
+    expect(c.getSnapshot().index).toBe(segs.length - 1);
+    expect(c.getSnapshot().expression).toBe('friendly');
   });
 
   it('pause stops the mouth, resume restarts the sentence, stop resets', async () => {

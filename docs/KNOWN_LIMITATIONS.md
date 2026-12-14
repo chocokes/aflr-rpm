@@ -28,6 +28,7 @@ Honest status as of this release. Each item says what is missing, why, and what 
   - Multi-threaded WebAssembly needs the cross-origin isolation headers in `netlify.toml`.
 - **3D avatar:** checked with software WebGL (SwiftShader) only; real-phone performance is unknown. The app falls back to the 2D portrait when WebGL is missing or the context is lost.
 - **Speech:** automated tests use a simulated speech engine (the headless browser has no voices). Spoken output has not been listened to on a real device.
+- **HIMMEL's introduction on first launch:** browsers do not let a page speak before the first tap, so on a first launch the whole text is shown and HIMMEL starts reading when **Play introduction** is tapped (a replay from Settings starts at once). Subtitle timing comes from the voice where it reports words (most desktop voices); otherwise it is estimated from reading speed and labelled as estimated. Tested in emulation only, not on real phones.
 - **On-screen keyboards in the HIMMEL chat:** simulated, because a headless browser has none. Android Chrome's behaviour (the page shrinks, with `interactive-widget=resizes-content`) is simulated by shrinking the viewport, and iOS Safari's (only the visual viewport shrinks) with a stand-in `visualViewport`. Both pass, but keyboards with suggestion bars, split keyboards, Samsung Internet and in-app browsers have not been tried on real phones.
 
 ## AI quality
