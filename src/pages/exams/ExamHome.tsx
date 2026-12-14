@@ -94,7 +94,7 @@ export default function ExamHome() {
         <div className="grid grid-cols-1 content-start gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Examination type" data-tour="exam-modes">
           {MODES.map((m) => (
             <button key={m} role="radio" aria-checked={config.mode === m} onClick={() => pickMode(m)}
-              className={cx('glass p-4 text-left transition-shadow', config.mode === m ? 'ring-2 ring-accent shadow-[var(--shadow-glow)]' : 'hover:shadow-[var(--shadow-glow)]')}>
+              className={cx('glass glass-interactive p-4 text-left', config.mode === m && 'ring-2 ring-accent shadow-[var(--shadow-glow)]')}>
               <div className="font-semibold">{MODE_INFO[m].label}</div>
               <div className="mt-1 text-sm text-muted">{MODE_INFO[m].description}</div>
             </button>

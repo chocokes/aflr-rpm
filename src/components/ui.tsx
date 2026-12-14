@@ -22,14 +22,21 @@ export function PageHeader({ title, subtitle, actions, eyebrow }: { title: React
   );
 }
 
-export function Stat({ label, value, hint, icon, tone = 'accent' }: { label: string; value: ReactNode; hint?: ReactNode; icon?: ReactNode; tone?: 'accent' | 'success' | 'danger' | 'warning' }) {
-  const toneCls = { accent: 'bg-accent-soft text-accent', success: 'bg-success-soft text-success', danger: 'bg-danger-soft text-danger', warning: 'bg-warning-soft text-warning' }[tone];
+export type Tone = 'accent' | 'success' | 'danger' | 'warning' | 'violet' | 'cyan';
+const ORB: Record<Tone, string> = { accent: '', success: 'icon-orb-success', danger: 'icon-orb-danger', warning: 'icon-orb-warning', violet: 'icon-orb-violet', cyan: 'icon-orb-cyan' };
+
+/** Gradient, softly glowing icon container. */
+export function IconOrb({ tone = 'accent', small = false, children, className }: { tone?: Tone; small?: boolean; children: ReactNode; className?: string }) {
+  return <div className={cx('icon-orb', ORB[tone], small && 'icon-orb-sm', className)} aria-hidden>{children}</div>;
+}
+
+export function Stat({ label, value, hint, icon, tone = 'accent' }: { label: string; value: ReactNode; hint?: ReactNode; icon?: ReactNode; tone?: Tone }) {
   return (
-    <div className="glass flex items-start gap-3 p-4">
-      {icon && <div className={cx('grid h-10 w-10 shrink-0 place-items-center rounded-xl', toneCls)} aria-hidden>{icon}</div>}
-      <div className="min-w-0">
+    <div className="glass glass-interactive flex items-start gap-3 p-4">
+      {icon && <IconOrb tone={tone}>{icon}</IconOrb>}
+      <div className="min-w-0 flex-1">
         <div className="text-xs font-medium text-muted">{label}</div>
-        <div className="mt-0.5 truncate text-xl font-bold tracking-tight">{value}</div>
+        <div className="mt-0.5 truncate font-display text-[1.35rem] font-extrabold tracking-tight">{value}</div>
         {hint && <div className="mt-0.5 text-xs text-faint">{hint}</div>}
       </div>
     </div>
@@ -207,7 +214,7 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
     <div role="tablist" aria-label={label} className="glass-soft scrollbar-thin mb-4 flex gap-1 overflow-x-auto p-1">
       {tabs.map((t) => (
         <button key={t.id} role="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)}
-          className={cx('btn btn-sm shrink-0 border-transparent', value === t.id ? 'bg-brand text-white' : 'btn-ghost text-muted')}>
+          className={cx('btn btn-sm shrink-0 border-transparent', value === t.id ? 'nav-active text-white' : 'btn-ghost text-muted')}>
           {t.label}
         </button>
       ))}
@@ -224,7 +231,7 @@ export function Toggle({ checked, onChange, label, description, disabled }: { ch
         {description && <div className="text-xs text-muted">{description}</div>}
       </div>
       <button id={id} role="switch" aria-checked={checked} disabled={disabled} onClick={() => onChange(!checked)}
-        className={cx('relative h-7 w-12 shrink-0 rounded-full border border-line-strong transition-colors disabled:opacity-50', checked ? 'bg-brand' : 'bg-surface-soft')}>
+        className={cx('relative h-7 w-12 shrink-0 rounded-full border transition-colors disabled:opacity-50', checked ? 'nav-active border-transparent' : 'border-line-strong bg-[var(--border-strong)]')}>
         <span className={cx('absolute top-0.5 h-5.5 w-5.5 rounded-full bg-white shadow transition-all', checked ? 'left-[1.45rem]' : 'left-0.5')} style={{ width: '1.375rem', height: '1.375rem' }} />
       </button>
     </div>
