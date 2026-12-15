@@ -7,6 +7,8 @@ import { test as base, expect } from '@playwright/test';
  */
 export const test = base.extend<{ guard: void }>({
   guard: [async ({ page }, use) => {
+    // Skip the launch screen's 5-second minimum (tests of the launch screen opt back in with REAL_LAUNCH).
+    await page.addInitScript(() => { if (!('__aflrLaunchMinMs' in window)) (window as unknown as { __aflrLaunchMinMs: number }).__aflrLaunchMinMs = 0; });
     const problems: string[] = [];
     page.on('console', (m) => {
       if (m.type() === 'error' && /Content Security Policy|Refused to (load|execute|connect|apply|create|frame)/i.test(m.text())) problems.push(m.text());

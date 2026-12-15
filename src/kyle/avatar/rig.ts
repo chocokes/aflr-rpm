@@ -65,9 +65,9 @@ export class KyleRig {
   private gesture: (Gesture & { until: number; held: boolean }) | null = null;
   private lastTargets: Record<string, number> = {};
 
-  constructor(root: THREE.Object3D, clips: THREE.AnimationClip[], opts: { rand?: () => number } = {}) {
+  constructor(root: THREE.Object3D, clips: THREE.AnimationClip[], opts: { rand?: () => number; firstBlink?: number } = {}) {
     this.root = root;
-    this.motion = new ProceduralMotion(opts.rand);
+    this.motion = new ProceduralMotion(opts.rand, opts.firstBlink);
     // Face blendshapes. The source file stores every default weight at 1, so start from rest.
     root.traverse((o) => {
       const m = o as THREE.Mesh;

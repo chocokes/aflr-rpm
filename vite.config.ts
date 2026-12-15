@@ -116,7 +116,8 @@ export default defineConfig({
         // 'any' rather than 'portrait-primary': the app must work on iPad and Windows, where
         // landscape is the normal way to hold or use the device (tablet landscape is tested).
         orientation: 'any',
-        background_color: '#050D24',
+        // Matches the top of the launch screen, so the system splash flows into it.
+        background_color: '#24186B',
         theme_color: '#071B49',
         categories: ['education', 'productivity'],
         lang: 'en-PH',

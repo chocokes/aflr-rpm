@@ -1,5 +1,5 @@
-import { lazy, Suspense, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion, useIsPresent } from 'framer-motion';
+import { lazy, Suspense, useCallback, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppStateProvider, useApp } from '@/state/AppState';
 import { AppShell } from '@/components/layout/AppShell';
@@ -9,6 +9,7 @@ import { Onboarding } from '@/components/onboarding/Onboarding';
 import { BackupReminder } from '@/components/BackupReminder';
 import { useStudyTimer } from '@/lib/studyTimer';
 import { useReminders } from '@/lib/planner';
+import { LaunchScreen } from '@/launch/LaunchScreen';
 
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
 const Subjects = lazy(() => import('@/pages/Subjects'));
@@ -30,58 +31,6 @@ const SettingsPage = lazy(() => import('@/pages/Settings'));
 const Help = lazy(() => import('@/pages/Help'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
-/**
- * Launch screen: the official app icon over deep navy, with progress that follows the real
- * start-up work (database, study materials). It disappears the moment the app is ready.
- * index.html shows the same screen before this code loads; the entrance animation continues
- * from where that static copy got to instead of restarting.
- */
-function BootScreen() {
-  const { bootError, bootProgress, retryBoot } = useApp();
-  const isPresent = useIsPresent();
-  // performance.now() ≈ time since the static launch screen first painted.
-  const [elapsed] = useState(() => Math.round(performance.now()));
-  const pct = Math.round(bootProgress.value * 100);
-  return (
-    <motion.div
-      className="aflr-splash"
-      data-testid="splash"
-      style={{ pointerEvents: isPresent ? 'auto' : 'none' }}
-      initial={false}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.22, ease: 'easeOut' }}
-    >
-      <div className="aflr-splash__mark">
-        <div className="aflr-splash__glow" style={{ animationDelay: `-${elapsed}ms` }} />
-        <img
-          className="aflr-splash__logo"
-          style={{ animationDelay: `-${elapsed}ms` }}
-          src="/icons/icon-384.png"
-          srcSet="/icons/icon-192.png 192w, /icons/icon-384.png 384w, /icons/icon-512.png 512w"
-          sizes="(max-width: 456px) 46vw, 210px"
-          width={210}
-          height={210}
-          alt="AFLR RPm — Study Smarter. Achieve Higher."
-        />
-      </div>
-      {bootError ? (
-        <>
-          <p className="aflr-splash__error" role="alert">We couldn't finish setting up: {bootError}</p>
-          <p className="aflr-splash__note">The first launch needs an internet connection to download the study materials. After that, AFLR RPm works offline.</p>
-          <button type="button" className="aflr-splash__retry" onClick={retryBoot}>Try again</button>
-        </>
-      ) : (
-        <>
-          <div className="aflr-splash__progress" role="progressbar" aria-label="Loading AFLR RPm" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-            <div className="aflr-splash__bar" style={{ width: `${pct}%` }} />
-          </div>
-          <p className="aflr-splash__label" role="status">{bootProgress.label}</p>
-        </>
-      )}
-    </motion.div>
-  );
-}
-
 /** The tutor's page moved from /kyle to /himmel; old links, bookmarks and shortcuts still work. */
 function LegacyTutorRedirect() {
   const { search, hash } = useLocation();
@@ -95,21 +44,27 @@ function PageFallback() {
 function Shell() {
   const { ready, settings } = useApp();
   const toast = useToast();
+  // True once the launch screen starts fading into the app.
+  const [opened, setOpened] = useState(false);
+  const onOpen = useCallback(() => setOpened(true), []);
   useStudyTimer();
   useReminders(ready && settings.notifications, toast);
   return (
     <MotionConfig reducedMotion={settings.reduceMotion ? 'always' : 'user'}>
-      {ready && <ReadyApp />}
-      <AnimatePresence>{!ready && <BootScreen key="boot" />}</AnimatePresence>
+      {/* The app renders under the launch screen as soon as it is ready, so the launch screen can
+          fade straight into it. */}
+      {ready && <ReadyApp opened={opened} />}
+      <LaunchScreen onOpen={onOpen} />
     </MotionConfig>
   );
 }
 
-function ReadyApp() {
+/** opened: the launch screen has started to fade; only then may the introduction and prompts appear (and speak). */
+function ReadyApp({ opened }: { opened: boolean }) {
   return (
     <>
       <AppShell>
-        <BackupReminder />
+        {opened && <BackupReminder />}
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
@@ -135,7 +90,8 @@ function ReadyApp() {
           </Routes>
         </Suspense>
       </AppShell>
-      <Onboarding />
+      {opened && <Onboarding />}
+      {/* Not delayed: it also registers the service worker for offline use. */}
       <PwaUpdatePrompt />
     </>
   );

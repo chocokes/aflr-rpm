@@ -3,6 +3,9 @@
 // platform's voice list; every utterance's voice, pitch, rate and volume is recorded.
 (() => {
   localStorage.setItem('aflr-debug-kyle', '1');
+  // The launch screen's 5-second minimum would slow every test down; tests that check the launch
+  // screen itself keep the real minimum with REAL_LAUNCH (helpers.ts), which this never overrides.
+  if (!('__aflrLaunchMinMs' in window)) window.__aflrLaunchMinMs = 0;
   class U { constructor(text) { this.text = text; this.rate = 1; this.pitch = 1; this.volume = 1; this.lang = 'en-US'; this.voice = null; } }
   const synth = {
     speaking: false, pending: false, paused: false, _cur: null, _timers: [], log: [], utterances: [],

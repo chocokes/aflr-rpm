@@ -366,6 +366,9 @@ body::after {
 /* Restrained page entrance (disabled by the reduced-motion rules above). */
 #main > * { animation: page-in 320ms cubic-bezier(.2,.8,.2,1) both; }
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* The full-screen chat must never make the page scroll, not even for the 6 px of the entrance. */
+#main[data-chat] > * { animation-name: page-fade-in; }
+@keyframes page-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 .sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

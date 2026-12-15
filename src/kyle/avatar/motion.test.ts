@@ -20,6 +20,17 @@ describe('ProceduralMotion', () => {
     expect(frames.every((f) => f.blink >= 0 && f.blink <= 1)).toBe(true);
   });
 
+  it('can blink first at a set time (the launch screen)', () => {
+    const dt = 1 / 30;
+    const frames = run(new ProceduralMotion(seededRandom(5), 1.1), 4, {}, dt);
+    const at = (i: number) => (i + 1) * dt;
+    const first = frames.findIndex((f) => f.blink > 0);
+    expect(at(first)).toBeGreaterThanOrEqual(1.1 - 1e-9);
+    expect(at(first)).toBeLessThan(1.1 + 2 * dt);
+    // A full blink follows straight away.
+    expect(Math.max(...frames.slice(first, first + 8).map((f) => f.blink))).toBeGreaterThan(0.9);
+  });
+
   it('is deterministic for a given random source', () => {
     const a = run(new ProceduralMotion(seededRandom(3)), 3);
     const b = run(new ProceduralMotion(seededRandom(3)), 3);

@@ -19,42 +19,80 @@
     <meta name="msapplication-TileColor" content="#071B49" />
     <meta name="msapplication-TileImage" content="/icons/icon-144.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <!-- Launch screen. Shown while the app loads; React replaces it with the same screen showing
-         real start-up progress. Inline styles only (the CSP allows no inline scripts). -->
-    <style>
-      .aflr-splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,32px);padding:24px;overflow:hidden;color:#e6ebff;text-align:center;font-family:'Inter Variable',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:radial-gradient(55% 42% at 50% 40%,rgba(70,96,255,.26),transparent 70%),radial-gradient(38% 32% at 64% 60%,rgba(150,82,255,.2),transparent 72%),radial-gradient(34% 30% at 34% 64%,rgba(34,190,255,.12),transparent 72%),#050D24}
-      .aflr-splash__mark{position:relative;width:min(46vw,210px);aspect-ratio:1}
-      .aflr-splash__glow{position:absolute;inset:-26%;border-radius:50%;background:radial-gradient(circle,rgba(96,112,255,.55),rgba(146,84,255,.24) 46%,transparent 70%);filter:blur(16px);animation:aflr-glow 3.2s ease-in-out infinite alternate}
-      .aflr-splash__logo{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 18px 40px rgba(16,24,110,.65));animation:aflr-in .7s cubic-bezier(.2,.8,.2,1) both}
-      .aflr-splash__progress{width:min(68vw,260px);height:6px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
-      .aflr-splash__bar{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#38bdf8,#6366f1 55%,#a855f7);box-shadow:0 0 12px rgba(120,110,255,.8);transition:width .2s ease-out}
-      .aflr-splash__bar--busy{width:34%;animation:aflr-busy 1.3s ease-in-out infinite}
-      .aflr-splash__label{margin:0;min-height:1.4em;font-size:14px;line-height:1.4;color:rgba(230,235,255,.8)}
-      .aflr-splash__error{max-width:22rem;margin:0;font-size:14px;line-height:1.5;color:#fecaca}
-      .aflr-splash__note{max-width:22rem;margin:0;font-size:12.5px;line-height:1.5;color:rgba(230,235,255,.7)}
-      .aflr-splash__retry{min-height:44px;padding:10px 22px;border:1px solid rgba(255,255,255,.3);border-radius:14px;color:#fff;font-family:inherit;font-size:14px;font-weight:600;line-height:1;background:linear-gradient(135deg,#4f6bff,#8b5cf6);box-shadow:0 8px 24px rgba(90,80,255,.45),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer}
-      .aflr-splash__retry:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
-      @keyframes aflr-in{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
-      @keyframes aflr-glow{from{opacity:.6;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
-      @keyframes aflr-busy{from{transform:translateX(-105%)}to{transform:translateX(300%)}}
-      @media (prefers-reduced-motion:reduce){.aflr-splash *{animation:none!important;transition:none!important}.aflr-splash__bar--busy{width:100%;opacity:.45}}
-      .reduce-motion .aflr-splash *{animation:none!important;transition:none!important}
-      .reduce-motion .aflr-splash__bar--busy{width:100%;opacity:.45}
-    </style>
+    <!-- Without JavaScript the launch screen would never leave: hide it so the message below shows. -->
+    <noscript><style>#aflr-launch{display:none}</style></noscript>
     <!-- Applies the saved theme before first paint (external file keeps the CSP free of inline scripts). -->
     <script src="/theme-init.js"></script>
   </head>
   <body>
-    <div id="root">
-      <div class="aflr-splash" data-testid="splash">
-        <div class="aflr-splash__mark">
-          <div class="aflr-splash__glow"></div>
-          <img class="aflr-splash__logo" src="/icons/icon-384.png" srcset="/icons/icon-192.png 192w, /icons/icon-384.png 384w, /icons/icon-512.png 512w" sizes="(max-width: 456px) 46vw, 210px" width="210" height="210" alt="AFLR RPm — Study Smarter. Achieve Higher." />
+    <!-- Launch screen (outside #root, so React never re-creates it). Pure HTML and CSS
+         (src/launch.css), so it paints before any app code runs; src/launch/LaunchScreen.tsx then
+         drives it with the real start-up progress and fades it into the app. -->
+    <div id="aflr-launch" class="launch" data-testid="splash" data-state="loading" data-himmel="portrait">
+      <svg class="launch__defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="lc-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#efe6ff"/><stop offset="1" stop-color="#cbb8ff"/></linearGradient>
+          <linearGradient id="lc-cloud-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c9ff"/><stop offset="1" stop-color="#9f86f2"/></linearGradient>
+          <linearGradient id="lc-wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4fdff"/><stop offset=".4" stop-color="#8fe0ff"/><stop offset="1" stop-color="#4fa6ff"/></linearGradient>
+          <linearGradient id="lc-wing-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#ffc2e6"/><stop offset="1" stop-color="#f27fc8"/></linearGradient>
+          <linearGradient id="lc-heart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6ef"/><stop offset="1" stop-color="#ff8fcf"/></linearGradient>
+          <linearGradient id="lc-swirl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fe3ff" stop-opacity="0"/><stop offset=".35" stop-color="#bff1ff"/><stop offset=".7" stop-color="#ffffff"/><stop offset="1" stop-color="#e3c9ff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="lc-planet" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9ddff"/><stop offset=".5" stop-color="#a98cf5"/><stop offset="1" stop-color="#5a3fc4"/></radialGradient>
+          <linearGradient id="lc-castle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f5ad8"/><stop offset="1" stop-color="#3d2b98"/></linearGradient>
+          <linearGradient id="lc-book" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1ff"/><stop offset="1" stop-color="#cdbdff"/></linearGradient>
+          <linearGradient id="lc-orbit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fe3ff" stop-opacity="0"/><stop offset=".3" stop-color="#9fdcff" stop-opacity=".85"/><stop offset=".75" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity=".2"/></linearGradient>
+        </defs>
+      </svg>
+
+      <div class="launch__sky" aria-hidden="true">
+        <i class="launch__stars launch__stars--a"></i>
+        <i class="launch__stars launch__stars--b"></i>
+        <i class="launch__moon"><svg viewBox="0 0 200 200"><ellipse class="launch__ring launch__ring--back" cx="100" cy="104" rx="98" ry="22" transform="rotate(-16 100 104)"/><circle class="launch__planet" cx="100" cy="100" r="58"/><path class="launch__ring" d="M3 131 A98 22 -16 0 0 197 77" transform="translate(0 0)"/></svg></i>
+        <i class="launch__spark launch__spark--1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i><i class="launch__spark launch__spark--2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i><i class="launch__spark launch__spark--3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i><i class="launch__spark launch__spark--4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i><i class="launch__spark launch__spark--5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i><i class="launch__spark launch__spark--6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i><i class="launch__spark launch__spark--7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i><i class="launch__spark launch__spark--8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i><i class="launch__spark launch__spark--9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i>
+        <i class="launch__cloud launch__cloud--1"><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg></i>
+        <i class="launch__cloud launch__cloud--2"><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg></i>
+        <i class="launch__cloud launch__cloud--3"><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg></i>
+        <i class="launch__bank"></i>
+        <i class="launch__corner launch__corner--l"><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg></i>
+        <i class="launch__corner launch__corner--r"><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg></i>
+        <i class="launch__heart launch__heart--1"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.2S4.4 16.6 2.3 12C.6 8.1 2.9 3.6 7 3.6c2.2 0 3.7 1.2 5 3 1.3-1.8 2.8-3 5-3 4.1 0 6.4 4.5 4.7 8.4-2.1 4.6-9.7 9.2-9.7 9.2Z"/></svg></i><i class="launch__heart launch__heart--2"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.2S4.4 16.6 2.3 12C.6 8.1 2.9 3.6 7 3.6c2.2 0 3.7 1.2 5 3 1.3-1.8 2.8-3 5-3 4.1 0 6.4 4.5 4.7 8.4-2.1 4.6-9.7 9.2-9.7 9.2Z"/></svg></i><i class="launch__heart launch__heart--3"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.2S4.4 16.6 2.3 12C.6 8.1 2.9 3.6 7 3.6c2.2 0 3.7 1.2 5 3 1.3-1.8 2.8-3 5-3 4.1 0 6.4 4.5 4.7 8.4-2.1 4.6-9.7 9.2-9.7 9.2Z"/></svg></i><i class="launch__heart launch__heart--4"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.2S4.4 16.6 2.3 12C.6 8.1 2.9 3.6 7 3.6c2.2 0 3.7 1.2 5 3 1.3-1.8 2.8-3 5-3 4.1 0 6.4 4.5 4.7 8.4-2.1 4.6-9.7 9.2-9.7 9.2Z"/></svg></i><i class="launch__heart launch__heart--5"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.2S4.4 16.6 2.3 12C.6 8.1 2.9 3.6 7 3.6c2.2 0 3.7 1.2 5 3 1.3-1.8 2.8-3 5-3 4.1 0 6.4 4.5 4.7 8.4-2.1 4.6-9.7 9.2-9.7 9.2Z"/></svg></i>
+        <i class="launch__dot launch__dot--1"></i><i class="launch__dot launch__dot--2"></i><i class="launch__dot launch__dot--3"></i><i class="launch__dot launch__dot--4"></i><i class="launch__dot launch__dot--5"></i><i class="launch__dot launch__dot--6"></i><i class="launch__dot launch__dot--7"></i><i class="launch__dot launch__dot--8"></i><i class="launch__dot launch__dot--9"></i><i class="launch__dot launch__dot--10"></i><i class="launch__dot launch__dot--11"></i><i class="launch__dot launch__dot--12"></i>
+      </div>
+
+      <div class="launch__stage">
+        <div class="launch__brand">
+          <svg class="launch__orbit" viewBox="0 0 400 120" aria-hidden="true"><path d="M40 92C-10 60 90 16 220 12 330 9 400 34 376 58" fill="none" stroke="url(#lc-orbit)" stroke-width="3.2" stroke-linecap="round"/><path d="M376 58C356 80 300 96 236 104" fill="none" stroke="url(#lc-orbit)" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>
+          <i class="launch__spark launch__spark--orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i>
+          <span class="launch__psi" aria-hidden="true">Ψ</span>
+          <p class="launch__title">AFLR RPm</p>
+          <p class="launch__ribbon"><span class="launch__ribbon-in"><span aria-hidden="true">✦</span> The RPm Journey <span aria-hidden="true">✦</span></span></p>
         </div>
-        <div class="aflr-splash__progress" role="progressbar" aria-label="Loading AFLR RPm"><div class="aflr-splash__bar aflr-splash__bar--busy"></div></div>
-        <p class="aflr-splash__label" role="status">Loading app…</p>
+
+        <div class="launch__hero">
+          <i class="launch__aura" aria-hidden="true"></i>
+          <svg class="launch__castle" viewBox="0 0 220 200" aria-hidden="true"><g fill="url(#lc-castle)"><rect x="18" y="128" width="16" height="72"/><path d="M16 130 26 98 36 130Z"/><rect x="40" y="92" width="24" height="108"/><path d="M37 94 52 52 67 94Z"/><rect x="60" y="118" width="100" height="82"/><rect x="95" y="64" width="30" height="136"/><path d="M91 66 110 10 129 66Z"/><rect x="156" y="88" width="24" height="112"/><path d="M153 90 168 46 183 90Z"/><rect x="186" y="124" width="16" height="76"/><path d="M184 126 194 96 204 126Z"/></g><g class="launch__windows"><rect x="105" y="84" width="10" height="16" rx="5"/><rect x="105" y="120" width="10" height="16" rx="5"/><rect x="47" y="114" width="9" height="14" rx="4.5"/><rect x="163" y="110" width="9" height="14" rx="4.5"/><rect x="74" y="140" width="9" height="14" rx="4.5"/><rect x="137" y="140" width="9" height="14" rx="4.5"/><rect x="104" y="160" width="12" height="20" rx="6"/></g></svg>
+          <i class="launch__book" aria-hidden="true"><svg viewBox="0 0 120 90"><path class="launch__book-cover" d="M6 18 60 26 114 18V80L60 88 6 80Z"/><path fill="url(#lc-book)" d="M10 14C28 10 46 12 58 22V82C46 72 28 72 10 76Z"/><path fill="url(#lc-book)" d="M110 14C92 10 74 12 62 22V82C74 72 92 72 110 76Z"/><text x="34" y="58" class="launch__book-psi">Ψ</text><path class="launch__book-lines" d="M70 34H100M70 44H98M70 54H100M70 64H94"/></svg></i>
+          <svg class="launch__swirl launch__swirl--back" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M24 262C10 200 160 170 260 176 350 182 402 200 380 226"/></svg>
+          <div class="launch__figure">
+            <img class="launch__himmel" src="/kyle/kyle-640.webp" srcset="/kyle/kyle-256.webp 256w, /kyle/kyle-640.webp 640w" sizes="(max-width: 520px) 86vw, 460px" width="640" height="640" alt="HIMMEL, your AI study companion, smiling" fetchpriority="high" decoding="async" />
+            <div id="aflr-launch-3d" class="launch__himmel3d"></div>
+          </div>
+          <svg class="launch__swirl launch__swirl--front" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M380 226C356 262 230 292 120 296 50 298 6 282 24 262"/></svg>
+          <i class="launch__bfly launch__bfly--1"><svg viewBox="-20 -16 40 32" aria-hidden="true"><g class="launch__wing"><path d="M-1 -1C-5 -13-19-16-18-6-17 0-8 2-1 -1Z"/><path d="M-1 1C-9 3-15 11-10 13.5-5 15-2 8-1 1Z"/></g><g class="launch__wing"><path d="M1 -1C5 -13 19-16 18-6 17 0 8 2 1 -1Z"/><path d="M1 1C9 3 15 11 10 13.5 5 15 2 8 1 1Z"/></g><rect x="-1" y="-8" width="2" height="17" rx="1" class="launch__bfly-body"/></svg></i><i class="launch__bfly launch__bfly--2"><svg viewBox="-20 -16 40 32" aria-hidden="true"><g class="launch__wing"><path d="M-1 -1C-5 -13-19-16-18-6-17 0-8 2-1 -1Z"/><path d="M-1 1C-9 3-15 11-10 13.5-5 15-2 8-1 1Z"/></g><g class="launch__wing"><path d="M1 -1C5 -13 19-16 18-6 17 0 8 2 1 -1Z"/><path d="M1 1C9 3 15 11 10 13.5 5 15 2 8 1 1Z"/></g><rect x="-1" y="-8" width="2" height="17" rx="1" class="launch__bfly-body"/></svg></i><i class="launch__bfly launch__bfly--3"><svg viewBox="-20 -16 40 32" aria-hidden="true"><g class="launch__wing"><path d="M-1 -1C-5 -13-19-16-18-6-17 0-8 2-1 -1Z"/><path d="M-1 1C-9 3-15 11-10 13.5-5 15-2 8-1 1Z"/></g><g class="launch__wing"><path d="M1 -1C5 -13 19-16 18-6 17 0 8 2 1 -1Z"/><path d="M1 1C9 3 15 11 10 13.5 5 15 2 8 1 1Z"/></g><rect x="-1" y="-8" width="2" height="17" rx="1" class="launch__bfly-body"/></svg></i><i class="launch__bfly launch__bfly--4"><svg viewBox="-20 -16 40 32" aria-hidden="true"><g class="launch__wing"><path d="M-1 -1C-5 -13-19-16-18-6-17 0-8 2-1 -1Z"/><path d="M-1 1C-9 3-15 11-10 13.5-5 15-2 8-1 1Z"/></g><g class="launch__wing"><path d="M1 -1C5 -13 19-16 18-6 17 0 8 2 1 -1Z"/><path d="M1 1C9 3 15 11 10 13.5 5 15 2 8 1 1Z"/></g><rect x="-1" y="-8" width="2" height="17" rx="1" class="launch__bfly-body"/></svg></i>
+          <i class="launch__puffs" aria-hidden="true"><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg></i>
+        </div>
+
+        <div class="launch__panel">
+          <p class="launch__heading">Loading for the Future RPm…</p>
+          <div class="launch__track" role="progressbar" aria-label="Loading AFLR RPm"><div class="launch__bar is-busy" data-launch="bar"><i class="launch__tip" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i></div></div>
+          <p class="launch__status" role="status">Preparing your journey…</p>
+          <div id="aflr-launch-error" class="launch__error-slot"></div>
+        </div>
+
+        <p class="launch__tagline">Your journey to becoming a Registered Psychometrician.</p>
       </div>
     </div>
+    <div id="root" inert></div>
     <noscript>AFLR RPm needs JavaScript enabled to run.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

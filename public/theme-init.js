@@ -1,5 +1,7 @@
 // Runs synchronously before React to prevent a flash of the wrong theme.
 (function () {
+  // When the launch screen starts (it paints right after this): the 5-second minimum counts from here.
+  try { window.__aflrLaunchStart = performance.now(); } catch (e) { /* older browsers */ }
   try {
     var pref = localStorage.getItem('aflr-theme') || 'system';
     var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);

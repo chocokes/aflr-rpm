@@ -21,8 +21,8 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Suite | Result |
 |---|---|
 | Type-check (`tsc -b`) | Pass |
-| Unit and integration (`npm test`, Vitest) | **30 files, 275 tests passing** (1 file of opt-in live tests skipped) |
-| End-to-end (`npm run test:e2e`, Playwright) | Full run on the full-screen chat: **119 passed, 1 failed, 96 skipped** (skipped: duplicates on the phone project, and the opt-in offline-AI test). The failure was a test written for the old layout (it clicked the chat history column, now behind the header's history button); after updating it, the test was rerun: **passed**. The release before (the introduction alone): **113 passed, 0 failed**. |
+| Unit and integration (`npm test`, Vitest) | **31 files, 281 tests passing** (1 file of opt-in live tests skipped) |
+| End-to-end (`npm run test:e2e`, Playwright) | Full run on the dreamy launch screen: **126 passed, 0 failed, 102 skipped** (skipped: duplicates on the phone project, and the opt-in offline-AI test). The run before it found 3 failures (a test still expecting the old splash colour, a 3D blink that came too late, and a 6 px scroll during the chat's entrance); all were fixed, as listed under Bugs found, before this run. The release before (the full-screen chat): 119 passed, 1 failed (fixed and rerun). |
 | Offline AI end-to-end (opt-in, real 363 MB model download) | **1 passed** in an earlier release. Not rerun for the full-screen chat: its last check now reads HIMMEL's status from the chat header (the top bar is hidden there). |
 | Production build (`npm run build`) | Pass. Content: 1,500 valid questions, 1,491 exam-ready, 0 structural errors. |
 | Live AI gateway → Groq | **Pass** (chat and JSON mode) |
@@ -53,7 +53,7 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Planner | Rest days, subject weighting, exam-day stop, valid iCalendar export (`planner.test`) | Pass (logic; page loads in the sweeps) |
 | HIMMEL identity | Official introduction (see below), no tutor "KYLE" on any page, name origin, old `/kyle` links (`himmel.spec`, `intro.spec`, `persona.test`) | Pass |
 | 3D avatar | Lip sync follows speech, pause and resume, mute, greeting, never during exams, 2D fallback without WebGL (`kyle-avatar*.spec`) | Pass (software WebGL) |
-| App icon and launch screen | Manifest, icon sizes and alpha, favicons, real progress, reduced motion (`app-icon.spec`) | Pass |
+| App icon and launch screen | Manifest, icon sizes and alpha, favicons; the dreamy launch screen: real progress, 5-second minimum, slow start, errors, 3D HIMMEL, reduced motion, 11 sizes (`app-icon.spec`, `launchTiming.test`) | Pass |
 
 ## AI testing
 
@@ -132,6 +132,33 @@ Screenshots were also checked at 360×740 (empty, table, 3D view, settings in da
 open, speaking), 740×360 landscape, a 768×1024 tablet and 1366×768 desktop (light and dark).
 Real phones were **not** used: see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
+## Launch screen (dreamy scene with HIMMEL)
+
+`app-icon.spec` (Playwright, desktop Chromium; phone sizes with touch emulation) and
+`launchTiming.test` (unit). The scene is static HTML and CSS in `index.html` (no images except
+HIMMEL's portrait), so it paints before any app code runs; `src/launch/LaunchScreen.tsx` then
+writes the real start-up progress into it and fades it into the app.
+
+| What | Result |
+|---|---|
+| First launch on a slow connection (900 KB/s): HIMMEL's portrait, "AFLR RPm", "The RPm Journey", "Loading for the Future RPm…" and the tagline show; the steps appear in order (Preparing your journey… → Opening your study space… → Checking study materials… → Downloading study materials… → Saving to this device… → Ready); values only rise; the download reports at least 3 intermediate byte counts; 100 % appears only with "Ready"; the app underneath is `inert`; the screen leaves ≥ 5 s after it first painted and never before "Ready"; then the introduction starts and the launch screen is removed | Pass |
+| Returning launch: no download step; the work finished in well under 4 s, the screen still stays 5 s, then leaves within 1.5 s of the minimum; the app is already rendered underneath and the fade takes < 2.5 s | Pass |
+| Slow start: with the question bank held back past 6 s, the screen stays (no fade, < 100 %) and leaves within 1.5 s of the work finishing | Pass |
+| Error: with the question bank unreachable, the error and **Try again** show within 4 s (no minimum wait); Try again then finishes and opens the introduction | Pass |
+| Before the app code loads: the scene, HIMMEL's portrait (decoded) and "Preparing your journey…" with an indeterminate bar (no value) | Pass |
+| Reduced motion, from the system or the app's setting: HIMMEL's float, sparkles, butterfly wings, clouds, swirl and the bar's animation are all off | Pass |
+| Desktop: the 3D HIMMEL replaces the portrait before 5 s, waves and blinks (sampled every frame until the screen leaves), and the screen still leaves between 5 and 7 s | Pass (software WebGL) |
+| Phone (touch, model not downloaded): the launch screen never requests the 3D model; the portrait stays | Pass |
+| Sizes 320×568, 360×800, 390×844, 430×932, 768×1024, 1024×1366, 1280×800, 1440×900, 1920×1080, 740×360, 844×390: title, ribbon, progress and tagline fully on screen and not overlapping; HIMMEL at least 160 px tall (40 % of the height in landscape); no sideways scrolling; then the app starts with no console errors | Pass |
+| Timing rules (unit): 5 s from the recorded start; no wait once the work took longer; tests may shorten the minimum but never lengthen it; progress clamped to 0–100 | Pass |
+
+Screenshots were checked at 320×568, 360×740, 390×844, 740×360, 844×390, 768×1024, 1024×1366,
+1366×768 and 1920×1080, while downloading, with the 3D HIMMEL waving, and after the fade.
+The rest of the suite skips the 5-second minimum (`window.__aflrLaunchMinMs = 0`, set by the test
+fixtures; the app only ever lets it be lowered); the tests above keep the real minimum.
+The user's reference picture guided the look; it is not used as an image (its progress bar is
+painted at a fixed point, which would be fake progress).
+
 ## Faith persona testing (Christ-centered HIMMEL)
 
 | What | How | Result |
@@ -169,7 +196,7 @@ Real phones were **not** used: see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
 ## Responsive testing (emulated, not real devices)
 
-At 12 sizes: 320×568, 360×800, 390×844, 412×915, 430×932, 768×1024, 1024×1366, 1180×820, 1280×800, 1366×768, 1440×900 and 1920×1080. Each checks 16 pages for no sideways scrolling, reachable navigation and one page heading. The launch screen and app start were checked at the 9 requested sizes with no console errors. This is **desktop Chromium emulation** and does not replace real devices.
+At 12 sizes: 320×568, 360×800, 390×844, 412×915, 430×932, 768×1024, 1024×1366, 1180×820, 1280×800, 1366×768, 1440×900 and 1920×1080. Each checks 16 pages for no sideways scrolling, reachable navigation and one page heading. The launch screen and app start were checked at the 9 requested sizes and 2 landscape phone sizes with no console errors. This is **desktop Chromium emulation** and does not replace real devices.
 
 ## Real devices
 
@@ -191,6 +218,11 @@ None were available, so none are marked as passed. Fill in this table when testi
 | `intro.spec` | Closing the walkthrough right after the introduction, then reloading at once, could reopen the walkthrough: the save had not finished. | The test waits for the save, as a person reloading seconds later would. |
 | Live faith run on `gpt-oss-120b` | **Unasked verses in study answers, and a remembered verse labelled with the wrong translation.** The persona said "only when the guidance allows", but when a message had no guidance the model added a verse from memory. | Every message now carries explicit guidance; with no checked verse offered, the model is told to quote none, even from memory, and never to label remembered words "(WEB)". |
 | Live faith run | Models write verse ranges with a non-breaking hyphen ("4:6‑7"), which the reference reader did not accept. | Accepted; unit test added. |
+| Launch screen screenshots | On phones the title, progress panel and tagline ran off the right edge: the layout's single column grew to fit HIMMEL's square picture. | The column is limited to the screen width; HIMMEL may be cropped at the sides instead. |
+| Launch screen screenshots | A pale band crossed the bottom clouds behind the tagline (each cloud shape had its own gradient, so the flat base started light). | The base is one solid colour. |
+| Launch screen screenshots | On a tall tablet (1024×1366) HIMMEL was capped at 580 px and looked lost; on desktop the front clouds hid his chest. | His size follows the screen, and the clouds, swirl and castle are sized from his size (container units). |
+| `app-icon.spec` (3D launch test) | The 3D HIMMEL never blinked on the launch screen: the "happy" expression closes the eyes, which suppresses blinks. Then, in the full run, his first natural blink (at a random 0.8–2.8 s) often came after the launch screen had gone. | He uses the "friendly" smile (eyes open) there, and blinks 1.1 s after appearing (once the crossfade from the portrait is done), then at his usual pace; unit test added. |
+| `chat-layout.spec` (full run) | For the first 320 ms on the chat, the page could scroll by 6 px: every page slides up 6 px as it appears, and the app now appears under the fading launch screen, so the test measured during that slide. | The chat page fades in without the slide. |
 | `chat-layout.spec` (full-screen chat) | On tablets and desktop the page scrolled by 12 px: the chat panel's top margin "collapsed" through its parents and pushed the whole page down. | `main` is its own formatting context on the chat page. |
 | `chat-layout.spec` | "Local AI Only" was shown twice in the chat header (the status already says it). | One status chip. |
 | Speaking-row screenshot | On a 360 px phone the subtitle in the speaking row was squeezed to one word by the expression label. | The row shows only the state, the subtitle and the controls. |
