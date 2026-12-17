@@ -139,15 +139,22 @@ test.describe('official app icon and manifest', () => {
 /* ---------------------------------- Launch screen ---------------------------------- */
 
 type SplashEntry = { value: string | null; label: string; t: number };
-type SplashLog = { seen: SplashEntry[]; start: number; out: number | null; removed: number | null; himmel3d: number | null; alert: number | null };
+type SplashLog = {
+  seen: SplashEntry[]; start: number; out: number | null; removed: number | null; alert: number | null;
+  first: string | null; books: string[]; book3d: number | null; sequence: string | null;
+};
 
 /**
  * Records every value and label the launch screen shows from the very first paint, when it
- * starts to leave (and is removed), when the 3D HIMMEL appears and when an error is shown, all
- * on the page's performance.now() clock.
+ * starts to leave (and is removed), which book it draws (and when the 3D book appears), whether
+ * it treats the launch as the first one, and when an error is shown, all on the page's
+ * performance.now() clock.
  */
 const RECORD_SPLASH = () => {
-  const log = { seen: [] as { value: string | null; label: string; t: number }[], start: 0, out: null as number | null, removed: null as number | null, himmel3d: null as number | null, alert: null as number | null };
+  const log = {
+    seen: [] as { value: string | null; label: string; t: number }[], start: 0, out: null as number | null, removed: null as number | null, alert: null as number | null,
+    first: null as string | null, books: [] as string[], book3d: null as number | null, sequence: null as string | null,
+  };
   (globalThis as unknown as { __splash: typeof log }).__splash = log;
   const read = () => {
     const el = document.getElementById('aflr-launch');
@@ -155,8 +162,12 @@ const RECORD_SPLASH = () => {
     log.start = (window as unknown as { __aflrLaunchStart?: number }).__aflrLaunchStart ?? 0;
     if (!el) { if (log.seen.length && log.removed === null) log.removed = now; return; }
     if (log.out === null && el.classList.contains('launch--out')) log.out = now;
-    if (log.himmel3d === null && el.dataset.himmel === '3d') log.himmel3d = now;
     if (log.alert === null && el.querySelector('[role="alert"]')) log.alert = now;
+    if (el.dataset.firstLaunch && el.dataset.firstLaunch !== 'unknown') log.first = el.dataset.firstLaunch;
+    const book = el.dataset.book ?? '';
+    if (log.books[log.books.length - 1] !== book) log.books.push(book);
+    if (log.book3d === null && book === '3d') log.book3d = now;
+    if (el.dataset.bookSequence) log.sequence = el.dataset.bookSequence;
     const bar = el.querySelector('[role="progressbar"]');
     if (!bar) return;
     const value = bar.getAttribute('aria-valuenow');
@@ -168,6 +179,20 @@ const RECORD_SPLASH = () => {
 };
 const splashLog = (page: Page) => page.evaluate(() => (globalThis as unknown as { __splash: SplashLog }).__splash);
 
+/** Reads a row of the app's own IndexedDB meta table (the first-launch and onboarding records). */
+const readMeta = <T,>(page: Page, key: string) => page.evaluate((k) => new Promise<T | undefined>((resolve, reject) => {
+  const req = indexedDB.open('aflr-rpm');
+  req.onerror = () => reject(req.error);
+  req.onsuccess = () => {
+    const idb = req.result;
+    const get = idb.transaction('meta', 'readonly').objectStore('meta').get(k);
+    get.onsuccess = () => { idb.close(); resolve((get.result as { value?: T } | undefined)?.value); };
+    get.onerror = () => { idb.close(); reject(get.error); };
+  };
+}), key);
+type LaunchRecord = { hasCompletedFirstLaunch: boolean; firstSeenAt?: string; completedAt?: string };
+type OnboardingRecord = { introCompletedAt?: string; introSkipped?: boolean };
+
 /** Slows the network (Chrome DevTools Protocol) so a first launch takes long enough to observe. */
 async function slowNetwork(context: BrowserContext, page: Page, bytesPerSecond: number) {
   const cdp = await context.newCDPSession(page);
@@ -175,33 +200,109 @@ async function slowNetwork(context: BrowserContext, page: Page, bytesPerSecond: 
   await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 40, downloadThroughput: bytesPerSecond, uploadThroughput: -1 });
 }
 
+/** Opens the app once with the minimum shortened (the default in tests), so this device has had its first launch. */
+async function completeFirstLaunch(page: Page) {
+  await page.goto('/');
+  await expect(page.getByTestId('splash')).toBeHidden({ timeout: 60_000 });
+  await expect.poll(async () => (await readMeta<LaunchRecord>(page, 'launch'))?.hasCompletedFirstLaunch).toBe(true);
+}
+
+/** Checks a launch that is not the first: the 5-second minimum, then into the app. */
+async function expectReturningLaunch(page: Page) {
+  const splash = page.getByTestId('splash');
+  await expect(splash).toHaveAttribute('data-first-launch', 'false', { timeout: 15_000 });
+  await expect(splash).toBeHidden({ timeout: 20_000 });
+  await expect(page.locator('#aflr-launch')).toHaveCount(0);
+  const log = await splashLog(page);
+  expect(log.first).toBe('false');
+  expect(log.out! - log.start, 'returning launch: at least 5 s').toBeGreaterThanOrEqual(5000);
+  // Generous bound for a loaded machine: it waits for the minimum, not much longer (and never the 10 s welcome).
+  expect(log.out! - log.start, 'returning launch: not much longer than 5 s').toBeLessThan(6500);
+  return log;
+}
+
 const STEPS = ['Preparing your journey…', 'Opening your study space…', 'Checking study materials…', 'Downloading study materials…', 'Saving to this device…', 'Ready'];
+
+type BookSample = { phase: string; t: number; open: number; frontAngle: number; reveal: number; glow: number; pageTurns: number[]; out: number; frames: number; sequence: string; now: number };
+type BookTrace = { samples: BookSample[]; phases: { phase: string; t: number }[]; sequence: string | null; tier: string | null };
+
+/**
+ * Samples the 3D book's debug state (enabled by localStorage 'aflr-debug-launch') on every
+ * animation frame until the launch screen has gone, so the trace survives the scene unmounting.
+ */
+const TRACE_BOOK = () => {
+  try { localStorage.setItem('aflr-debug-launch', '1'); } catch { return; }
+  const trace = { samples: [] as unknown[], phases: [] as unknown[], sequence: null as string | null, tier: null as string | null };
+  (globalThis as unknown as { __bookTrace: typeof trace }).__bookTrace = trace;
+  type St = { phase: string; t: number; open: number; frontAngle: number; reveal: number; glow: number; pageTurns: number[]; out: number; frames: number; sequence: string; tier: string; phases: unknown[] };
+  const tick = () => {
+    const st = (globalThis as unknown as { __aflrBook?: { state: () => St } }).__aflrBook?.state();
+    if (st) {
+      trace.samples.push({ phase: st.phase, t: st.t, open: st.open, frontAngle: st.frontAngle, reveal: st.reveal, glow: st.glow, pageTurns: st.pageTurns, out: st.out, frames: st.frames, sequence: st.sequence, now: performance.now() });
+      trace.phases = st.phases; trace.sequence = st.sequence; trace.tier = st.tier;
+    }
+    if (document.readyState === 'loading' || document.getElementById('aflr-launch')) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+const bookTrace = (page: Page) => page.evaluate(() => (globalThis as unknown as { __bookTrace: BookTrace }).__bookTrace);
+
+/** Checks a full 3D book trace: closed → awakening → opening → revelation → open, and it stays open. */
+function expectBookOpened(trace: BookTrace, sequence: 'full' | 'short') {
+  expect(trace.sequence).toBe(sequence);
+  expect(trace.phases.map((p) => p.phase), JSON.stringify(trace.phases)).toEqual(['closed', 'awakening', 'opening', 'revelation', 'idle', 'transition'].slice(0, trace.phases.length));
+  expect(trace.phases.map((p) => p.phase)).toEqual(expect.arrayContaining(['closed', 'awakening', 'opening', 'revelation', 'idle']));
+  const s = trace.samples;
+  expect(s.length, 'frames sampled').toBeGreaterThan(5);
+  // It starts closed.
+  expect(s[0].open).toBe(0);
+  expect(s[0].frontAngle).toBeLessThan(0.05);
+  // The cover only ever opens (no snapping shut), and the book is fully open by the idle phase.
+  const before = s.filter((x) => x.phase !== 'transition');
+  for (let i = 1; i < before.length; i++) expect(before[i].open, `open at sample ${i}`).toBeGreaterThanOrEqual(before[i - 1].open - 1e-6);
+  const idle = s.filter((x) => x.phase === 'idle');
+  expect(idle.length, 'idle frames').toBeGreaterThan(0);
+  for (const x of idle) {
+    expect(x.open).toBeCloseTo(1, 5);
+    expect(x.frontAngle, 'front cover lies open (π − 0.2 rad)').toBeGreaterThan(Math.PI - 0.2 - 0.02);
+    expect(x.reveal, 'the word is revealed').toBeCloseTo(1, 5);
+  }
+  // The Ψ lights up as the book awakens (dim while closed), and the loose pages turn during the opening.
+  expect(Math.max(...s.filter((x) => x.phase === 'closed').map((x) => x.glow), 0), 'Ψ dim while closed').toBeLessThan(0.2);
+  expect(Math.max(...s.filter((x) => x.phase !== 'closed').map((x) => x.glow)), 'Ψ glow once awake').toBeGreaterThan(0.9);
+  expect(Math.max(...s.flatMap((x) => x.pageTurns)), 'loose pages turned').toBeGreaterThan(0.9);
+  // Drawn frames keep coming (the scene is animating, not a still picture).
+  expect(s[s.length - 1].frames - s[0].frames).toBeGreaterThan(5);
+}
 
 test.describe('launch screen', () => {
   test.skip(({ isMobile }) => isMobile, 'sizes are emulated explicitly below');
 
-  test('first launch: the dreamy scene with HIMMEL, real progress, at least 5 seconds, then the introduction', async ({ page, context }) => {
+  test('1. fresh installation: the opening book, real progress, at least 10 seconds, then the HIMMEL introduction', async ({ page, context }) => {
     await page.addInitScript(REAL_LAUNCH);
     await page.addInitScript(RECORD_SPLASH);
     await page.addInitScript({ path: MOCK_SPEECH });
     await slowNetwork(context, page, 900 * 1024);
     await page.goto('/');
     const splash = page.getByTestId('splash');
-    const himmel = splash.locator('img.launch__himmel');
-    await expect(himmel).toBeVisible();
-    await expect(himmel).toHaveAttribute('src', '/kyle/kyle-640.webp');
+    await expect(splash.getByRole('img', { name: 'A magical Psychology book opening to reveal the word Psychometrician' })).toBeVisible();
+    await expect(splash).toHaveAttribute('data-first-launch', 'true');
+    await expect(splash.locator('img')).toHaveCount(0); // no HIMMEL picture on the launch screen any more
     await expect(splash.locator('.launch__title')).toHaveText('AFLR RPm');
     await expect(splash.locator('.launch__ribbon')).toContainText('The RPm Journey');
     await expect(splash.locator('.launch__heading')).toHaveText('Loading for the Future RPm…');
     await expect(splash.locator('.launch__tagline')).toHaveText('Your journey to becoming a Registered Psychometrician.');
     // The app underneath cannot be reached while the launch screen is up.
     await expect(page.locator('#root')).toHaveAttribute('inert', '');
+    // Not marked as completed while it is still playing.
+    expect((await readMeta<LaunchRecord>(page, 'launch'))?.hasCompletedFirstLaunch).toBe(false);
     await expect(splash).toBeHidden({ timeout: 60_000 });
     await expect(page.getByTestId('kyle-intro')).toBeVisible();
     await expect(page.locator('#aflr-launch')).toHaveCount(0);
     await expect(page.locator('#root')).not.toHaveAttribute('inert', /.*/);
 
     const log = await splashLog(page);
+    expect(log.first).toBe('true');
     const labels = [...new Set(log.seen.map((s) => s.label))];
     expect(labels).toEqual(STEPS.filter((l) => labels.includes(l)));
     expect(labels).toEqual(expect.arrayContaining(['Preparing your journey…', 'Downloading study materials…', 'Saving to this device…', 'Ready']));
@@ -211,36 +312,80 @@ test.describe('launch screen', () => {
     for (let i = 1; i < values.length; i++) expect(values[i], `step ${i}: ${JSON.stringify(log.seen)}`).toBeGreaterThanOrEqual(values[i - 1]);
     expect(values.filter((v) => v > 25 && v < 85).length, `intermediate download values: ${values.join(',')}`).toBeGreaterThanOrEqual(3);
     for (const e of log.seen) if (e.value === '100') expect(e.label).toBe('Ready');
-    // At least 5 seconds on screen, and never before the work finished.
+    // At least 10 seconds on screen, never before the work finished, and not much after both.
     const ready = log.seen.find((s) => s.label === 'Ready')!;
-    expect(log.out! - log.start).toBeGreaterThanOrEqual(5000);
+    expect(log.out! - log.start, 'first launch: at least 10 s').toBeGreaterThanOrEqual(10_000);
     expect(log.out!).toBeGreaterThanOrEqual(ready.t);
+    expect(log.out! - Math.max(log.start + 10_000, ready.t), 'leaves once both are done').toBeLessThan(1500);
+    // The first launch is recorded on this device; the HIMMEL introduction has its own record and is not marked.
+    const rec = await readMeta<LaunchRecord>(page, 'launch');
+    expect(rec?.hasCompletedFirstLaunch).toBe(true);
+    expect(rec?.completedAt).toBeTruthy();
+    expect((await readMeta<OnboardingRecord>(page, 'onboarding'))?.introCompletedAt).toBeUndefined();
   });
 
-  test('returning launch: no download step; leaves at 5 seconds, not later, and fades into the app', async ({ page }) => {
+  test('2 and 6. refresh after the first launch: 5 seconds, and the HIMMEL introduction still appears until it is finished', async ({ page }) => {
     await page.addInitScript(REAL_LAUNCH);
+    await page.addInitScript(RECORD_SPLASH);
     await page.addInitScript({ path: MOCK_SPEECH });
     await page.goto('/');
+    await expect(page.getByTestId('splash')).toHaveAttribute('data-first-launch', 'true');
     await expect(page.getByTestId('splash')).toBeHidden({ timeout: 60_000 });
-    await page.getByTestId('intro-skip').click();
-    await page.addInitScript(RECORD_SPLASH);
+    const firstLog = await splashLog(page);
+    expect(firstLog.out! - firstLog.start, 'first launch: at least 10 s').toBeGreaterThanOrEqual(10_000);
+    await expect(page.getByTestId('kyle-intro')).toBeVisible();
+
+    // Refresh before finishing the introduction: the short launch, then the introduction again.
     await page.reload();
-    // The app is rendered underneath while the launch screen holds, so it can fade straight in.
-    await expect(page.getByTestId('splash')).toHaveAttribute('data-state', 'ready', { timeout: 15_000 });
-    await expect(page.getByTestId('app-top-bar')).toBeAttached();
-    await expect(page.getByTestId('splash')).toBeHidden({ timeout: 15_000 });
-    await expect(page.locator('#aflr-launch')).toHaveCount(0);
-    const log = await splashLog(page);
+    let log = await expectReturningLaunch(page);
     expect(log.seen.map((s) => s.label)).not.toContain('Downloading study materials…');
     const ready = log.seen.find((s) => s.label === 'Ready')!;
     expect(ready.t - log.start, 'start-up work finished well inside the minimum').toBeLessThan(4000);
-    expect(log.out! - log.start).toBeGreaterThanOrEqual(5000);
-    // Generous bound for a loaded CI machine: it waits for the minimum, not much longer.
-    expect(log.out! - log.start).toBeLessThan(6500);
     expect(log.removed! - log.out!, 'fade length').toBeLessThan(2500);
+    await expect(page.getByTestId('kyle-intro')).toBeVisible();
+
+    // Finish (skip) the introduction: the next refresh is the short launch straight into the app.
+    await skipOnboarding(page);
+    expect((await readMeta<OnboardingRecord>(page, 'onboarding'))?.introCompletedAt).toBeTruthy();
+    await page.reload();
+    log = await expectReturningLaunch(page);
+    await expect(page.getByTestId('app-top-bar')).toBeVisible();
+    await expect(page.getByTestId('kyle-intro')).toHaveCount(0);
   });
 
-  test('a slow start keeps the launch screen up past 5 seconds, until the work has finished', async ({ page }) => {
+  test('3. closing and reopening the app: 5 seconds', async ({ context, page }) => {
+    await completeFirstLaunch(page);
+    await page.close();
+    // Every page closed, the same browser profile opens the app again (as reopening an installed PWA does).
+    const again = await context.newPage();
+    await again.addInitScript(REAL_LAUNCH);
+    await again.addInitScript(RECORD_SPLASH);
+    await again.addInitScript({ path: MOCK_SPEECH });
+    await again.goto('/');
+    await expectReturningLaunch(again);
+    await expect(again.getByTestId('kyle-intro')).toBeVisible();
+  });
+
+  test('4. reopening offline: 5 seconds, from the cached files', async ({ context, page }) => {
+    await completeFirstLaunch(page);
+    // The service worker installs and precaches the app (it does not claim open pages), then a reload puts the page under it.
+    await page.waitForFunction(async () => !!(await navigator.serviceWorker.ready).active, null, { timeout: 60_000 });
+    await page.reload();
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30_000 });
+    await expect(page.getByTestId('splash')).toBeHidden({ timeout: 30_000 });
+    await context.setOffline(true);
+    await page.addInitScript(REAL_LAUNCH);
+    await page.addInitScript(RECORD_SPLASH);
+    await page.reload();
+    const log = await expectReturningLaunch(page);
+    expect(log.seen.find((s) => s.label === 'Ready'), 'start-up finished offline').toBeTruthy();
+    await expect(page.getByTestId('kyle-intro')).toBeVisible();
+    await skipOnboarding(page);
+    await expect(page.getByText('FUTURE ANNE FRANCINE LOVENARIO RODANILLO, RPm.')).toBeVisible();
+    await context.setOffline(false);
+  });
+
+  test('5. a slow start keeps the launch screen up past the 10-second minimum, until the work has finished', async ({ page }) => {
     await page.addInitScript(REAL_LAUNCH);
     await page.addInitScript(RECORD_SPLASH);
     await page.addInitScript({ path: MOCK_SPEECH });
@@ -250,16 +395,51 @@ test.describe('launch screen', () => {
     await page.goto('/');
     const splash = page.getByTestId('splash');
     await expect(splash.getByRole('status')).toHaveText('Downloading study materials…');
-    await page.waitForFunction(() => performance.now() > 6000);
+    await page.waitForFunction(() => performance.now() > 11_500, null, { timeout: 20_000 });
+    // Past the minimum: still up, still saying what it is doing, and the bar is not at 100.
     await expect(splash).toBeVisible();
     await expect(splash).not.toHaveClass(/launch--out/);
+    await expect(splash.getByRole('status')).toHaveText('Downloading study materials…');
     expect(Number(await splash.getByRole('progressbar').getAttribute('aria-valuenow'))).toBeLessThan(100);
+    expect((await readMeta<LaunchRecord>(page, 'launch'))?.hasCompletedFirstLaunch).toBe(false);
     release();
     await expect(splash).toBeHidden({ timeout: 60_000 });
     const log = await splashLog(page);
     const ready = log.seen.find((s) => s.label === 'Ready')!;
     expect(log.out!).toBeGreaterThanOrEqual(ready.t);
     expect(log.out! - ready.t, 'leaves as soon as the work is done').toBeLessThan(1500);
+  });
+
+  test('7. deleting all data on this device brings back the first launch (10 seconds)', async ({ page }) => {
+    await page.addInitScript({ path: MOCK_SPEECH });
+    await completeFirstLaunch(page);
+    await skipOnboarding(page);
+    await page.goto('/settings');
+    await expect(page.getByTestId('splash')).toBeHidden({ timeout: 20_000 });
+    await page.addInitScript(REAL_LAUNCH);
+    await page.addInitScript(RECORD_SPLASH);
+    await page.getByRole('button', { name: 'Delete all data on this device' }).click();
+    await page.getByLabel('Type DELETE to confirm').fill('DELETE');
+    await page.getByRole('button', { name: 'Delete everything' }).click();
+    const splash = page.getByTestId('splash');
+    await expect(splash).toHaveAttribute('data-first-launch', 'true', { timeout: 20_000 });
+    await expect(splash).toBeHidden({ timeout: 60_000 });
+    const log = await splashLog(page);
+    expect(log.out! - log.start, 'first launch again: at least 10 s').toBeGreaterThanOrEqual(10_000);
+    await expect(page.getByTestId('kyle-intro')).toBeVisible();
+    expect((await readMeta<LaunchRecord>(page, 'launch'))?.hasCompletedFirstLaunch).toBe(true);
+  });
+
+  test('7b. clearing the site data in the browser also brings back the first launch', async ({ context, page }) => {
+    await completeFirstLaunch(page);
+    const cdp = await context.newCDPSession(page);
+    await page.goto('about:blank');
+    await cdp.send('Storage.clearDataForOrigin', { origin: 'http://localhost:4173', storageTypes: 'all' });
+    await page.addInitScript(RECORD_SPLASH);
+    await page.goto('/');
+    await expect(page.getByTestId('splash')).toHaveAttribute('data-first-launch', 'true', { timeout: 20_000 });
+    await expect(page.getByTestId('splash')).toBeHidden({ timeout: 60_000 });
+    expect((await splashLog(page)).first).toBe('true');
   });
 
   test('a start-up error shows straight away with a working retry (no minimum wait)', async ({ page }) => {
@@ -274,6 +454,8 @@ test.describe('launch screen', () => {
     await expect(splash.getByRole('progressbar')).toBeHidden();
     const log = await splashLog(page);
     expect(log.alert! - log.start, 'error shown without waiting for the minimum').toBeLessThan(4000);
+    // A failed setup is not a completed first launch.
+    expect((await readMeta<LaunchRecord>(page, 'launch'))?.hasCompletedFirstLaunch).toBe(false);
     await page.unroute(/\/data\/questions\.json/);
     await splash.getByRole('button', { name: 'Try again' }).click();
     await expect(splash).toBeHidden({ timeout: 60_000 });
@@ -286,8 +468,8 @@ test.describe('launch screen', () => {
     await page.route(/\/assets\/index-[^/]+\.js$/, async (route) => { await gate; await route.continue(); });
     await page.goto('/', { waitUntil: 'commit' });
     const splash = page.getByTestId('splash');
-    await expect(splash.locator('img.launch__himmel')).toBeVisible();
-    expect(await splash.locator('img.launch__himmel').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+    await expect(splash.getByRole('img', { name: /magical Psychology book/ })).toBeVisible();
+    await expect(splash).toHaveAttribute('data-book', 'pending');
     await expect(splash.locator('.launch__title')).toBeVisible();
     await expect(splash.getByRole('status')).toHaveText('Preparing your journey…');
     // Before the scripts run there is nothing to measure, so the bar is indeterminate (no value).
@@ -296,67 +478,134 @@ test.describe('launch screen', () => {
     await expect(splash).toBeHidden({ timeout: 60_000 });
   });
 
-  test('reduced motion (system or in-app setting) turns the launch animations off', async ({ browser }) => {
-    const probe = ['.launch__figure', '.launch__spark--1', '.launch__bfly--1 .launch__wing', '.launch__cloud--1', '.launch__swirl--back path', '[data-launch="bar"]'];
+  test('reduced motion (system or in-app setting) turns the launch animations off and shows the still open book', async ({ browser }) => {
+    const probe = ['.launch__spark--1', '.launch__bfly--1 .launch__wing', '.launch__cloud--1', '.launch__minibook--1', '.launch__aura', '[data-launch="bar"]'];
     for (const mode of ['no-preference', 'reduce', 'app-setting'] as const) {
       const context = await browser.newContext({ reducedMotion: mode === 'reduce' ? 'reduce' : 'no-preference' });
       const page = await context.newPage();
       if (mode === 'app-setting') await page.addInitScript(() => localStorage.setItem('aflr-reduce-motion', '1'));
       await page.route(/\/assets\/index-[^/]+\.js$/, () => { /* keep the static launch screen */ });
       await page.goto('/', { waitUntil: 'commit' });
-      await expect(page.getByTestId('splash').locator('img.launch__himmel')).toBeVisible();
+      const splash = page.getByTestId('splash');
+      await expect(splash.locator('.launch__title')).toBeVisible();
       const names = await page.evaluate((sels) => sels.map((q) => getComputedStyle(document.querySelector(q)!).animationName), probe);
-      if (mode === 'no-preference') expect(names).toEqual(['l-float', 'l-sparkle', 'l-flap', 'l-drift', 'l-flow', 'l-busy']);
-      else expect(names, mode).toEqual(Array(6).fill('none'));
+      if (mode === 'no-preference') {
+        expect(names).toEqual(['l-sparkle', 'l-flap', 'l-drift', 'l-bob', 'l-aura', 'l-busy']);
+        await expect(splash.locator('.lbook')).toBeHidden(); // the book waits for its opening
+      } else {
+        expect(names, mode).toEqual(Array(6).fill('none'));
+        // Already open, with the word showing, before any script has run.
+        await expect(splash.locator('.lbook__open')).toBeVisible();
+        await expect(splash.locator('.lbook__cover')).toBeHidden();
+        expect(await splash.locator('.lbook__ink').evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
+      }
       await context.close();
     }
   });
 
-  test('desktop: the 3D HIMMEL waves and blinks on the launch screen, then the screen leaves on time', async ({ page }) => {
+  test('reduced motion with the app running: the still book, no 3D scene', async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.addInitScript(REAL_LAUNCH);
+    await page.addInitScript({ path: MOCK_SPEECH });
+    await page.goto('/');
+    const splash = page.getByTestId('splash');
+    await expect(splash).toHaveAttribute('data-book', 'static');
+    await page.waitForTimeout(2000);
+    await expect(splash).toHaveAttribute('data-book', 'static');
+    await expect(splash.locator('#aflr-launch-3d canvas')).toHaveCount(0);
+    await expect(splash.locator('.lbook__open')).toBeVisible();
+    await expect(splash).toBeHidden({ timeout: 30_000 });
+    await context.close();
+  });
+
+  test('desktop: the 3D book opens (closed → awakening → opening → revelation → open), stays open, then fades into the app', async ({ page }) => {
+    await page.addInitScript(REAL_LAUNCH);
+    await page.addInitScript(RECORD_SPLASH);
+    await page.addInitScript(TRACE_BOOK);
+    await page.addInitScript({ path: MOCK_SPEECH });
+    await page.goto('/');
+    const splash = page.getByTestId('splash');
+    await expect(splash).toHaveAttribute('data-book', '3d', { timeout: 8_000 });
+    await expect(splash.locator('#aflr-launch-3d canvas')).toBeVisible();
+    await expect(splash).toBeHidden({ timeout: 30_000 });
+    let trace = await bookTrace(page);
+    expectBookOpened(trace, 'full');
+    let log = await splashLog(page);
+    expect(log.first).toBe('true');
+    expect(log.books, 'no fallback during the launch').toEqual(['pending', '3d']);
+    expect(log.book3d! - log.start, 'the 3D book appears early').toBeLessThan(4500);
+    expect(log.out! - log.start).toBeGreaterThanOrEqual(10_000);
+    expect(log.out! - log.start).toBeLessThan(11_500);
+    // The burst and fade: the transition phase was reached and the book stayed open through it.
+    expect(trace.samples.some((x) => x.phase === 'transition' && x.out > 0)).toBe(true);
+    for (const x of trace.samples.filter((y) => y.phase === 'transition')) expect(x.open).toBeCloseTo(1, 5);
+    // The full opening played (longer than any short one, 2.9 s at most) and the book then held
+    // open until the end (at least 1.6 s of the 10 seconds).
+    const idleAt = trace.phases.find((p) => p.phase === 'idle')!;
+    const leaveAt = trace.phases.find((p) => p.phase === 'transition')!;
+    expect(idleAt.t, 'the full sequence (3.15 s at its shortest), not the short one').toBeGreaterThan(3.1);
+    expect(leaveAt.t - idleAt.t, 'held open before leaving').toBeGreaterThan(1.5);
+    // The scene is gone with the launch screen.
+    await expect(page.locator('#aflr-launch-3d canvas')).toHaveCount(0);
+    expect(await page.evaluate(() => '__aflrBook' in window)).toBe(false);
+
+    // A later launch: the same book with the shorter opening, 5 seconds in all.
+    await page.reload();
+    await expect(splash).toHaveAttribute('data-book', '3d', { timeout: 8_000 });
+    log = await expectReturningLaunch(page);
+    trace = await bookTrace(page);
+    expectBookOpened(trace, 'short');
+    // Phase changes are logged on the first frame after them: allow for slow software-WebGL frames.
+    expect(trace.phases.find((p) => p.phase === 'idle')!.t, 'short opening (2.9 s at most)').toBeLessThanOrEqual(2.9 + 0.5);
+    expect(log.books).toEqual(['pending', '3d']);
+  });
+
+  test('without WebGL: the CSS book still opens on its spine (full sequence on the first launch)', async ({ page }) => {
+    await page.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        if (/webgl/i.test(type)) return null;
+        return (get as (...a: unknown[]) => RenderingContext | null).call(this, type, ...rest);
+      } as typeof HTMLCanvasElement.prototype.getContext;
+    });
     await page.addInitScript(REAL_LAUNCH);
     await page.addInitScript(RECORD_SPLASH);
     await page.addInitScript({ path: MOCK_SPEECH });
     await page.goto('/');
     const splash = page.getByTestId('splash');
-    await expect(splash).toHaveAttribute('data-himmel', '3d', { timeout: 5_000 });
-    await expect(splash.locator('#aflr-launch-3d canvas')).toBeVisible();
-    // He waves soon after appearing (the gesture clip plays) and blinks on his own (every 2–5.5 s).
-    // Sampled on every animation frame in the page until the launch screen leaves. Software WebGL
-    // under a full test run can draw only a few frames a second, so a partly closed eye counts.
-    const { waved, blinked } = await page.evaluate(() => new Promise<{ waved: boolean; blinked: boolean }>((resolve) => {
-      type St = { gesture: string | null; morphs: Record<string, number> };
-      const read = () => (globalThis as unknown as { __kyleAvatar?: Record<string, { state: () => St }> }).__kyleAvatar?.launch?.state();
-      const out = { waved: false, blinked: false };
-      const until = performance.now() + 6000;
-      const tick = () => {
-        const st = read();
-        if (st) { out.waved ||= st.gesture === 'Wave'; out.blinked ||= (st.morphs.blink ?? 0) > 0.25; }
-        const gone = !document.querySelector('#aflr-launch:not(.launch--out)');
-        if ((out.waved && out.blinked) || gone || performance.now() > until) resolve(out); else requestAnimationFrame(tick);
-      };
-      tick();
-    }));
-    expect(waved, 'waved').toBe(true);
-    expect(blinked, 'blinked').toBe(true);
-    await expect(splash).toBeHidden({ timeout: 15_000 });
+    await expect(splash).toHaveAttribute('data-book', 'css');
+    await expect(splash).toHaveAttribute('data-book-sequence', 'full');
+    // The cover's rotation about its spine (the Y axis): cos and sin of the angle.
+    const cover = splash.locator('.lbook__cover');
+    const turn = () => cover.evaluate((e) => {
+      const m = new DOMMatrix(getComputedStyle(e).transform);
+      return { cos: m.m11, sin: -m.m13 };
+    });
+    expect((await turn()).cos, 'closed at the start').toBeCloseTo(1, 3);
+    // Opens on its spine: it passes through the upright middle (−90°) and ends open on the left (−180°).
+    await expect.poll(async () => (await turn()).sin, { timeout: 9_000, intervals: [80] }).toBeLessThan(-0.7);
+    await expect.poll(async () => (await turn()).cos, { timeout: 9_000, intervals: [100] }).toBeLessThan(-0.999);
+    await expect(splash.locator('.lbook__ink')).toHaveCSS('opacity', '1', { timeout: 9_000 });
+    await expect(splash.locator('#aflr-launch-3d canvas')).toHaveCount(0);
+    await expect(splash).toBeHidden({ timeout: 30_000 });
     const log = await splashLog(page);
-    expect(log.himmel3d! - log.start).toBeLessThan(5000);
-    expect(log.out! - log.start).toBeGreaterThanOrEqual(5000);
-    expect(log.out! - log.start).toBeLessThan(7000);
+    expect(log.out! - log.start).toBeGreaterThanOrEqual(10_000);
+    expect(log.books).toEqual(['pending', 'css']);
   });
 
-  test('phone: the launch screen never downloads the 3D model on its own (the portrait stays)', async ({ browser }) => {
+  test('phone: the launch screen downloads no 3D model or AI model files', async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await context.newPage();
-    const glb: string[] = [];
-    page.on('request', (r) => { if (r.url().endsWith('.glb')) glb.push(r.url()); });
+    const models: string[] = [];
+    page.on('request', (r) => { if (/\.(glb|gltf|gguf|onnx|safetensors)(\?|$)|huggingface/i.test(r.url())) models.push(r.url()); });
     await page.addInitScript(REAL_LAUNCH);
     await page.addInitScript({ path: MOCK_SPEECH });
     await page.goto('/');
     const splash = page.getByTestId('splash');
     await expect(splash).toHaveAttribute('data-state', 'ready', { timeout: 15_000 });
-    await expect(splash).toBeHidden({ timeout: 15_000 });
-    expect(glb).toEqual([]);
+    await expect(splash).toBeHidden({ timeout: 20_000 });
+    expect(models).toEqual([]);
     await context.close();
   });
 });
@@ -388,14 +637,16 @@ test.describe('launch screen and brand at the requested sizes', () => {
       await page.goto('/');
       const splash = page.getByTestId('splash');
       await expect(splash.getByRole('status')).toHaveText('Downloading study materials…');
-      await page.waitForTimeout(1000); // let the entrance animation finish for the screenshot
+      await expect(splash).toHaveAttribute('data-book', 'css');
+      await page.waitForTimeout(3500); // let the (shortened) opening finish for the screenshot
       const box = async (sel: string) => (await splash.locator(sel).first().boundingBox())!;
       const title = await box('.launch__title');
       const ribbon = await box('.launch__ribbon');
       const panel = await box('.launch__panel');
       const bar = await box('[role="progressbar"]');
       const tagline = await box('.launch__tagline');
-      const figure = await box('.launch__figure');
+      const book = await box('.lbook');
+      const hero = await box('.launch__hero');
       // Title, progress and tagline are fully on screen.
       for (const [name, b] of Object.entries({ title, ribbon, panel, bar, tagline })) {
         expect(b.x, `${name} left`).toBeGreaterThanOrEqual(0);
@@ -408,11 +659,13 @@ test.describe('launch screen and brand at the requested sizes', () => {
       expect(apart(ribbon, panel), 'ribbon / progress panel').toBe(true);
       expect(apart(panel, tagline), 'progress panel / tagline').toBe(true);
       expect(apart(title, panel), 'title / progress panel').toBe(true);
-      // HIMMEL is a good size and centred on his half of the screen (he may be cropped at the sides).
-      expect(figure.height, 'HIMMEL height').toBeGreaterThanOrEqual(Math.min(160, height * 0.4));
-      const centre = figure.x + figure.width / 2;
-      expect(centre).toBeGreaterThan(0);
-      expect(centre).toBeLessThan(width);
+      expect(apart(book, panel), 'book / progress panel').toBe(true);
+      // The book (the CSS book here: tests shorten the minimum, too short for the 3D scene) is a
+      // good size, fully on screen and centred.
+      expect(book.height, 'book height').toBeGreaterThanOrEqual(Math.min(150, height * 0.28));
+      expect(book.x, 'book left').toBeGreaterThanOrEqual(-0.5);
+      expect(book.x + book.width, 'book right').toBeLessThanOrEqual(width + 0.5);
+      expect(Math.abs(book.x + book.width / 2 - (hero.x + hero.width / 2)), 'book centred in its area').toBeLessThan(hero.width * 0.06);
       const overflowWhileLoading = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflowWhileLoading, 'horizontal overflow on the launch screen (px)').toBeLessThanOrEqual(1);
       await page.screenshot({ path: test.info().outputPath(`splash-${width}x${height}.png`) });

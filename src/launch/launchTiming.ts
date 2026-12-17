@@ -1,19 +1,19 @@
 /**
  * Timing rules for the launch screen.
  *
- * The launch screen stays up for at least LAUNCH_MIN_MS, and longer if the real start-up work
+ * The launch screen stays up for at least a minimum time, and longer if the real start-up work
  * (database, study materials) takes longer. It never leaves before that work is finished, and
  * it never shows the work as finished before it is.
+ *
+ * The minimum is longer on the very first launch on a device (the full book-opening welcome)
+ * than on every launch after it.
  */
 
-/** Minimum time the launch screen is shown, in milliseconds. */
-export const LAUNCH_MIN_MS = 5000;
+/** Minimum time on screen on the first launch on this device, in milliseconds. */
+export const FIRST_LAUNCH_MIN_MS = 10_000;
 
-/** How long before the end the 3D HIMMEL must have drawn, or the portrait simply stays. */
-export const LAUNCH_3D_CUTOFF_MS = 900;
-
-/** Do not start loading the 3D HIMMEL with less time than this left on the launch screen. */
-export const LAUNCH_3D_MIN_LEFT_MS = 1800;
+/** Minimum time on screen on every later launch, in milliseconds. */
+export const RETURNING_LAUNCH_MIN_MS = 5_000;
 
 type LaunchWindow = Window & { __aflrLaunchStart?: unknown; __aflrLaunchMinMs?: unknown };
 
@@ -28,11 +28,14 @@ export function launchStartedAt(w: LaunchWindow = window as LaunchWindow): numbe
 }
 
 /**
- * The minimum time on screen. Automated tests lower it with window.__aflrLaunchMinMs so the rest
- * of the suite is not slowed down; it can only be lowered, never raised.
+ * The minimum time on screen for this launch. Automated tests lower it with
+ * window.__aflrLaunchMinMs so the rest of the suite is not slowed down; it can only be lowered,
+ * never raised (Infinity keeps the real minimum).
  */
-export function launchMinMs(w: LaunchWindow = window as LaunchWindow): number {
-  return finite(w.__aflrLaunchMinMs) ? Math.min(w.__aflrLaunchMinMs, LAUNCH_MIN_MS) : LAUNCH_MIN_MS;
+export function launchMinMs(firstLaunch: boolean, w: LaunchWindow = window as LaunchWindow): number {
+  const real = firstLaunch ? FIRST_LAUNCH_MIN_MS : RETURNING_LAUNCH_MIN_MS;
+  const cap = w.__aflrLaunchMinMs;
+  return typeof cap === 'number' && cap >= 0 ? Math.min(cap, real) : real;
 }
 
 /** Milliseconds still to wait before the launch screen may leave (0 when it may leave now). */

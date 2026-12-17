@@ -4,10 +4,11 @@ import { fileURLToPath } from 'node:url';
 export const MOCK_SPEECH = fileURLToPath(new URL('./fixtures/mock-speech.js', import.meta.url));
 
 /**
- * Init script: keep the launch screen's real 5-second minimum. Other tests skip it (fixtures.ts,
- * mock-speech.js); this fixes the value so the order of the init scripts does not matter.
+ * Init script: keep the launch screen's real minimum (10 s on the first launch, 5 s afterwards).
+ * Other tests shorten it to 0 (fixtures.ts); the value only ever lowers the minimum, so Infinity
+ * caps nothing. It is fixed (not writable), so the order of the init scripts does not matter.
  */
-export const REAL_LAUNCH = () => { Object.defineProperty(window, '__aflrLaunchMinMs', { value: 5000, writable: false, configurable: false }); };
+export const REAL_LAUNCH = () => { Object.defineProperty(window, '__aflrLaunchMinMs', { value: Infinity, writable: false, configurable: false }); };
 
 /** Installs the speech-engine double and the debug hooks, then opens the app. */
 export async function openApp(page: Page, path = '/') {

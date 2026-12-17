@@ -88,7 +88,6 @@ breathing, slow head drift and nods driven by rises in the actual lip-sync signa
 
 | Place | Size | Speech |
 |---|---|---|
-| Launch screen | Large, waving within a second of appearing and then every 4.2 s, blinking 1.1 s after appearing and then at his usual pace, with a slightly bigger head for a cute, chibi-inspired look (`headScale` 1.22, launch screen only). Shown only where the model loads without asking (already downloaded, or a desktop/laptop on an unmetered connection), not with reduced motion, and only if it is drawn ≥ 0.9 s before the launch screen leaves; otherwise the floating portrait stays | — (silent) |
 | First-launch introduction | Compact above the text on phones (“Show HIMMEL larger” on request); a side column on desktops and phones held sideways | The whole official introduction on screen; the sentence being spoken (and the word, when the voice reports it) highlighted; hand-set face and gesture cues per sentence |
 | Ask HIMMEL (chat) | Small 3D avatar in the chat header (mouth moves while he speaks); tap it for the 3D view (above the conversation on phones, beside it on desktop and in landscape; open by default from 1280 px; remembered) | Listen on any answer; optional “read replies aloud”; a slim row shows “Thinking…” or the speaking state, subtitle and controls; thinking pose while an answer is prepared |
 | Exam results | Compact | Encouragement (happy if passed, encouraging if not) on request |
@@ -109,8 +108,8 @@ breathing, slow head drift and nods driven by rises in the actual lip-sync signa
   avatar is off-screen or the app is in the background.
 * Reduced motion (app setting or OS): no gestures or talking body motion, minimal head motion;
   lip sync and blinking stay because they carry meaning.
-* The launch screen starts loading the 3D model only after the app's start-up work has finished, so it
-  never delays it, and never extends the launch screen.
+* HIMMEL is not on the launch screen (it shows the magical Psychology book instead), so starting
+  the app never downloads or draws the avatar model.
 * Fallback to the 2D portrait, with the reason shown, when: 3D is off, WebGL is unavailable, the model
   is missing or unapproved, the download fails, the GPU context is lost, or rendering throws.
 

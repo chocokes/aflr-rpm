@@ -152,7 +152,8 @@ test('reviewer import: a text file yields questions that can be approved and sav
   await start(page, '/import');
   await importFile(page, { name: 'reviewer.txt', mimeType: 'text/plain', buffer: Buffer.from(TEXT) });
   await expect(page.getByText(/Found 2 possible questions/)).toBeVisible({ timeout: 30_000 });
-  expect(await pageText(page)).toContain('consistency of scores across two administrations');
+  // The question list renders a moment after the summary line.
+  await expect.poll(() => pageText(page)).toContain('consistency of scores across two administrations');
   await page.getByRole('button', { name: 'Approve high-confidence' }).click();
   await page.getByRole('button', { name: /Save approved \(2\)/ }).click();
   await expect(page.getByText(/2 questions saved/)).toBeVisible();

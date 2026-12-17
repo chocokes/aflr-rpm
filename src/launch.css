@@ -1,10 +1,11 @@
 /*
- * AFLR RPm launch screen: a dreamy lavender night sky with HIMMEL.
+ * AFLR RPm launch screen: a dreamy lavender night sky with a magical Psychology book.
  *
  * The markup is static HTML in index.html (outside #root), so the scene paints before any app code
- * runs and is never re-created by React. Everything here is CSS and inline SVG: no images other
- * than HIMMEL's portrait, no scripts. Only transform and opacity are animated, so the motion
- * stays on the compositor. All motion stops with "reduce motion" (system or in-app setting).
+ * runs and is never re-created by React. Everything here is CSS and inline SVG: no images, no
+ * scripts. The 3D book (src/launch/book) is drawn on a transparent canvas inside this scene; the
+ * CSS book below stands in where 3D cannot run. Only transform, opacity and filter are animated.
+ * All motion stops with "reduce motion" (system or in-app setting): the book is shown open, still.
  */
 
 .launch {
@@ -26,7 +27,7 @@
     radial-gradient(48% 34% at 4% 50%, rgba(255, 170, 220, 0.32), transparent 72%),
     radial-gradient(62% 40% at 50% 47%, rgba(200, 176, 255, 0.42), transparent 72%),
     linear-gradient(180deg, #22176a 0%, #31239a 24%, #4b39c6 50%, #6a55de 74%, #7c66e6 100%);
-  transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+  transition: opacity 0.7s ease 0.3s, visibility 0s linear 1s;
 }
 .launch--out { opacity: 0; visibility: hidden; pointer-events: none; }
 .launch__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -76,7 +77,7 @@
 .launch__spark--9 { top: 47dvh; right: 27vw; width: 8px; color: #dff3ff; animation-delay: -2.9s; }
 
 .launch__cloud { width: clamp(120px, 34vmin, 300px); opacity: 0.7; filter: drop-shadow(0 10px 18px rgba(70, 40, 170, 0.25)); animation: l-drift 38s ease-in-out infinite alternate; }
-.launch__cloud svg, .launch__puffs svg { width: 100%; height: auto; }
+.launch__cloud svg { width: 100%; height: auto; }
 .launch__cloud--1 { left: -10vmin; top: 41dvh; opacity: 0.62; }
 .launch__cloud--2 { right: -13vmin; top: 58dvh; width: clamp(140px, 40vmin, 340px); animation-duration: 46s; animation-direction: alternate-reverse; }
 .launch__cloud--3 { left: 14vw; top: 2dvh; width: clamp(90px, 22vmin, 200px); opacity: 0.3; animation-duration: 54s; }
@@ -181,38 +182,30 @@
 }
 .launch__ribbon-in span { color: #fff4c6; font-style: normal; font-size: 0.78em; }
 
-/* ---------------------------------------------------------------- HIMMEL */
-.launch__hero { position: relative; width: 100%; height: 100%; min-height: 0; display: flex; justify-content: center; align-items: flex-end; container-type: size; }
-/* Decorations around HIMMEL are sized from his own size: F = min(100cqh, 94vw) (the figure is square). */
-.launch__aura { position: absolute; left: 50%; bottom: 6%; width: min(96%, 520px); width: min(110cqw, 96cqh); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.5), rgba(255, 206, 238, 0.32) 30%, rgba(176, 156, 255, 0.24) 52%, transparent 70%); animation: l-aura 5s ease-in-out infinite alternate; }
-.launch__figure { position: relative; z-index: 2; flex: none; height: 100%; max-height: 94vw; aspect-ratio: 1; animation: l-float 6s ease-in-out infinite alternate; }
-.launch__himmel {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
-  filter: drop-shadow(0 10px 22px rgba(34, 16, 120, 0.45));
-  -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 98%);
-  mask-image: linear-gradient(180deg, #000 68%, transparent 98%);
-  transition: opacity 0.8s ease;
-}
-.launch__himmel3d { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
-.launch__himmel3d canvas { -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent 99%); mask-image: linear-gradient(180deg, #000 74%, transparent 99%); }
-.launch[data-himmel='3d'] .launch__himmel3d { opacity: 1; }
-.launch[data-himmel='3d'] .launch__himmel { opacity: 0; }
+/* ---------------------------------------------------------------- the book */
+.launch__hero { position: relative; width: 100%; height: 100%; min-height: 0; container-type: size; }
+.launch__aura { position: absolute; left: 50%; top: 52%; width: min(120cqw, 112cqh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.42), rgba(255, 206, 238, 0.26) 30%, rgba(176, 156, 255, 0.2) 52%, transparent 70%); animation: l-aura 5s ease-in-out infinite alternate; }
+.launch__bookwrap { position: absolute; inset: 0; z-index: 2; }
 
-.launch__castle { position: absolute; z-index: 1; left: 64%; bottom: 9%; width: 34%; max-width: 220px; left: min(50% + min(100cqh, 94vw) * 0.38, 100% - min(34cqh, 200px) * 0.62); bottom: 14cqh; width: min(34cqh, 200px); opacity: 0.9; }
+/* The 3D book (src/launch/book). The canvas is transparent; it fades in once it has drawn. */
+/* A little taller than the hero, and as wide as the screen on phones (the stage has 16px padding). */
+.launch__book3d { position: absolute; top: -4%; bottom: -2%; left: -16px; right: -16px; opacity: 0; transition: opacity 0.9s ease; }
+.launch[data-book='3d'] .launch__book3d { opacity: 1; }
+
+.launch__castle { position: absolute; z-index: 1; right: 1%; bottom: 20%; width: min(30cqh, 27cqw, 190px); opacity: 0.85; }
 .launch__windows { fill: #ffe4bd; filter: drop-shadow(0 0 3px #ffcf86); animation: l-glow 3.6s ease-in-out infinite alternate; }
 
-.launch__book { position: absolute; z-index: 1; left: 1%; top: 9%; width: 23%; max-width: 140px; rotate: -10deg; filter: drop-shadow(0 0 10px rgba(206, 188, 255, 0.85)); animation: l-bob 7s ease-in-out infinite alternate; }
-.launch__book svg { width: 100%; height: auto; }
-.launch__book-cover { fill: #7f63ef; }
-.launch__book-psi { font: 700 30px 'Plus Jakarta Sans Variable', 'Times New Roman', serif; fill: #6d4fe6; text-anchor: middle; }
-.launch__book-lines { fill: none; stroke: #b4a5f4; stroke-width: 2.4; stroke-linecap: round; }
+/* Small books floating in the distance. */
+.launch__minibook { position: absolute; z-index: 1; width: min(19cqw, 20cqh, 120px); opacity: 0.8; filter: drop-shadow(0 0 10px rgba(206, 188, 255, 0.85)); animation: l-bob 7s ease-in-out infinite alternate; }
+.launch__minibook svg { width: 100%; height: auto; }
+.launch__minibook-cover { fill: #7f63ef; }
+.launch__minibook-lines { fill: none; stroke: #b4a5f4; stroke-width: 2.4; stroke-linecap: round; }
+.launch__minibook--1 { left: 1%; top: 6%; rotate: -12deg; }
+.launch__minibook--2 { left: 3%; bottom: 16%; width: min(13cqw, 14cqh, 84px); opacity: 0.6; rotate: 10deg; animation-duration: 9s; animation-delay: -3s; }
+.launch__minibook--3 { right: 6%; top: 2%; width: min(11cqw, 12cqh, 70px); opacity: 0.55; rotate: 14deg; animation-duration: 8s; animation-delay: -5s; }
 
-.launch__swirl { position: absolute; z-index: 1; left: -6%; bottom: 4%; width: 112%; left: 50%; translate: -50% 0; width: min(116cqw, 112cqh); height: 62%; pointer-events: none; filter: drop-shadow(0 0 4px rgba(170, 232, 255, 0.95)); }
+.launch__swirl { position: absolute; z-index: 1; left: 50%; bottom: 4%; translate: -50% 0; width: min(116cqw, 112cqh); height: 62%; pointer-events: none; filter: drop-shadow(0 0 4px rgba(170, 232, 255, 0.95)); display: none; }
+.launch[data-book='css'] .launch__swirl, .launch[data-book='static'] .launch__swirl { display: block; }
 .launch__swirl--front { z-index: 3; }
 .launch__swirl path { fill: none; stroke: url(#lc-swirl); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 160 560; animation: l-flow 5.5s linear infinite; }
 .launch__swirl--front path { animation-delay: -2.75s; }
@@ -222,18 +215,80 @@
 .launch__bfly path { fill: url(#lc-wing); stroke: #fff; stroke-width: 0.9; }
 .launch__bfly-body { fill: #6650dd; }
 .launch__wing { transform-box: view-box; transform-origin: center; animation: l-flap 0.45s ease-in-out infinite alternate; }
-.launch__bfly--1 { left: 6%; top: 34%; }
-.launch__bfly--2 { right: 4%; top: 18%; width: clamp(26px, 7.4vmin, 46px); filter: drop-shadow(0 0 6px rgba(255, 170, 222, 0.95)); animation-duration: 13s; animation-delay: -4s; }
+.launch__bfly--1 { left: 4%; top: 36%; }
+.launch__bfly--2 { right: 4%; top: 16%; width: clamp(26px, 7.4vmin, 46px); filter: drop-shadow(0 0 6px rgba(255, 170, 222, 0.95)); animation-duration: 13s; animation-delay: -4s; }
 .launch__bfly--2 path { fill: url(#lc-wing-pink); }
-.launch__bfly--3 { left: 12%; bottom: 20%; width: clamp(24px, 6.6vmin, 42px); animation-duration: 15s; animation-delay: -7s; }
-.launch__bfly--4 { right: 12%; top: 52%; width: clamp(22px, 6vmin, 38px); animation-duration: 12s; animation-delay: -2s; }
+.launch__bfly--3 { left: 14%; bottom: 8%; width: clamp(24px, 6.6vmin, 42px); animation-duration: 15s; animation-delay: -7s; }
+.launch__bfly--4 { right: 10%; top: 50%; width: clamp(22px, 6vmin, 38px); animation-duration: 12s; animation-delay: -2s; }
 .launch__bfly--4 .launch__wing, .launch__bfly--2 .launch__wing { animation-duration: 0.52s; }
 
-.launch__puffs { position: absolute; z-index: 3; left: 50%; bottom: -3%; width: 120%; width: min(124cqw, 118cqh); height: 22%; height: 22cqh; translate: -50% 0; pointer-events: none; }
-.launch__puffs svg { position: absolute; bottom: 0; width: 44%; filter: drop-shadow(0 -4px 14px rgba(255, 255, 255, 0.35)); }
-.launch__puffs svg:nth-child(1) { left: 0; }
-.launch__puffs svg:nth-child(2) { left: 29%; width: 42%; bottom: -24%; }
-.launch__puffs svg:nth-child(3) { right: 0; }
+/*
+ * The CSS book: used where the 3D book cannot run (no WebGL, very low memory, or it did not draw
+ * in time), and, still and already open, when reduce motion is on. Its cover really turns on
+ * its spine (a CSS 3D rotation); the timings come from the same sequence as the 3D book
+ * (--lb-* custom properties, set by LaunchScreen.tsx).
+ */
+.lbook { position: absolute; left: 50%; bottom: 2%; width: min(94cqw, 118cqh, 560px); aspect-ratio: 4 / 3.45; translate: -50% 0; opacity: 0; visibility: hidden; }
+.launch[data-book='css'] .lbook, .launch[data-book='static'] .lbook { opacity: 1; visibility: visible; }
+.lbook__glow { position: absolute; left: 50%; top: 46%; width: 92%; aspect-ratio: 1.4; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 255, 0.55), rgba(196, 170, 255, 0.32) 50%, transparent); }
+.lbook__platform { position: absolute; left: 15%; right: 15%; bottom: 1%; height: 15%; border-radius: 50%; opacity: 0.7; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.6), rgba(200, 178, 255, 0.55) 45%, rgba(122, 96, 232, 0.5) 75%, rgba(122, 96, 232, 0)); box-shadow: 0 0 0 2px rgba(185, 233, 255, 0.45), 0 0 26px rgba(160, 140, 255, 0.75); }
+.lbook__float { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 4 / 3; }
+.lbook__stage { position: absolute; inset: 0; perspective: 1100px; translate: -25% 0; }
+.lbook__open { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; filter: drop-shadow(0 12px 18px rgba(30, 12, 110, 0.45)); }
+.lbook__cover { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: 0 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 12px 18px rgba(30, 12, 110, 0.45)); }
+.lbook__cover svg { width: 100%; height: 100%; }
+.lbook__board { fill: url(#lb-board); stroke: url(#lb-gold); stroke-width: 2.5; }
+.lbook__edge { fill: #efe3cf; stroke: rgba(150, 120, 90, 0.35); stroke-width: 1; }
+.lbook__page--l { fill: url(#lb-page-l); }
+.lbook__page--r { fill: url(#lb-page-r); }
+.lbook__gutter { fill: rgba(110, 80, 180, 0.16); }
+.lbook__notes path { fill: none; stroke: rgba(110, 84, 190, 0.45); stroke-width: 2.4; stroke-linecap: round; }
+.lbook__notes .lbook__curve { stroke: rgba(90, 60, 190, 0.8); stroke-width: 3; }
+.lbook__rays { opacity: 0; }
+.lbook__rays path { fill: url(#lb-ray); }
+.lbook__ink { opacity: 0; }
+.lbook__psi { font: 700 64px Georgia, 'Times New Roman', serif; fill: #d9a442; text-anchor: middle; filter: drop-shadow(0 0 6px rgba(255, 200, 110, 0.9)); }
+.lbook__word { font: italic 700 22px Georgia, 'Times New Roman', serif; fill: #3f1db0; text-anchor: middle; }
+.lbook__flourish { fill: none; stroke: #c99634; stroke-width: 2; }
+.lbook__cover-pages { fill: #f3e8d4; stroke: rgba(150, 120, 90, 0.4); }
+.lbook__cover-board { fill: url(#lb-board); stroke: rgba(255, 255, 255, 0.25); }
+.lbook__cover-frame { fill: none; stroke: url(#lb-gold); stroke-width: 3; }
+.lbook__cover-frame--thin { stroke-width: 1.2; }
+.lbook__cover-psi { font: 700 76px Georgia, 'Times New Roman', serif; fill: url(#lb-gold); text-anchor: middle; }
+.lbook__cover-title { font: italic 600 17px Georgia, 'Times New Roman', serif; fill: url(#lb-gold); text-anchor: middle; }
+.lbook__cover-arrow { fill: none; stroke: #f0c76c; stroke-width: 2; }
+.lbook__burst { position: absolute; left: 50%; top: 36%; width: 70%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 236, 200, 0.6) 30%, rgba(214, 196, 255, 0.35) 60%, transparent); }
+
+/* Animated: appear → awaken (the Ψ glows, the book trembles) → open → reveal → idle. */
+.launch[data-book='css'] .lbook__float { animation: lb-appear var(--lb-appear, 0.5s) cubic-bezier(0.2, 0.8, 0.2, 1) both, l-float 6s var(--lb-idle-at, 3s) ease-in-out infinite alternate; }
+.launch[data-book='css'] .lbook__platform { animation: lb-glow-up var(--lb-awaken, 0.5s) var(--lb-awaken-at, 0.5s) ease-out both; }
+.launch[data-book='css'] .lbook__cover-psi { animation: lb-psi var(--lb-awaken, 0.5s) var(--lb-awaken-at, 0.5s) ease-out both; }
+.launch[data-book='css'] .lbook__stage { animation: lb-center var(--lb-open, 1.2s) var(--lb-open-at, 1s) cubic-bezier(0.65, 0, 0.35, 1) both; }
+.launch[data-book='css'] .lbook__cover { animation: lb-shake var(--lb-awaken, 0.5s) var(--lb-awaken-at, 0.5s) linear, lb-cover-open var(--lb-open, 1.2s) var(--lb-open-at, 1s) cubic-bezier(0.65, 0, 0.35, 1) both; }
+.launch[data-book='css'] .lbook__open { animation: lb-fade-in calc(var(--lb-open, 1.2s) * 0.4) var(--lb-open-at, 1s) ease-out both; }
+.launch[data-book='css'] .lbook__ink { animation: lb-ink var(--lb-reveal, 0.7s) var(--lb-reveal-at, 2.2s) ease-out both; }
+.launch[data-book='css'] .lbook__rays { animation: lb-rays var(--lb-reveal, 0.7s) var(--lb-reveal-at, 2.2s) ease-out both; }
+.launch[data-book='css'] .lbook__burst { animation: lb-burst calc(var(--lb-reveal, 0.7s) * 1.4) var(--lb-reveal-at, 2.2s) ease-out both; }
+/* Still and open (reduce motion). */
+.launch[data-book='static'] .lbook__stage { translate: 0 0; }
+.launch[data-book='static'] .lbook__cover { display: none; }
+.launch[data-book='static'] .lbook__open, .launch[data-book='static'] .lbook__ink, .launch[data-book='static'] .lbook__rays { opacity: 1; }
+.launch[data-book='static'] .lbook__platform { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .launch[data-book='pending'] .lbook { opacity: 1; visibility: visible; }
+  .launch[data-book='pending'] .lbook__stage { translate: 0 0; }
+  .launch[data-book='pending'] .lbook__cover { display: none; }
+  .launch[data-book='pending'] .lbook__open, .launch[data-book='pending'] .lbook__ink, .launch[data-book='pending'] .lbook__rays { opacity: 1; }
+}
+.reduce-motion .launch[data-book='pending'] .lbook { opacity: 1; visibility: visible; }
+.reduce-motion .launch[data-book='pending'] .lbook__stage { translate: 0 0; }
+.reduce-motion .launch[data-book='pending'] .lbook__cover { display: none; }
+.reduce-motion .launch[data-book='pending'] .lbook__open, .reduce-motion .launch[data-book='pending'] .lbook__ink, .reduce-motion .launch[data-book='pending'] .lbook__rays { opacity: 1; }
+
+/* Leaving: a last burst of light from the book, the sky brightens, then everything fades. */
+.launch::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; background: radial-gradient(62% 46% at 50% 46%, rgba(255, 250, 255, 0.9), rgba(228, 216, 255, 0.6) 45%, rgba(200, 182, 255, 0.3) 78%); transition: opacity 0.45s ease; }
+.launch--out::after { opacity: 0.7; }
+.launch--out[data-book='css'] .lbook__burst, .launch--out[data-book='static'] .lbook__burst { animation: lb-burst 0.9s ease-out both; }
 
 /* ---------------------------------------------------------------- progress */
 .launch__panel {
@@ -294,7 +349,7 @@
 .launch__tagline::after { background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), transparent); }
 
 /* ---------------------------------------------------------------- other shapes */
-/* Phones and small windows held sideways: HIMMEL on the left, title and progress on the right. */
+/* Phones and small windows held sideways: the book on the left, title and progress on the right. */
 @media (orientation: landscape) and (max-height: 560px) {
   .launch {
     --title: min(9vw, 12.5dvh, 80px);
@@ -350,16 +405,28 @@
   82% { opacity: 0.7; }
   100% { translate: -10px -92dvh; rotate: -6deg; opacity: 0; }
 }
+@keyframes lb-appear { from { opacity: 0; translate: 0 22px; scale: 0.9; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes lb-glow-up { from { opacity: 0.7; } to { opacity: 1; } }
+@keyframes lb-psi { from { filter: none; } to { filter: drop-shadow(0 0 4px #fff1c2) drop-shadow(0 0 12px rgba(255, 205, 110, 0.95)); } }
+@keyframes lb-shake { 0%, 100% { rotate: 0deg; } 20% { rotate: -0.6deg; } 40% { rotate: 0.8deg; } 60% { rotate: -1.1deg; } 75% { rotate: 1.2deg; } 90% { rotate: -0.8deg; } }
+@keyframes lb-center { from { translate: -25% 0; } to { translate: 0 0; } }
+@keyframes lb-cover-open { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+@keyframes lb-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lb-ink { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+@keyframes lb-rays { from { opacity: 0; } to { opacity: 0.9; } }
+@keyframes lb-burst { 0% { opacity: 0; scale: 0.4; } 18% { opacity: 1; } 100% { opacity: 0; scale: 1.5; } }
 @keyframes l-busy { from { translate: 0 0; } to { translate: 194% 0; } }
 @keyframes l-tip { 0%, 100% { scale: 0.85; rotate: 0deg; } 50% { scale: 1.12; rotate: 45deg; } }
 
 @media (prefers-reduced-motion: reduce) {
   .launch, .launch * { animation: none !important; }
   .launch { transition-duration: 0.2s, 0s; transition-delay: 0s, 0.2s; }
-  .launch__stage, .launch__bar, .launch__himmel, .launch__himmel3d { transition: none !important; }
+  .launch__stage, .launch__bar, .launch__book3d, .launch::after { transition: none !important; }
+  .launch--out::after { opacity: 0; }
   .launch__bar.is-busy { width: 100%; opacity: 0.45; }
 }
 .reduce-motion .launch, .reduce-motion .launch * { animation: none !important; }
 .reduce-motion .launch { transition-duration: 0.2s, 0s; transition-delay: 0s, 0.2s; }
-.reduce-motion .launch__stage, .reduce-motion .launch__bar, .reduce-motion .launch__himmel, .reduce-motion .launch__himmel3d { transition: none !important; }
+.reduce-motion .launch__stage, .reduce-motion .launch__bar, .reduce-motion .launch__book3d, .reduce-motion .launch::after { transition: none !important; }
+.reduce-motion .launch--out::after { opacity: 0; }
 .reduce-motion .launch__bar.is-busy { width: 100%; opacity: 0.45; }

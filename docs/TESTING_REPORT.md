@@ -2,7 +2,7 @@
 
 What was actually tested, how, and the results. Anything not listed as tested here should be treated as **untested**. Open blockers are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
-**Date:** 2026-12-14 · **Commit:** see `git log` (this report is updated with each release).
+**Date:** 2026-12-17 · **Commit:** see `git log` (this report is updated with each release).
 
 ## Test environment
 
@@ -21,8 +21,8 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Suite | Result |
 |---|---|
 | Type-check (`tsc -b`) | Pass |
-| Unit and integration (`npm test`, Vitest) | **31 files, 281 tests passing** (1 file of opt-in live tests skipped) |
-| End-to-end (`npm run test:e2e`, Playwright) | Full run on the dreamy launch screen: **126 passed, 0 failed, 102 skipped** (skipped: duplicates on the phone project, and the opt-in offline-AI test). The run before it found 3 failures (a test still expecting the old splash colour, a 3D blink that came too late, and a 6 px scroll during the chat's entrance); all were fixed, as listed under Bugs found, before this run. The release before (the full-screen chat): 119 passed, 1 failed (fixed and rerun). |
+| Unit and integration (`npm test`, Vitest) | **34 files, 304 tests passing** (1 file of opt-in live tests skipped) |
+| End-to-end (`npm run test:e2e`, Playwright) | Final full run on the 3D book launch screen: **131 passed, 1 failed, 108 skipped** (skipped: duplicates on the phone project, and the opt-in offline-AI test). The one failure was the chat's scroll-back check at iPad landscape ("Question 1" not in view after scrolling the conversation to the top): it passed 5 of 5 times when repeated (and its group 40 of 40); it is in the chat, which this release did not change, and stays open as an intermittent test failure under load. The run before it: 129 passed, 3 failed (the new offline-reopen test reloaded too early; two older tests read too early, see Bugs found); all three were fixed and passed on repeat. The release before (the dreamy launch screen): 126 passed, 0 failed. |
 | Offline AI end-to-end (opt-in, real 363 MB model download) | **1 passed** in an earlier release. Not rerun for the full-screen chat: its last check now reads HIMMEL's status from the chat header (the top bar is hidden there). |
 | Production build (`npm run build`) | Pass. Content: 1,500 valid questions, 1,491 exam-ready, 0 structural errors. |
 | Live AI gateway → Groq | **Pass** (chat and JSON mode) |
@@ -53,7 +53,7 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Planner | Rest days, subject weighting, exam-day stop, valid iCalendar export (`planner.test`) | Pass (logic; page loads in the sweeps) |
 | HIMMEL identity | Official introduction (see below), no tutor "KYLE" on any page, name origin, old `/kyle` links (`himmel.spec`, `intro.spec`, `persona.test`) | Pass |
 | 3D avatar | Lip sync follows speech, pause and resume, mute, greeting, never during exams, 2D fallback without WebGL (`kyle-avatar*.spec`) | Pass (software WebGL) |
-| App icon and launch screen | Manifest, icon sizes and alpha, favicons; the dreamy launch screen: real progress, 5-second minimum, slow start, errors, 3D HIMMEL, reduced motion, 11 sizes (`app-icon.spec`, `launchTiming.test`) | Pass |
+| App icon and launch screen | Manifest, icon sizes and alpha, favicons; the magical 3D book launch screen: real progress, 10-second first launch and 5-second later launches (refresh, reopen, offline), slow start, errors, the HIMMEL introduction afterwards, clearing data, the 3D opening sequence, the CSS and still books, reduced motion, 11 sizes (`app-icon.spec`, `launchTiming.test`, `firstLaunch.test`, `bookMode.test`, `bookTimeline.test`) | Pass |
 
 ## AI testing
 
@@ -132,32 +132,51 @@ Screenshots were also checked at 360×740 (empty, table, 3D view, settings in da
 open, speaking), 740×360 landscape, a 768×1024 tablet and 1366×768 desktop (light and dark).
 Real phones were **not** used: see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
-## Launch screen (dreamy scene with HIMMEL)
+## Launch screen (the magical 3D Psychology book)
 
-`app-icon.spec` (Playwright, desktop Chromium; phone sizes with touch emulation) and
-`launchTiming.test` (unit). The scene is static HTML and CSS in `index.html` (no images except
-HIMMEL's portrait), so it paints before any app code runs; `src/launch/LaunchScreen.tsx` then
-writes the real start-up progress into it and fades it into the app.
+`app-icon.spec` (Playwright, desktop Chromium with software WebGL; phone sizes with touch
+emulation) and the unit tests `launchTiming.test`, `firstLaunch.test`, `bookMode.test`,
+`bookTimeline.test` and `backup.test`. The sky, castle, butterflies, title and progress panel are
+static HTML and CSS in `index.html`, so they paint before any app code runs;
+`src/launch/LaunchScreen.tsx` writes the real start-up progress into them, chooses how to draw the
+book and fades into the app. The 3D book (`src/launch/book/`: `StartupScene`, `MagicalBook3D`,
+`MagicalParticles`, `MagicalEnergyRings`, the `bookTimeline` state machine) is three.js / React
+Three Fiber, loaded as a separate chunk. HIMMEL is no longer on the launch screen.
+
+**Acceptance tests (the seven requested):**
+
+| # | What | Result |
+|---|---|---|
+| 1 | Fresh installation on a slow connection (900 KB/s): `data-first-launch="true"`; the book, "AFLR RPm", "The RPm Journey", "Loading for the Future RPm…" and the tagline show, with no picture of HIMMEL; the steps appear in order (Preparing your journey… → Opening your study space… → Checking study materials… → Downloading study materials… → Saving to this device… → Ready); values only rise; at least 3 intermediate download values; 100 % only with "Ready"; the app underneath is `inert`; the first launch is **not** marked completed while it plays; the screen leaves **≥ 10 s** after it first painted, never before "Ready", and within 1.5 s of both; then the HIMMEL introduction opens. Afterwards the database holds `hasCompletedFirstLaunch: true` and the onboarding record has no `introCompletedAt` | Pass |
+| 2 | Refresh after the first launch (which itself took ≥ 10 s): `data-first-launch="false"`, no download step, the work finished in under 4 s, the screen leaves between **5 and 6.5 s**, the fade takes < 2.5 s | Pass |
+| 3 | Close and reopen: every page of the browser profile closed, a new page opens the app: 5 to 6.5 s, then the introduction | Pass (same browser profile, emulated; not an installed app on a device) |
+| 4 | Offline reopening: after the service worker took control, the network is switched off and the app reloaded: 5 to 6.5 s, start-up reaches "Ready" from the cached files and IndexedDB, and the app opens (introduction, then the dashboard) | Pass |
+| 5 | Slow start: with the question bank held back past 11.5 s (beyond the 10 s minimum) the screen stays up, still says "Downloading study materials…", the bar is below 100 % and the first launch is not marked completed; once released, it leaves within 1.5 s of "Ready" | Pass |
+| 6 | The HIMMEL introduction: it opens after the first launch; a refresh before finishing it gives the 5 s launch and the introduction again (the launch record never marks it); once skipped, a refresh gives the 5 s launch straight into the dashboard | Pass |
+| 7 | Clearing the data: Settings → **Delete all data on this device** → the app restarts with `data-first-launch="true"` and a launch of **≥ 10 s**, then the introduction. Clearing the site's data in the browser (DevTools `Storage.clearDataForOrigin`) also gives `data-first-launch="true"` | Pass |
+
+**The book and the rest of the screen:**
 
 | What | Result |
 |---|---|
-| First launch on a slow connection (900 KB/s): HIMMEL's portrait, "AFLR RPm", "The RPm Journey", "Loading for the Future RPm…" and the tagline show; the steps appear in order (Preparing your journey… → Opening your study space… → Checking study materials… → Downloading study materials… → Saving to this device… → Ready); values only rise; the download reports at least 3 intermediate byte counts; 100 % appears only with "Ready"; the app underneath is `inert`; the screen leaves ≥ 5 s after it first painted and never before "Ready"; then the introduction starts and the launch screen is removed | Pass |
-| Returning launch: no download step; the work finished in well under 4 s, the screen still stays 5 s, then leaves within 1.5 s of the minimum; the app is already rendered underneath and the fade takes < 2.5 s | Pass |
-| Slow start: with the question bank held back past 6 s, the screen stays (no fade, < 100 %) and leaves within 1.5 s of the work finishing | Pass |
-| Error: with the question bank unreachable, the error and **Try again** show within 4 s (no minimum wait); Try again then finishes and opens the introduction | Pass |
-| Before the app code loads: the scene, HIMMEL's portrait (decoded) and "Preparing your journey…" with an indeterminate bar (no value) | Pass |
-| Reduced motion, from the system or the app's setting: HIMMEL's float, sparkles, butterfly wings, clouds, swirl and the bar's animation are all off | Pass |
-| Desktop: the 3D HIMMEL replaces the portrait before 5 s, waves and blinks (sampled every frame until the screen leaves), and the screen still leaves between 5 and 7 s | Pass (software WebGL) |
-| Phone (touch, model not downloaded): the launch screen never requests the 3D model; the portrait stays | Pass |
-| Sizes 320×568, 360×800, 390×844, 430×932, 768×1024, 1024×1366, 1280×800, 1440×900, 1920×1080, 740×360, 844×390: title, ribbon, progress and tagline fully on screen and not overlapping; HIMMEL at least 160 px tall (40 % of the height in landscape); no sideways scrolling; then the app starts with no console errors | Pass |
-| Timing rules (unit): 5 s from the recorded start; no wait once the work took longer; tests may shorten the minimum but never lengthen it; progress clamped to 0–100 | Pass |
+| Desktop 3D book, sampled on every animation frame until the screen has gone: the scene draws before 4.5 s; phases in order closed → awakening → opening → revelation → idle → transition; it starts closed (cover angle 0); the cover only ever opens and lies open at π − 0.2 rad; the Ψ is dim while closed and lights up (glow > 0.9) once awake; the loose pages turn; "Psychometrician" is fully revealed in the idle phase; the full sequence (idle after > 3.1 s) on the first launch and the book holds open > 1.5 s before leaving; it stays open through the burst and fade; leaves between 10 and 11.5 s; the canvas and its debug hook are gone afterwards | Pass (software WebGL) |
+| Desktop 3D book on the next launch: the short sequence (idle by 2.9 s plus one slow frame), the same checks, 5 to 6.5 s | Pass (software WebGL) |
+| Without WebGL: the CSS book is used (`data-book="css"`, full sequence on a first launch); its cover starts flat, passes the upright middle and ends turned 180° on its spine; the word shows; no canvas; ≥ 10 s | Pass |
+| Reduced motion (system setting or the app's setting), before any script: sparkles, butterfly wings, clouds, small books, aura and the bar's animation are off, and the book is shown already open with the word showing | Pass |
+| Reduced motion with the app running: `data-book="static"`, no 3D canvas | Pass |
+| A start-up error: shown within 4 s with **Try again** (no minimum wait), the first launch is not marked completed; Try again finishes and opens the introduction | Pass |
+| Before the app code loads: the scene, the book's accessible label, "Preparing your journey…" and an indeterminate bar (no value) | Pass |
+| Phone: starting the app requests no 3D model or AI model file (`.glb`, `.gltf`, `.gguf`, `.onnx`, `.safetensors`, Hugging Face) | Pass |
+| Sizes 320×568, 360×800, 390×844, 430×932, 768×1024, 1024×1366, 1280×800, 1440×900, 1920×1080, 740×360, 844×390: title, ribbon, progress and tagline fully on screen and not overlapping; the book fully on screen, centred in its area, not overlapping the progress panel and a good size; no sideways scrolling; then the app starts with no console errors | Pass (CSS book: the tests shorten the minimum, too short to start the 3D scene) |
+| Unit: 10 s first / 5 s later minimum, tests may only lower it; the first-launch record (fresh install, already-installed app, completed only on request, never touches the onboarding record, deleting the database restores the first launch, a storage error gives the 5 s launch); renderer choice and device tiers; the timeline (phase order, fitting to the time left, cover never closes, pages, flutter); a backup restore keeps the launch record | Pass |
 
-Screenshots were checked at 320×568, 360×740, 390×844, 740×360, 844×390, 768×1024, 1024×1366,
-1366×768 and 1920×1080, while downloading, with the 3D HIMMEL waving, and after the fade.
-The rest of the suite skips the 5-second minimum (`window.__aflrLaunchMinMs = 0`, set by the test
+Screenshots of the 3D book were checked at 390×844, 360×740, 844×390, 768×1024, 1366×768 and
+1920×1080, from closed to open, and of the CSS and still books on phone and desktop. All of this is **desktop Chromium emulation**; smoothness on real phones and
+tablets is not known (see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)).
+The rest of the suite skips the minimum (`window.__aflrLaunchMinMs = 0`, set by the test
 fixtures; the app only ever lets it be lowered); the tests above keep the real minimum.
-The user's reference picture guided the look; it is not used as an image (its progress bar is
-painted at a fixed point, which would be fake progress).
+The user's reference picture guided the look; it is not used as an image (a static open-book
+picture would not be an opening animation, and its progress bar is painted at a fixed point).
 
 ## Faith persona testing (Christ-centered HIMMEL)
 
@@ -222,6 +241,15 @@ None were available, so none are marked as passed. Fill in this table when testi
 | Launch screen screenshots | A pale band crossed the bottom clouds behind the tagline (each cloud shape had its own gradient, so the flat base started light). | The base is one solid colour. |
 | Launch screen screenshots | On a tall tablet (1024×1366) HIMMEL was capped at 580 px and looked lost; on desktop the front clouds hid his chest. | His size follows the screen, and the clouds, swirl and castle are sized from his size (container units). |
 | `app-icon.spec` (3D launch test) | The 3D HIMMEL never blinked on the launch screen: the "happy" expression closes the eyes, which suppresses blinks. Then, in the full run, his first natural blink (at a random 0.8–2.8 s) often came after the launch screen had gone. | He uses the "friendly" smile (eyes open) there, and blinks 1.1 s after appearing (once the crossfade from the portrait is done), then at his usual pace; unit test added. |
+| 3D book screenshots | The revelation's burst of light washed the open pages out to white. | Lights, burst, page glow and rays toned down; the word stays readable through the burst. |
+| 3D book screenshots | An energy ring passing in front of the word erased letters ("Psychomet ician"). | The rings are dimmer and coloured, so the ink shows through. |
+| 3D book screenshots (phones) | The open book was cut off at the sides: the canvas was wider than the screen. | The canvas fits the screen and the camera frames the open book's full width for any screen shape. |
+| 3D book screenshots (phones) | Large sparkles sat on top of the word. | Smaller sparkles. |
+| 3D book screenshots (phones held sideways) | The top of the open book touched the screen edge. | More room above the book in the camera's frame. |
+| 3D book screenshots | The light rays' overlapping bases made a bright blob in the book's gutter. | Each ray fades in from its base. |
+| Test-suite review | With the minimum shortened for tests, every test would have loaded the 3D scene. | The 3D book starts only with at least 1.5 s of the minimum left; otherwise the CSS book is used (real launches always have 5 or 10 s). |
+| `app-icon.spec` (new launch tests) | Four mistakes in the new tests themselves: a 3D phase change is logged on the first frame after it, so a slow software-WebGL frame made it look late; the model-file check flagged the avatar's small manifest; the book was checked as centred on the screen instead of in its own area (landscape); the offline test reloaded before the service worker was active. | Tests fixed (a one-frame allowance, model files only, centred in its area, wait for the active service worker). |
+| Full run (`study-tools.spec`, `voice.spec`) | Two older tests failed once each and passed on every repeat: one read the page once, just before the imported questions appeared; one reloaded before the new volume had been saved to the database. | Both now wait (for the questions to appear, and for the saved volume). |
 | `chat-layout.spec` (full run) | For the first 320 ms on the chat, the page could scroll by 6 px: every page slides up 6 px as it appears, and the app now appears under the fading launch screen, so the test measured during that slide. | The chat page fades in without the slide. |
 | `chat-layout.spec` (full-screen chat) | On tablets and desktop the page scrolled by 12 px: the chat panel's top margin "collapsed" through its parents and pushed the whole page down. | `main` is its own formatting context on the chat page. |
 | `chat-layout.spec` | "Local AI Only" was shown twice in the chat header (the status already says it). | One status chip. |

@@ -1,4 +1,4 @@
-import { db, USER_QUESTION_SOURCES, USER_TABLES, type UserTable } from '@/db/db';
+import { db, isDeviceMetaKey, USER_QUESTION_SOURCES, USER_TABLES, type UserTable } from '@/db/db';
 import { invalidateQuestionCache } from '@/db/content';
 import { invalidateKnowledge } from '@/ai/rag';
 import type { Question, ReviewLogEntry, StudyLogEntry } from '@/types';
@@ -160,16 +160,17 @@ export async function restorePayload(p: BackupPayload, mode: 'replace' | 'merge'
   await db.transaction('rw', [...USER_TABLES.map((t) => db.table(t)), db.questions], async () => {
     if (mode === 'replace') {
       for (const t of USER_TABLES) {
-        // Keep this device's content bookkeeping (seeded bank version) so it still boots offline.
-        if (t === 'meta') await db.meta.filter((r) => !String(r.key).startsWith('content')).delete();
+        // Keep this device's own bookkeeping (seeded bank version, first-launch record) so it
+        // still boots offline and does not replay the first-launch welcome.
+        if (t === 'meta') await db.meta.filter((r) => !isDeviceMetaKey(r.key)).delete();
         else await db.table(t).clear();
       }
       await db.questions.where('source').anyOf([...USER_QUESTION_SOURCES]).delete();
     }
     for (const [name, rows] of Object.entries(p.tables)) {
       let list = rows as Record<string, unknown>[];
-      // Keep this device's content bookkeeping so bank content is not re-seeded unnecessarily.
-      if (name === 'meta') list = list.filter((r) => !String(r.key).startsWith('content'));
+      // Keep this device's own bookkeeping (content version, first-launch record).
+      if (name === 'meta') list = list.filter((r) => !isDeviceMetaKey(r.key));
       if (mode === 'merge' && name === 'studyLog') {
         await mergeStudyLog(list as unknown as StudyLogEntry[]);
         continue;

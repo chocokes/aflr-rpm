@@ -51,6 +51,18 @@ describe('backup and restore', () => {
     expect(await db.studyLog.count()).toBe(2);
   });
 
+  it('restoring a backup never replays the first-launch welcome or takes another device\'s record', async () => {
+    // A backup made on a device whose first launch had not finished yet…
+    await db.meta.put({ key: 'launch', value: { hasCompletedFirstLaunch: false } });
+    const p = await openBackup(parseBackupFile((await roundTrip()).text));
+    // …restored here, where the first launch is done.
+    await db.meta.put({ key: 'launch', value: { hasCompletedFirstLaunch: true } });
+    await restorePayload(p, 'replace');
+    expect((await db.meta.get('launch'))?.value).toEqual({ hasCompletedFirstLaunch: true });
+    await restorePayload(p, 'merge');
+    expect((await db.meta.get('launch'))?.value).toEqual({ hasCompletedFirstLaunch: true });
+  });
+
   it('merging the same backup twice does not inflate study time or duplicate review events', async () => {
     const p = await openBackup(parseBackupFile((await roundTrip()).text));
     await restorePayload(p, 'merge');

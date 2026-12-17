@@ -12,19 +12,16 @@ import { kyleSpeech } from '@/kyle/speech/controller';
 import { emptyWeights } from '@/kyle/visemes';
 import type { Expression } from '@/kyle/expressions';
 import { KyleRig } from './rig';
-import { BONES } from './rigMap';
 import { QUALITY, type QualityTier } from './capabilities';
 import type { LoadedModel } from './loadModel';
 
-export type Framing = 'portrait' | 'upper' | 'launch';
+export type Framing = 'portrait' | 'upper';
 
 const FRAMES: Record<Framing, { cy: number; h: number; w: number }> = {
   // Head and shoulders, for compact views.
   portrait: { cy: 1.62, h: 0.46, w: 0.46 },
   // Upper body with room for gestures, for the large intro / chat panel.
   upper: { cy: 1.38, h: 1.04, w: 0.9 },
-  // Launch screen: upper body with the bigger "chibi" head and room for the waving hand.
-  launch: { cy: 1.45, h: 1.06, w: 0.94 },
 };
 const FOV = 30;
 const NEUTRAL = emptyWeights();
@@ -43,12 +40,6 @@ export interface KyleCanvasProps {
   /** False while off-screen or hidden: no frames are drawn. */
   active: boolean;
   debugId?: string;
-  /** Not bound to speech: wave hello every this many seconds (launch screen). */
-  greetEvery?: number;
-  /** Scales the head bone for a cute, chibi-like look (launch screen only; 1 = as modelled). */
-  headScale?: number;
-  /** Seconds until the first blink (default: at random, 0.8–2.8 s). */
-  firstBlinkAt?: number;
   onFirstFrame?: () => void;
   onContextLost?: () => void;
   onDowngrade?: (tier: QualityTier) => void;
@@ -78,20 +69,18 @@ export default function KyleCanvas(props: KyleCanvasProps) {
   );
 }
 
-function Kyle({ model, framing, quality, adaptive, bindSpeech, expression, reducedMotion, active, debugId, greetEvery, headScale, firstBlinkAt, onFirstFrame, onDowngrade }: KyleCanvasProps) {
+function Kyle({ model, framing, quality, adaptive, bindSpeech, expression, reducedMotion, active, debugId, onFirstFrame, onDowngrade }: KyleCanvasProps) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const size = useThree((s) => s.size);
   const invalidate = useThree((s) => s.invalidate);
   const setDpr = useThree((s) => s.setDpr);
-  const rig = useMemo(() => new KyleRig(model.scene, model.animations, { firstBlink: firstBlinkAt }), [model, firstBlinkAt]);
+  const rig = useMemo(() => new KyleRig(model.scene, model.animations), [model]);
   const talking = useRef(false);
   const frames = useRef(0);
   const tier = useRef<QualityTier>(quality);
   const perf = useRef({ sum: 0, n: 0, strikes: 0 });
   const props = useRef({ bindSpeech, expression, reducedMotion });
   props.current = { bindSpeech, expression, reducedMotion };
-  const greet = useRef({ t: 0, n: 0 });
-  const head = useMemo(() => (headScale && headScale !== 1 ? model.scene.getObjectByName(BONES.head) ?? null : null), [model, headScale]);
 
   useEffect(() => () => rig.dispose(), [rig]);
 
@@ -149,15 +138,8 @@ function Kyle({ model, framing, quality, adaptive, bindSpeech, expression, reduc
         intent = snap.segments[snap.index]?.intent;
         cue = `${snap.loadId}:${snap.index}`;
       }
-    } else if (greetEvery) {
-      // A friendly wave shortly after appearing, then again every few seconds.
-      const g = greet.current;
-      g.t += delta;
-      if (g.t >= (g.n === 0 ? 0.6 : greetEvery)) { g.t = 0; g.n++; }
-      if (g.n > 0) { intent = 'greeting' as const; cue = `greet:${g.n}`; }
     }
     rig.update({ dt: delta, visemes, talking: isTalking, expression: expr, intent, cue, reducedMotion: p.reducedMotion });
-    if (head && headScale) head.scale.setScalar(headScale);
     talking.current = isTalking;
     frames.current++;
     if (frames.current === 2) onFirstFrame?.();

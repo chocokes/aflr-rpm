@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/db';
 import { defaultProfile, defaultSettings, mergeSettings } from '@/db/defaults';
 import { ensureContent, type ContentStep } from '@/db/content';
+import { readFirstLaunch } from '@/launch/firstLaunch';
 import type { Profile, Settings, ThemePref } from '@/types';
 
 /** Progress of the real start-up work (no timers): `value` runs from 0 to 1. */
@@ -24,6 +25,8 @@ function stepProgress(step: keyof typeof STEP_RANGE, fraction = 0): BootProgress
 interface AppState {
   ready: boolean;
   bootError: string | null;
+  /** True on the first launch on this device, false afterwards; null until the database has been read. */
+  firstLaunch: boolean | null;
   bootProgress: BootProgress;
   profile: Profile;
   settings: Settings;
@@ -58,6 +61,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [bootError, setBootError] = useState<string | null>(null);
   const [bootProgress, setBootProgress] = useState<BootProgress>(() => stepProgress('open'));
   const [bootKey, setBootKey] = useState(0);
+  const [firstLaunch, setFirstLaunch] = useState<boolean | null>(null);
   const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
   const [systemDark, setSystemDark] = useState(systemPrefersDark());
 
@@ -71,6 +75,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         setBootError(null);
         setBootProgress(stepProgress('open'));
         await db.open();
+        // Before the study materials are installed: that is how an app set up before this
+        // record existed is told apart from a brand-new one. Read once per page load.
+        const first = await readFirstLaunch();
+        if (!cancelled) setFirstLaunch((cur) => cur ?? first);
         await db.transaction('rw', db.profile, db.settings, async () => {
           if (!(await db.profile.get('me'))) await db.profile.put(defaultProfile());
           const s = await db.settings.get('app');
@@ -123,6 +131,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const value: AppState = {
     ready: ready && !!profile && !!settings,
     bootError,
+    firstLaunch,
     bootProgress,
     profile: profile ?? defaultProfile(),
     settings: effectiveSettings,

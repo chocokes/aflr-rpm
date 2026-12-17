@@ -28,7 +28,7 @@
     <!-- Launch screen (outside #root, so React never re-creates it). Pure HTML and CSS
          (src/launch.css), so it paints before any app code runs; src/launch/LaunchScreen.tsx then
          drives it with the real start-up progress and fades it into the app. -->
-    <div id="aflr-launch" class="launch" data-testid="splash" data-state="loading" data-himmel="portrait">
+    <div id="aflr-launch" class="launch" data-testid="splash" data-state="loading" data-book="pending">
       <svg class="launch__defs" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="lc-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#efe6ff"/><stop offset="1" stop-color="#cbb8ff"/></linearGradient>
@@ -40,6 +40,11 @@
           <radialGradient id="lc-planet" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9ddff"/><stop offset=".5" stop-color="#a98cf5"/><stop offset="1" stop-color="#5a3fc4"/></radialGradient>
           <linearGradient id="lc-castle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f5ad8"/><stop offset="1" stop-color="#3d2b98"/></linearGradient>
           <linearGradient id="lc-book" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1ff"/><stop offset="1" stop-color="#cdbdff"/></linearGradient>
+          <linearGradient id="lb-board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c46de"/><stop offset=".5" stop-color="#4a27b3"/><stop offset="1" stop-color="#2c1478"/></linearGradient>
+          <linearGradient id="lb-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#f6d27e"/><stop offset=".7" stop-color="#d6a548"/><stop offset="1" stop-color="#f3cd78"/></linearGradient>
+          <linearGradient id="lb-page-l" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#d8c8f2"/><stop offset=".12" stop-color="#f6efe2"/><stop offset="1" stop-color="#fffbf2"/></linearGradient>
+          <linearGradient id="lb-page-r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8c8f2"/><stop offset=".12" stop-color="#f6efe2"/><stop offset="1" stop-color="#fffbf2"/></linearGradient>
+          <linearGradient id="lb-ray" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff4da" stop-opacity=".9"/><stop offset="1" stop-color="#e6d8ff" stop-opacity="0"/></linearGradient>
           <linearGradient id="lc-orbit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fe3ff" stop-opacity="0"/><stop offset=".3" stop-color="#9fdcff" stop-opacity=".85"/><stop offset=".75" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity=".2"/></linearGradient>
         </defs>
       </svg>
@@ -71,15 +76,39 @@
         <div class="launch__hero">
           <i class="launch__aura" aria-hidden="true"></i>
           <svg class="launch__castle" viewBox="0 0 220 200" aria-hidden="true"><g fill="url(#lc-castle)"><rect x="18" y="128" width="16" height="72"/><path d="M16 130 26 98 36 130Z"/><rect x="40" y="92" width="24" height="108"/><path d="M37 94 52 52 67 94Z"/><rect x="60" y="118" width="100" height="82"/><rect x="95" y="64" width="30" height="136"/><path d="M91 66 110 10 129 66Z"/><rect x="156" y="88" width="24" height="112"/><path d="M153 90 168 46 183 90Z"/><rect x="186" y="124" width="16" height="76"/><path d="M184 126 194 96 204 126Z"/></g><g class="launch__windows"><rect x="105" y="84" width="10" height="16" rx="5"/><rect x="105" y="120" width="10" height="16" rx="5"/><rect x="47" y="114" width="9" height="14" rx="4.5"/><rect x="163" y="110" width="9" height="14" rx="4.5"/><rect x="74" y="140" width="9" height="14" rx="4.5"/><rect x="137" y="140" width="9" height="14" rx="4.5"/><rect x="104" y="160" width="12" height="20" rx="6"/></g></svg>
-          <i class="launch__book" aria-hidden="true"><svg viewBox="0 0 120 90"><path class="launch__book-cover" d="M6 18 60 26 114 18V80L60 88 6 80Z"/><path fill="url(#lc-book)" d="M10 14C28 10 46 12 58 22V82C46 72 28 72 10 76Z"/><path fill="url(#lc-book)" d="M110 14C92 10 74 12 62 22V82C74 72 92 72 110 76Z"/><text x="34" y="58" class="launch__book-psi">Ψ</text><path class="launch__book-lines" d="M70 34H100M70 44H98M70 54H100M70 64H94"/></svg></i>
+          <i class="launch__minibook launch__minibook--1" aria-hidden="true"><svg viewBox="0 0 120 90"><path class="launch__minibook-cover" d="M6 18 60 26 114 18V80L60 88 6 80Z"/><path fill="url(#lc-book)" d="M10 14C28 10 46 12 58 22V82C46 72 28 72 10 76Z"/><path fill="url(#lc-book)" d="M110 14C92 10 74 12 62 22V82C74 72 92 72 110 76Z"/><path class="launch__minibook-lines" d="M18 34H50M18 44H48M18 54H50M70 34H100M70 44H98M70 54H100M70 64H94"/></svg></i>
+          <i class="launch__minibook launch__minibook--2" aria-hidden="true"><svg viewBox="0 0 120 90"><path class="launch__minibook-cover" d="M6 18 60 26 114 18V80L60 88 6 80Z"/><path fill="url(#lc-book)" d="M10 14C28 10 46 12 58 22V82C46 72 28 72 10 76Z"/><path fill="url(#lc-book)" d="M110 14C92 10 74 12 62 22V82C74 72 92 72 110 76Z"/><path class="launch__minibook-lines" d="M18 34H50M18 44H48M18 54H50M70 34H100M70 44H98M70 54H100M70 64H94"/></svg></i>
+          <i class="launch__minibook launch__minibook--3" aria-hidden="true"><svg viewBox="0 0 120 90"><path class="launch__minibook-cover" d="M6 18 60 26 114 18V80L60 88 6 80Z"/><path fill="url(#lc-book)" d="M10 14C28 10 46 12 58 22V82C46 72 28 72 10 76Z"/><path fill="url(#lc-book)" d="M110 14C92 10 74 12 62 22V82C74 72 92 72 110 76Z"/><path class="launch__minibook-lines" d="M18 34H50M18 44H48M18 54H50M70 34H100M70 44H98M70 54H100M70 64H94"/></svg></i>
           <svg class="launch__swirl launch__swirl--back" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M24 262C10 200 160 170 260 176 350 182 402 200 380 226"/></svg>
-          <div class="launch__figure">
-            <img class="launch__himmel" src="/kyle/kyle-640.webp" srcset="/kyle/kyle-256.webp 256w, /kyle/kyle-640.webp 640w" sizes="(max-width: 520px) 86vw, 460px" width="640" height="640" alt="HIMMEL, your AI study companion, smiling" fetchpriority="high" decoding="async" />
-            <div id="aflr-launch-3d" class="launch__himmel3d"></div>
+          <div class="launch__bookwrap" role="img" aria-label="A magical Psychology book opening to reveal the word Psychometrician">
+            <div class="lbook" aria-hidden="true">
+              <i class="lbook__glow"></i>
+              <i class="lbook__platform"></i>
+              <div class="lbook__float">
+                <div class="lbook__stage">
+                  <svg class="lbook__open" viewBox="0 0 400 300">
+                    <g class="lbook__rays"><path d="M200 150 120 0H150Z"/><path d="M200 150 168 0H190Z"/><path d="M200 150 206 0H226Z"/><path d="M200 150 244 0H270Z"/><path d="M200 150 286 0H310Z"/></g>
+                    <path class="lbook__board" d="M200 110C150 86 78 74 14 80L8 250C76 244 150 252 200 274Z"/>
+                    <path class="lbook__board" d="M200 110C250 86 322 74 386 80L392 250C324 244 250 252 200 274Z"/>
+                    <path class="lbook__edge" d="M200 104C150 80 80 68 22 74L18 244C80 238 150 246 200 266Z"/>
+                    <path class="lbook__edge" d="M200 104C250 80 320 68 378 74L382 244C320 238 250 246 200 266Z"/>
+                    <path class="lbook__page lbook__page--l" d="M200 96C152 72 84 60 28 66L26 236C84 230 152 238 200 258Z"/>
+                    <path class="lbook__page lbook__page--r" d="M200 96C248 72 316 60 372 66L374 236C316 230 248 238 200 258Z"/>
+                    <path class="lbook__gutter" d="M193 92H207V262H193Z"/>
+                    <g class="lbook__notes"><path d="M52 92C90 86 132 90 176 104"/><path d="M52 106C90 100 132 104 176 118"/><path d="M52 120C86 115 120 118 150 126"/><path class="lbook__curve" d="M50 206C76 204 88 196 98 176S110 140 114 140S124 156 132 176 150 204 178 210"/><path d="M50 206 178 212M114 140V208"/><path d="M52 224C90 218 132 222 176 236"/></g>
+                    <g class="lbook__ink"><text class="lbook__psi" x="288" y="150">Ψ</text><text class="lbook__word" x="288" y="190" textLength="146" lengthAdjust="spacingAndGlyphs">Psychometrician</text><path class="lbook__flourish" d="M222 204Q288 194 354 204"/></g>
+                  </svg>
+                  <div class="lbook__cover">
+                    <svg viewBox="0 0 200 300"><rect class="lbook__cover-pages" x="12" y="66" width="182" height="200" rx="5"/><rect class="lbook__cover-board" x="2" y="58" width="184" height="206" rx="7"/><rect class="lbook__cover-frame" x="12" y="68" width="164" height="186" rx="4"/><rect class="lbook__cover-frame lbook__cover-frame--thin" x="18" y="74" width="152" height="174" rx="3"/><text class="lbook__cover-psi" x="94" y="168">Ψ</text><text class="lbook__cover-title" x="94" y="200" textLength="128" lengthAdjust="spacingAndGlyphs">Psychometrician</text><path class="lbook__cover-arrow" d="M40 214Q94 208 146 214M138 208 148 214 138 220"/></svg>
+                  </div>
+                </div>
+              </div>
+              <i class="lbook__burst"></i>
+            </div>
+            <div id="aflr-launch-3d" class="launch__book3d"></div>
           </div>
           <svg class="launch__swirl launch__swirl--front" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M380 226C356 262 230 292 120 296 50 298 6 282 24 262"/></svg>
           <i class="launch__bfly launch__bfly--1"><svg viewBox="-20 -16 40 32" aria-hidden="true"><g class="launch__wing"><path d="M-1 -1C-5 -13-19-16-18-6-17 0-8 2-1 -1Z"/><path d="M-1 1C-9 3-15 11-10 13.5-5 15-2 8-1 1Z"/></g><g class="launch__wing"><path d="M1 -1C5 -13 19-16 18-6 17 0 8 2 1 -1Z"/><path d="M1 1C9 3 15 11 10 13.5 5 15 2 8 1 1Z"/></g><rect x="-1" y="-8" width="2" height="17" rx="1" class="launch__bfly-body"/></svg></i><i class="launch__bfly launch__bfly--2"><svg viewBox="-20 -16 40 32" aria-hidden="true"><g class="launch__wing"><path d="M-1 -1C-5 -13-19-16-18-6-17 0-8 2-1 -1Z"/><path d="M-1 1C-9 3-15 11-10 13.5-5 15-2 8-1 1Z"/></g><g class="launch__wing"><path d="M1 -1C5 -13 19-16 18-6 17 0 8 2 1 -1Z"/><path d="M1 1C9 3 15 11 10 13.5 5 15 2 8 1 1Z"/></g><rect x="-1" y="-8" width="2" height="17" rx="1" class="launch__bfly-body"/></svg></i><i class="launch__bfly launch__bfly--3"><svg viewBox="-20 -16 40 32" aria-hidden="true"><g class="launch__wing"><path d="M-1 -1C-5 -13-19-16-18-6-17 0-8 2-1 -1Z"/><path d="M-1 1C-9 3-15 11-10 13.5-5 15-2 8-1 1Z"/></g><g class="launch__wing"><path d="M1 -1C5 -13 19-16 18-6 17 0 8 2 1 -1Z"/><path d="M1 1C9 3 15 11 10 13.5 5 15 2 8 1 1Z"/></g><rect x="-1" y="-8" width="2" height="17" rx="1" class="launch__bfly-body"/></svg></i><i class="launch__bfly launch__bfly--4"><svg viewBox="-20 -16 40 32" aria-hidden="true"><g class="launch__wing"><path d="M-1 -1C-5 -13-19-16-18-6-17 0-8 2-1 -1Z"/><path d="M-1 1C-9 3-15 11-10 13.5-5 15-2 8-1 1Z"/></g><g class="launch__wing"><path d="M1 -1C5 -13 19-16 18-6 17 0 8 2 1 -1Z"/><path d="M1 1C9 3 15 11 10 13.5 5 15 2 8 1 1Z"/></g><rect x="-1" y="-8" width="2" height="17" rx="1" class="launch__bfly-body"/></svg></i>
-          <i class="launch__puffs" aria-hidden="true"><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg><svg class="launch__cloud-svg" viewBox="0 0 200 104" aria-hidden="true"><g fill="url(#lc-cloud)"><circle cx="30" cy="72" r="22"/><circle cx="56" cy="54" r="28"/><circle cx="90" cy="40" r="34"/><circle cx="126" cy="46" r="30"/><circle cx="154" cy="62" r="26"/><circle cx="176" cy="78" r="19"/><circle cx="62" cy="82" r="20"/><circle cx="100" cy="80" r="24"/><circle cx="140" cy="84" r="19"/></g></svg></i>
         </div>
 
         <div class="launch__panel">

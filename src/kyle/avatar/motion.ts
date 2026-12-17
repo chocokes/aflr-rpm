@@ -55,9 +55,8 @@ export class ProceduralMotion {
   private gazeUp = 0;
   private liveliness = 0.5;
 
-  /** firstBlink: seconds until the first blink (default 0.8–2.8 s, at random). */
-  constructor(private rand: () => number = Math.random, firstBlink?: number) {
-    this.nextBlink = firstBlink ?? 0.8 + rand() * 2;
+  constructor(private rand: () => number = Math.random) {
+    this.nextBlink = 0.8 + rand() * 2;
     this.nextSaccade = 0.6 + rand();
   }
 

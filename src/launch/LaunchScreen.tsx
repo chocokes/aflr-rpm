@@ -1,32 +1,98 @@
 /**
  * Drives the launch screen that index.html paints before any app code runs (#aflr-launch).
  *
- * The scene itself is static HTML and CSS, so React never re-creates it (the animations carry
- * on without a restart). This component only:
- *  - writes the real start-up progress into it (database, study materials; nothing is faked),
- *  - keeps it up for at least LAUNCH_MIN_MS, and until start-up has really finished,
+ * The sky, clouds, castle, butterflies, title and progress panel are static HTML and CSS, so
+ * React never re-creates them. This component:
+ *  - writes the real start-up progress into the panel (database, study materials; nothing is faked),
+ *  - keeps the screen up for at least 10 seconds on the first launch on this device and 5 seconds
+ *    on every launch after it, and in any case until start-up has really finished,
  *  - shows start-up errors with a retry button (no waiting on an error),
- *  - may swap HIMMEL's portrait for the waving 3D HIMMEL where that needs no download prompt,
- *  - fades it out over the already-rendered app, then removes it.
+ *  - draws the magical Psychology book: the 3D scene where the device can run it, otherwise the
+ *    CSS book, or the still open book when reduce motion is on,
+ *  - records the first launch as completed once it has played to its end (never the HIMMEL
+ *    introduction, which has its own record),
+ *  - bursts and fades into the already-rendered app, then removes itself.
  */
-import { Component, lazy, Suspense, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useApp } from '@/state/AppState';
-import { detectWebGL, prefersReducedMotion } from '@/kyle/avatar/capabilities';
-import { LAUNCH_3D_CUTOFF_MS, LAUNCH_3D_MIN_LEFT_MS, launchMinMs, launchStartedAt, progressPercent, remainingMs } from './launchTiming';
+import { detectWebGL, isHandheld, networkCost, prefersReducedMotion } from '@/kyle/avatar/capabilities';
+import { launchMinMs, launchStartedAt, progressPercent, remainingMs } from './launchTiming';
+import { markFirstLaunchComplete } from './firstLaunch';
+import { chooseBookRenderer, cssSequenceVars, sceneDeadline, sceneTier, type BookRenderer, type SceneTier } from './bookMode';
+import { fitSequence, FULL_SEQUENCE, SHORT_SEQUENCE } from './book/bookTimeline';
 
-const LaunchHimmel3D = lazy(() => import('./LaunchHimmel3D'));
+const loadScene = () => import('./book/StartupScene');
+const StartupScene = lazy(loadScene);
 
 type Phase = 'shown' | 'leaving' | 'gone';
+type Book = { mode: 'pending' } | { mode: BookRenderer; tier?: SceneTier };
 
-/** How long the fade into the app may take before the launch screen is removed regardless. */
-const FADE_TIMEOUT_MS = 1100;
+/** The 3D book is only started with at least this much of the minimum time left. */
+const SCENE_MIN_LEFT_MS = 1500;
+/** How long the burst and fade into the app may take before the launch screen is removed regardless. */
+const FADE_TIMEOUT_MS = 1500;
 
 export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
-  const { ready, bootError, bootProgress, retryBoot, settings } = useApp();
+  const { ready, bootError, bootProgress, retryBoot, settings, firstLaunch } = useApp();
   const [el] = useState(() => document.getElementById('aflr-launch'));
   const [phase, setPhase] = useState<Phase>('shown');
-  const [threeD, setThreeD] = useState<{ deadline: number } | null>(null);
+  const [book, setBook] = useState<Book>({ mode: 'pending' });
+  const [sceneShown, setSceneShown] = useState(false);
+  const requested = useRef(0);
+  const shownRef = useRef(false);
+  shownRef.current = sceneShown;
+  // If the 3D book stops after it was seen (lost graphics context), show the still open book
+  // rather than closing and reopening it.
+  const fallBack = () => setBook({ mode: shownRef.current ? 'static' : 'css' });
+  // Until the database says otherwise (or cannot be read), treat this as a later launch.
+  const first = firstLaunch === true;
+  const known = firstLaunch !== null;
+  const [debug] = useState(() => {
+    try { return localStorage.getItem('aflr-debug-launch') === '1' || import.meta.env.DEV; } catch { return false; }
+  });
+
+  // Choose how to draw the book (once). Reduce motion needs no wait; the rest waits for the
+  // first-launch record so the right sequence (full or short) plays.
+  useEffect(() => {
+    if (book.mode !== 'pending' || !el) return;
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    const reduced = prefersReducedMotion(settings.reduceMotion);
+    const renderer = chooseBookRenderer({ reducedMotion: reduced, webgl: !reduced && !!detectWebGL(), deviceMemory: memory });
+    // Not worth starting the 3D book for a launch screen about to leave (only automated tests
+    // shorten the minimum that far): the CSS book is used instead.
+    const worth3d = (end: number) => end - performance.now() >= SCENE_MIN_LEFT_MS;
+    // Start fetching the 3D chunk straight away, while the database opens.
+    if (renderer === '3d' && worth3d(launchStartedAt() + launchMinMs(false))) void loadScene().catch(() => { /* reported when it mounts */ });
+    if (renderer !== 'static' && !known && !bootError) return;
+    if (renderer === '3d' && !worth3d(launchStartedAt() + launchMinMs(firstLaunch === true))) setBook({ mode: 'css' });
+    else if (renderer === '3d') {
+      requested.current = performance.now();
+      setBook({ mode: '3d', tier: sceneTier({ deviceMemory: memory, cores: navigator.hardwareConcurrency, saveData: networkCost().saveData, handheld: isHandheld() }) });
+    } else setBook({ mode: renderer });
+  }, [book.mode, el, known, bootError, settings.reduceMotion, firstLaunch]);
+
+  const launchEnd = launchStartedAt() + launchMinMs(first);
+
+  // The book's mode → the markup (CSS shows the right book). The CSS book is timed to fit.
+  useLayoutEffect(() => {
+    if (!el) return;
+    el.dataset.firstLaunch = known ? String(first) : 'unknown';
+    el.dataset.book = book.mode === '3d' ? (sceneShown ? '3d' : 'pending') : book.mode;
+    if (book.mode === 'css' && !el.dataset.bookSequence) {
+      const seq = fitSequence(first ? FULL_SEQUENCE : SHORT_SEQUENCE, (launchEnd - performance.now()) / 1000);
+      for (const [k, v] of Object.entries(cssSequenceVars(seq))) el.style.setProperty(k, v);
+      el.dataset.bookSequence = seq.name;
+    }
+  }, [el, book.mode, sceneShown, first, known, launchEnd]);
+
+  // The 3D book must draw in time, or the CSS book takes over (and the 3D scene is unloaded).
+  useEffect(() => {
+    if (book.mode !== '3d' || sceneShown) return;
+    const wait = Math.max(0, sceneDeadline(launchStartedAt(), requested.current, first) - performance.now());
+    const t = window.setTimeout(() => setBook({ mode: 'css' }), wait);
+    return () => window.clearTimeout(t);
+  }, [book.mode, sceneShown, first]);
 
   // Real progress → the static markup.
   useLayoutEffect(() => {
@@ -48,26 +114,17 @@ export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
     el.dataset.state = bootError ? 'error' : ready ? 'ready' : 'loading';
   }, [el, phase, bootProgress, bootError, ready]);
 
-  // Leave once start-up has finished and the minimum time has passed.
+  // Leave once start-up has finished and the minimum time for this launch has passed.
   useEffect(() => {
-    if (phase !== 'shown' || !ready) return;
-    const t = window.setTimeout(() => setPhase('leaving'), remainingMs(performance.now(), launchStartedAt(), launchMinMs()));
+    if (phase !== 'shown' || !ready || !known) return;
+    const t = window.setTimeout(() => setPhase('leaving'), remainingMs(performance.now(), launchStartedAt(), launchMinMs(first)));
     return () => window.clearTimeout(t);
-  }, [phase, ready]);
+  }, [phase, ready, known, first]);
 
-  // The 3D HIMMEL, only with enough time left to be worth loading and only where it can run
-  // without asking (KyleAvatar3D's rules: never an automatic download on mobile data).
-  useEffect(() => {
-    if (phase !== 'shown' || !ready || threeD) return;
-    if (!settings.avatar3d || prefersReducedMotion(settings.reduceMotion)) return;
-    const end = launchStartedAt() + launchMinMs();
-    if (end - performance.now() < LAUNCH_3D_MIN_LEFT_MS || !detectWebGL()) return;
-    setThreeD({ deadline: end - LAUNCH_3D_CUTOFF_MS });
-  }, [phase, ready, threeD, settings.avatar3d, settings.reduceMotion]);
-
-  // Fade into the app (already rendered underneath), then remove the launch screen.
+  // Burst and fade into the app (already rendered underneath), then remove the launch screen.
   useEffect(() => {
     if (phase !== 'leaving') return;
+    if (first) void markFirstLaunchComplete();
     document.getElementById('root')?.removeAttribute('inert');
     onOpen();
     if (!el) { setPhase('gone'); return; }
@@ -78,7 +135,7 @@ export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
     el.addEventListener('transitionend', onEnd);
     const t = window.setTimeout(done, FADE_TIMEOUT_MS);
     return () => { el.removeEventListener('transitionend', onEnd); window.clearTimeout(t); };
-  }, [phase, el, onOpen]);
+  }, [phase, el, onOpen, first]);
 
   useEffect(() => { if (phase === 'gone') el?.remove(); }, [phase, el]);
 
@@ -95,10 +152,18 @@ export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
         </>,
         errorSlot,
       )}
-      {threeD && slot3d && createPortal(
-        <Quiet onError={() => { el.dataset.himmel = 'portrait'; }}>
+      {book.mode === '3d' && book.tier && slot3d && createPortal(
+        <Quiet onError={fallBack}>
           <Suspense fallback={null}>
-            <LaunchHimmel3D deadline={threeD.deadline} onShown={() => { el.dataset.himmel = '3d'; }} onLost={() => { el.dataset.himmel = 'portrait'; }} />
+            <StartupScene
+              sequence={first ? FULL_SEQUENCE : SHORT_SEQUENCE}
+              launchEnd={launchEnd}
+              leaving={phase === 'leaving'}
+              tier={book.tier}
+              debug={debug}
+              onReady={() => setSceneShown(true)}
+              onLost={fallBack}
+            />
           </Suspense>
         </Quiet>,
         slot3d,
@@ -107,10 +172,10 @@ export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
   );
 }
 
-/** A failure in the optional 3D view must never stop the app from opening: the portrait stays. */
+/** A failure in the 3D book must never stop the app from opening: the CSS book takes over. */
 class Quiet extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch(err: unknown) { console.warn('Launch screen 3D view failed', err); this.props.onError(); }
+  componentDidCatch(err: unknown) { console.warn('Launch screen 3D book failed', err); this.props.onError(); }
   render() { return this.state.failed ? null : this.props.children; }
 }

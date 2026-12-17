@@ -92,6 +92,14 @@ test.describe('HIMMEL’s male voice (device voices)', () => {
     await list.locator('li', { hasText: 'Andrew' }).getByRole('radio').click();
     await expect(list.locator('li', { hasText: 'Andrew' }).getByRole('radio')).toBeChecked();
     await page.getByTestId('voice-volume').fill('0.5');
+    // The setting is saved to IndexedDB a moment after the change (a person cannot reload faster).
+    await expect.poll(() => page.evaluate(() => new Promise<unknown>((resolve) => {
+      const req = indexedDB.open('aflr-rpm');
+      req.onsuccess = () => {
+        const get = req.result.transaction('settings', 'readonly').objectStore('settings').get('app');
+        get.onsuccess = () => { req.result.close(); resolve((get.result as { voiceVolume?: number } | undefined)?.voiceVolume); };
+      };
+    }))).toBe(0.5);
     await page.reload();
     await expect(list.locator('li', { hasText: 'Andrew' }).getByRole('radio')).toBeChecked();
     await expect(page.getByTestId('voice-volume')).toHaveValue('0.5');

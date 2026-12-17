@@ -97,6 +97,21 @@ export type UserTable = (typeof USER_TABLES)[number];
 /** Imported/custom questions are user data too (bank questions are re-seeded from /data). */
 export const USER_QUESTION_SOURCES = ['import', 'ai', 'custom'] as const;
 
+/**
+ * The launch-screen record (has this device completed its first launch?). Kept apart from the
+ * onboarding record ('onboarding'), so finishing one never marks the other as done.
+ */
+export const LAUNCH_META_KEY = 'launch';
+
+/**
+ * Meta rows that describe this device rather than the user's study records: the installed study
+ * materials ('content…') and the launch-screen record. Restoring a backup never replaces them.
+ */
+export function isDeviceMetaKey(key: unknown): boolean {
+  const k = String(key);
+  return k.startsWith('content') || k === LAUNCH_META_KEY;
+}
+
 export async function getMeta<T>(key: string): Promise<T | undefined> {
   const row = await db.meta.get(key);
   return row?.value as T | undefined;

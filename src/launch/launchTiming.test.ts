@@ -1,15 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { LAUNCH_MIN_MS, launchMinMs, launchStartedAt, progressPercent, remainingMs } from './launchTiming';
+import { FIRST_LAUNCH_MIN_MS, launchMinMs, launchStartedAt, progressPercent, remainingMs, RETURNING_LAUNCH_MIN_MS } from './launchTiming';
 
 describe('launch timing', () => {
-  it('keeps the launch screen for at least five seconds from when it started', () => {
-    expect(LAUNCH_MIN_MS).toBe(5000);
-    expect(remainingMs(300, 120, 5000)).toBe(4820);
-    expect(remainingMs(4000, 0, 5000)).toBe(1000);
+  it('is 10 seconds on the first launch on a device and 5 seconds on every launch after it', () => {
+    expect(FIRST_LAUNCH_MIN_MS).toBe(10_000);
+    expect(RETURNING_LAUNCH_MIN_MS).toBe(5_000);
+    expect(launchMinMs(true, {} as never)).toBe(10_000);
+    expect(launchMinMs(false, {} as never)).toBe(5_000);
   });
 
-  it('leaves straight away once the start-up work took longer than the minimum', () => {
-    expect(remainingMs(7400, 100, 5000)).toBe(0);
+  it('counts the minimum from when the launch screen started', () => {
+    expect(remainingMs(300, 120, 5000)).toBe(4820);
+    expect(remainingMs(4000, 0, 10_000)).toBe(6000);
+  });
+
+  it('is a minimum, not a maximum: once start-up took longer, it leaves straight away', () => {
+    expect(remainingMs(12_400, 100, 10_000)).toBe(0);
     expect(remainingMs(5100, 100, 5000)).toBe(0);
   });
 
@@ -21,12 +27,14 @@ describe('launch timing', () => {
   });
 
   it('lets tests shorten the minimum but never lengthen it', () => {
-    expect(launchMinMs({} as never)).toBe(5000);
-    expect(launchMinMs({ __aflrLaunchMinMs: 0 } as never)).toBe(0);
-    expect(launchMinMs({ __aflrLaunchMinMs: 1200 } as never)).toBe(1200);
-    expect(launchMinMs({ __aflrLaunchMinMs: 60000 } as never)).toBe(5000);
-    expect(launchMinMs({ __aflrLaunchMinMs: -1 } as never)).toBe(5000);
-    expect(launchMinMs({ __aflrLaunchMinMs: '0' } as never)).toBe(5000);
+    expect(launchMinMs(true, { __aflrLaunchMinMs: 0 } as never)).toBe(0);
+    expect(launchMinMs(false, { __aflrLaunchMinMs: 1200 } as never)).toBe(1200);
+    expect(launchMinMs(true, { __aflrLaunchMinMs: 60_000 } as never)).toBe(10_000);
+    expect(launchMinMs(false, { __aflrLaunchMinMs: 60_000 } as never)).toBe(5_000);
+    // Infinity keeps the real minimum (the tests that check the real timing use it).
+    expect(launchMinMs(true, { __aflrLaunchMinMs: Infinity } as never)).toBe(10_000);
+    expect(launchMinMs(false, { __aflrLaunchMinMs: -1 } as never)).toBe(5_000);
+    expect(launchMinMs(false, { __aflrLaunchMinMs: '0' } as never)).toBe(5_000);
   });
 
   it('shows real progress as a clamped whole percentage', () => {
