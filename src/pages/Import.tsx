@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { AlertTriangle, Bot, Check, CheckCheck, FileText, FileUp, Layers, Trash2, Upload, X } from 'lucide-react';
+import { AlertTriangle, Bot, Check, CheckCheck, ClipboardCheck, FileText, FileUp, Layers, Trash2, Upload, X } from 'lucide-react';
 import { db } from '@/db/db';
 import { getAllQuestions, invalidateQuestionCache } from '@/db/content';
 import { invalidateKnowledge } from '@/ai/rag';
@@ -306,6 +306,11 @@ function ImportReview({ record }: { record: ImportRecord }) {
               <button className="btn btn-primary ml-auto" onClick={saveApproved}><Check size={16} /> Save approved ({list.filter((c) => c.decision === 'approved' && !c.questionId).length})</button>
             </div>
             <p className="mb-3 text-xs text-muted">Check each question against your reviewer. Tick “I checked the answer” only when you are sure the key is correct — those become <b>Verified</b>. Others are saved as <b>Review required</b>. {counts.saved > 0 && <Link className="text-accent" to="/review?source=import">{counts.saved} saved — view in Content Review</Link>}</p>
+            {counts.saved > 0 && (
+              <div className="mb-3">
+                <Link className="btn btn-sm" to={`/exams?mode=reviewer-import&import=${encodeURIComponent(record.id)}`} data-testid="exam-from-reviewer"><ClipboardCheck size={15} /> Create an exam from this reviewer</Link>
+              </div>
+            )}
             <ol className="flex flex-col gap-3">
               {shown.map((c) => <CandidateCard key={c.key} c={c} index={list.indexOf(c)} dupe={dupes.get(c.key)} onChange={(p) => update(c.key, p)} />)}
             </ol>

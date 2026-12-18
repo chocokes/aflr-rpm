@@ -2,13 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AlertTriangle, Bookmark, BookmarkCheck, CheckCircle2, ChevronLeft, ChevronRight, Clock, Flag, Grid3x3, Send, XCircle } from 'lucide-react';
 import { db } from '@/db/db';
-import { getQuestionsByIds } from '@/db/content';
-import { saveProgress, submitAttempt } from '@/lib/exam/service';
+import { attemptQuestions, isScored, saveProgress, submitAttempt } from '@/lib/exam/service';
 import { SUBJECT_MAP } from '@/data/subjects';
 import { Card, Dialog, Spinner, StatusBadge, useToast } from '@/components/ui';
 import { toggleBookmark } from '@/lib/userdata';
 import { cx, formatDuration, LETTERS } from '@/lib/utils';
 import type { ExamAttempt, Question } from '@/types';
+import { ImportedExplanation, ReviewerItemChips, isImported } from './ReviewerItemInfo';
 
 export default function ExamTake() {
   const { attemptId = '' } = useParams();
@@ -32,7 +32,7 @@ export default function ExamTake() {
       const a = await db.attempts.get(attemptId);
       if (!a) { setLoading(false); return; }
       if (a.status === 'submitted') { navigate(`/exams/results/${a.id}`, { replace: true }); return; }
-      const qs = await getQuestionsByIds(a.questionIds);
+      const qs = await attemptQuestions(a);
       const bm = await db.bookmarks.where('type').equals('question').primaryKeys();
       if (cancel) return;
       elapsedRef.current = a.elapsedMs;
@@ -134,7 +134,7 @@ export default function ExamTake() {
       const t = e.target as HTMLElement;
       if (t.closest('input, textarea, select, [contenteditable]')) return;
       const k = e.key.toLowerCase();
-      const pos = ['a', 'b', 'c', 'd'].indexOf(k) >= 0 ? ['a', 'b', 'c', 'd'].indexOf(k) : ['1', '2', '3', '4'].indexOf(k);
+      const pos = ['a', 'b', 'c', 'd', 'e'].indexOf(k) >= 0 ? ['a', 'b', 'c', 'd', 'e'].indexOf(k) : ['1', '2', '3', '4', '5'].indexOf(k);
       if (pos >= 0 && order[pos] != null) { e.preventDefault(); choose(order[pos]); }
       else if (e.key === 'ArrowRight') go(idx + 1);
       else if (e.key === 'ArrowLeft') go(idx - 1);
@@ -155,6 +155,8 @@ export default function ExamTake() {
   if (!q) return <Card><p>This question is no longer available in the question bank. <button className="btn btn-sm" onClick={() => go(idx + 1)}>Skip</button></p></Card>;
 
   const total = attempt.questionIds.length;
+  const reviewerMode = attempt.config.mode === 'reviewer-import';
+  const practice = !isScored(attempt);
   const low = remaining != null && remaining < 5 * 60_000;
 
   const Navigator = (
@@ -190,6 +192,12 @@ export default function ExamTake() {
           <button className="btn btn-sm btn-primary" onClick={() => setConfirmOpen(true)} disabled={submitting}><Send size={15} /> Submit</button>
         </div>
       </div>
+      {practice && (
+        <p role="note" className="flex gap-2 rounded-2xl border border-[var(--warning)] bg-[var(--warning-soft)] px-4 py-2.5 text-sm" data-testid="practice-banner">
+          <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[var(--warning)]" aria-hidden />
+          <span><b>Unscored practice.</b> Some answer keys here were not verified and may be wrong. This attempt has no pass or fail and is not counted in your scores.</span>
+        </p>
+      )}
       <div className="h-1 overflow-hidden rounded-full bg-surface-soft" aria-hidden><div className="h-full bg-brand transition-all" style={{ width: `${((idx + 1) / total) * 100}%` }} /></div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_17rem]">
@@ -199,6 +207,7 @@ export default function ExamTake() {
             <span className="chip chip-muted">{q.topic}</span>
             <span className="chip chip-muted capitalize">{q.difficulty}</span>
             {q.source !== 'bank' && <span className="chip chip-warning">Imported</span>}
+            <ReviewerItemChips q={q} />
           </div>
           <h2 ref={stemRef} tabIndex={-1} className="text-lg font-semibold leading-relaxed outline-none sm:text-xl">
             <span className="sr-only">Question {idx + 1}. </span>{q.stem}
@@ -227,9 +236,11 @@ export default function ExamTake() {
           {feedback && (
             <div className={cx('rounded-2xl p-4 text-sm', chosen === q.answer ? 'bg-success-soft' : 'bg-danger-soft')} role="status">
               <div className="mb-1 font-semibold">{chosen === q.answer ? 'Correct! 🎉' : `Not quite — the answer is ${LETTERS[order.indexOf(q.answer)]}.`}</div>
-              <p className="text-ink">{q.explanation}</p>
+              {isImported(q)
+                ? <ImportedExplanation q={q} keyNote={attempt.keyNotes?.[q.id]} />
+                : <p className="text-ink">{q.explanation}</p>}
               {q.distractorRationale && <p className="mt-2 text-muted"><b>Why not the others:</b> {q.distractorRationale}</p>}
-              <div className="mt-2"><StatusBadge status={q.status} /></div>
+              {!reviewerMode && <div className="mt-2"><StatusBadge status={q.status} /></div>}
             </div>
           )}
 

@@ -53,7 +53,9 @@ export default function Dashboard() {
   const todayQuestions = todayLog.reduce((n, l) => n + (l.questions ?? 0), 0);
   const todayMinutes = Math.round(todayLog.reduce((n, l) => n + l.minutes, 0));
   const streak = studyStreak(activeDatesFrom(log, attempts));
-  const avgScore = submitted.length ? Math.round(submitted.slice(0, 10).reduce((n, a) => n + a.result!.percent, 0) / Math.min(10, submitted.length)) : null;
+  // Unscored practice (unverified answer keys) is listed but never averaged.
+  const scored = submitted.filter((a) => a.config.scored !== false);
+  const avgScore = scored.length ? Math.round(scored.slice(0, 10).reduce((n, a) => n + a.result!.percent, 0) / Math.min(10, scored.length)) : null;
   const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonId));
   const perf = subjectPerformance(stats);
   const weak = weakTopics(stats, 4, 3);
@@ -116,7 +118,7 @@ export default function Dashboard() {
         <Stat label="Today's questions" value={`${todayQuestions}/${settings.dailyGoalQuestions}`} hint={<ProgressBar value={pct(todayQuestions, settings.dailyGoalQuestions)} label="Daily question goal" className="mt-1.5 w-full max-w-28" />} icon={<Target size={19} />} tone="cyan" />
         <Stat label="Study time today" value={`${todayMinutes} min`} hint={`Goal: ${settings.dailyGoalMinutes} min`} icon={<Timer size={19} />} tone="success" />
         <Stat label="Study streak" value={`${streak} day${streak === 1 ? '' : 's'}`} hint={streak ? 'Keep it going!' : 'Study today to start one'} icon={<Flame size={19} />} tone="warning" />
-        <Stat label="Recent average" value={avgScore == null ? '—' : `${avgScore}%`} hint={`${submitted.length} exam${submitted.length === 1 ? '' : 's'} taken`} icon={<Trophy size={19} />} tone="violet" />
+        <Stat label="Recent average" value={avgScore == null ? '—' : `${avgScore}%`} hint={`${scored.length} ${scored.length !== submitted.length ? 'scored ' : ''}exam${scored.length === 1 ? '' : 's'} taken`} icon={<Trophy size={19} />} tone="violet" />
       </motion.div>
 
       <motion.div variants={item} className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -200,7 +202,9 @@ export default function Dashboard() {
                     <div className="truncate text-sm font-semibold">{a.config.title}</div>
                     <div className="text-xs text-muted">{formatDate(a.submittedAt, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} · {a.result!.total} items</div>
                   </div>
-                  <span className={a.result!.passed ? 'chip chip-success' : 'chip chip-danger'}>{Math.round(a.result!.weightedAverage ?? a.result!.percent)}%</span>
+                  {a.config.scored === false
+                    ? <span className="chip chip-muted">{Math.round(a.result!.percent)}% · Practice</span>
+                    : <span className={a.result!.passed ? 'chip chip-success' : 'chip chip-danger'}>{Math.round(a.result!.weightedAverage ?? a.result!.percent)}%</span>}
                 </Link>
               </li>
             ))}

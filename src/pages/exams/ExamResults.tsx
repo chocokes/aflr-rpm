@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Bot, CheckCircle2, Download, Layers, MinusCircle, RotateCcw, Trophy, XCircle } from 'lucide-react';
+import { AlertTriangle, Bot, CheckCircle2, Download, Layers, MinusCircle, RotateCcw, Trophy, XCircle } from 'lucide-react';
 import { db } from '@/db/db';
-import { getQuestionsByIds } from '@/db/content';
 import { SUBJECT_MAP } from '@/data/subjects';
 import { Card, PageHeader, ProgressBar, StatusBadge, Tabs, useToast } from '@/components/ui';
-import { createAttemptFromIds } from '@/lib/exam/service';
+import { attemptQuestions, createAttemptFromIds, isScored } from '@/lib/exam/service';
 import { newCard } from '@/lib/srs';
 import { cx, formatDate, formatDuration, LETTERS } from '@/lib/utils';
 import type { Question, SubjectId } from '@/types';
 import NotFound from '../NotFound';
+import { ImportedExplanation, ReviewerItemChips, isImported, sourceLabel } from './ReviewerItemInfo';
 import { kyleSpeech } from '@/kyle/speech/controller';
 import { citation, displayText, passageText, spokenReference, verseFor } from '@/ai/faith';
 import { useApp } from '@/state/AppState';
@@ -68,9 +68,13 @@ export default function ExamResults() {
   const attempt = useLiveQuery(() => db.attempts.get(attemptId), [attemptId]);
   const [questions, setQuestions] = useState<Map<string, Question>>(new Map());
   const [filter, setFilter] = useState<Filter>('all');
+  // Imported questions still on this device (HIMMEL can only discuss those).
+  const [present, setPresent] = useState<Set<string>>(new Set());
 
   useEffect(() => {
-    if (attempt) void getQuestionsByIds(attempt.questionIds).then((qs) => setQuestions(new Map(qs.map((q) => [q.id, q]))));
+    if (!attempt) return;
+    void attemptQuestions(attempt).then((qs) => setQuestions(new Map(qs.map((q) => [q.id, q]))));
+    void db.questions.bulkGet(attempt.questionIds).then((qs) => setPresent(new Set(qs.filter((q) => !!q).map((q) => q!.id))));
   }, [attempt?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const rows = useMemo(() => {
@@ -88,9 +92,19 @@ export default function ExamResults() {
   const shown = rows.filter((x) => filter === 'all' || (filter === 'incorrect' && x.a != null && !x.ok) || (filter === 'correct' && x.ok) || (filter === 'marked' && x.marked) || (filter === 'unanswered' && x.a == null));
   const missedIds = rows.filter((x) => !x.ok).map((x) => x.q!.id);
   const headline = r.weightedAverage ?? r.percent;
+  const reviewerMode = attempt.config.mode === 'reviewer-import';
+  const scored = isScored(attempt);
+  const incorrect = rows.filter((x) => x.a != null && !x.ok).length;
+  const unanswered = rows.filter((x) => x.a == null).length;
+  const unverified = rows.filter((x) => x.q && isImported(x.q) && x.q.status !== 'VERIFIED').length;
 
   async function retakeMissed() {
-    const a = await createAttemptFromIds(missedIds, { ...attempt!.config, mode: 'custom', title: `Retake: ${attempt!.config.title}`, timeLimitMinutes: Math.max(5, Math.ceil(missedIds.length * 1.2)), instantFeedback: true });
+    const title = `Retake: ${attempt!.config.title}`;
+    const timeLimitMinutes = Math.max(5, Math.ceil(missedIds.length * 1.2));
+    // A Reviewer Import exam retakes from its own copy of the questions, still as a reviewer exam.
+    const a = reviewerMode
+      ? await createAttemptFromIds(missedIds, { ...attempt!.config, title, timeLimitMinutes, instantFeedback: true }, attempt!)
+      : await createAttemptFromIds(missedIds, { ...attempt!.config, mode: 'custom', title, timeLimitMinutes, instantFeedback: true });
     if (a) navigate(`/exams/take/${a.id}`);
   }
 
@@ -116,14 +130,39 @@ export default function ExamResults() {
       <Card className="relative overflow-hidden">
         <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand opacity-20 blur-3xl" aria-hidden />
         <div className="relative flex flex-col gap-5 md:flex-row md:items-center">
-          <div className={cx('grid h-28 w-28 shrink-0 place-items-center rounded-full border-4 text-center', r.passed ? 'border-success' : 'border-danger')}>
-            <div><div className="text-3xl font-extrabold">{Math.round(headline)}%</div><div className="text-[0.65rem] font-semibold uppercase text-muted">{r.weightedAverage != null ? 'weighted avg' : 'score'}</div></div>
+          <div className={cx('grid h-28 w-28 shrink-0 place-items-center rounded-full border-4 text-center', !scored ? 'border-accent' : r.passed ? 'border-success' : 'border-danger')} data-testid="result-percent">
+            <div><div className="text-3xl font-extrabold">{Math.round(headline)}%</div><div className="text-[0.65rem] font-semibold uppercase text-muted">{r.weightedAverage != null ? 'weighted avg' : scored ? 'score' : 'practice'}</div></div>
           </div>
           <div className="flex-1">
-            <div className={cx('flex items-center gap-2 text-lg font-bold', r.passed ? 'text-success' : 'text-danger')}>
-              {r.passed ? <Trophy size={20} /> : <XCircle size={20} />} {r.passed ? 'Passed' : 'Not yet passing'}
-            </div>
-            <div className="text-sm text-muted">{r.correct} of {r.total} correct · {r.answered} answered · Rule: {r.passRule}</div>
+            {scored ? (
+              <div className={cx('flex items-center gap-2 text-lg font-bold', r.passed ? 'text-success' : 'text-danger')} data-testid="result-outcome">
+                {r.passed ? <Trophy size={20} /> : <XCircle size={20} />} {r.passed ? 'Passed' : 'Not yet passing'}
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 text-lg font-bold" data-testid="result-outcome">Unscored practice</div>
+            )}
+            <div className="text-sm text-muted">{r.correct} of {r.total} correct · {r.answered} answered{scored ? ` · Rule: ${r.passRule}` : ''}</div>
+            {!scored && (
+              <p className="mt-2 flex gap-2 text-sm text-warning" data-testid="practice-note"><AlertTriangle size={15} className="mt-0.5 shrink-0" aria-hidden />
+                {unverified} of {r.total} answer {unverified === 1 ? 'key was' : 'keys were'} not verified, so this practice has no pass or fail and is not counted in your scores, analytics or weak topics.</p>
+            )}
+            {reviewerMode && (
+              <dl className="mt-3 grid grid-cols-3 gap-2 text-center sm:grid-cols-6" data-testid="reviewer-stats">
+                {[
+                  ['Total', r.total],
+                  ['Correct', r.correct],
+                  ['Incorrect', incorrect],
+                  ['Unanswered', unanswered],
+                  ['Score', `${r.percent.toFixed(1)}%`],
+                  ['Time used', attempt.config.timeLimitMinutes ? `${formatDuration(r.durationMs)} of ${attempt.config.timeLimitMinutes} min` : formatDuration(r.durationMs)],
+                ].map(([k, v]) => (
+                  <div key={k} className="glass-soft px-2 py-2">
+                    <dt className="text-[0.65rem] font-semibold uppercase text-muted">{k}</dt>
+                    <dd className="text-sm font-bold" data-stat={k}>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             {r.failedSubjects.length > 0 && <div className="mt-1 text-sm text-danger">Below the 60% subject floor: {r.failedSubjects.map((s) => SUBJECT_MAP[s].short).join(', ')}</div>}
             <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {(Object.entries(r.bySubject) as [SubjectId, { correct: number; total: number; percent: number }][]).map(([s, v]) => (
@@ -134,7 +173,7 @@ export default function ExamResults() {
               ))}
             </div>
           </div>
-          <KyleEncouragement passed={r.passed} attemptId={attempt.id} />
+          {scored && <KyleEncouragement passed={r.passed} attemptId={attempt.id} />}
         </div>
         <div className="relative mt-4 flex flex-wrap gap-2">
           {missedIds.length > 0 && <button className="btn btn-sm" onClick={retakeMissed}><RotateCcw size={15} /> Retake {missedIds.length} missed</button>}
@@ -161,7 +200,7 @@ export default function ExamResults() {
                 </span>
                 <span className="chip chip-muted">{SUBJECT_MAP[q!.subject].short} · {q!.topic}</span>
                 {marked && <span className="chip chip-warning">Marked</span>}
-                <StatusBadge status={q!.status} />
+                {isImported(q!) ? <ReviewerItemChips q={q!} /> : <StatusBadge status={q!.status} />}
               </div>
               <p className="font-semibold leading-relaxed">{q!.stem}</p>
               <ul className="flex flex-col gap-1.5 text-sm">
@@ -173,15 +212,32 @@ export default function ExamResults() {
                   </li>
                 ))}
               </ul>
-              <div className="glass-soft p-3 text-sm">
-                <div className="mb-1 font-semibold">Explanation</div>
-                <p>{q!.explanation}</p>
-                {q!.distractorRationale && <p className="mt-2 text-muted"><b>Why not the others:</b> {q!.distractorRationale}</p>}
-                <p className="mt-2 text-xs text-faint">Reference: {q!.references.join('; ')}</p>
-              </div>
-              <div>
-                <Link className="btn btn-sm" to={`/himmel?question=${q!.id}${a != null ? `&chosen=${a}` : ''}`}><Bot size={15} /> Ask HIMMEL to explain</Link>
-              </div>
+              {isImported(q!) ? (
+                <div className="glass-soft p-3 text-sm">
+                  <ImportedExplanation q={q!} keyNote={attempt.keyNotes?.[q!.id]} />
+                  <p className="mt-2 text-xs text-faint">
+                    Your answer: {a == null ? 'not answered' : `${LETTERS[order.indexOf(a)]}. ${q!.choices[a]}`} · Answer key from the reviewer: {LETTERS[order.indexOf(q!.answer)]}. {q!.choices[q!.answer]}
+                  </p>
+                  <p className="mt-1 text-xs text-faint">Source: {sourceLabel(q!) ?? 'your imported reviewer'}</p>
+                </div>
+              ) : (
+                <div className="glass-soft p-3 text-sm">
+                  <div className="mb-1 font-semibold">Explanation</div>
+                  <p>{q!.explanation}</p>
+                  {q!.distractorRationale && <p className="mt-2 text-muted"><b>Why not the others:</b> {q!.distractorRationale}</p>}
+                  <p className="mt-2 text-xs text-faint">Reference: {q!.references.join('; ')}</p>
+                </div>
+              )}
+              {isImported(q!) ? (present.has(q!.id) && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link className="btn btn-sm" to={`/himmel?question=${q!.id}${a != null ? `&chosen=${a}` : ''}`}><Bot size={15} /> Ask HIMMEL for an AI explanation</Link>
+                  <span className="text-xs text-faint">AI-generated, separate from your reviewer's explanation.</span>
+                </div>
+              )) : (
+                <div>
+                  <Link className="btn btn-sm" to={`/himmel?question=${q!.id}${a != null ? `&chosen=${a}` : ''}`}><Bot size={15} /> Ask HIMMEL to explain</Link>
+                </div>
+              )}
             </Card>
           </li>
         ))}

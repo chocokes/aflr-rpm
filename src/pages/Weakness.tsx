@@ -17,7 +17,7 @@ export default function Weakness() {
   const { settings } = useApp();
   const data = useLiveQuery(async () => {
     const stats = await db.questionStats.toArray();
-    const attempts = (await db.attempts.where('status').equals('submitted').toArray()).sort((a, b) => (a.submittedAt ?? '').localeCompare(b.submittedAt ?? ''));
+    const attempts = (await db.attempts.where('status').equals('submitted').toArray()).filter((a) => a.config.scored !== false).sort((a, b) => (a.submittedAt ?? '').localeCompare(b.submittedAt ?? ''));
     const mistakes = repeatedMistakes(stats).slice(0, 15);
     const mq = await getQuestionsByIds(mistakes.map((m) => m.questionId));
     const lessons = await db.lessons.toArray();

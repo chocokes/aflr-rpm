@@ -110,8 +110,9 @@ export async function downloadExamReport(attempt: ExamAttempt, questions: Questi
     ...(r.weightedAverage != null ? [['Weighted general average', `${r.weightedAverage.toFixed(2)}%`]] : []),
     ['Answered', `${r.answered} of ${r.total}`],
     ['Time used', formatDuration(r.durationMs)],
-    ['Outcome', r.passed ? 'PASSED (practice)' : 'NOT YET PASSED (practice)'],
-    ['Rule applied', r.passRule],
+    ...(attempt.config.scored === false
+      ? [['Outcome', 'Unscored practice (answer keys not all verified; not counted)']]
+      : [['Outcome', r.passed ? 'PASSED (practice)' : 'NOT YET PASSED (practice)'], ['Rule applied', r.passRule]]),
     ['Submitted', formatDateTime(attempt.submittedAt)],
   ], { columnStyles: { 0: { cellWidth: 150 } } });
 
@@ -141,7 +142,14 @@ export async function downloadExamReport(attempt: ExamAttempt, questions: Questi
         const mark = orig === q.answer ? ' [correct]' : orig === chosen ? ' [your answer]' : '';
         y = paragraph(doc, y, `   ${LETTERS[pos]}. ${q.choices[orig]}${mark}`, 9);
       });
-      y = paragraph(doc, y, `   ${chosen == null ? 'Not answered' : ok ? 'Correct' : 'Incorrect'} - ${q.explanation}`, 9);
+      if (q.source === 'import') {
+        const src = q.sourceFile ? `${q.sourceFile}${q.page ? `, page ${q.page}` : ''}` : 'imported reviewer';
+        const key = q.status === 'VERIFIED' ? 'answer key verified' : 'answer key NOT verified';
+        y = paragraph(doc, y, `   ${chosen == null ? 'Not answered' : ok ? 'Correct' : 'Incorrect'} - Explanation from the reviewer: ${q.explanation}`, 9);
+        y = paragraph(doc, y, `   Source: ${src} (${key})${attempt.keyNotes?.[q.id] ? ` - ${attempt.keyNotes[q.id]}` : ''}`, 9);
+      } else {
+        y = paragraph(doc, y, `   ${chosen == null ? 'Not answered' : ok ? 'Correct' : 'Incorrect'} - ${q.explanation}`, 9);
+      }
     });
   }
   save(doc, `aflr-rpm-exam-${attempt.id.slice(-6)}.pdf`);
@@ -171,7 +179,7 @@ export async function downloadProgressReport(examinee: string) {
   if (attempts.length) {
     y = heading(doc, y, 'Examination history');
     y = table(doc, y + 4, ['Date', 'Exam', 'Score', 'Outcome'], attempts.map((a) => [
-      formatDate(a.submittedAt), a.config.title, `${(a.result!.weightedAverage ?? a.result!.percent).toFixed(1)}%`, a.result!.passed ? 'Passed' : 'Not yet',
+      formatDate(a.submittedAt), a.config.title, `${(a.result!.weightedAverage ?? a.result!.percent).toFixed(1)}%`, a.config.scored === false ? 'Unscored practice' : a.result!.passed ? 'Passed' : 'Not yet',
     ]));
   }
   y = heading(doc, y, 'Subjects');

@@ -56,6 +56,11 @@ Honest status as of this release. Each item says what is missing, why, and what 
 - **Rate limits are approximate:** they are counted in each function instance's memory, and Netlify may run several instances. Set spending limits in each provider's console as well.
 - **Reviewer import:**
   - OCR quality depends on the scan.
+  - The subject and topic of each question are guessed from keywords when importing and can be wrong; correct them before saving. The Reviewer Import Examination's subject and topic filters use these saved labels as they are.
   - Complex layouts (tables, two columns) may split questions; every candidate is shown for review before saving.
   - Limits: PDF/PPTX 60 MB, DOCX 30 MB, images 15 MB, TXT 5 MB.
+- **Reviewer Import Examination:**
+  - Only questions saved from a reviewer that is still on the device are offered. Questions kept after deleting their reviewer stay in the question bank but are not offered here (the setup screen says how many).
+  - Only answer keys the examinee verified ("I checked the answer is correct" when saving, or Verified in Content Review) count in a scored exam. The app cannot check a reviewer's answer key itself; unverified keys are used only in unscored practice.
+  - Each exam keeps a copy of its questions, so its results survive deleting the reviewer. The copy is part of the exam record, so it is in backups too.
 - **Database rollbacks:** the local database schema only moves forward; see [ROLLBACK.md](ROLLBACK.md#database-versions-read-before-rolling-back-across-releases).

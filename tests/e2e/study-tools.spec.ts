@@ -166,7 +166,8 @@ test('reviewer import: text is extracted from a PDF', async ({ page }) => {
   await start(page, '/import');
   await importFile(page, { name: 'reviewer.pdf', mimeType: 'application/pdf', buffer: Buffer.from(doc.output('arraybuffer')) });
   await expect(page.getByText(/Found 2 possible questions/)).toBeVisible({ timeout: 60_000 });
-  expect(await pageText(page)).toContain('Test-retest reliability');
+  // The question list renders a moment after the summary line.
+  await expect.poll(() => pageText(page)).toContain('Test-retest reliability');
 });
 
 test('reviewer import: OCR reads a question from a photo-like image, on the device', async ({ page }) => {

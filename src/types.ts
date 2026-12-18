@@ -152,7 +152,8 @@ export type ExamMode =
   | 'weakness'
   | 'difficult'
   | 'custom'
-  | 'mock-board';
+  | 'mock-board'
+  | 'reviewer-import';
 
 export interface ExamConfig {
   mode: ExamMode;
@@ -169,6 +170,17 @@ export interface ExamConfig {
   includeImported: boolean;
   /** Show the answer after each item (practice) instead of only at the end. */
   instantFeedback: boolean;
+  /** Reviewer Import Examination: the imported reviewers (ImportRecord ids) the questions come from. */
+  importIds?: string[];
+  /**
+   * Reviewer Import Examination: 'verified' uses only answer keys the examinee checked (a scored
+   * exam); 'all' also uses unchecked keys, as unscored practice.
+   */
+  answerKeys?: 'verified' | 'all';
+  /** Reviewer Import Examination: the reviewer's own order, or shuffled. */
+  questionOrder?: 'random' | 'sequential';
+  /** false = unscored practice: no pass/fail, not counted in scores, analytics or weakness stats. */
+  scored?: boolean;
 }
 
 export interface SubjectScore { correct: number; total: number; percent: number }
@@ -204,6 +216,13 @@ export interface ExamAttempt {
   submittedAt?: string;
   elapsedMs: number;
   result?: ExamResult;
+  /**
+   * Reviewer Import Examination: a read-only copy of the questions as they were when the exam
+   * started, so the exam and its results stay complete if the reviewer is later deleted.
+   */
+  snapshot?: Question[];
+  /** Reviewer Import Examination: answer-key notes by question id (e.g. no key in the reviewer). */
+  keyNotes?: Record<string, string>;
 }
 
 export interface QuestionStat {

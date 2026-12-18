@@ -1,17 +1,19 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ClipboardCheck, History, PlayCircle, Trash2 } from 'lucide-react';
+import { ClipboardCheck, FileStack, History, PlayCircle, Sparkles, Trash2 } from 'lucide-react';
 import { db } from '@/db/db';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
 import { Card, PageHeader, Toggle, useConfirm, useToast } from '@/components/ui';
 import { MODE_INFO, defaultConfig, mockBoardDistribution } from '@/lib/exam/generator';
-import { abandonAttempt, createAttempt } from '@/lib/exam/service';
+import { abandonAttempt, createAttempt, isScored } from '@/lib/exam/service';
+import { checkReviewerConfig } from '@/lib/exam/reviewer';
+import { ReviewerExamSetup, useReviewerPool } from './ReviewerExamSetup';
 import { useApp } from '@/state/AppState';
 import { cx, formatDate, formatDuration } from '@/lib/utils';
 import type { Difficulty, ExamConfig, ExamMode, SubjectId } from '@/types';
 
-const MODES: ExamMode[] = ['mock-board', 'random', 'subject', 'topic', 'weakness', 'difficult', 'sequential', 'custom'];
+const MODES: ExamMode[] = ['mock-board', 'random', 'subject', 'topic', 'reviewer-import', 'weakness', 'difficult', 'sequential', 'custom'];
 const DIFFS: Difficulty[] = ['easy', 'moderate', 'difficult'];
 
 export default function ExamHome() {
@@ -21,10 +23,18 @@ export default function ExamHome() {
   const toast = useToast();
   const { confirm, confirmNode } = useConfirm();
   const initialMode = (MODES.includes(params.get('mode') as ExamMode) ? params.get('mode') : 'mock-board') as ExamMode;
-  const [config, setConfig] = useState<ExamConfig>(() => withPrefs(defaultConfig(initialMode)));
+  const [config, setConfig] = useState<ExamConfig>(() => {
+    const c = withPrefs(defaultConfig(initialMode));
+    const importId = params.get('import');
+    return c.mode === 'reviewer-import' && importId ? { ...c, importIds: [importId] } : c;
+  });
   const [busy, setBusy] = useState(false);
+  const reviewer = useReviewerPool(config);
+  const isReviewer = config.mode === 'reviewer-import';
 
   function withPrefs(c: ExamConfig): ExamConfig {
+    // Reviewer Import exams keep each item's original choice order and use only imported questions.
+    if (c.mode === 'reviewer-import') return c;
     return { ...c, shuffleChoices: settings.shuffleChoices, includeImported: settings.includeUnreviewedImports };
   }
 
@@ -37,7 +47,7 @@ export default function ExamHome() {
   const inProgress = attempts.filter((a) => a.status === 'in-progress');
   const history = attempts.filter((a) => a.status === 'submitted');
 
-  const set = (patch: Partial<ExamConfig>) => setConfig((c) => ({ ...c, ...patch }));
+  const set = useCallback((patch: Partial<ExamConfig>) => setConfig((c) => ({ ...c, ...patch })), []);
   const pickMode = (mode: ExamMode) => setConfig(withPrefs(defaultConfig(mode)));
   const toggleIn = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
@@ -55,6 +65,10 @@ export default function ExamHome() {
       if (cfg.mode === 'custom' && distTotal > 0) cfg = { ...cfg, count: distTotal };
       if (cfg.mode === 'topic' && !cfg.topics.length) { toast('Choose at least one topic.', 'error'); return; }
       if (cfg.mode === 'subject' && cfg.subjects.length !== 1) { toast('Choose one subject.', 'error'); return; }
+      if (cfg.mode === 'reviewer-import') {
+        const problem = checkReviewerConfig(cfg, reviewer.available);
+        if (problem) { toast(problem, 'error'); return; }
+      }
       const { attempt, warnings } = await createAttempt(cfg);
       warnings.forEach((w) => toast(w));
       if (attempt) navigate(`/exams/take/${attempt.id}`);
@@ -90,12 +104,20 @@ export default function ExamHome() {
         </Card>
       )}
 
-      <div className="grid gap-4 xl:grid-cols-[1fr_26rem]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_26rem]">
         <div className="grid grid-cols-1 content-start gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Examination type" data-tour="exam-modes">
           {MODES.map((m) => (
-            <button key={m} role="radio" aria-checked={config.mode === m} onClick={() => pickMode(m)}
-              className={cx('glass glass-interactive p-4 text-left', config.mode === m && 'ring-2 ring-accent shadow-[var(--shadow-glow)]')}>
-              <div className="font-semibold">{MODE_INFO[m].label}</div>
+            <button key={m} role="radio" aria-checked={config.mode === m} onClick={() => pickMode(m)} data-mode={m}
+              className={cx('glass glass-interactive p-4 text-left', m === 'reviewer-import' && 'exam-mode-new', config.mode === m && 'ring-2 ring-accent shadow-[var(--shadow-glow)]')}>
+              {m === 'reviewer-import' ? (
+                <>
+                  <div className="mb-1.5 flex items-center justify-between gap-2">
+                    <FileStack size={20} className="shrink-0 text-accent" aria-hidden />
+                    <span className="chip shrink-0 text-xs"><Sparkles size={12} aria-hidden /> New</span>
+                  </div>
+                  <div className="font-semibold">{MODE_INFO[m].label}</div>
+                </>
+              ) : <div className="font-semibold">{MODE_INFO[m].label}</div>}
               <div className="mt-1 text-sm text-muted">{MODE_INFO[m].description}</div>
             </button>
           ))}
@@ -107,7 +129,8 @@ export default function ExamHome() {
             <label className="label" htmlFor="exam-title">Title</label>
             <input id="exam-title" className="input" value={config.title} onChange={(e) => set({ title: e.target.value })} maxLength={80} />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          {isReviewer && <ReviewerExamSetup config={config} set={set} pool={reviewer} />}
+          {!isReviewer && <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="label" htmlFor="exam-count">Questions</label>
               <input id="exam-count" type="number" inputMode="numeric" min={1} max={500} className="input" value={config.mode === 'custom' && distTotal ? distTotal : config.count}
@@ -118,7 +141,7 @@ export default function ExamHome() {
               <input id="exam-time" type="number" inputMode="numeric" min={0} max={600} className="input" placeholder="No limit" value={config.timeLimitMinutes ?? ''}
                 onChange={(e) => set({ timeLimitMinutes: e.target.value === '' || Number(e.target.value) <= 0 ? null : Math.min(600, Number(e.target.value)) })} />
             </div>
-          </div>
+          </div>}
 
           {config.mode === 'mock-board' && (
             <div className="glass-soft p-3 text-sm">
@@ -194,18 +217,21 @@ export default function ExamHome() {
             </fieldset>
           )}
 
-          {config.mode !== 'mock-board' && (
+          {config.mode !== 'mock-board' && config.scored !== false && (!isReviewer || reviewer.list.sources.length > 0) && (
             <div>
               <label className="label" htmlFor="exam-pass">Passing threshold: {config.passingPercent}%</label>
               <input id="exam-pass" type="range" min={50} max={95} step={5} className="w-full accent-[var(--accent)]" value={config.passingPercent} onChange={(e) => set({ passingPercent: Number(e.target.value) })} />
             </div>
           )}
           <div className="border-t border-line pt-2">
-            <Toggle label="Shuffle answer choices" checked={config.shuffleChoices} onChange={(v) => set({ shuffleChoices: v })} />
+            {!isReviewer && <Toggle label="Shuffle answer choices" checked={config.shuffleChoices} onChange={(v) => set({ shuffleChoices: v })} />}
             {config.mode !== 'mock-board' && <Toggle label="Practice mode" description="Show the answer and explanation right after each item." checked={config.instantFeedback} onChange={(v) => set({ instantFeedback: v })} />}
-            <Toggle label="Include my imported questions" description="Adds reviewed questions from your uploaded reviewers." checked={config.includeImported} onChange={(v) => set({ includeImported: v })} />
+            {!isReviewer && <Toggle label="Include my imported questions" description="Adds reviewed questions from your uploaded reviewers." checked={config.includeImported} onChange={(v) => set({ includeImported: v })} />}
+            {isReviewer && <p className="mt-2 text-xs text-muted">Questions, choices, answer keys and explanations are used exactly as saved from your reviewers, in their original choice order. No AI is used and nothing from the built-in bank is added.</p>}
           </div>
-          <button className="btn btn-primary w-full" onClick={start} disabled={busy} data-tour="exam-start"><ClipboardCheck size={18} /> {busy ? 'Preparing…' : 'Start examination'}</button>
+          <button className="btn btn-primary w-full" onClick={start} disabled={busy || (isReviewer && (reviewer.loading || reviewer.available === 0 || !reviewer.chosen.length))} data-tour="exam-start">
+            <ClipboardCheck size={18} /> {busy ? 'Preparing…' : isReviewer && config.scored === false ? 'Start unscored practice' : 'Start examination'}
+          </button>
         </Card>
       </div>
 
@@ -222,7 +248,9 @@ export default function ExamHome() {
                     <td className="pr-3 text-muted">{formatDate(a.submittedAt)}</td>
                     <td className="pr-3">{a.result?.total}</td>
                     <td className="pr-3 text-muted">{formatDuration(a.elapsedMs)}</td>
-                    <td className="pr-3"><span className={a.result?.passed ? 'chip chip-success' : 'chip chip-danger'}>{Math.round(a.result?.weightedAverage ?? a.result?.percent ?? 0)}%</span></td>
+                    <td className="pr-3">{isScored(a)
+                      ? <span className={a.result?.passed ? 'chip chip-success' : 'chip chip-danger'}>{Math.round(a.result?.weightedAverage ?? a.result?.percent ?? 0)}%</span>
+                      : <span className="chip chip-muted" title="Unscored practice: not counted">{Math.round(a.result?.percent ?? 0)}% · Practice</span>}</td>
                     <td><Link className="text-sm font-semibold text-accent" to={`/exams/results/${a.id}`}>Review</Link></td>
                   </tr>
                 ))}

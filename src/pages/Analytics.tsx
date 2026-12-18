@@ -17,10 +17,12 @@ export default function Analytics() {
     log: await db.studyLog.toArray(),
   }), []);
   if (!data) return null;
-  const { attempts, stats, log } = data;
+  const { attempts: all, stats, log } = data;
+  // Scores and trends use scored exams only; unscored practice still counts as study activity.
+  const attempts = all.filter((a) => a.config.scored !== false);
   const totalMinutes = Math.round(log.reduce((n, l) => n + l.minutes, 0));
   const answered = stats.reduce((n, s) => n + s.seen, 0);
-  const streak = studyStreak(activeDatesFrom(log, attempts));
+  const streak = studyStreak(activeDatesFrom(log, all));
   const best = attempts.reduce((m, a) => Math.max(m, a.result!.weightedAverage ?? a.result!.percent), 0);
 
   const scoreSeries = attempts.map((a, i) => ({ n: i + 1, label: formatDate(a.submittedAt, { month: 'short', day: 'numeric' }), score: Math.round(a.result!.weightedAverage ?? a.result!.percent), title: a.config.title }));

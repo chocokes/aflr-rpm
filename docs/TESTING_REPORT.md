@@ -2,7 +2,7 @@
 
 What was actually tested, how, and the results. Anything not listed as tested here should be treated as **untested**. Open blockers are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
-**Date:** 2026-12-17 · **Commit:** see `git log` (this report is updated with each release).
+**Date:** 2026-12-18 · **Commit:** see `git log` (this report is updated with each release).
 
 ## Test environment
 
@@ -21,8 +21,8 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Suite | Result |
 |---|---|
 | Type-check (`tsc -b`) | Pass |
-| Unit and integration (`npm test`, Vitest) | **34 files, 304 tests passing** (1 file of opt-in live tests skipped) |
-| End-to-end (`npm run test:e2e`, Playwright) | Final full run on the 3D book launch screen: **131 passed, 1 failed, 108 skipped** (skipped: duplicates on the phone project, and the opt-in offline-AI test). The one failure was the chat's scroll-back check at iPad landscape ("Question 1" not in view after scrolling the conversation to the top): it passed 5 of 5 times when repeated (and its group 40 of 40); it is in the chat, which this release did not change, and stays open as an intermittent test failure under load. The run before it: 129 passed, 3 failed (the new offline-reopen test reloaded too early; two older tests read too early, see Bugs found); all three were fixed and passed on repeat. The release before (the dreamy launch screen): 126 passed, 0 failed. |
+| Unit and integration (`npm test`, Vitest) | **36 files, 324 tests passing** (1 file of opt-in live tests skipped) |
+| End-to-end (`npm run test:e2e`, Playwright) | Full run with the Reviewer Import Examination: **131 passed, 3 failed, 110 skipped** (19.2 min). All 3 failures are timing checks in the HIMMEL chat and introduction, which this release did not change, and all 3 also fail on the previous release's build: the chat's scroll-back check at iPad portrait and landscape ("Question 1" not in view after scrolling to the top) failed 1 of 12 times when repeated on this build and 2 of 12 on the previous one; the introduction's 3D-avatar check (the "Wave" gesture was not caught by the sampler under software WebGL) failed 2 of 6 on this build and 3 of 6 on the previous one. Both stay open as intermittent test failures. The new `reviewer-exam.spec` passed in the full run and 2 of 2 times when repeated, and `exams.spec`, `offline.spec` and `study-tools.spec` passed. Previous release, final full run on the 3D book launch screen: **131 passed, 1 failed, 108 skipped** (skipped: duplicates on the phone project, and the opt-in offline-AI test). The one failure was the chat's scroll-back check at iPad landscape ("Question 1" not in view after scrolling the conversation to the top): it passed 5 of 5 times when repeated (and its group 40 of 40); it is in the chat, which this release did not change, and stays open as an intermittent test failure under load. The run before it: 129 passed, 3 failed (the new offline-reopen test reloaded too early; two older tests read too early, see Bugs found); all three were fixed and passed on repeat. The release before (the dreamy launch screen): 126 passed, 0 failed. |
 | Offline AI end-to-end (opt-in, real 363 MB model download) | **1 passed** in an earlier release. Not rerun for the full-screen chat: its last check now reads HIMMEL's status from the chat header (the top bar is hidden there). |
 | Production build (`npm run build`) | Pass. Content: 1,500 valid questions, 1,491 exam-ready, 0 structural errors. |
 | Live AI gateway → Groq | **Pass** (chat and JSON mode) |
@@ -39,7 +39,7 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Dashboard | `offline.spec`, `glass.spec`, `app-icon.spec` (headline, stats, quick actions) | Pass |
 | Database persistence | Exam resume after reload (`exams.spec`), flashcards after reload, notes after reload (`study-tools.spec`), exam service against IndexedDB (unit) | Pass |
 | Database migrations | v1 → v2 upgrade keeps data and back-fills fields (`db.test`) | Pass |
-| Exam generation | All 8 modes, filters, PRC weights, determinism, eligibility of reviewed items only (`generator.test`); Random and Mock Board in the browser (`exams.spec`) | Pass |
+| Exam generation | All 9 modes (Reviewer Import: see below), filters, PRC weights, determinism, eligibility of reviewed items only (`generator.test`); Random and Mock Board in the browser (`exams.spec`) | Pass |
 | Exam scoring | RA 10029 rule (≥75% weighted average, no subject below 60%), 20/20/20/40 weights, blanks (`scoring.test`, `exams.spec`) | Pass |
 | Autosave | Answer, mark, reload mid-exam, resume at the same question (`exams.spec`); timer auto-submit | Pass |
 | Flashcards | SM-2 intervals (`srs.test`); review session, keyboard, persistence (`flashcards.spec`) | Pass |
@@ -131,6 +131,43 @@ one compact header, the conversation (the only part that scrolls) and the compos
 Screenshots were also checked at 360×740 (empty, table, 3D view, settings in dark mode, keyboard
 open, speaking), 740×360 landscape, a 768×1024 tablet and 1366×768 desktop (light and dark).
 Real phones were **not** used: see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
+## Reviewer Import Examination
+
+Exams built only from the questions saved with Reviewer Import. Code: `src/lib/exam/reviewer.ts`
+(which saved questions are eligible, sources, order, count), `createReviewerAttempt` and
+`attemptQuestions` in `src/lib/exam/service.ts`, `src/pages/exams/ReviewerExamSetup.tsx` and
+`ReviewerItemInfo.tsx`. Tests: `reviewer.test` and `reviewer-service.test` (Vitest, the second
+against IndexedDB), and `reviewer-exam.spec` (Playwright). The browser test imports two text
+reviewers **through the Reviewer Import page** (approve, choose a missing subject, choose a missing
+answer, tick "I checked the answer is correct" for some items) and saves them; nothing is put in
+the database behind the app's back. The two reviewers (`tests/e2e/reviewer-exam.data.ts`) are
+original practice items on standard textbook facts, not PRC questions or keys.
+
+| # | Acceptance test | How | Result |
+|---|---|---|---|
+| 1 | The new card appears | "Reviewer Import Examination", its description and a "New" badge, in order after Topic and before Weakness-Based | Pass |
+| 2 | Previous imports are listed | Both reviewers, newest first, with file name, import date and subject; a damaged import record is skipped, an import with no saved questions is not offered, and questions whose reviewer was deleted are counted but not offered (unit) | Pass |
+| 3 | Choosing a reviewer loads its saved questions | The exam shows each saved stem, the four choices in the file's order, the file name and page, and "Answer key verified" | Pass |
+| 4 | Counts are accurate | Reviewer A: 5 saved, 3 verified, 2 need review; B: 3 saved, 1 verified, 2 need review; available: A 3, A+B 4 (verified), A+B 8 (with unverified) | Pass |
+| 5 | The count never exceeds what is eligible | Typing 10 with 3 available gives 3; "All available" follows the number; the service clamps too, and refuses a reviewer that no longer exists (unit) | Pass |
+| 6 | Answer keys are preserved | The exam's questions are exact copies of the saved records (unit); results show the reviewer's key and the examinee's answer side by side; an item with no key in the file shows "The reviewer had no answer key for this item" | Pass |
+| 7 | Scoring is correct | Right, wrong, right, blank → Total 4, Correct 2, Incorrect 1, Unanswered 1, 50.0 %, "Not yet passing" at 75 %, time used "of 10 min"; the answered items (not the blank) update the question statistics. Unscored practice of 8 items answered by the keys → 100 %, no pass or fail, statistics unchanged | Pass |
+| 8 | The original records are not changed | The `imports` and imported `questions` records and review overrides, read from IndexedDB before and after both exams, are identical | Pass |
+| 9 | Several reviewers at once | A + B together; "As in the reviewer" order follows the reviewers in the order chosen, then each file's own order | Pass |
+| 10 | Works offline | After the service worker took control, the network was switched off: the setup screen, a new exam, its submission and results all worked | Pass |
+| 11 | Existing modes still work | `exams.spec` (Random, Mock Board, timer, practice mode), `offline.spec` and the full run below | Pass |
+
+Also checked:
+
+| What | Result |
+|---|---|
+| Unverified answer keys are used only in unscored practice: a warning on the setup screen, a banner during the exam, "Answer key not verified" on each such item, "Unscored practice" instead of pass or fail, "Practice" in the history, and no effect on the dashboard average, analytics, weak topics or question statistics | Pass |
+| Explanations: the reviewer's own explanation is labelled "Explanation from your reviewer"; an item without one says so (nothing is generated); "Ask HIMMEL for an AI explanation" is labelled as AI and separate, and is hidden once the question has been deleted | Pass |
+| Deleting the reviewer and its saved questions after the exam: the results still show all 4 questions, their text and the score; the setup screen then lists only the other reviewer | Pass |
+| Rejected, draft and incomplete records (no stem, fewer than two choices, a key pointing at no choice, an unknown subject) are never used (unit) | Pass |
+| A reviewer saved on the Import page offers "Create an exam from this reviewer", which opens the setup with that reviewer chosen | Pass (phone) |
+| Phone (Pixel 7 emulation): the setup panel fits the screen with no sideways scrolling; screenshots checked on phone (light and dark) and desktop | Pass (emulated; not a real phone) |
 
 ## Launch screen (the magical 3D Psychology book)
 
@@ -237,6 +274,9 @@ None were available, so none are marked as passed. Fill in this table when testi
 | `intro.spec` | Closing the walkthrough right after the introduction, then reloading at once, could reopen the walkthrough: the save had not finished. | The test waits for the save, as a person reloading seconds later would. |
 | Live faith run on `gpt-oss-120b` | **Unasked verses in study answers, and a remembered verse labelled with the wrong translation.** The persona said "only when the guidance allows", but when a message had no guidance the model added a verse from memory. | Every message now carries explicit guidance; with no checked verse offered, the model is told to quote none, even from memory, and never to label remembered words "(WEB)". |
 | Live faith run | Models write verse ranges with a non-breaking hyphen ("4:6‑7"), which the reference reader did not accept. | Accepted; unit test added. |
+| `reviewer-exam.spec` (phone) | **On phones the Reviewer Import Examination panel was wider than the screen** (716 px on a 412 px screen) and cut off: a long, single-line topic list made the page's one grid column grow. | The column is limited to the screen width (`minmax(0, 1fr)`). |
+| Reviewer exam screenshots | A reviewer exam with two subjects headlined a PRC-weighted average (44 %) while its score was 50 %: the engine weights any multi-subject exam by the board's 20/20/20/40. | Reviewer Import exams use the plain percentage (the reviewer's mix of subjects is not the board's); unit test added. |
+| Related tests for this release (`study-tools.spec`) | The PDF import test read the page once, just before the questions appeared (the same race as the text import test). | It waits for them; passed 3 of 3 on repeat. |
 | Launch screen screenshots | On phones the title, progress panel and tagline ran off the right edge: the layout's single column grew to fit HIMMEL's square picture. | The column is limited to the screen width; HIMMEL may be cropped at the sides instead. |
 | Launch screen screenshots | A pale band crossed the bottom clouds behind the tagline (each cloud shape had its own gradient, so the flat base started light). | The base is one solid colour. |
 | Launch screen screenshots | On a tall tablet (1024×1366) HIMMEL was capped at 580 px and looked lost; on desktop the front clouds hid his chest. | His size follows the screen, and the clouds, swirl and castle are sized from his size (container units). |

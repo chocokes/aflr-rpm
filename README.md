@@ -12,7 +12,8 @@ It is a progressive web app (PWA). One codebase runs in the browser on iPhone, i
 |---|---|
 | **Question bank** | 1,500 original questions: Developmental 300, Abnormal 300, Industrial-Organizational 300, Psychological Assessment 600. Each has a topic, difficulty, explanation and references. 1,491 are exam-ready; 9 with a disputed answer key stay out of exams until a person reviews them ([QC report](docs/QC_REPORT.md)). None are official PRC questions. |
 | **Lessons** | 47 lessons across the four subjects, each showing its review status. |
-| **Examinations** | 8 modes: Random, Sequential, Subject, Topic, Weakness-Based, Difficult Questions, Custom, and Full Mock Board (PRC subject weights). Timer, autosave and resume, practice feedback, results with explanations. |
+| **Examinations** | 9 modes: Random, Sequential, Subject, Topic, Reviewer Import, Weakness-Based, Difficult Questions, Custom, and Full Mock Board (PRC subject weights). Timer, autosave and resume, practice feedback, results with explanations. |
+| **Reviewer Import Examination** | Exams built only from the questions you saved from your own reviewers (one or several), exactly as saved: same wording, choices in their original order, answer key and explanation. Scored exams use only answer keys you verified; questions with unverified keys are available only as unscored practice, clearly marked and never counted. Works offline, no AI. |
 | **Flashcards** | Spaced repetition (SM-2), glossary decks, your own cards, and AI-drafted cards (labelled). |
 | **HIMMEL** | AI tutor in English, Filipino or Taglish. It searches the app's lessons and questions first and lists its sources. Optional voice with subtitles and a 3D avatar. |
 | **Reviewer import** | PDF, DOCX, PPTX, TXT and images, with on-device OCR (Tesseract). Finds questions, summarizes, and makes flashcards. Imported text is treated as untrusted data. |

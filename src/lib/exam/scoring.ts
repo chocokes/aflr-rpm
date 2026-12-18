@@ -33,7 +33,8 @@ export function scoreAttempt(attempt: Pick<ExamAttempt, 'questionIds' | 'answers
   const subjects = Object.keys(bySubject) as SubjectId[];
 
   let weightedAverage: number | undefined;
-  if (subjects.length > 1) {
+  // Not for Reviewer Import exams: their subject mix is the reviewer's, so the PRC weights do not apply.
+  if (subjects.length > 1 && attempt.config.mode !== 'reviewer-import') {
     const wSum = subjects.reduce((n, s) => n + SUBJECT_MAP[s].prcWeight, 0);
     weightedAverage = round2(subjects.reduce((n, s) => n + SUBJECT_MAP[s].prcWeight * bySubject[s]!.percent, 0) / wSum);
   }

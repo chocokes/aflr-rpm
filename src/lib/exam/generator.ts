@@ -15,6 +15,7 @@ export const MODE_INFO: Record<ExamMode, { label: string; description: string }>
   difficult: { label: 'Difficult Questions', description: 'Only difficult items, plus ones you personally find hard.' },
   custom: { label: 'Custom Examination', description: 'Choose subjects, topics, difficulty and distribution.' },
   'mock-board': { label: 'Full Mock Board Examination', description: 'All four subjects weighted like the PRC exam (20/20/20/40), scored with the RA 10029 passing rule.' },
+  'reviewer-import': { label: 'Reviewer Import Examination', description: 'Create a practice examination using questions from your imported reviewer materials.' },
 };
 
 /** Splits `total` across PRC subject weights with the largest-remainder method. */
@@ -185,5 +186,7 @@ export function defaultConfig(mode: ExamMode): ExamConfig {
   if (mode === 'difficult') return { ...base, count: 30, timeLimitMinutes: 45 };
   if (mode === 'weakness') return { ...base, count: 30, timeLimitMinutes: 40 };
   if (mode === 'sequential') return { ...base, count: 25, timeLimitMinutes: null, instantFeedback: true };
+  // Imported questions keep their original choice order ("all of the above" stays last).
+  if (mode === 'reviewer-import') return { ...base, count: 20, timeLimitMinutes: 20, shuffleChoices: false, importIds: [], answerKeys: 'verified', questionOrder: 'random', scored: true };
   return base;
 }

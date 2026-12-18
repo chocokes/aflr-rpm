@@ -110,7 +110,7 @@ export default function Kyle() {
           const chosen = params.get('chosen');
           const opts = q.choices.map((c, i) => `${LETTERS[i]}. ${c}`).join('\n');
           const chosenText = chosen != null && q.choices[Number(chosen)] ? `I chose: ${q.choices[Number(chosen)]}.` : 'I left it blank.';
-          setInput(`Please explain this practice question.\n\n${q.stem}\n${opts}\n\n${chosenText} The answer key says: ${q.choices[q.answer]}. Why is that correct, and why are the other options wrong?`);
+          setInput(`Please explain this practice question.\n\n${q.stem}\n${opts}\n\n${chosenText} The answer key says: ${q.choices[q.answer]}.${q.source !== 'bank' && q.status !== 'VERIFIED' ? ' (This answer key comes from my imported reviewer and has not been verified, so tell me if it looks wrong.)' : ''} Why is that correct, and why are the other options wrong?`);
           setExtra([{ id: `question:${q.id}`, title: `${q.topic}: ${q.subtopic}`, text: `${q.stem} Answer: ${q.choices[q.answer]}. ${q.explanation} ${q.distractorRationale ?? ''}`, kind: 'question', verified: q.status === 'VERIFIED' || q.status === 'AI_GENERATED', score: 99 }]);
         }
       }
