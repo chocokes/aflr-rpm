@@ -148,7 +148,7 @@ references: Berk, L. E., Development Through the Lifespan (Pearson); Baltes, P. 
 Rowe and Kahn defined **successful aging** as avoiding disease and disability, maintaining high cognitive and physical function, and staying actively engaged with life. The Philippines' **Expanded Senior Citizens Act (RA 9994)** provides benefits such as discounts to adults aged 60 and above.
 
 ## Death, dying and grief
-Kübler-Ross described five reactions of dying patients: **denial, anger, bargaining, depression and acceptance**. These are not a fixed sequence that everyone follows. Contemporary views of grief include the **dual-process model** (Stroebe & Schut), in which bereaved people oscillate between **loss-oriented** and **restoration-oriented** coping. **Anticipatory grief** occurs before an expected death; **disenfranchised grief** is not openly acknowledged or socially supported. **Hospice** and palliative care focus on comfort and quality of life rather than cure.
+From interviews with terminally ill patients, Kübler-Ross (*On Death and Dying*, 1969) described five reactions to dying, popularly called the **five stages**: **denial, anger, bargaining, depression and acceptance**. The model was later applied to grief in general, but these are not a fixed sequence that everyone follows. Contemporary views of grief include the **dual-process model** (Stroebe & Schut), in which bereaved people oscillate between **loss-oriented** and **restoration-oriented** coping. **Anticipatory grief** occurs before an expected death; **disenfranchised grief** is not openly acknowledged or socially supported. **Hospice** and palliative care focus on comfort and quality of life rather than cure.
 
 ### TERMS
 - Primary aging :: Genetically influenced, gradual age-related decline.
@@ -163,7 +163,7 @@ Kübler-Ross described five reactions of dying patients: **denial, anger, bargai
 - Disenfranchised grief :: Grief that is not openly acknowledged or socially supported.
 
 ### THEORISTS
-- Elisabeth Kübler-Ross :: Five reactions to dying.
+- Elisabeth Kübler-Ross :: Five reactions to dying (the "five stages"): denial, anger, bargaining, depression, acceptance.
 - Laura Carstensen :: Socioemotional selectivity theory.
 - Paul and Margret Baltes :: Selective optimization with compensation.
 - Daniel Levinson :: Seasons of a man's (and woman's) life.

@@ -125,14 +125,14 @@ references: Forsyth, D. R., Group Dynamics (Cengage); Janis, I. L., Groupthink (
 
 ## Group performance
 - **Social facilitation** (Zajonc) — the presence of others improves performance on simple, well-learned tasks and impairs it on complex or new tasks.
-- **Social loafing** (Ringelmann) — reduced individual effort in groups; reduced by identifiability, meaningful tasks and cohesion.
+- **Social loafing** — reduced individual effort in groups (first observed by Ringelmann; named by Latané, Williams and Harkins, 1979); reduced by identifiability, meaningful tasks and cohesion.
 - **Steiner**: actual productivity = potential productivity − **process losses**. Task types: **additive** (sum of contributions), **conjunctive** (limited by the weakest member), **disjunctive** (depends on the best member).
-- **Brainstorming** — nominal groups usually produce more ideas than interacting groups because of **production blocking**, evaluation apprehension and free riding.
+- **Brainstorming** — nominal groups (people working alone whose ideas are pooled) usually produce more ideas than interacting groups, which lose ideas to **production blocking**, evaluation apprehension and free riding.
 - **Team cognition** — **shared mental models** support coordination; **team psychological safety** (Edmondson) supports learning from errors.
 
 ## Group decision making
 - **Groupthink** (Janis) — cohesive groups seek agreement and suppress dissent; prevent it with impartial leaders, **devil's advocates** and outside experts.
-- **Group polarization** — discussion makes decisions more extreme in the direction of the initial leaning (the "risky shift").
+- **Group polarization** — discussion makes decisions more extreme in the direction of the initial leaning; it was first noticed as the "risky shift" toward riskier choices (Stoner, 1961).
 - **Common information bias** (Stasser & Titus) — groups discuss shared information and neglect unique information, missing "hidden profiles".
 - The **nominal group technique** and the **Delphi technique** structure decisions to reduce these problems.
 

@@ -17,7 +17,7 @@ Types of tests include:
 The parties in testing include the **test developer**, **test user**, **test taker** and society. Sources of information about tests include test manuals, publishers' catalogs, the **Mental Measurements Yearbook** (Buros Center) and **Tests in Print**, and journals.
 
 ## Early history
-- **China** — civil service examinations (from about 2200 BCE according to tradition; formalized in later dynasties) used tests to select officials.
+- **China** — civil service examinations used tests to select officials. Tradition dates testing to about 2200 BCE; the formal imperial examination system began in the Sui dynasty (about 605 CE) and lasted until 1905.
 - **Darwin and Galton** — Francis Galton studied individual differences, measured sensory and motor abilities in his anthropometric laboratory, and developed early correlation ideas.
 - **Wundt** — experimental psychology laboratory in Leipzig (1879), studying sensation and reaction time under standardized conditions.
 - **James McKeen Cattell** — coined the term **"mental test"** (1890).
@@ -98,7 +98,7 @@ Inferential statistics generalize from samples to populations. A **Type I error*
 
 ### TERMS
 - Interval scale :: A scale with equal units but no true zero point.
-- Standard deviation :: The average distance of scores from the mean.
+- Standard deviation :: The typical distance of scores from the mean: the square root of the variance (the average squared deviation).
 - Positive skew :: A distribution with a long tail toward high scores.
 - z score :: The number of standard deviations a score lies from the mean.
 - T score :: A standard score with a mean of 50 and SD of 10.

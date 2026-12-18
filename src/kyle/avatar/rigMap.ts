@@ -86,17 +86,37 @@ export interface Gesture { clip: ClipKey; /** seconds to hold; 0 = hold while th
  * resulting expression), never at random.
  */
 export function gestureForCue(intent: Intent | undefined, expression: Expression): Gesture | null {
+  const g = intentGesture(intent);
+  if (g) return g;
+  if (expression === 'thinking') return { clip: 'think', hold: 0 };
+  if (expression === 'concerned') return { clip: 'concerned', hold: 0 };
+  return null;
+}
+
+/** The gesture a sentence's intent calls for by itself (a wave for a greeting, and so on). */
+export function intentGesture(intent: Intent | undefined): Gesture | null {
   switch (intent) {
     case 'greeting': return { clip: 'wave', hold: 1.9 };
     case 'correct':
     case 'celebration': return { clip: 'thumbsUp', hold: 2.2 };
     case 'surprise': return { clip: 'surprised', hold: 1.4 };
     case 'explanation': return { clip: 'present', hold: 2.8 };
-    default: break;
+    default: return null;
   }
-  if (expression === 'thinking') return { clip: 'think', hold: 0 };
-  if (expression === 'concerned') return { clip: 'concerned', hold: 0 };
-  return null;
+}
+
+/**
+ * Which sentence's gesture to cue on this frame. A sentence can be shorter than the time between
+ * two rendered frames (a slow device, a capped frame rate), and would then never be seen: when
+ * sentences `firstUnseen`..`index - 1` were spoken since the last frame, the latest of them with a
+ * gesture of its own is cued, unless the current sentence has one.
+ */
+export function cueIndex(segments: readonly { intent?: Intent }[], index: number, firstUnseen: number): number {
+  if (intentGesture(segments[index]?.intent)) return index;
+  for (let i = index - 1; i >= Math.max(0, firstUnseen); i--) {
+    if (intentGesture(segments[i]?.intent)) return i;
+  }
+  return index;
 }
 
 /** Gestures held while HIMMEL is silent, from the resting expression. */

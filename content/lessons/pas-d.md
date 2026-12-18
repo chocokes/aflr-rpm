@@ -72,7 +72,7 @@ Behavioral assessment samples behavior directly and focuses on its **antecedents
 | Interval recording | Partial-interval (any occurrence), whole-interval (entire interval) |
 | Momentary time sampling | Record whether the behavior occurs at the moment each interval ends |
 
-Problems include **reactivity** (behavior changes because it is observed), **observer drift** and **expectancy effects**. Other methods include **analogue** observation, **self-monitoring** and behavior rating scales completed by parents and teachers (for example, the CBCL).
+Problems include **reactivity** (behavior changes because it is observed), **observer drift** and **expectancy effects**. Other methods include **analogue** observation, **self-monitoring** and behavior rating scales completed by parents and teachers (for example, Achenbach's Child Behavior Checklist for parents and its Teacher's Report Form).
 
 ## Adaptive behavior
 Adaptive behavior is the performance of everyday conceptual, social and practical skills. Measures include the **Vineland Adaptive Behavior Scales** (interview or rating forms) and the **ABAS**. Adaptive behavior measures are required, with IQ, to diagnose intellectual disability.
@@ -116,10 +116,10 @@ order: 12
 title: Ethics, Law, Fairness and Filipino Assessment
 topics: Ethics, Law, Fairness and Filipino Assessment
 summary: Ethical principles and Philippine law governing testing, informed consent, confidentiality and test security, fairness and bias, and Sikolohiyang Pilipino and indigenous Filipino measures.
-references: Republic Act 10029 (Philippine Psychology Act of 2009); Psychological Association of the Philippines, Code of Ethics for Philippine Psychologists; Republic Act 10173 (Data Privacy Act of 2012); AERA, APA, & NCME, Standards for Educational and Psychological Testing (2014); Enriquez, V. G., From Colonial to Liberation Psychology (University of the Philippines Press); Pe-Pua, R., & Protacio-Marcelino, E. (2000). Sikolohiyang Pilipino. Asian Journal of Social Psychology, 3, 49–71
+references: Republic Act 10029 (Philippine Psychology Act of 2009) and its implementing rules and regulations; Psychological Association of the Philippines, Code of Ethics for Philippine Psychologists; Republic Act 10173 (Data Privacy Act of 2012); AERA, APA, & NCME, Standards for Educational and Psychological Testing (2014); Enriquez, V. G., From Colonial to Liberation Psychology (University of the Philippines Press); Pe-Pua, R., & Protacio-Marcelino, E. (2000). Sikolohiyang Pilipino. Asian Journal of Social Psychology, 3, 49–71
 
 ## Philippine law and the psychometrician
-**RA 10029** created the **Professional Regulatory Board of Psychology** under the **Professional Regulation Commission (PRC)**, which administers the licensure examinations for psychologists and psychometricians. A **registered psychometrician** may administer and score objective personality tests and structured attitudinal tests, interpret their results and prepare written reports, and conduct preparatory intake interviews. All assessment reports must bear the **signature of a supervising psychologist**, who takes full responsibility. Projective tests, diagnosis and psychotherapy belong to psychologists. The **Data Privacy Act (RA 10173)** governs the processing of personal and sensitive information, including test results.
+**RA 10029** created the **Professional Regulatory Board of Psychology** under the **Professional Regulation Commission (PRC)**, which administers the licensure examinations for psychologists and psychometricians. A **registered psychometrician** may administer and score objective and structured personality tests (not projective tests or other higher-level tests), interpret their results and prepare written reports, and conduct preparatory intake interviews, always **under the supervision of a licensed psychologist** (Sec. 3(d)). The implementing rules add that all assessment reports must bear the **signature of the supervising psychologist**, who takes full responsibility for their integrity. Projective tests, diagnosis and psychotherapy belong to psychologists. The **Data Privacy Act (RA 10173)** governs the processing of personal and sensitive information, including test results.
 
 ## Ethical principles
 The **Code of Ethics for Philippine Psychologists** is built on four principles: **respect for the dignity of persons and peoples**, **competent caring for the well-being of persons and peoples**, **integrity**, and **professional and scientific responsibilities to society**. Key standards for assessment:
@@ -178,14 +178,14 @@ The **Self-Directed Search** is a self-scored Holland measure.
 - **Strong Interest Inventory** — **General Occupational Themes** (RIASEC), **Basic Interest Scales**, **Occupational Scales** (empirically keyed by comparing people in an occupation who are satisfied with it to a general reference group) and **Personal Style Scales**.
 - **Kuder** inventories — **forced-choice** items that produce **ipsative** scores, showing relative preferences within a person.
 - **O*NET Interest Profiler** — based on RIASEC.
-Interest scores predict **satisfaction and persistence** in a field better than **success** or ability; interests become fairly stable by late adolescence. Results should be used for exploration, not to tell clients what they must become.
+Interest scores have traditionally been found to predict **satisfaction and persistence** in a field better than **success** in it, and they are not measures of ability; later meta-analysis shows that interests that fit the work also predict performance (Nye, Su, Rounds and Drasgow, 2012). Interests become fairly stable by late adolescence. Results should be used for exploration, not to tell clients what they must become.
 
 ## Career development and work adjustment
 - **Super's life-span, life-space theory** — career development across stages (growth, exploration, establishment, maintenance, disengagement); **career maturity** is readiness to make age-appropriate career decisions; Crites developed the **Career Maturity Inventory**.
 - **Theory of Work Adjustment** (Dawis and Lofquist) — **satisfaction** (the person's satisfaction with the job) and **satisfactoriness** (the employer's satisfaction with the person); the **Minnesota Importance Questionnaire** measures work needs and values.
 
 ## Workplace assessment
-- **Assessment centers** — multiple exercises and **multiple trained assessors** rate job-related dimensions; first used for selecting officers and spies in World War II (OSS) and later in AT&T's Management Progress Study. Exercises include the **in-basket** (handling a manager's memos and tasks), **leaderless group discussion** and role plays.
+- **Assessment centers** — multiple exercises and **multiple trained assessors** rate job-related dimensions; they grew out of German and British military officer selection and the U.S. Office of Strategic Services' (OSS) selection of agents in World War II, and were first applied to managers in AT&T's Management Progress Study (Bray, 1956). Exercises include the **in-basket** (handling a manager's memos and tasks), **leaderless group discussion** and role plays.
 - **Situational judgment tests** — present work scenarios and ask for the best or most likely response.
 - **Integrity tests** — **overt** (attitudes toward theft and admissions of dishonesty) and **personality-based** (traits such as conscientiousness and reliability).
 - **Work samples** — have applicants perform actual job tasks; they predict well because of **point-to-point correspondence** with the job.

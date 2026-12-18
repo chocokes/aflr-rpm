@@ -16,7 +16,7 @@ Classical test theory states that an observed score is the sum of a **true score
 | Alternate (parallel) forms | Two equivalent forms; correlate scores | Content sampling (and time, if delayed) |
 | Split-half | Correlate two halves (for example, odd vs. even items), then apply the **Spearman–Brown** formula | Content sampling |
 | KR-20 / KR-21 | Internal consistency for **dichotomous** items (KR-21 assumes equal difficulty) | Content sampling and heterogeneity |
-| Coefficient (Cronbach's) alpha | Internal consistency for items with more than two response options | Content sampling and heterogeneity |
+| Coefficient (Cronbach's) alpha | Internal consistency, used for items with more than two response options (on right/wrong items it equals KR-20) | Content sampling and heterogeneity |
 | Inter-scorer (inter-rater) | Agreement between scorers; **Cohen's kappa** (two raters, categories) or the intraclass correlation | Scorer differences |
 
 **Parallel forms** have equal means and variances; **alternate forms** are similar but not strictly equal. Split-half reliability underestimates full-test reliability because each half is shorter, which the **Spearman–Brown** formula corrects. Internal consistency should **not** be used for **speed tests**, which artificially inflate it; use test–retest or alternate forms, or split the test by timed halves.
@@ -89,8 +89,10 @@ Evidence includes **convergent** correlations (with measures of the same constru
 ## Decision accuracy and utility
 | | Criterion success | Criterion failure |
 |---|---|---|
-| Selected (above cut) | True positive (hit) | **False positive** |
-| Rejected (below cut) | **False negative** | True negative (hit) |
+| Selected (above cut) | True positive | **False positive** |
+| Rejected (below cut) | **False negative** | True negative |
+
+Testing textbooks often call every correct classification a **hit** and every wrong one a **miss**. In signal-detection terms, a hit is a true positive and a true negative is a **correct rejection**.
 
 **Sensitivity** is the proportion of true cases correctly identified; **specificity** is the proportion of non-cases correctly identified. The **base rate** is the proportion of people who would succeed (or have the condition); with low base rates, even good tests produce many false positives. The **selection ratio** is the proportion of applicants hired; a low ratio makes a valid test more useful. **Taylor–Russell tables** estimate the proportion of successful hires from validity, base rate and selection ratio; **Naylor–Shine tables** estimate the gain in average criterion score; the **Brogden–Cronbach–Gleser** formula estimates monetary utility. Raising a cut score reduces false positives but increases false negatives.
 

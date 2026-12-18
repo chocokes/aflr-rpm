@@ -75,6 +75,10 @@ export default function Kyle() {
   const [subs] = useSubtitlesPref();
   // Follow new messages only while the reader is at the latest one.
   const followRef = useRef(true);
+  // Size of the list the last time its position was known (an auto-scroll or a scroll event).
+  const seenRef = useRef({ height: 0, client: 0 });
+  // Set when the app itself returns to the latest message (sending, opening a chat): no check.
+  const forceFollowRef = useRef(false);
   const [atEnd, setAtEnd] = useState(true);
 
   // HIMMEL thinks (pose and face) while a reply is being prepared.
@@ -125,27 +129,48 @@ export default function Kyle() {
     followRef.current = true;
     setAtEnd(true);
     el.scrollTo({ top: el.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+    seenRef.current = { height: el.scrollHeight, client: el.clientHeight };
   }, []);
   function onListScroll() {
     const el = listRef.current;
     if (!el) return;
     const near = el.scrollHeight - el.scrollTop - el.clientHeight <= NEAR_END_PX;
     followRef.current = near;
+    seenRef.current = { height: el.scrollHeight, client: el.clientHeight };
     setAtEnd(near);
   }
-  // New messages and streamed words: stay at the latest message if the reader is there.
-  useLayoutEffect(() => {
+  /**
+   * Keeps the latest message in view while the reader follows the conversation. The reader may
+   * have scrolled away a moment ago without the scroll event having arrived yet, so where they are
+   * is judged now, against the list's size before this change (content growing, or the list
+   * shrinking for the keyboard) or after it (the list growing when the keyboard closes).
+   */
+  const follow = useCallback(() => {
     const el = listRef.current;
-    if (el && followRef.current) el.scrollTop = el.scrollHeight;
-  }, [messages]);
+    if (!el || !followRef.current) return;
+    const forced = forceFollowRef.current;
+    forceFollowRef.current = false;
+    const seen = seenRef.current;
+    const gapBefore = (seen.height || el.scrollHeight) - el.scrollTop - (seen.client || el.clientHeight);
+    const gapNow = el.scrollHeight - el.scrollTop - el.clientHeight;
+    if (!forced && Math.min(gapBefore, gapNow) > NEAR_END_PX) {
+      followRef.current = false;
+      setAtEnd(false);
+      return;
+    }
+    el.scrollTop = el.scrollHeight;
+    seenRef.current = { height: el.scrollHeight, client: el.clientHeight };
+  }, []);
+  // New messages and streamed words: stay at the latest message if the reader is there.
+  useLayoutEffect(() => { follow(); }, [messages, follow]);
   // The list changes size (keyboard, a status row, the presentation view): keep the place.
   useEffect(() => {
     const el = listRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => { if (followRef.current) el.scrollTop = el.scrollHeight; });
+    const ro = new ResizeObserver(() => follow());
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [follow]);
 
   // The composer grows with its text, up to about a quarter of the screen, then scrolls.
   useLayoutEffect(() => {
@@ -160,6 +185,7 @@ export default function Kyle() {
   async function openThread(id: string) {
     const msgs = await db.chatMessages.where('threadId').equals(id).sortBy('createdAt');
     followRef.current = true;
+    forceFollowRef.current = true;
     setThreadId(id);
     setMessages(msgs);
     setHistoryOpen(false);
@@ -168,6 +194,7 @@ export default function Kyle() {
   function newChat() {
     abortRef.current?.abort();
     followRef.current = true;
+    forceFollowRef.current = true;
     setThreadId(null);
     setMessages([]);
     setExtra(undefined);
@@ -199,6 +226,7 @@ export default function Kyle() {
     if (!threadId) setThreadId(tid);
     // Sending always brings the conversation to the newest message.
     followRef.current = true;
+    forceFollowRef.current = true;
     setAtEnd(true);
     const userMsg: UiMessage = { id: uid('m'), threadId: tid, role: 'user', content: text, createdAt: nowIso() };
     // "Introduce yourself": answered with the official introduction itself, the same with every

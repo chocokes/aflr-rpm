@@ -21,7 +21,7 @@ references: Flanagan, D. P., & McDonough, E. M. (Eds.), Contemporary Intellectua
 | **Salovey and Mayer** | **Emotional intelligence**: perceiving, using, understanding and managing emotions (measured by the MSCEIT); popularized by Goleman |
 
 ## Nature, nurture and group differences
-Twin and adoption studies estimate the **heritability** of intelligence at about .50 in adulthood, increasing with age; heritability describes variation within a population, not individuals, and does not explain group differences. Environment matters: schooling, nutrition, early intervention and the **Flynn effect** (generational score gains). IQ is relatively stable after early childhood.
+Twin and adoption studies estimate the **heritability** of intelligence at about .50 when all ages are pooled, and it rises with age, from about .20 in infancy to perhaps .80 in later adulthood (Plomin and Deary, 2015); heritability describes variation within a population, not individuals, and does not explain group differences. Environment matters: schooling, nutrition, early intervention and the **Flynn effect** (generational score gains). IQ is relatively stable after early childhood.
 
 ## Individual intelligence tests
 - **Stanford-Binet, Fifth Edition (SB5)** — ages 2 to 85+; five factors (**fluid reasoning, knowledge, quantitative reasoning, visual-spatial processing, working memory**) in verbal and nonverbal domains; **routing subtests** determine starting points; uses **basal** and **ceiling** rules; mean 100, **SD 15** (earlier editions used SD 16).

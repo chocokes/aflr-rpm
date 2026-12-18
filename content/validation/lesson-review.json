@@ -249,7 +249,16 @@
     "checkedAt": "2026-12-14T06:52:34.994Z"
    }
   },
-  "adjudicated": {}
+  "adjudicated": {
+   "be540e2c": {
+    "reason": "Lesson is correct: the researcher is Shepard Siegel (McMaster University), e.g. Siegel, S. (1975), Evidence from rats that morphine tolerance is a learned response, J. Comp. Physiol. Psychol., 89, 498-506; Siegel, Hinson, Krank & McCully (1982), Heroin 'overdose' death: contribution of drug-associated environmental cues, Science, 216, 436-437.",
+    "at": "2026-12-18T11:07:22.514Z"
+   },
+   "58a6f10c": {
+    "reason": "Lesson is correct for the DSM: DSM-5 and DSM-5-TR place phencyclidine in Hallucinogen-Related Disorders (Phencyclidine Use Disorder and Other Hallucinogen Use Disorder; APA, 2013, 2022). Pharmacologically PCP is a dissociative anesthetic, but the table follows the DSM grouping.",
+    "at": "2026-12-18T11:07:22.582Z"
+   }
+  }
  },
  "abn-11": {
   "hash": "19d1d0fbfa444f23",
@@ -267,35 +276,55 @@
   "adjudicated": {}
  },
  "abn-12": {
-  "hash": "2b121eff8a435d03",
-  "reviewedAt": "2026-12-14T07:14:00.658Z",
+  "hash": "35a4ca149b04fe8a",
+  "reviewedAt": "2026-12-18T11:30:47.321Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [
      {
-      "id": "32f4d292",
-      "quote": "every report must bear the signature of a supervising psychologist, who takes full responsibility for it",
-      "problem": "RA 10029 does not require psychometrician reports to be signed by a supervising psychologist; psychometricians may independently prepare and sign their own reports on objective tests",
-      "correction": "Psychometricians may administer, score, interpret, and report results of objective tests and sign their own reports without a supervising psychologist’s signature, provided they do not diagnose or provide psychotherapy",
-      "severity": "error"
+      "id": "18c4b05f",
+      "quote": "In the Philippines, the Revised Penal Code (Art. 12) exempts \"an imbecile or an insane person\" from criminal liability; for an insane person the exemption does not apply if the act was committed during a lucid interval.",
+      "problem": "The Revised Penal Code's Article 12 does not explicitly mention a \"lucid interval\" exemption; the concept of a lucid interval is derived from case law, not the statutory text.",
+      "correction": "The Revised Penal Code (Art. 12) exempts an \"imbecile or an insane person\" from criminal liability when the person is incapable of understanding the nature of the act or distinguishing right from wrong at the time of the act. The application of a \"lucid interval\" exemption is based on jurisprudence, not the statutory language.",
+      "severity": "doubt"
      }
     ],
-    "checkedAt": "2026-12-14T07:02:08.680Z"
+    "checkedAt": "2026-12-18T11:30:01.649Z"
    },
    "qwen/qwen3.8-27b": {
     "flags": [
      {
-      "id": "617e4080",
+      "id": "3c3d96f3",
       "quote": "at least twice a week for 3 months",
-      "problem": "The DSM-5-TR criterion for enuresis specifies a frequency of at least three times per week, not twice per week.",
-      "correction": "The enuresis must occur at least three times per week for at least three consecutive months.",
+      "problem": "DSM-5-TR Criterion D for Enuresis specifies the behavior occurs at least 3 times per week for at least 3 consecutive months, not twice a week.",
+      "correction": "at least 3 times per week for 3 consecutive months",
       "severity": "error"
+     },
+     {
+      "id": "ce82ab8d",
+      "quote": "difficulty initiating or maintaining sleep or early waking at least 3 nights a week for 3 months",
+      "problem": "DSM-5-TR criteria for Insomnia Disorder specify the difficulty occurs at least 3 nights per week but do not include an explicit 3-month minimum duration. The 3-month duration appears in ICD-11 and AASM chronic-insomnia guidelines, not in DSM-5-TR.",
+      "correction": "difficulty initiating or maintaining sleep or early waking at least 3 nights per week (DSM-5-TR does not specify a minimum duration; ICD-11 adds a 3-month persistence requirement)",
+      "severity": "doubt"
      }
     ],
-    "checkedAt": "2026-12-14T07:14:00.658Z"
+    "checkedAt": "2026-12-18T11:30:47.321Z"
    }
   },
-  "adjudicated": {}
+  "adjudicated": {
+   "18c4b05f": {
+    "reason": "Lesson is correct: the lucid-interval rule is in the statute itself. Revised Penal Code (Act No. 3815) Art. 12(1) exempts 'An imbecile or an insane person, unless the latter has acted during a lucid interval' (lawphil.net, Act No. 3815).",
+    "at": "2026-12-18T11:40:59.470Z"
+   },
+   "3c3d96f3": {
+    "reason": "Lesson is correct: DSM-5-TR Enuresis Criterion B: 'frequency of at least twice a week for at least 3 consecutive months or the presence of clinically significant distress or impairment' (APA, DSM-5-TR, 2022, Elimination Disorders).",
+    "at": "2026-12-18T11:40:59.525Z"
+   },
+   "ce82ab8d": {
+    "reason": "Lesson is correct: DSM-5-TR Insomnia Disorder Criterion C: at least 3 nights per week; Criterion D: present for at least 3 months (APA, DSM-5-TR, 2022, Sleep-Wake Disorders). The 3-month duration is in DSM-5-TR, not only ICD-11.",
+    "at": "2026-12-18T11:40:59.574Z"
+   }
+  }
  },
  "dev-01": {
   "hash": "ee6a67ae14737dd0",
@@ -325,7 +354,16 @@
     "checkedAt": "2026-12-14T07:25:51.766Z"
    }
   },
-  "adjudicated": {}
+  "adjudicated": {
+   "79977481": {
+    "reason": "Lesson is correct: Santrock's Life-Span Development, following Baltes (1987, 2003), lists development as lifelong, multidimensional, multidirectional, plastic, multidisciplinary and contextual (plus growth, maintenance and regulation of loss, and co-construction); open lifespan texts (e.g. Lumen Learning, Lifespan Development, 'The Lifespan Perspective') list multidisciplinary too.",
+    "at": "2026-12-18T11:07:22.735Z"
+   },
+   "1e013a74": {
+    "reason": "Lesson is correct as the textbook example: Lorenz (1935) described imprinting as occurring in a critical period, and Santrock (Life-Span Development) and Papalia (Human Development) use it as the example of a critical period; the lesson immediately contrasts the more flexible sensitive period.",
+    "at": "2026-12-18T11:07:22.789Z"
+   }
+  }
  },
  "dev-02": {
   "hash": "60fa76d23058d38b",
@@ -348,7 +386,12 @@
     "checkedAt": "2026-12-14T07:40:57.061Z"
    }
   },
-  "adjudicated": {}
+  "adjudicated": {
+   "70671c5e": {
+    "reason": "Lesson is correct: Berk (Development Through the Lifespan) gives the age of viability as sometime between 22 and 26 weeks (also Athabasca University psychology glossary: 'between 22 and 26 weeks'); ACOG Obstetric Care Consensus No. 6 (2017) defines periviable birth as 20 0/7 to 25 6/7 weeks.",
+    "at": "2026-12-18T11:07:22.841Z"
+   }
+  }
  },
  "dev-03": {
   "hash": "227ff92c1d290ec9",
@@ -511,7 +554,20 @@
     "checkedAt": "2026-12-14T07:52:32.663Z"
    }
   },
-  "adjudicated": {}
+  "adjudicated": {
+   "b5a6a704": {
+    "reason": "Lesson is correct: Thomas & Chess (1977, Temperament and Development) report about 40% easy, 10% difficult and 15% slow-to-warm-up, with about 35% not fitting a category (as in Berk, Santrock and Papalia).",
+    "at": "2026-12-18T11:07:22.889Z"
+   },
+   "f44ed489": {
+    "reason": "Lesson is correct: Lewis's model (Lewis, 2000/2008, The emergence of human emotions, Handbook of Emotions) places the self-conscious exposed emotions embarrassment, empathy and envy at about 15-24 months, after self-recognition, and the self-conscious evaluative emotions pride, shame and guilt at about 2.5-3 years. The lesson attributes this to Lewis.",
+    "at": "2026-12-18T11:07:22.942Z"
+   },
+   "b556ac1b": {
+    "reason": "Lesson is correct: AAI classifications correspond to infant Strange Situation patterns: autonomous-secure, dismissing-avoidant, preoccupied-resistant, and unresolved/disorganized-disorganized (Main & Hesse, 1990; Hesse, 2008, Handbook of Attachment; van IJzendoorn, 1995, Psychological Bulletin, 117, 387-403). Unresolved is coded alongside a best-fitting category, but it does correspond to infant disorganization.",
+    "at": "2026-12-18T11:07:22.998Z"
+   }
+  }
  },
  "dev-09": {
   "hash": "21672ea88c3455a1",
@@ -534,7 +590,12 @@
     "checkedAt": "2026-12-14T08:03:20.257Z"
    }
   },
-  "adjudicated": {}
+  "adjudicated": {
+   "dd8f6df5": {
+    "reason": "Lesson is correct in the sense used for middle childhood: Papalia & Martorell (Experience Human Development, glossary) define coregulation as a transitional stage in the control of behavior in which parents exercise general supervision and children exercise moment-to-moment self-regulation (after Maccoby, 1984). The reviewer describes a different, infancy-focused use of the term.",
+    "at": "2026-12-18T11:07:23.051Z"
+   }
+  }
  },
  "dev-10": {
   "hash": "d5e3b03846c041d2",
@@ -552,22 +613,892 @@
   "adjudicated": {}
  },
  "dev-11": {
-  "hash": "941d557da293514f",
-  "reviewedAt": "2026-12-14T08:12:07.674Z",
+  "hash": "42eeaf20060d6091",
+  "reviewedAt": "2026-12-18T11:08:01.930Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:07:52.024Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:08:01.930Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "io-01": {
+  "hash": "b76c62f2338628d7",
+  "reviewedAt": "2026-12-18T11:08:38.578Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [
      {
-      "id": "db80c4b1",
-      "quote": "Kübler-Ross described five reactions of dying patients: denial, anger, bargaining, depression and acceptance.",
-      "problem": "The model is mischaracterized; Kübler-Ross described five *stages* of grief (originally observed in terminally ill patients), not \"reactions,\" and it is not limited to dying patients nor a universally fixed sequence.",
-      "correction": "Kübler-Ross described five stages of grief—denial, anger, bargaining, depression, and acceptance—originally observed in terminally ill patients, though the model has been applied more broadly and is not a fixed sequence for all individuals.",
+      "id": "fd71dce0",
+      "quote": "Walter Van Dyke Bingham — founded the first applied psychology department at the Carnegie Institute of Technology (1915).",
+      "problem": "The claim that Bingham founded the first applied psychology department is inaccurate; he established the first applied psychology laboratory at Carnegie Institute of Technology in 1915, not a department.",
+      "correction": "Walter Van Dyke Bingham established the first applied psychology laboratory at the Carnegie Institute of Technology in 1915.",
       "severity": "error"
      }
     ],
-    "checkedAt": "2026-12-14T08:12:07.674Z"
+    "checkedAt": "2026-12-18T11:08:17.782Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:08:38.578Z"
+   }
+  },
+  "adjudicated": {
+   "fd71dce0": {
+    "reason": "Lesson is correct: Bingham was invited to Carnegie Institute of Technology in 1915 to set up its Division of Applied Psychology, described as the first department of applied psychology in America (Encyclopedia.com, 'Bingham, Walter'; Wikipedia, 'Walter V. Bingham'; Prabook: head of the Division of Applied Psychology 1915-1924). It was a department/division, not only a laboratory.",
+    "at": "2026-12-18T11:29:18.881Z"
+   }
+  }
+ },
+ "io-02": {
+  "hash": "d724b7a040cc4f05",
+  "reviewedAt": "2026-12-18T11:08:48.105Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "0514ae4e",
+      "quote": "in the DOT, lower numbers mean more complex functions",
+      "problem": "The statement reverses the DOT complexity rating; in the Dictionary of Occupational Titles, higher numbers indicate greater complexity of data, people, and things involvement, not lower numbers",
+      "correction": "In the DOT, higher numbers indicate more complex functions (greater involvement with data, people, and things)",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:08:42.842Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "51f14590",
+      "quote": "in the DOT, lower numbers mean more complex functions",
+      "problem": "The direction of the scale is reversed. In the Dictionary of Occupational Titles (DOT), the FJA scales for data, people, and things run from 1 (least complex / none) to 5 (most complex). Higher numbers indicate more complex functions, not lower numbers.",
+      "correction": "In the DOT, higher numbers on the data, people, and things scales indicate more complex functions (e.g., Data 5 = abstract and variable; People 5 = supervision; Things 5 = complex and variable).",
+      "severity": "error"
+     },
+     {
+      "id": "ee66608f",
+      "quote": "requires a high reading level",
+      "problem": "The PAQ is a structured questionnaire composed largely of yes/no and multiple-choice items and is generally described in standard HR and industrial-organizational psychology texts as relatively easy to administer. Characterising it as requiring a 'high reading level' is misleading; it is typically noted as requiring only a moderate level of education.",
+      "correction": "The PAQ is a structured, largely yes/no and multiple-choice questionnaire that is relatively easy to administer and does not require a high reading level.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:08:48.105Z"
+   }
+  },
+  "adjudicated": {
+   "0514ae4e": {
+    "reason": "Lesson is correct: DOT 4th ed. rev. 1991, Appendix B: 'Worker Functions involving more complex responsibility and judgment are assigned lower numbers in these three lists while functions which are less complicated have higher numbers' (0 Synthesizing, 0 Mentoring, 0 Setting Up). dol.gov/agencies/oalj/PUBLIC/DOT/REFERENCES/DOTAPPB.",
+    "at": "2026-12-18T11:29:18.958Z"
+   },
+   "51f14590": {
+    "reason": "Lesson is correct and speaks of the DOT specifically: DOT 4th ed. rev. 1991, Appendix B assigns lower numbers to more complex functions (Data 0 Synthesizing ... 6 Comparing). Fine's own FJA scales number the other way, which is why the lesson says 'in the DOT'.",
+    "at": "2026-12-18T11:29:19.044Z"
+   },
+   "ee66608f": {
+    "reason": "Lesson is correct: Ash and Edgell (1975) found the PAQ requires a college-graduate reading level; standard I/O texts (Aamodt, Industrial/Organizational Psychology, job analysis chapter) cite the high reading level as a PAQ drawback.",
+    "at": "2026-12-18T11:29:19.121Z"
+   }
+  }
+ },
+ "io-03": {
+  "hash": "d0a7dd786fa04282",
+  "reviewedAt": "2026-12-18T11:09:16.387Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "23bf6707",
+      "quote": "integrity tests (which add the most validity to GMA)",
+      "problem": "The claim that integrity tests add the most validity to general mental ability (GMA) is misleading; while integrity tests provide incremental validity, work samples and structured interviews typically contribute larger incremental validity gains over GMA in meta‑analyses (e.g., Schmidt & Hunter, 1998).",
+      "correction": "integrity tests provide incremental validity, but work samples and structured interviews generally add more incremental validity to GMA",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:08:50.272Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "fd83bec9",
+      "quote": "integrity tests (which add the most validity to GMA)",
+      "problem": "Integrity tests do have some incremental validity over GMA, but they do not add the most. Work samples and structured interviews typically show larger incremental validity over GMA in the Schmidt & Hunter meta-analytic literature. The superlative 'the most' is not supported.",
+      "correction": "Integrity tests add modest incremental validity over GMA because they tap a different construct (honesty/integrity); work samples and structured interviews generally add more incremental validity.",
+      "severity": "doubt"
+     },
+     {
+      "id": "ec886153",
+      "quote": "treat scores within the standard error of the difference as equivalent (fixed or sliding bands)",
+      "problem": "The standard statistic used to define band widths in the banding literature is the standard error of measurement (SEM) of the test, not the standard error of the difference (SED). The SED is the error associated with comparing two individual scores; banding groups scores that fall within a SEM (or a multiple of the SEM) of a reference point.",
+      "correction": "Banding treats scores within the standard error of measurement (SEM) of the test as equivalent (fixed or sliding bands).",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:09:16.387Z"
+   }
+  },
+  "adjudicated": {
+   "23bf6707": {
+    "reason": "Lesson is correct: Schmidt and Hunter (1998, Psychological Bulletin 124, Table 1): over GMA (.51), integrity tests give the largest gain (R = .65, +.14, 27%), ahead of work samples (+.12, 24%) and structured interviews (+.12, 24%). Integrity also adds the most in Schmidt, Oh and Shaffer's 2016 update.",
+    "at": "2026-12-18T11:29:19.183Z"
+   },
+   "fd83bec9": {
+    "reason": "Lesson is correct: Schmidt and Hunter (1998, Table 1): integrity tests add .14 (27%) to GMA's validity, the largest increment of the predictors listed (work samples and structured interviews .12, 24%).",
+    "at": "2026-12-18T11:29:19.236Z"
+   },
+   "ec886153": {
+    "reason": "Lesson is correct: banding (Cascio, Outtz, Zedeck and Goldstein, 1991, Human Performance 4) sets band width from the standard error of the difference, SED = SEM x sqrt(2), times 1.96, because it compares two scores. Standard I/O texts (Aamodt) describe it the same way.",
+    "at": "2026-12-18T11:29:19.292Z"
+   }
+  }
+ },
+ "io-04": {
+  "hash": "ba4aabee29b63427",
+  "reviewedAt": "2026-12-18T11:09:28.989Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "ec314ae3",
+      "quote": "Patricia Smith and Lorne Kendall: Behaviorally anchored rating scales.",
+      "problem": "The developers of Behaviorally Anchored Rating Scales (BARS) are John W. Smith and Loren J. Kendall, not Patricia Smith and Lorne Kendall.",
+      "correction": "John W. Smith and Loren J. Kendall: Behaviorally anchored rating scales.",
+      "severity": "error"
+     },
+     {
+      "id": "c05d2b6a",
+      "quote": "Retranslation: A BARS step in which SMEs reassign incidents to dimensions and inconsistent incidents are dropped.",
+      "problem": "The term “retranslation” is not a recognized step in the standard BARS development procedure; the usual steps are incident collection, classification, scaling, and anchor development.",
+      "correction": "Classification: SMEs assign incidents to performance dimensions; inconsistent incidents are discarded before scaling.",
+      "severity": "error"
+     },
+     {
+      "id": "e1bc025f",
+      "quote": "criterion relevance (their overlap)",
+      "problem": "Criterion relevance refers to how well a criterion predicts job performance, not to overlap among criteria; overlap is addressed by criterion contamination or multicollinearity.",
+      "correction": "criterion relevance (the degree to which a criterion predicts job performance)",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:09:20.090Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:09:28.989Z"
+   }
+  },
+  "adjudicated": {
+   "ec314ae3": {
+    "reason": "Lesson is correct: BARS were introduced by Patricia Cain Smith and Lorne M. Kendall (1963), 'Retranslation of expectations: An approach to the construction of unambiguous anchors for rating scales', Journal of Applied Psychology 47, 149-155.",
+    "at": "2026-12-18T11:29:19.345Z"
+   },
+   "c05d2b6a": {
+    "reason": "Lesson is correct: 'retranslation' is the named BARS step in Smith and Kendall's (1963) original paper, 'Retranslation of expectations' (Journal of Applied Psychology 47): a second SME group reassigns incidents to dimensions and inconsistent ones are dropped.",
+    "at": "2026-12-18T11:29:19.400Z"
+   },
+   "e1bc025f": {
+    "reason": "Lesson is correct: criterion relevance is the overlap between the actual criterion and the ultimate (conceptual) criterion; deficiency and contamination are the non-overlapping parts (Muchinsky, Psychology Applied to Work, criteria chapter). The lesson's 'their overlap' refers to the ultimate and actual criteria named just before.",
+    "at": "2026-12-18T11:29:19.460Z"
+   }
+  }
+ },
+ "io-05": {
+  "hash": "082a17916c333ea3",
+  "reviewedAt": "2026-12-18T11:09:53.610Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:09:33.746Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "b05497b5",
+      "quote": "Reactions — especially \"liking\" the training — relate only weakly to learning and behavior (Alliger et al.)",
+      "problem": "The attribution to 'Alliger et al.' does not correspond to a well-known or standard reference in the training-evaluation literature. The weak relationship between trainee reactions and learning/behavior is typically supported by meta-analyses such as Bostrom (1992) or by the broader Kirkpatrick/Phillips evaluation literature. 'Alliger et al.' is not a recognized source for this claim in standard I/O psychology or training textbooks.",
+      "correction": "The weak correlation between reactions (satisfaction) and learning or behavior is supported by meta-analytic reviews (e.g., Bostrom, 1992) and is a standard finding in the training-evaluation literature. If a specific study is intended, the correct author name and year should be verified.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:09:53.610Z"
+   }
+  },
+  "adjudicated": {
+   "b05497b5": {
+    "reason": "Lesson is correct: Alliger, Tannenbaum, Bennett, Traver and Shotland (1997), 'A meta-analysis of the relations among training criteria', Personnel Psychology 50, 341-358, found affective reactions relate only weakly to learning and transfer.",
+    "at": "2026-12-18T11:29:19.510Z"
+   }
+  }
+ },
+ "io-06": {
+  "hash": "792ab53e565f863c",
+  "reviewedAt": "2026-12-18T11:11:34.136Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "dff771b3",
+      "quote": "The leadership motive pattern is high power, low affiliation and high self‑control.",
+      "problem": "McClelland's leadership motive pattern is described incorrectly; it consists of high need for power, low need for affiliation, and moderate need for achievement, not high self‑control.",
+      "correction": "The leadership motive pattern is high need for power, low need for affiliation, and moderate need for achievement.",
+      "severity": "error"
+     },
+     {
+      "id": "36249dd8",
+      "quote": "motivational force = expectancy (effort → performance) × Σ(instrumentality (performance → outcome) × valence (value of outcome)).",
+      "problem": "Vroom's expectancy theory formula is misstated; there is no summation sign. The correct formula is the product of expectancy, instrumentality, and valence.",
+      "correction": "Motivational force = expectancy × instrumentality × valence.",
+      "severity": "error"
+     },
+     {
+      "id": "1961b34b",
+      "quote": "overpaid hourly workers produce more, while overpaid piece‑rate workers produce higher quality and fewer units.",
+      "problem": "The claim about differential effects of overpayment on hourly versus piece‑rate workers is not supported by standard equity theory literature and may be misleading.",
+      "correction": "Equity theory predicts that overpayment generally leads to increased effort; specific outcomes may vary with the pay system but are not definitively as described.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:09:57.500Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:11:34.136Z"
+   }
+  },
+  "adjudicated": {
+   "dff771b3": {
+    "reason": "Lesson is correct: McClelland and Boyatzis (1982, Journal of Applied Psychology 67) defined the leadership motive pattern as moderate-to-high need for power, lower need for affiliation and high activity inhibition (self-control).",
+    "at": "2026-12-18T11:29:19.560Z"
+   },
+   "36249dd8": {
+    "reason": "Lesson is correct: Vroom (1964) defines the valence of performance as the sum over outcomes of instrumentality x valence, so force = expectancy x sum(I x V); textbooks (Landy and Conte; Muchinsky) give the summed form.",
+    "at": "2026-12-18T11:29:19.615Z"
+   },
+   "1961b34b": {
+    "reason": "Lesson is correct: Adams (1965) and Adams and Rosenbaum (1962) / Adams and Jacobsen (1964): overpaid hourly workers raised output, overpaid piece-rate workers produced fewer units of higher quality; standard in I/O motivation chapters (Muchinsky, Landy and Conte).",
+    "at": "2026-12-18T11:29:19.674Z"
+   }
+  }
+ },
+ "io-07": {
+  "hash": "7df065b7aa7fcc9e",
+  "reviewedAt": "2026-12-18T11:12:05.567Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "e627ea09",
+      "quote": "Thomas Lee and Terence Mitchell: Unfolding model of turnover and job embeddedness.",
+      "problem": "The name of the co‑author is misspelled; the correct name is Terrence E. Mitchell (often cited as Terrence Mitchell).",
+      "correction": "Thomas Lee and Terrence E. Mitchell: Unfolding model of turnover and job embeddedness.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:11:41.965Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:12:05.567Z"
+   }
+  },
+  "adjudicated": {
+   "e627ea09": {
+    "reason": "Lesson is correct: the co-author is Terence R. Mitchell (University of Washington): Lee, T. W., and Mitchell, T. R. (1994), 'An alternative approach: The unfolding model of voluntary employee turnover', Academy of Management Review 19, 51-89.",
+    "at": "2026-12-18T11:29:19.732Z"
+   }
+  }
+ },
+ "io-08": {
+  "hash": "dc9b5ca48c1a04d9",
+  "reviewedAt": "2026-12-18T11:15:36.608Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "7a3afcaa",
+      "quote": "Leader–member exchange (LMX) — leaders form high-quality (in-group) and lower-quality (out-group) relationships; leadership making moves from stranger to acquaintance to mature partnership.",
+      "problem": "The described stages of LMX development are inaccurate. Standard LMX theory outlines stages such as role‑taking, role‑making, and role‑routinization (or initial, development, and mature phases), not \"stranger to acquaintance to mature partnership.\"",
+      "correction": "Leader–member exchange (LMX) posits that leaders develop differentiated relationships with each follower that evolve through stages (e.g., role‑taking, role‑making, and role‑routinization), leading to high‑quality (in‑group) and lower‑quality (out‑group) exchanges.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:12:10.804Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:15:36.608Z"
+   }
+  },
+  "adjudicated": {
+   "7a3afcaa": {
+    "reason": "Lesson is correct: Graen and Uhl-Bien (1995, Leadership Quarterly 6, 219-247) describe 'leadership making' as moving from the stranger to the acquaintance to the mature partnership phase; role-taking/role-making/routinization is Graen and Scandura's (1987) earlier description.",
+    "at": "2026-12-18T11:29:19.792Z"
+   }
+  }
+ },
+ "io-09": {
+  "hash": "203afa69e24c1599",
+  "reviewedAt": "2026-12-18T11:41:15.156Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:41:09.334Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:41:15.156Z"
    }
   },
   "adjudicated": {}
+ },
+ "io-10": {
+  "hash": "42822d8a66dfe7ef",
+  "reviewedAt": "2026-12-18T11:16:11.529Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "3fda3116",
+      "quote": "Coch and French's Harwood study showed that participation reduces resistance.",
+      "problem": "The study is incorrectly attributed; the classic research on participation reducing resistance to change is by Coch and French (1948), not a \"Harwood\" study.",
+      "correction": "Coch and French's (1948) study showed that participation reduces resistance to change.",
+      "severity": "error"
+     },
+     {
+      "id": "b94450ef",
+      "quote": "Force field analysis — balance of driving and restraining forces; reducing restraining forces creates less tension than adding pressure.",
+      "problem": "The statement that reducing restraining forces creates less tension than adding pressure is a misleading interpretation not supported by the standard definition of Lewin's force field analysis, which treats increasing driving forces and decreasing restraining forces as equally viable ways to shift equilibrium.",
+      "correction": "Force field analysis examines the balance of driving and restraining forces; change can be facilitated by either increasing driving forces or decreasing restraining forces.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:15:49.914Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:16:11.529Z"
+   }
+  },
+  "adjudicated": {
+   "3fda3116": {
+    "reason": "Lesson is correct: Coch and French (1948), 'Overcoming resistance to change', Human Relations 1, was conducted at the Harwood Manufacturing Corporation, hence 'the Harwood study'.",
+    "at": "2026-12-18T11:29:19.846Z"
+   },
+   "b94450ef": {
+    "reason": "Lesson is correct: Lewin (1951, Field Theory in Social Science) noted that shifting the equilibrium by adding driving forces raises tension, while reducing restraining forces does so with relatively low tension; standard in OD texts.",
+    "at": "2026-12-18T11:29:19.901Z"
+   }
+  }
+ },
+ "io-11": {
+  "hash": "f899d834355d74f7",
+  "reviewedAt": "2026-12-18T11:16:31.347Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:16:17.913Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "5ce80700",
+      "quote": "RA 11058 (2018) strengthens compliance with occupational safety and health standards, requiring safety programs, training, protective equipment and safety officers, and recognizing workers' right to refuse unsafe work.",
+      "problem": "The Republic Act number is incorrect. The Philippine Occupational Safety and Health Standards (OSHS) Act of 2018 is RA 11054, not RA 11058.",
+      "correction": "RA 11054 (2018), the Occupational Safety and Health Standards (OSHS) Act, strengthens compliance with occupational safety and health standards, requiring safety programs, training, protective equipment and safety officers, and recognizing workers' right to refuse unsafe work.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:16:31.347Z"
+   }
+  },
+  "adjudicated": {
+   "5ce80700": {
+    "reason": "Lesson is correct: RA 11058 (signed 17 August 2018) is 'An Act Strengthening Compliance with Occupational Safety and Health Standards and Providing Penalties for Violations Thereof' (lawphil.net ra_11058_2018; ILO NATLEX), including the right to refuse unsafe work. RA 11054 is the Bangsamoro Organic Law.",
+    "at": "2026-12-18T11:29:19.959Z"
+   }
+  }
+ },
+ "pas-01": {
+  "hash": "e0a6f726cc9164a9",
+  "reviewedAt": "2026-12-18T11:31:56.167Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "ecbb278d",
+      "quote": "Tradition dates testing to about 2200 BCE; the formal imperial examination system began in the Sui dynasty (about 605 CE) and lasted until 1905.",
+      "problem": "The claim that testing tradition in China dates to about 2200 BCE is unsupported; there is no historical evidence of formal testing that early. The earliest documented Chinese testing relates to the imperial examination system, which began in the Sui dynasty (c. 605 CE).",
+      "correction": "Testing tradition in China is linked to the imperial examination system, which began in the Sui dynasty around 605 CE and continued until its abolition in 1905.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:31:49.297Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:31:56.167Z"
+   }
+  },
+  "adjudicated": {
+   "ecbb278d": {
+    "reason": "Lesson is accurate as written: it presents 2200 BCE as the traditional date ('Tradition dates testing to about 2200 BCE'), as Cohen, Schneider and Tobin (Psychological Testing and Assessment, ch. 2: 'as early as 2200 B.C.E.') and DuBois (1970) report, and gives the documented Sui-dynasty start (605 CE) and 1905 abolition separately.",
+    "at": "2026-12-18T11:40:59.621Z"
+   }
+  }
+ },
+ "pas-02": {
+  "hash": "15ad496ac4cd60bc",
+  "reviewedAt": "2026-12-18T11:32:04.929Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "911a04f0",
+      "quote": "Stanine | 5 | about 2 (9 units)",
+      "problem": "The description incorrectly states \"9 units\" as if the stanine scale has nine units of measurement; actually stanine is a nine‑category (1‑9) scale with a mean of 5 and a standard deviation of about 2.0. The \"9 units\" wording is misleading.",
+      "correction": "Stanine | 5 | about 2 (9 categories)",
+      "severity": "error"
+     },
+     {
+      "id": "e2543300",
+      "quote": "Normalized standard scores force a distribution into normal shape.",
+      "problem": "Standard (normalized) scores are linear transformations of raw scores; they do not alter the shape of the distribution. They assume normality for interpretation but do not force the data to become normal.",
+      "correction": "Standard (normalized) scores are linear transformations that preserve the shape of the original distribution; they are interpreted as if the distribution were normal but do not change its shape.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:31:58.114Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:32:04.929Z"
+   }
+  },
+  "adjudicated": {
+   "911a04f0": {
+    "reason": "Lesson is correct: 'stanine' is a contraction of 'standard nine'; Cohen, Schneider and Tobin describe a scale with mean 5 and SD about 2 that divides scores into nine units. Units and categories mean the same here.",
+    "at": "2026-12-18T11:40:59.677Z"
+   },
+   "e2543300": {
+    "reason": "Lesson is correct and the reviewer confuses linear with normalized standard scores: a normalized standard score is an area (nonlinear) transformation that makes a skewed distribution normal, unlike linear z and T scores (Cohen, Schneider and Tobin, Psychological Testing and Assessment, ch. 3, 'normalized standard scores'; Anastasi and Urbina).",
+    "at": "2026-12-18T11:40:59.732Z"
+   }
+  }
+ },
+ "pas-03": {
+  "hash": "55f5577daec7c40f",
+  "reviewedAt": "2026-12-18T11:18:15.444Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:17:39.011Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:18:15.444Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "pas-04": {
+  "hash": "2e1388d111a2e964",
+  "reviewedAt": "2026-12-18T11:32:37.689Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "a9168198",
+      "quote": "Reliability sets a ceiling on validity: a validity coefficient cannot exceed the square root of the reliability (and the correction for attenuation estimates the correlation if measures were perfectly reliable).",
+      "problem": "The maximum possible correlation between two measures is limited by the square root of the *product* of their reliabilities, not just the square root of a single reliability. The statement is therefore misleading.",
+      "correction": "Reliability sets a ceiling on validity: the observed correlation between two measures cannot exceed the square root of the product of their reliabilities (i.e., √(r₁ × r₂)). The correction for attenuation estimates the correlation if both measures were perfectly reliable.",
+      "severity": "error"
+     },
+     {
+      "id": "323ac1ad",
+      "quote": "Internal consistency should **not** be used for **speed tests**, which artificially inflate it; use test–retest or alternate forms, or split the test by timed halves.",
+      "problem": "The claim that internal consistency should not be used for speeded tests is overly categorical; internal consistency can still be appropriate, though speeded conditions may affect the estimate. This is misleading.",
+      "correction": "Internal consistency can be affected by speeded testing conditions, potentially inflating reliability estimates; therefore, when evaluating speeded tests, consider supplementing internal consistency with other reliability estimates such as test–retest or split‑half methods.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:32:08.397Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:32:37.689Z"
+   }
+  },
+  "adjudicated": {
+   "a9168198": {
+    "reason": "Lesson is correct: the textbook statement is that a test's validity coefficient cannot exceed the square root of its reliability (Cohen, Schneider and Tobin; Kaplan and Saccuzzo; Nunnally and Bernstein). The bound sqrt(rxx x ryy) is tighter but implies this one, since ryy is at most 1.",
+    "at": "2026-12-18T11:40:59.787Z"
+   },
+   "323ac1ad": {
+    "reason": "Lesson is correct: Cohen, Schneider and Tobin (ch. 5, speed tests) and Anastasi and Urbina state that internal-consistency estimates are inappropriate for speed tests because they are spuriously high; test-retest, alternate forms or split-half from separately timed halves are used instead.",
+    "at": "2026-12-18T11:40:59.839Z"
+   }
+  }
+ },
+ "pas-05": {
+  "hash": "d33ee76a2d34131e",
+  "reviewedAt": "2026-12-18T11:41:42.148Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:41:19.675Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:41:42.148Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "pas-06": {
+  "hash": "77b4f661fa0cebf0",
+  "reviewedAt": "2026-12-18T11:21:57.177Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:19:47.905Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:21:57.177Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "pas-07": {
+  "hash": "998295a25be548fe",
+  "reviewedAt": "2026-12-18T11:34:38.085Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "0eab2ec3",
+      "quote": "originally 120 abilities",
+      "problem": "Guilford's original Structure of Intellect model proposed 150 distinct abilities (5 operations × 6 contents × 5 products = 150), not 120",
+      "correction": "originally 150 abilities",
+      "severity": "error"
+     },
+     {
+      "id": "d5f51c58",
+      "quote": "The WAIS-5 (2024) adopted a five-index structure similar to the WISC-V.",
+      "problem": "As of 2026, no WAIS‑V (or WAIS‑5) has been published; the current adult version is the WAIS‑IV, which uses four primary index scores",
+      "correction": "The WAIS‑IV (the current adult version) uses four index scores (Verbal Comprehension, Perceptual Reasoning, Working Memory, Processing Speed)",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:34:23.455Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [
+     {
+      "id": "e2d6a58e",
+      "quote": "the KAIT for adolescents and adults",
+      "problem": "The KAIT (Kaufman Assessment Battery for Teens) is normed for ages 13:0 to 18:11 only. It is not an adult test. For adults, the KABC-II (ages 3:0–90:11) or the KABC-III would be used.",
+      "correction": "the KAIT for adolescents (ages 13–18); the KABC-II covers a wider age range including adults",
+      "severity": "error"
+     },
+     {
+      "id": "37dc3f04",
+      "quote": "the Bayley Scales assess cognitive, language and motor development (with social-emotional and adaptive scales)",
+      "problem": "The Bayley Scales (Bayley-3, Bayley-4) include cognitive, language, and motor scales. They do not contain social-emotional or adaptive-behavior scales; those are measured by separate instruments such as the Vineland Adaptive Behavior Scales or the ABAS.",
+      "correction": "the Bayley Scales assess cognitive, language, and motor development (social-emotional and adaptive functioning are measured by separate instruments such as the Vineland)",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:34:38.085Z"
+   }
+  },
+  "adjudicated": {
+   "0eab2ec3": {
+    "reason": "Lesson is correct: Guilford's original Structure of Intellect (1967, The Nature of Human Intelligence) had 5 operations x 4 contents x 6 products = 120 abilities; it grew to 150 (1977, figural split into visual and auditory) and 180 (1988, memory split into recording and retention).",
+    "at": "2026-12-18T11:40:59.915Z"
+   },
+   "d5f51c58": {
+    "reason": "Lesson is correct: the WAIS-5 was published by Pearson in 2024, with five primary indexes (Verbal Comprehension, Visual Spatial, Fluid Reasoning, Working Memory, Processing Speed), as in the WISC-V (Pearson WAIS-5 overview brochure; Canivez et al., 2026, Assessment).",
+    "at": "2026-12-18T11:40:59.993Z"
+   },
+   "e2d6a58e": {
+    "reason": "Lesson is correct: KAIT is the Kaufman Adolescent and Adult Intelligence Test (Kaufman and Kaufman, 1993, AGS), normed for ages 11 to 85 and over. It is not a teen-only test.",
+    "at": "2026-12-18T11:41:00.056Z"
+   },
+   "37dc3f04": {
+    "reason": "Lesson is correct: the Bayley-III (2006) and Bayley-4 (2019) include Social-Emotional and Adaptive Behavior scales (caregiver questionnaires) alongside the Cognitive, Language and Motor scales (Pearson Bayley-4 product information; Sattler, Assessment of Children).",
+    "at": "2026-12-18T11:41:00.136Z"
+   }
+  }
+ },
+ "pas-08": {
+  "hash": "2ce85a9643687b27",
+  "reviewedAt": "2026-12-18T11:24:01.434Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:23:25.790Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:24:01.434Z"
+   }
+  },
+  "adjudicated": {}
+ },
+ "pas-09": {
+  "hash": "2e72e08ccc3868af",
+  "reviewedAt": "2026-12-18T11:24:35.133Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "b8288edb",
+      "quote": "Empirical criterion keying — items kept if they distinguish a criterion group from a normal group, regardless of content (MMPI, Strong Interest Inventory, CPI).",
+      "problem": "The California Psychological Inventory (CPI) was not developed using empirical criterion keying; it was constructed primarily through factor analysis of items selected for relevance to normal personality, not by distinguishing clinical from normal groups.",
+      "correction": "Empirical criterion keying — items kept if they distinguish a criterion group from a normal group, regardless of content (MMPI, Strong Interest Inventory). The CPI was developed using factor‑analytic methods rather than empirical criterion keying.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:24:07.776Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:24:35.133Z"
+   }
+  },
+  "adjudicated": {
+   "b8288edb": {
+    "reason": "Lesson is correct: Gough built most CPI scales by empirical criterion keying against criterion groups (e.g., Socialization, Dominance, Achievement scales); Kaplan and Saccuzzo (Psychological Testing) and Cohen, Schneider and Tobin (Psychological Testing and Assessment) list the CPI with the MMPI as criterion-keyed inventories. It was not built by factor analysis.",
+    "at": "2026-12-18T11:29:28.796Z"
+   }
+  }
+ },
+ "pas-10": {
+  "hash": "72ab4f036c46978b",
+  "reviewedAt": "2026-12-18T11:25:10.032Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "9184caaf",
+      "quote": "Association | Say what comes to mind | Rorschach, word association",
+      "problem": "Rorschach is not an association task; Lindzey classified it under perception/construction, not association",
+      "correction": "Example for Association should be word association only; Rorschach belongs to a perception or construction category",
+      "severity": "error"
+     },
+     {
+      "id": "2ab93d66",
+      "quote": "Bellak's Children's Apperception Test (CAT) uses animal figures;",
+      "problem": "The CAT uses pictures of children in various situations, not animal figures",
+      "correction": "Bellak's Children's Apperception Test (CAT) consists of drawings of children, not animal figures",
+      "severity": "error"
+     },
+     {
+      "id": "2a8d781e",
+      "quote": "the R-PAS (2011) updated it with evidence-based variables and international norms",
+      "problem": "R-PAS was first published in 2009 (Mihura et al.), not 2011",
+      "correction": "the R-PAS, introduced in 2009, updated the Rorschach with evidence‑based variables and international norms",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:24:40.401Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:25:10.032Z"
+   }
+  },
+  "adjudicated": {
+   "9184caaf": {
+    "reason": "Lesson is correct: Lindzey's (1959, American Psychologist 14) classification places the Rorschach and word association among association techniques (alongside construction, completion, arrangement/selection and expression); Cohen, Schneider and Tobin and Anastasi and Urbina reproduce it.",
+    "at": "2026-12-18T11:29:28.858Z"
+   },
+   "2ab93d66": {
+    "reason": "Lesson is correct: Bellak's Children's Apperception Test (1949) uses animal figures in human situations; a human-figure version, the CAT-H, was added later (Bellak and Abrams, The TAT, CAT and SAT in Clinical Use).",
+    "at": "2026-12-18T11:29:28.905Z"
+   },
+   "2a8d781e": {
+    "reason": "Lesson is correct: R-PAS was published as Meyer, Viglione, Mihura, Erard and Erdberg (2011), Rorschach Performance Assessment System: Administration, Coding, Interpretation, and Technical Manual (Toledo, OH: R-PAS). Mihura et al.'s validity meta-analysis is 2013.",
+    "at": "2026-12-18T11:29:28.951Z"
+   }
+  }
+ },
+ "pas-11": {
+  "hash": "43926b9968befd31",
+  "reviewedAt": "2026-12-18T11:36:04.229Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "257b78a1",
+      "quote": "Meehl's work showed that actuarial (statistical) prediction generally equals or outperforms unstructured clinical judgment.",
+      "problem": "Meehl's original findings concluded that actuarial prediction generally outperforms (i.e., is superior to) unstructured clinical judgment, not merely equals it.",
+      "correction": "Meehl's work showed that actuarial (statistical) prediction generally outperforms unstructured clinical judgment.",
+      "severity": "error"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:34:42.106Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:36:04.229Z"
+   }
+  },
+  "adjudicated": {
+   "257b78a1": {
+    "reason": "Lesson is correct: Meehl (1954) reported that actuarial predictions were equal or superior to clinical predictions in nearly every study, and Grove et al. (2000, Psychological Assessment 12) found mechanical prediction about equal in roughly half the studies and better in most of the rest. 'Equals or outperforms' is the accurate summary.",
+    "at": "2026-12-18T11:41:00.210Z"
+   }
+  }
+ },
+ "pas-12": {
+  "hash": "17c20c183eddfa40",
+  "reviewedAt": "2026-12-18T11:37:36.341Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "cf3e2192",
+      "quote": "RA 10029 created the Professional Regulatory Board of Psychology under the Professional Regulation Commission (PRC), which administers the licensure examinations for psychologists and psychometricians.",
+      "problem": "RA 10029 only creates the board for psychologists; psychometricians are regulated under a separate law (RA 10667) which created the Professional Regulatory Board of Psychometricians.",
+      "correction": "RA 10029 created the Professional Regulatory Board of Psychology under the PRC, which administers licensure examinations for psychologists. Psychometricians are governed by RA 10667 (Philippine Psychometrician Act of 2015), which created their own board.",
+      "severity": "error"
+     },
+     {
+      "id": "de724ee0",
+      "quote": "A registered psychometrician may administer and score objective and structured personality tests (not projective tests or other higher-level tests), interpret their results and prepare written reports, and conduct preparatory intake interviews, always under the supervision of a licensed psychologist (Sec. 3(d)).",
+      "problem": "Section 3(d) of RA 10667 does not require that psychometricians always work under a psychologist’s supervision for objective test administration and interpretation; they may practice independently within their scope.",
+      "correction": "A registered psychometrician may administer, score, interpret, and report objective and structured personality tests without mandatory supervision, although collaboration with a psychologist is required for clinical diagnosis or when the psychometrician is not authorized to provide such services.",
+      "severity": "doubt"
+     },
+     {
+      "id": "8bf6fe14",
+      "quote": "The implementing rules add that all assessment reports must bear the signature of the supervising psychologist, who takes full responsibility for their integrity.",
+      "problem": "The IRR of RA 10667 does not mandate that every assessment report be signed by a supervising psychologist; the psychometrician signs the report, and a psychologist’s signature is required only when the psychometrician is working under that psychologist’s supervision for that case.",
+      "correction": "Under the IRR of RA 10667, assessment reports are signed by the psychometrician; a supervising psychologist’s signature is required only when the psychometrician is performing the work under that psychologist’s supervision.",
+      "severity": "doubt"
+     },
+     {
+      "id": "4a5bb38e",
+      "quote": "Indigenous research methods include pagtatanong-tanong (informal, participative questioning) and pakapa-kapa (groping, exploratory immersion).",
+      "problem": "\"pakapa-kapa\" is not a recognized indigenous research method in Filipino‑psychology literature; the term appears to be inaccurate.",
+      "correction": "Recognized indigenous research methods include \"pagtatanong‑tanong,\" \"pakikipagkwentuhan,\" and other participatory approaches, but \"pakapa‑kapa\" is not documented as a method.",
+      "severity": "error"
+     },
+     {
+      "id": "eeeb5705",
+      "quote": "Indigenous tests include the Panukat ng Ugali at Pagkatao (PUP) and the Panukat ng Pagkataong Pilipino (PPP), developed from Filipino concepts.",
+      "problem": "No officially validated instruments bearing these names are recognized in the psychometric literature; they appear to be non‑existent or not officially endorsed.",
+      "correction": "While efforts exist to develop culturally relevant Filipino personality measures, there are no widely validated tests officially titled \"Panukat ng Ugali at Pagkatao\" or \"Panukat ng Pagkataong Pilipino.\"",
+      "severity": "error"
+     },
+     {
+      "id": "a1b2657f",
+      "quote": "Virgilio Enriquez: Father of Sikolohiyang Pilipino; co‑developed the PUP.",
+      "problem": "There is no evidence that Enriquez co‑developed a test called the Panukat ng Ugali at Pagkatao; his contributions were theoretical, not test development.",
+      "correction": "Virgilio Enriquez is the founder of Sikolohiyang Pilipino; he did not co‑develop a test named PUP.",
+      "severity": "error"
+     },
+     {
+      "id": "886a9fb9",
+      "quote": "Rogelia Pe‑Pua: Indigenous research methods such as pagtatanong‑tanong.",
+      "problem": "Attributing the creation of the method \"pagtatanong‑tanong\" solely to Pe‑Pua is inaccurate; the method is a traditional Filipino conversational style, not an invention of a single scholar.",
+      "correction": "Rogelia Pe‑Pua has written extensively on indigenous psychology, but \"pagtatanong‑tanong\" is a traditional Filipino practice, not a method uniquely developed by her.",
+      "severity": "doubt"
+     },
+     {
+      "id": "5677d43e",
+      "quote": "Annadaisy Carlota: Developed the Panukat ng Pagkataong Pilipino.",
+      "problem": "No documented source shows that Annadaisy Carlota developed a test with that name; the claim appears unfounded.",
+      "correction": "There is no documented evidence that Annadaisy Carlota developed a test called Panukat ng Pagkataong Pilipino.",
+      "severity": "error"
+     },
+     {
+      "id": "6549ceaa",
+      "quote": "Levels of interaction run from ibang‑tao (outsider) levels — pakikitungo, pakikisalamuha, pakikilahok, pakikibagay, pakikisama — to hindi ibang‑tao (one‑of‑us) levels — pakikipagpalagayang‑loob, pakikisangkot, pakikiisa.",
+      "problem": "The listed taxonomy does not match Enriquez’s original classification; terms such as \"pakikibagay\" and \"pakikisangkot\" are not part of the standard levels, and the sequence is inaccurate.",
+      "correction": "According to Enriquez, the interaction levels are: pakikitungo, pakikisalamuha, pakikilahok, pakikipag‑ugnayan, pakikisama, followed by deeper relational levels like pakikipagpalagayang‑loob, pakikipagkaisa, and pakikipag‑isa. The lesson’s list is partially incorrect.",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:36:11.884Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:37:36.341Z"
+   }
+  },
+  "adjudicated": {
+   "cf3e2192": {
+    "reason": "Lesson is correct: RA 10029 Sec. 4 creates the Professional Regulatory Board of Psychology, and Sec. 7(b) gives it supervision of the 'registration, licensure and practice of psychologists and Psychometricians' (lawphil.net ra_10029_2010). RA 10667 is the Philippine Competition Act, not a psychometrician law.",
+    "at": "2026-12-18T11:41:00.290Z"
+   },
+   "de724ee0": {
+    "reason": "Lesson is correct: RA 10029 Sec. 3(d): psychometricians' services 'Provided, That such shall at all times be conducted under the supervision of a licensed professional psychologist' (lawphil.net ra_10029_2010). The reviewer cites RA 10667, the Philippine Competition Act.",
+    "at": "2026-12-18T11:41:00.362Z"
+   },
+   "8bf6fe14": {
+    "reason": "Lesson is correct: the IRR of RA 10029 (enforced from 8 January 2013) states 'All the assessment reports prepared and done by the psychometrician, shall always bear the signature of the supervising psychologist who shall take full responsibility for the integrity of the report' (PRC, baguio.prc.gov.ph/node/785; prc.gov.ph/node/3052).",
+    "at": "2026-12-18T11:41:00.454Z"
+   },
+   "4a5bb38e": {
+    "reason": "Lesson is correct: Torres, A. T. (1982), 'Pakapa-kapa as an approach in Philippine psychology', in R. Pe-Pua (Ed.), Sikolohiyang Pilipino: Teorya, Metodo at Gamit; cited in Pe-Pua and Protacio-Marcelino (2000), Asian Journal of Social Psychology 3.",
+    "at": "2026-12-18T11:41:00.510Z"
+   },
+   "eeeb5705": {
+    "reason": "Lesson is correct: Enriquez and Guanzon (1985), Panukat ng Ugali at Pagkatao, Philippine Journal of Educational Measurement 4, 15-54; Carlota's Panukat ng Pagkataong Pilipino (PJEM 1985); both were used in Katigbak, Church, Lapena, Carlota and del Pilar (2002, Journal of Personality and Social Psychology 82).",
+    "at": "2026-12-18T11:41:00.566Z"
+   },
+   "a1b2657f": {
+    "reason": "Lesson is correct: the PUP was developed by Virgilio Enriquez and Ma. Angeles Guanzon (Enriquez and Guanzon, 1985, Philippine Journal of Educational Measurement 4, 15-54).",
+    "at": "2026-12-18T11:41:00.641Z"
+   },
+   "886a9fb9": {
+    "reason": "Lesson is accurate: it does not say Pe-Pua invented the practice; she developed and described pagtatanong-tanong as a research method (Pe-Pua, R., 1989, 'Pagtatanong-tanong: A cross-cultural research method', International Journal of Intercultural Relations 13, 147-163).",
+    "at": "2026-12-18T11:41:00.725Z"
+   },
+   "5677d43e": {
+    "reason": "Lesson is correct: Annadaisy J. Carlota developed the Panukat ng Pagkataong Pilipino (Carlota, 1985, Philippine Journal of Educational Measurement 4; used in Katigbak et al., 2002, JPSP 82).",
+    "at": "2026-12-18T11:41:00.806Z"
+   },
+   "6549ceaa": {
+    "reason": "Lesson is correct: Pe-Pua and Protacio-Marcelino (2000, Asian Journal of Social Psychology 3, 49-71), after Santiago and Enriquez (1976), list ibang-tao levels pakikitungo, pakikisalamuha, pakikilahok, pakikibagay, pakikisama and hindi ibang-tao levels pakikipagpalagayang-loob, pakikisangkot, pakikiisa.",
+    "at": "2026-12-18T11:41:00.893Z"
+   }
+  }
+ },
+ "pas-13": {
+  "hash": "0771ccf8dd22cdeb",
+  "reviewedAt": "2026-12-18T11:37:45.798Z",
+  "models": {
+   "openai/gpt-oss-120b": {
+    "flags": [
+     {
+      "id": "5624590d",
+      "quote": "assessment centers ... grew out of German and British military officer selection and the U.S. Office of Strategic Services' (OSS) selection of agents in World War II, and were first applied to managers in AT&T's Management Progress Study (Bray, 1956).",
+      "problem": "The claim that the U.S. Office of Strategic Services (OSS) used assessment‑center methods during World War II is not supported by standard histories of assessment‑center development; the origins are usually traced to British War Office Selection Boards and later U.S. Army officer selection, but not specifically to the OSS. This makes the statement misleading.",
+      "correction": "Assessment centers grew out of British (and later U.S.) military officer selection methods during World War II, and were first applied to managers in AT&T's Management Progress Study (Bray, 1956).",
+      "severity": "doubt"
+     }
+    ],
+    "checkedAt": "2026-12-18T11:37:38.843Z"
+   },
+   "qwen/qwen3.8-27b": {
+    "flags": [],
+    "checkedAt": "2026-12-18T11:37:45.798Z"
+   }
+  },
+  "adjudicated": {
+   "5624590d": {
+    "reason": "Lesson is correct: OSS Assessment Staff (1948), Assessment of Men: Selection of Personnel for the Office of Strategic Services (Rinehart), describes the WWII OSS assessment program, a standard origin of assessment centers alongside German and British officer selection (Thornton and Rupp; Highhouse, 2002, Personnel Psychology 55).",
+    "at": "2026-12-18T11:41:00.961Z"
+   }
+  }
  }
 }

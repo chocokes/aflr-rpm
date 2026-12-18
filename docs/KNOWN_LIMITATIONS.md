@@ -46,7 +46,7 @@ Honest status as of this release. Each item says what is missing, why, and what 
 ## Content
 
 - **Question bank:** 1,500 original questions written with AI assistance and checked by two independent AI models from other vendors. 1,491 have full agreement and are exam-ready (status AI_GENERATED); 9 are REVIEW_REQUIRED and kept out of exams. **No question has been verified by a licensed professional** (`humanVerified: 0`). Statuses become VERIFIED only through Content Review by a named person.
-- **Lessons:** 47 lessons. A lesson is treated as checked only after two independent reviewer models agree with no open flags. That review was still running at the time of writing; see the Lessons section of the [QC report](QC_REPORT.md) for the current count.
+- **Lessons:** 47 lessons. All 47 have been fact-checked by two independent reviewer models from other vendors, and every flag they raised was either fixed in the lesson (and the lesson re-checked) or answered with a cited source (status AI_GENERATED; details in the Lessons section of the [QC report](QC_REPORT.md)). The reviewers were often wrong, so each flag was checked by hand against textbooks, the DSM-5-TR and Philippine law, but no named human expert has reviewed the lessons as a whole: none is VERIFIED.
 - **Exam coverage** follows the publicly available PRC subject weights (20/20/20/40) and the RA 10029 passing rule. The PRC can change the coverage; check the latest Table of Specifications.
 - No official PRC questions or answer keys are included, by design.
 

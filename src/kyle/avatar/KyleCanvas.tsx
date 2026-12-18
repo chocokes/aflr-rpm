@@ -12,6 +12,7 @@ import { kyleSpeech } from '@/kyle/speech/controller';
 import { emptyWeights } from '@/kyle/visemes';
 import type { Expression } from '@/kyle/expressions';
 import { KyleRig } from './rig';
+import { cueIndex } from './rigMap';
 import { QUALITY, type QualityTier } from './capabilities';
 import type { LoadedModel } from './loadModel';
 
@@ -77,6 +78,8 @@ function Kyle({ model, framing, quality, adaptive, bindSpeech, expression, reduc
   const rig = useMemo(() => new KyleRig(model.scene, model.animations), [model]);
   const talking = useRef(false);
   const frames = useRef(0);
+  // The utterance and first sentence not yet seen by a rendered frame.
+  const seen = useRef({ loadId: -1, next: 0 });
   const tier = useRef<QualityTier>(quality);
   const perf = useRef({ sum: 0, n: 0, strikes: 0 });
   const props = useRef({ bindSpeech, expression, reducedMotion });
@@ -135,8 +138,13 @@ function Kyle({ model, framing, quality, adaptive, bindSpeech, expression, reduc
       const inUtterance = snap.state === 'speaking' || snap.state === 'paused' || snap.state === 'preparing' || snap.state === 'resuming';
       expr = inUtterance || !p.expression ? snap.expression : p.expression;
       if (snap.state === 'speaking') {
-        intent = snap.segments[snap.index]?.intent;
-        cue = `${snap.loadId}:${snap.index}`;
+        // Sentences spoken entirely between two frames still get their gesture (see cueIndex).
+        const s = seen.current;
+        const firstUnseen = s.loadId === snap.loadId ? s.next : 0;
+        const i = delta < 1 ? cueIndex(snap.segments, snap.index, firstUnseen) : snap.index;
+        intent = snap.segments[i]?.intent;
+        cue = `${snap.loadId}:${i}`;
+        seen.current = { loadId: snap.loadId, next: snap.index + 1 };
       }
     }
     rig.update({ dt: delta, visemes, talking: isTalking, expression: expr, intent, cue, reducedMotion: p.reducedMotion });
