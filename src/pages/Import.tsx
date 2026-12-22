@@ -344,7 +344,7 @@ function CandidateCard({ c, index, dupe, onChange }: { c: ImportCandidate; index
         {locked && <span className="chip chip-success">Saved</span>}
         {c.decision === 'approved' && !locked && <span className="chip chip-success">Approved</span>}
         {c.decision === 'rejected' && <span className="chip chip-danger">Rejected</span>}
-        <button className="ml-auto text-xs font-semibold text-accent" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Collapse' : 'Edit'}</button>
+        <button className="link-tap ml-auto px-2 text-xs font-semibold text-accent" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Collapse' : 'Edit'}</button>
       </div>
       {!open ? (
         <div className="mt-2 text-sm">

@@ -33,7 +33,7 @@ export default function Help() {
       <PageHeader eyebrow={APP.tagline} title="Help & Install" />
       <Card className="mb-4 flex flex-wrap items-center gap-4">
         <HimmelAvatar3D size={76} bindSpeech expression="friendly" debugId="help" />
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[1_1_15rem]">
           <div className="font-display text-lg font-bold">{APP.tutor} — {APP.tutorDescription}</div>
           <p className="text-sm text-muted">HIMMEL is an AI tutor created by {APP.creator}. HIMMEL is not a person, can make mistakes, and is not a substitute for a licensed professional.</p>
           <details className="mt-2 text-sm">

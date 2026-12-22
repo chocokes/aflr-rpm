@@ -1,6 +1,6 @@
 // Test double for the Web Speech API: real timing, start/boundary/end events, cancel.
 // A test can set window.__mockVoices (an init script that runs first) to report a real
-// platform's voice list; every utterance's voice, pitch, rate and volume is recorded.
+// platform's voice list, or window.__mockNoWordTiming for a voice without word events; every utterance's voice, pitch, rate and volume is recorded.
 (() => {
   localStorage.setItem('aflr-debug-kyle', '1');
   // The launch screen's minimum time (10 s first launch, 5 s after) would slow every test down; tests that check the launch
@@ -21,7 +21,7 @@
       this._timers.push(setTimeout(() => u.onstart && u.onstart({}), t));
       for (const m of words) {
         const at = t + 10 * k; const idx = m.index; const len = m[0].length;
-        this._timers.push(setTimeout(() => u.onboundary && u.onboundary({ name: 'word', charIndex: idx, charLength: len }), at));
+        if (!window.__mockNoWordTiming) this._timers.push(setTimeout(() => u.onboundary && u.onboundary({ name: 'word', charIndex: idx, charLength: len }), at));
         t += (Math.max(200, len * 60) / (u.rate || 1)) * k;
       }
       this._timers.push(setTimeout(() => { this.speaking = false; this._cur = null; u.onend && u.onend({}); }, t + 80 * k));

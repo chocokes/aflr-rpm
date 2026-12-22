@@ -29,8 +29,8 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Live AI gateway → Groq | **Pass** (chat and JSON mode) |
 | Live faith persona → Groq | **Pass on `gpt-oss-20b`, 11 of 11 scenarios, in two runs** (the second with `npm run faith:live`); on `gpt-oss-120b` (the default model) 6 scenarios ran before the daily token limit was reached, which found two problems that were fixed (see Faith persona) |
 | Live AI gateway → Gemini | **Blocked** (see AI testing) |
-| Real devices (iPhone, iPad, Android, Windows) | **Not tested** |
-| Deployed site (HTTPS, install, auto-redeploy) | **Not tested**: not deployed |
+| Real devices (iPhone, iPad, Android, Windows) | **Not tested** by checklist. One screenshot from the owner's Android phone found a layout bug (see the bug table). |
+| Deployed site | <https://aflr.netlify.app>: checked from outside, see [The live site](#the-live-site). Installing it as an app was **not tested**. |
 
 ## Functional testing
 
@@ -170,6 +170,21 @@ Also checked:
 | A reviewer saved on the Import page offers "Create an exam from this reviewer", which opens the setup with that reviewer chosen | Pass (phone) |
 | Phone (Pixel 7 emulation): the setup panel fits the screen with no sideways scrolling; screenshots checked on phone (light and dark) and desktop | Pass (emulated; not a real phone) |
 
+## The live site
+
+<https://aflr.netlify.app>, checked with plain web requests on 2026-12-22.
+
+| What | Result |
+|---|---|
+| HTTPS; `http://` redirects to it (301) | Pass |
+| Security headers from `netlify.toml` (CSP, HSTS, COOP/COEP/CORP, nosniff, Permissions-Policy) | Pass |
+| The model served is the same file as in the repository (same SHA-256) | Pass |
+| Service worker and web app manifest are served with the right types | Pass |
+| No Groq or Gemini key pattern in the main JavaScript file | Pass |
+| `/api/ai/status` | Groq and Gemini are configured, "other provider" is not |
+| Answers through Groq, HIMMEL in 3D, speech started | Seen in the owner's screenshot (Android phone, Chrome) |
+| Gemini answers, installing as an app, offline use of the installed app | **Not tested** on the live site |
+
 ## HIMMEL's new 3D model
 
 The owner's `rg141uu1.glb` replaced the previous model everywhere on 2026-12-22. What the file
@@ -289,6 +304,8 @@ None were available, so none are marked as passed. Fill in this table when testi
 
 | Found by | Bug | Fix |
 |---|---|---|
+| **Owner's screenshot, Android phone** (Chrome, 360 px wide) | **In the chat's 3D view, the subtitle ran over the pause, replay and stop buttons.** The panel's height is fixed on phones; when the status, a long lip-sync note, three subtitle lines and two rows of buttons did not fit, the subtitle's box shrank but its text did not. An earlier check had noticed that the speed selector was cut off there and wrongly left it as cosmetic. | On phones the panel has one status line, one row of buttons and gives the rest to the subtitle, in whole lines (up to 5 instead of 3). The text can no longer leave its own space. Volume, speed and the subtitles switch are in the chat settings. A new test checks 8 screen sizes and large text; on the old build it fails at the owner's screen size (33 px of overlap), with the fix it passes. |
+| Same screenshot | HIMMEL was cut off in a straight line above the panel's lower edge. | He now stands behind the panel's edge. |
 | `chat-layout.spec` (one failure on a busy machine) | **Scrolling up in the HIMMEL chat right after tapping the message box could jump back to the newest message.** About a third of a second after the box is focused (when a keyboard is up) the chat returned to the end if the reader *had been* there, without looking at where they were now. | That step now uses the same check as new messages: it follows only if the reader is still near the end. A new test at 8 screen sizes holds the delayed step and runs it right after a scroll; against the old code it fails, with the fix it passes. |
 | `responsive.spec` (4 of 12 sizes, only while other tests ran) | The test itself: the Weakness page is blank for a moment while it reads the database, and the test could measure it before it had any content. | The test waits for the page's heading first, and still reports a page that never gets one. |
 | Pictures of the new model's held poses | **HIMMEL's head slowly turned over when a pose was held.** Procedural head movement was added on top of the bone each frame, but the animation mixer does not rewrite a bone whose value has not changed, so the offsets piled up. The previous model's motions never held still, which hid it. | The pure motion pose is put back before each update. A unit test holds each pose for 20 s; it fails without the fix. |

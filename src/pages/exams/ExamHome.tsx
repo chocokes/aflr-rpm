@@ -251,7 +251,7 @@ export default function ExamHome() {
                     <td className="pr-3">{isScored(a)
                       ? <span className={a.result?.passed ? 'chip chip-success' : 'chip chip-danger'}>{Math.round(a.result?.weightedAverage ?? a.result?.percent ?? 0)}%</span>
                       : <span className="chip chip-muted" title="Unscored practice: not counted">{Math.round(a.result?.percent ?? 0)}% · Practice</span>}</td>
-                    <td><Link className="text-sm font-semibold text-accent" to={`/exams/results/${a.id}`}>Review</Link></td>
+                    <td><Link className="link-tap text-sm font-semibold text-accent" to={`/exams/results/${a.id}`}>Review</Link></td>
                   </tr>
                 ))}
               </tbody>

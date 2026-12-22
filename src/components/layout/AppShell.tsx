@@ -141,8 +141,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Tablet rail (768–1023px) */}
-      <nav className="glass fixed inset-y-3 left-3 z-40 hidden w-[5.25rem] flex-col items-center gap-1 rounded-[1.6rem] py-3 md:flex lg:hidden" aria-label="Primary">
-        <div className="mb-2"><Brand compact /></div>
+      <nav className="glass app-rail scrollbar-thin fixed inset-y-3 left-3 z-40 hidden w-[5.25rem] flex-col items-center gap-1 rounded-[1.6rem] py-3 md:flex lg:hidden" aria-label="Primary">
+        <div className="app-rail__brand mb-2"><Brand compact /></div>
         {NAV.filter((n) => n.group === 'main').map((n) => {
           const Icon = n.icon;
           return (
@@ -159,7 +159,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="md:pl-[6.25rem] lg:pl-[17.5rem]">
         {/* Top bar */}
-        {!chat && <header className="safe-top sticky top-0 z-30 px-3 pt-3 sm:px-5 lg:pr-6" data-testid="app-top-bar">
+        {!chat && <header className="app-top-bar safe-top sticky top-0 z-30 px-3 pt-3 sm:px-5 lg:pr-6" data-testid="app-top-bar">
           <div className="glass flex min-h-14 items-center justify-between gap-2 rounded-[1.25rem] px-3 py-2 sm:px-4">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="md:hidden"><Brand compact /></div>

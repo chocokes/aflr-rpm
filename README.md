@@ -4,7 +4,7 @@ A local-first study app for the **Philippine Psychometrician Licensure Examinati
 
 It is a progressive web app (PWA). One codebase runs in the browser on iPhone, iPad, Android and Windows, can be installed to the home screen or desktop, and keeps working offline. There is no login and no cloud database: study records stay on the device.
 
-**Production URL:** not deployed yet. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md); add the real Netlify URL here after the first successful deploy.
+**Production URL:** <https://aflr.netlify.app> (every push to `main` deploys; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
 ## What's inside
 

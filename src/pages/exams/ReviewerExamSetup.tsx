@@ -107,7 +107,7 @@ export function ReviewerExamSetup({ config, set, pool }: { config: ExamConfig; s
         <div className="mb-1 flex items-center justify-between gap-2">
           <span id="reviewer-sources-label" className="label mb-0">Imported reviewers</span>
           {list.sources.length > 1 && (
-            <button type="button" className="text-xs font-semibold text-accent" onClick={() => set({ importIds: importIds.length === list.sources.length ? [] : list.sources.map((s) => s.importId) })}>
+            <button type="button" className="link-tap text-xs font-semibold text-accent" onClick={() => set({ importIds: importIds.length === list.sources.length ? [] : list.sources.map((s) => s.importId) })}>
               {importIds.length === list.sources.length ? 'Clear' : 'Select all'}
             </button>
           )}
@@ -150,8 +150,8 @@ export function ReviewerExamSetup({ config, set, pool }: { config: ExamConfig; s
         )}
         {(list.emptyImports > 0 || list.orphanQuestions > 0) && (
           <div className="mt-2 flex flex-col gap-1 text-xs text-muted">
-            {list.emptyImports > 0 && <p className="flex gap-1.5"><Info size={13} className="mt-0.5 shrink-0" /> {list.emptyImports === 1 ? '1 imported reviewer has' : `${list.emptyImports} imported reviewers have`} no saved questions yet. Approve and save them in <Link className="font-semibold text-accent" to="/import">Reviewer Import</Link>.</p>}
-            {list.orphanQuestions > 0 && <p className="flex gap-1.5"><Info size={13} className="mt-0.5 shrink-0" /> {list.orphanQuestions} saved {list.orphanQuestions === 1 ? 'question belongs' : 'questions belong'} to a reviewer that was deleted, so {list.orphanQuestions === 1 ? 'it is' : 'they are'} not offered here.</p>}
+            {list.emptyImports > 0 && <p className="flex gap-1.5"><Info size={13} className="mt-0.5 shrink-0" /> <span>{list.emptyImports === 1 ? '1 imported reviewer has' : `${list.emptyImports} imported reviewers have`} no saved questions yet. Approve and save them in <Link className="font-semibold text-accent" to="/import">Reviewer Import</Link>.</span></p>}
+            {list.orphanQuestions > 0 && <p className="flex gap-1.5"><Info size={13} className="mt-0.5 shrink-0" /> <span>{list.orphanQuestions} saved {list.orphanQuestions === 1 ? 'question belongs' : 'questions belong'} to a reviewer that was deleted, so {list.orphanQuestions === 1 ? 'it is' : 'they are'} not offered here.</span></p>}
           </div>
         )}
       </div>

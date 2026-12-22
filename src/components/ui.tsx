@@ -193,7 +193,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div className="pointer-events-none fixed inset-x-0 bottom-20 z-[90] flex flex-col items-center gap-2 px-3 md:bottom-6" role="status" aria-live="polite">
         <AnimatePresence>
           {toasts.map((t) => (
-            <motion.div key={t.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
+            <motion.div key={t.id} data-testid="toast" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
               className="glass-strong pointer-events-auto flex max-w-md items-start gap-2 px-4 py-3 text-sm">
               {t.tone === 'success' ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-success" /> : t.tone === 'error' ? <AlertTriangle size={18} className="mt-0.5 shrink-0 text-danger" /> : <Info size={18} className="mt-0.5 shrink-0 text-accent" />}
               <div>{t.message}</div>

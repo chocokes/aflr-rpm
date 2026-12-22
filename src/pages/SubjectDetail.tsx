@@ -87,7 +87,7 @@ export default function SubjectDetail() {
                 <div className="font-semibold">{t.name}</div>
                 <div className="text-xs text-muted">{data.topicCounts[t.name] ?? 0} practice questions</div>
                 <div className="flex flex-wrap gap-1.5">
-                  {lessons.map((l) => <Link key={l.id} to={`/lessons/${l.id}`} className="chip hover:opacity-80">{l.title}</Link>)}
+                  {lessons.map((l) => <Link key={l.id} to={`/lessons/${l.id}`} className="chip chip-wrap hover:opacity-80">{l.title}</Link>)}
                 </div>
                 <button className="btn btn-sm mt-1 self-start" onClick={() => practiceTopic(t.name)}>Practice this topic</button>
               </Card>

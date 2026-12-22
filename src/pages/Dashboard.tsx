@@ -76,7 +76,7 @@ export default function Dashboard() {
 
   return (
     <motion.div className="flex flex-col gap-4" variants={list} initial="hidden" animate="show">
-      <motion.section variants={item} className="glass glass-hero relative overflow-hidden rounded-[1.75rem] p-5 sm:p-7" data-tour="dashboard-hero">
+      <motion.section variants={item} className="glass glass-hero relative overflow-clip rounded-[1.75rem] p-5 sm:p-7" data-tour="dashboard-hero">
         {/* Ambient light inside the hero glass */}
         <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(140,90,255,0.55),transparent_68%)] blur-2xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-28 left-10 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(60,120,255,0.45),transparent_68%)] blur-2xl" aria-hidden />
@@ -121,11 +121,11 @@ export default function Dashboard() {
         <Stat label="Recent average" value={avgScore == null ? '—' : `${avgScore}%`} hint={`${scored.length} ${scored.length !== submitted.length ? 'scored ' : ''}exam${scored.length === 1 ? '' : 's'} taken`} icon={<Trophy size={19} />} tone="violet" />
       </motion.div>
 
-      <motion.div variants={item} className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+      <motion.div variants={item} className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <Card className="xl:col-span-2">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="section-title">Subject progress</h2>
-            <Link to="/subjects" className="text-sm font-semibold text-accent hover:underline">All subjects</Link>
+            <Link to="/subjects" className="link-tap text-sm font-semibold text-accent hover:underline">All subjects</Link>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {SUBJECTS.map((s) => {
@@ -153,7 +153,7 @@ export default function Dashboard() {
           </div>
         </Card>
 
-        <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 xl:grid-cols-1">
           <Card data-tour="quick-actions">
             <h2 className="section-title mb-3">Quick actions</h2>
             <div className="grid grid-cols-2 gap-2.5">
@@ -171,7 +171,7 @@ export default function Dashboard() {
             {recommended ? (
               <Link to={`/lessons/${recommended.id}`} className="glass-soft glass-interactive flex items-start gap-3 p-3">
                 <IconOrb tone="accent" small><BookOpen size={17} /></IconOrb>
-                <div className="min-w-0">
+                <div className="min-w-0 break-words">
                   <div className="font-semibold">{recommended.title}</div>
                   <div className="text-xs text-muted">{SUBJECTS.find((s) => s.id === recommended.subject)?.short} · {recommended.readingMinutes} min read{weak[0] ? ` · targets your weak topic "${weak[0].topic}"` : ''}</div>
                 </div>
@@ -189,7 +189,7 @@ export default function Dashboard() {
       <motion.div variants={item}><Card>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="section-title">Recent activity</h2>
-          <Link to="/analytics" className="text-sm font-semibold text-accent hover:underline">Analytics</Link>
+          <Link to="/analytics" className="link-tap text-sm font-semibold text-accent hover:underline">Analytics</Link>
         </div>
         {submitted.length === 0 && completed.size === 0 ? (
           <p className="text-sm text-muted">Nothing yet. Start with a lesson or a quick 20-question exam — HIMMEL will track your progress here.</p>

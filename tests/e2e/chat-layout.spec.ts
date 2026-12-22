@@ -381,6 +381,65 @@ test.describe('HIMMEL full-screen chat', () => {
     });
   });
 
+  test.describe('HIMMEL’s 3D view while he speaks: the subtitle never runs over the buttons', () => {
+    // 360×651 is a real phone's Chrome with its address bar, where this once went wrong.
+    for (const size of [
+      { w: 360, h: 651, phone: true }, { w: 360, h: 651, phone: true, rootPx: 20 }, { w: 320, h: 480, phone: true }, { w: 375, h: 553, phone: true },
+      { w: 390, h: 664, phone: true }, { w: 412, h: 780, phone: true }, { w: 740, h: 360, phone: true }, { w: 768, h: 1024, phone: true }, { w: 1366, h: 768, phone: false },
+    ]) {
+      test.describe(`${size.w}×${size.h}${size.rootPx ? ' with large text' : ''}`, () => {
+        test.use({ viewport: { width: size.w, height: size.h }, isMobile: size.phone, hasTouch: size.phone });
+        test('status, subtitle and buttons each have their own place', async ({ page }) => {
+          await page.addInitScript((rootPx) => {
+            const w = window as unknown as { __mockSpeechScale: number; __mockNoWordTiming: boolean };
+            w.__mockSpeechScale = 6; w.__mockNoWordTiming = true;
+            localStorage.setItem('aflr-himmel-stage', '1');
+            if (rootPx) addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = `${rootPx}px`; });
+          }, size.rootPx);
+          await openChat(page, { reply: 'If you’d like to hear my full introduction again, you can replay it in Settings, under HIMMEL AI, with the button called Replay Introduction, whenever you want to.' });
+          await ask(page, 'Introduce the settings, please.');
+          await page.getByTestId('kyle-listen').last().click();
+          const stage = page.getByTestId('kyle-panel');
+          await expect(stage.getByTestId('kyle-speech-state')).toHaveAttribute('data-state', 'speaking');
+          await expect(stage.getByTestId('kyle-subtitles')).toContainText('If you’d like');
+          await page.waitForTimeout(500);
+          const m = await stage.evaluate((el) => {
+            const box = (e: Element) => { const b = e.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
+            const side = el.querySelector<HTMLElement>('.chat-stage__side')!;
+            const subs = el.querySelector('[data-testid="kyle-subtitles"]')!;
+            return {
+              panel: box(el), side: box(side), scrolls: side.scrollHeight - side.clientHeight,
+              status: box(el.querySelector('[data-testid="kyle-speech-state"]')!), text: box(subs.querySelector('p')!),
+              lineHeight: parseFloat(getComputedStyle(subs).lineHeight),
+              buttons: [...el.querySelectorAll('[aria-label="HIMMEL voice controls"] button')].map((b) => ({ name: b.getAttribute('aria-label')!, ...box(b) })),
+            };
+          });
+          await page.screenshot({ path: test.info().outputPath('stage.png') });
+          expect(m.buttons.map((b) => b.name)).toEqual(expect.arrayContaining(['Pause HIMMEL', 'Replay from the start', 'Stop']));
+          expect(m.text.top, 'subtitle below the status').toBeGreaterThanOrEqual(m.status.bottom - 0.5);
+          expect(m.text.bottom - m.text.top, 'at least one whole line').toBeGreaterThanOrEqual(m.lineHeight - 1);
+          for (const b of m.buttons) {
+            expect(b.top, `${b.name} below the subtitle`).toBeGreaterThanOrEqual(m.text.bottom - 0.5);
+            expect(b.right, `${b.name} inside the panel`).toBeLessThanOrEqual(m.panel.right + 0.5);
+          }
+          if (size.w < 640) {
+            expect(m.scrolls, 'nothing is hidden below the fold of the panel').toBeLessThanOrEqual(1);
+            for (const b of m.buttons) {
+              expect(b.bottom).toBeLessThanOrEqual(m.panel.bottom + 0.5);
+              expect(b.right - b.left, `${b.name} is wide enough to tap`).toBeGreaterThanOrEqual(32);
+            }
+          }
+          // The buttons work, and the subtitles can be switched off from the chat settings.
+          await stage.getByTestId('kyle-pause').click();
+          await expect(stage.getByTestId('kyle-speech-state')).toHaveAttribute('data-state', 'paused');
+          await page.getByTestId('chat-options-toggle').click();
+          await page.getByTestId('chat-options').getByRole('button', { name: 'Hide subtitles' }).click();
+          await expect(stage.getByTestId('kyle-subtitles')).toHaveCount(0);
+        });
+      });
+    }
+  });
+
   test.describe('speaking and thinking status', () => {
     test.use({ viewport: { width: 1366, height: 768 } });
     test('one slim row shows thinking, then speaking with the subtitle and controls; the small avatar’s mouth moves', async ({ page }) => {

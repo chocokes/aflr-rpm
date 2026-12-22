@@ -38,7 +38,7 @@ function KyleEncouragement({ passed, attemptId }: { passed: boolean; attemptId: 
   }, [spoken, sourceId, passed]);
   const mine = snap.sourceId === sourceId;
   return (
-    <div className="flex items-start gap-3 md:w-72" data-testid="kyle-encouragement">
+    <div className="flex items-start gap-3 xl:w-80 xl:shrink-0" data-testid="kyle-encouragement">
       <HimmelAvatar3D size={76} bindSpeech expression={passed ? 'happy' : 'encouraging'} debugId="results" />
       <div className="glass-soft min-w-0 flex-1 p-3 text-sm">
         <p>{message}</p>
@@ -127,13 +127,15 @@ export default function ExamResults() {
       <PageHeader eyebrow="Examination results" title={attempt.config.title} subtitle={`Submitted ${formatDate(attempt.submittedAt, { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })} · ${formatDuration(r.durationMs)}`}
         actions={<><button className="btn" onClick={downloadPdf}><Download size={16} /> PDF report</button><Link className="btn btn-primary" to="/exams">New exam</Link></>} />
 
-      <Card className="relative overflow-hidden">
+      <Card className="relative overflow-clip">
         <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand opacity-20 blur-3xl" aria-hidden />
-        <div className="relative flex flex-col gap-5 md:flex-row md:items-center">
+        {/* HIMMEL's encouragement sits beside the score only where there is room for both. */}
+        <div className="relative flex flex-col gap-5 xl:flex-row xl:items-center">
+          <div className="flex min-w-0 flex-1 flex-col gap-5 sm:flex-row sm:items-center">
           <div className={cx('grid h-28 w-28 shrink-0 place-items-center rounded-full border-4 text-center', !scored ? 'border-accent' : r.passed ? 'border-success' : 'border-danger')} data-testid="result-percent">
             <div><div className="text-3xl font-extrabold">{Math.round(headline)}%</div><div className="text-[0.65rem] font-semibold uppercase text-muted">{r.weightedAverage != null ? 'weighted avg' : scored ? 'score' : 'practice'}</div></div>
           </div>
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             {scored ? (
               <div className={cx('flex items-center gap-2 text-lg font-bold', r.passed ? 'text-success' : 'text-danger')} data-testid="result-outcome">
                 {r.passed ? <Trophy size={20} /> : <XCircle size={20} />} {r.passed ? 'Passed' : 'Not yet passing'}
@@ -167,11 +169,12 @@ export default function ExamResults() {
             <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {(Object.entries(r.bySubject) as [SubjectId, { correct: number; total: number; percent: number }][]).map(([s, v]) => (
                 <div key={s}>
-                  <div className="mb-1 flex justify-between text-xs"><span className="font-semibold">{SUBJECT_MAP[s].short}</span><span className="text-muted">{v.correct}/{v.total} · {Math.round(v.percent)}%</span></div>
+                  <div className="mb-1 flex justify-between gap-2 text-xs"><span className="font-semibold">{SUBJECT_MAP[s].short}</span><span className="text-muted">{v.correct}/{v.total} · {Math.round(v.percent)}%</span></div>
                   <ProgressBar value={v.percent} label={`${SUBJECT_MAP[s].name} score`} />
                 </div>
               ))}
             </div>
+          </div>
           </div>
           {scored && <KyleEncouragement passed={r.passed} attemptId={attempt.id} />}
         </div>
@@ -198,7 +201,7 @@ export default function ExamResults() {
                 <span className={cx('chip', ok ? 'chip-success' : a == null ? 'chip-muted' : 'chip-danger')}>
                   {ok ? <CheckCircle2 size={13} /> : a == null ? <MinusCircle size={13} /> : <XCircle size={13} />} Q{i + 1}
                 </span>
-                <span className="chip chip-muted">{SUBJECT_MAP[q!.subject].short} · {q!.topic}</span>
+                <span className="chip chip-wrap chip-muted">{SUBJECT_MAP[q!.subject].short} · {q!.topic}</span>
                 {marked && <span className="chip chip-warning">Marked</span>}
                 {isImported(q!) ? <ReviewerItemChips q={q!} /> : <StatusBadge status={q!.status} />}
               </div>

@@ -2,7 +2,7 @@
  * The HIMMEL area: avatar, speech status, animated subtitles and voice controls, all reading the
  * one shared speech controller. Used large (intro, chat) and compact (results, help, guidance).
  */
-import { useState, type ReactNode } from 'react';
+import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Captions, CaptionsOff, Maximize2, Minimize2, Pause, Play, RotateCcw, Square, Volume2, VolumeX } from 'lucide-react';
 import { useApp } from '@/state/AppState';
@@ -20,9 +20,21 @@ function readSubs() {
   try { return localStorage.getItem(SUBS_KEY) !== '0'; } catch { return true; }
 }
 
+let subsOn: boolean | null = null;
+const subsListeners = new Set<() => void>();
+const setSubsOn = (v: boolean) => {
+  subsOn = v;
+  try { localStorage.setItem(SUBS_KEY, v ? '1' : '0'); } catch { /* ignore */ }
+  subsListeners.forEach((f) => f());
+};
+
+/** Subtitles on or off, shared by every panel on the page (the switch and the text can be in different places). */
 export function useSubtitlesPref(): [boolean, (v: boolean) => void] {
-  const [on, setOn] = useState(readSubs);
-  return [on, (v) => { setOn(v); try { localStorage.setItem(SUBS_KEY, v ? '1' : '0'); } catch { /* ignore */ } }];
+  const on = useSyncExternalStore(
+    (f) => { subsListeners.add(f); return () => { subsListeners.delete(f); }; },
+    () => (subsOn ??= readSubs()),
+  );
+  return [on, setSubsOn];
 }
 
 /**
@@ -75,10 +87,12 @@ export function KyleSubtitles({ snap, className, lines = 2 }: { snap: SpeechSnap
 
 /* ---------------------------- Voice controls ---------------------------- */
 
-export function KyleVoiceControls({ snap, subtitles, onSubtitles, size = 'md', className, minimal = false }: {
+export function KyleVoiceControls({ snap, subtitles, onSubtitles, size = 'md', className, minimal = false, withReplay = !minimal }: {
   snap: SpeechSnapshot; subtitles?: boolean; onSubtitles?: (v: boolean) => void; size?: 'sm' | 'md'; className?: string;
   /** Play/pause, stop and mute only (speed and volume stay in Settings and the large panel). */
   minimal?: boolean;
+  /** Keep the replay button in the minimal set. */
+  withReplay?: boolean;
 }) {
   const { settings, updateSettings } = useApp();
   const has = snap.segments.length > 0;
@@ -94,7 +108,7 @@ export function KyleVoiceControls({ snap, subtitles, onSubtitles, size = 'md', c
       ) : (
         <button className={btn} onClick={() => kyleSpeech.play(0)} disabled={!has} aria-label="Play" title="Play" data-testid="kyle-play"><Play size={icon} /></button>
       )}
-      {!minimal && <button className={btn} onClick={() => kyleSpeech.replay()} disabled={!has} aria-label="Replay from the start" title="Replay" data-testid="kyle-replay"><RotateCcw size={icon} /></button>}
+      {withReplay && <button className={btn} onClick={() => kyleSpeech.replay()} disabled={!has} aria-label="Replay from the start" title="Replay" data-testid="kyle-replay"><RotateCcw size={icon} /></button>}
       {(!minimal || isActive(snap.state) || snap.state === 'paused') && (
         <button className={btn} onClick={() => kyleSpeech.stop()} disabled={!(isActive(snap.state) || snap.state === 'paused')} aria-label="Stop" title="Stop" data-testid="kyle-stop"><Square size={icon - 3} /></button>
       )}
@@ -134,7 +148,7 @@ export function KyleSpeechStatus({ snap, avatar, className, compact = false, sta
   stateOnly?: boolean;
 }) {
   const speakingish = isActive(snap.state) || snap.state === 'paused';
-  const stateLabel = snap.state === 'speaking' && snap.engine === 'text' ? 'Subtitles only (voice off)' : SPEECH_STATE_LABEL[snap.state];
+  const stateLabel = snap.state === 'speaking' && snap.engine === 'text' ? (stateOnly ? 'Voice off' : 'Subtitles only (voice off)') : SPEECH_STATE_LABEL[snap.state];
   const lip = speakingish && snap.lipSync !== 'none' ? LIP_SYNC_LABEL[snap.lipSync] : null;
   return (
     <div className={cx('flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs', className)}>
@@ -167,11 +181,14 @@ export interface KylePanelProps {
   debugId?: string;
   /** Compact variant as a single slim row (phones): smaller avatar, one subtitle line, essential controls. */
   dense?: boolean;
+  /** Stage variant on phones: one short status line and one row of buttons, the rest for the subtitles.
+   *  Volume, speed and the subtitles switch are then in the chat settings. */
+  tight?: boolean;
   /** Extra buttons in the panel's title row (stage variant), e.g. a close button. */
   actions?: ReactNode;
 }
 
-export function KylePanel({ variant = 'compact', expression, title, minimizable = false, className, hint, debugId, dense = false, actions }: KylePanelProps) {
+export function KylePanel({ variant = 'compact', expression, title, minimizable = false, className, hint, debugId, dense = false, tight = false, actions }: KylePanelProps) {
   const snap = useKyleSpeech();
   const { settings, updateSettings } = useApp();
   const [subs, setSubs] = useSubtitlesPref();
@@ -210,13 +227,14 @@ export function KylePanel({ variant = 'compact', expression, title, minimizable 
           <HimmelAvatar3D size="fill" round={false} framing="upper" bindSpeech expression={expression} allowConsentPrompt onStatus={setAvatar} debugId={debugId} />
         </div>
         <div className="chat-stage__side">
-          <div className="flex items-start justify-between gap-2">
-            <KyleSpeechStatus snap={snap} avatar={avatar} />
+          <div className="flex shrink-0 items-start justify-between gap-2">
+            <KyleSpeechStatus snap={snap} avatar={avatar} stateOnly={tight} className={tight ? 'min-h-9 flex-1' : undefined} />
             {actions}
           </div>
-          {subs && <KyleSubtitles snap={snap} lines={3} />}
-          {nothingYet && hint && <div className="text-xs text-muted">{hint}</div>}
-          <KyleVoiceControls snap={snap} subtitles={subs} onSubtitles={setSubs} size="sm" className="mt-auto" />
+          {nothingYet && hint ? <div className="chat-stage__text text-xs text-muted"><p>{hint}</p></div>
+            : subs && <KyleSubtitles snap={snap} lines={3} className="chat-stage__text" />}
+          <KyleVoiceControls snap={snap} subtitles={subs} onSubtitles={setSubs} size="sm" minimal={tight} withReplay
+            className={cx('mt-auto shrink-0', tight && 'chat-stage__row')} />
         </div>
       </section>
     );

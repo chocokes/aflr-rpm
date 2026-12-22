@@ -132,7 +132,7 @@ nods driven by the actual lip-sync signal are layered on top.
 | Place | Size | Speech |
 |---|---|---|
 | First-launch introduction | Compact above the text on phones (“Show HIMMEL larger” on request); a side column on desktops and phones held sideways | The whole official introduction on screen; the sentence being spoken (and the word, when the voice reports it) highlighted; hand-set face and gesture cues per sentence |
-| Ask HIMMEL (chat) | Small 3D avatar in the chat header (mouth moves while he speaks); tap it for the 3D view (above the conversation on phones, beside it on desktop and in landscape; open by default from 1280 px; remembered) | Listen on any answer; optional “read replies aloud”; a slim row shows “Thinking…” or the speaking state, subtitle and controls; thinking pose while an answer is prepared |
+| Ask HIMMEL (chat) | Small 3D avatar in the chat header (mouth moves while he speaks); tap it for the 3D view (above the conversation on phones, beside it on desktop and in landscape; open by default from 1280 px; remembered) | Listen on any answer; optional “read replies aloud”; a slim row shows “Thinking…” or the speaking state, subtitle and controls; on phones the 3D view keeps one status line, one row of buttons and the subtitle, with volume, speed and the subtitles switch in the chat settings; thinking pose while an answer is prepared |
 | Exam results | Compact | Encouragement (happy if passed, encouraging if not) on request |
 | Help | Compact | Short spoken guide on request |
 | Dashboard hero | Compact (≥640 px), silent | — |

@@ -72,7 +72,7 @@ export default function Kyle() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const threads = useLiveQuery(() => db.chats.orderBy('updatedAt').reverse().limit(50).toArray(), [], []);
   const speech = useKyleSpeech();
-  const [subs] = useSubtitlesPref();
+  const [subs, setSubs] = useSubtitlesPref();
   // Follow new messages only while the reader is at the latest one.
   const followRef = useRef(true);
   // Size of the list the last time its position was known (an auto-scroll or a scroll event).
@@ -307,7 +307,7 @@ export default function Kyle() {
   const status = <KyleStatusChip compact />;
 
   const stage = stageOpen && (
-    <KylePanel variant="stage" debugId="chat"
+    <KylePanel variant="stage" debugId="chat" tight={isPhone}
       hint="Press Listen under any answer to hear it, or turn on “Read replies aloud” in chat settings."
       actions={<button className="btn btn-ghost btn-icon btn-sm shrink-0" onClick={() => setStage(false)} aria-label="Close HIMMEL’s 3D view" title="Close the 3D view" data-testid="chat-stage-close"><Minimize2 size={15} /></button>} />
   );
@@ -352,7 +352,7 @@ export default function Kyle() {
             </div>
             <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
               <span className="font-semibold text-ink">Voice</span>
-              <KyleVoiceControls snap={speech} size="sm" />
+              <KyleVoiceControls snap={speech} subtitles={subs} onSubtitles={setSubs} size="sm" />
             </div>
             <div className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-line px-3 py-2 text-xs" data-testid="chat-offline-model">
               <Cpu size={14} className="shrink-0 text-accent" />
@@ -361,7 +361,7 @@ export default function Kyle() {
             </div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
               <span>HIMMEL is an AI tutor created by Kyle Pontipedra — not a real person.</span>
-              <Link className="font-semibold text-accent" to="/settings#kyle-ai"><Settings2 size={12} className="mr-1 inline" />All HIMMEL settings</Link>
+              <Link className="link-tap font-semibold text-accent" to="/settings#kyle-ai"><Settings2 size={12} className="mr-1 inline" />All HIMMEL settings</Link>
             </div>
           </div>
         </div>

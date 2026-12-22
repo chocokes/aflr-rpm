@@ -118,7 +118,7 @@ export default function Weakness() {
         {strong.length > 0 && (
           <Card className="lg:col-span-2">
             <h2 className="section-title mb-2">Strengths</h2>
-            <div className="flex flex-wrap gap-2">{strong.map((t) => <span key={t.topic} className="chip chip-success">{t.topic} · {Math.round(t.accuracy * 100)}%</span>)}</div>
+            <div className="flex flex-wrap gap-2">{strong.map((t) => <span key={t.topic} className="chip chip-wrap chip-success">{t.topic} · {Math.round(t.accuracy * 100)}%</span>)}</div>
           </Card>
         )}
       </div>

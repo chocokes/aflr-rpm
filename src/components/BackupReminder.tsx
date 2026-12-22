@@ -17,9 +17,9 @@ export function BackupReminder() {
   const due = Date.now() - last > settings.backupReminderDays * 86_400_000;
   if (!due) return null;
   return (
-    <div className="glass mb-4 flex items-center gap-3 p-3 text-sm" role="note">
+    <div className="glass mb-4 flex flex-wrap items-center justify-end gap-x-3 gap-y-2 p-3 text-sm" role="note">
       <HardDriveDownload size={18} className="shrink-0 text-warning" aria-hidden />
-      <div className="flex-1">
+      <div className="min-w-0 flex-[1_1_12rem]">
         {settings.lastBackupAt ? `Your last backup was over ${settings.backupReminderDays} days ago.` : "You haven't backed up your progress yet."}{' '}
         Your data lives only on this device and browsers can clear it.
       </div>

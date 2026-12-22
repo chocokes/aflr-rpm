@@ -179,7 +179,7 @@ export default function ExamTake() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-4">
-      <div className="glass sticky top-[5.25rem] z-20 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+      <div className="glass exam-bar sticky top-[5.25rem] z-20 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
         <div className="min-w-0">
           <div className="truncate text-sm font-semibold">{attempt.config.title}</div>
           <div className="text-xs text-muted">Question {idx + 1} of {total} · {counts.answered} answered{counts.marked ? ` · ${counts.marked} marked` : ''}</div>
@@ -204,7 +204,7 @@ export default function ExamTake() {
         <Card className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="chip">{SUBJECT_MAP[q.subject].short}</span>
-            <span className="chip chip-muted">{q.topic}</span>
+            <span className="chip chip-wrap chip-muted">{q.topic}</span>
             <span className="chip chip-muted capitalize">{q.difficulty}</span>
             {q.source !== 'bank' && <span className="chip chip-warning">Imported</span>}
             <ReviewerItemChips q={q} />

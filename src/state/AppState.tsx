@@ -56,6 +56,14 @@ export function applyTheme(pref: ThemePref, reduceMotion = false): 'dark' | 'lig
   return dark ? 'dark' : 'light';
 }
 
+/** The look saved by applyTheme, used until the settings have been read, so start-up never flashes another theme. */
+function lastLook(): Pick<Settings, 'theme' | 'reduceMotion'> {
+  try {
+    const t = localStorage.getItem('aflr-theme');
+    return { theme: t === 'dark' || t === 'light' ? t : 'system', reduceMotion: localStorage.getItem('aflr-reduce-motion') === '1' };
+  } catch { return { theme: 'system', reduceMotion: false }; }
+}
+
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [bootError, setBootError] = useState<string | null>(null);
@@ -113,7 +121,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const effectiveSettings = settings ?? defaultSettings();
+  const [startLook] = useState(lastLook);
+  const effectiveSettings = settings ?? { ...defaultSettings(), ...startLook };
   const resolvedTheme = useMemo(
     () => applyTheme(effectiveSettings.theme, effectiveSettings.reduceMotion),
     // systemDark is a dependency so "System Default" follows OS changes live.
