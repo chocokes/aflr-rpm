@@ -9,6 +9,8 @@ import { Onboarding } from '@/components/onboarding/Onboarding';
 import { BackupReminder } from '@/components/BackupReminder';
 import { useStudyTimer } from '@/lib/studyTimer';
 import { useReminders } from '@/lib/planner';
+import { useLearningSync } from '@/lib/learning/sync';
+import { WelcomeGreeting } from '@/components/WelcomeGreeting';
 import { LaunchScreen } from '@/launch/LaunchScreen';
 
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
@@ -21,6 +23,7 @@ const ExamResults = lazy(() => import('@/pages/exams/ExamResults'));
 const Flashcards = lazy(() => import('@/pages/Flashcards'));
 const Himmel = lazy(() => import('@/pages/Kyle'));
 const Weakness = lazy(() => import('@/pages/Weakness'));
+const Achievements = lazy(() => import('@/pages/Achievements'));
 const Analytics = lazy(() => import('@/pages/Analytics'));
 const Planner = lazy(() => import('@/pages/Planner'));
 const Notes = lazy(() => import('@/pages/Notes'));
@@ -49,6 +52,7 @@ function Shell() {
   const onOpen = useCallback(() => setOpened(true), []);
   useStudyTimer();
   useReminders(ready && settings.notifications, toast);
+  useLearningSync(opened);
   return (
     <MotionConfig reducedMotion={settings.reduceMotion ? 'always' : 'user'}>
       {/* The app renders under the launch screen as soon as it is ready, so the launch screen can
@@ -64,6 +68,7 @@ function ReadyApp({ opened }: { opened: boolean }) {
   return (
     <>
       <AppShell>
+        {opened && <WelcomeGreeting />}
         {opened && <BackupReminder />}
         <Suspense fallback={<PageFallback />}>
           <Routes>
@@ -79,6 +84,7 @@ function ReadyApp({ opened }: { opened: boolean }) {
             <Route path="/kyle" element={<LegacyTutorRedirect />} />
             <Route path="/weakness" element={<Weakness />} />
             <Route path="/analytics" element={<Analytics />} />
+            <Route path="/achievements" element={<Achievements />} />
             <Route path="/planner" element={<Planner />} />
             <Route path="/notes" element={<Notes />} />
             <Route path="/import" element={<ImportPage />} />

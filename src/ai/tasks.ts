@@ -5,8 +5,15 @@ import { getRouter, type RouterResult } from './router';
 import { buildMessages, type ChatMsg } from './prompts';
 import { identityLine } from './persona';
 import { retrieve, type Hit } from './rag';
-import { hashString, nowIso, uid } from '@/lib/utils';
-import type { Question, Settings, SubjectId } from '@/types';
+import { daysBetween, hashString, localDate, nowIso, parseLocalDate, uid } from '@/lib/utils';
+import type { AnalysisSection, Flashcard, Question, SavedAnalysis, Settings, SubjectId } from '@/types';
+import { callName } from '@/lib/learning/greeting';
+import { analysisFacts, explainMessages, KEEP_ANALYSES, localSections, mergeSections, progressSummary } from '@/lib/learning/explain';
+import { loadLearning, waitingCards } from '@/lib/learning/data';
+import { computeReadiness } from '@/lib/learning/readiness';
+import { analyzeWeakness, type WeaknessAnalysis } from '@/lib/learning/weakness';
+import { recommend, type Recommendation } from '@/lib/learning/recommend';
+import { currentStreak } from '@/lib/learning/xp';
 
 async function settings(): Promise<Settings> {
   return (await db.settings.get('app'))!;
@@ -15,24 +22,46 @@ async function nickname(): Promise<string> {
   return (await db.profile.get('me'))?.nickname ?? '';
 }
 
-export interface KyleAnswer extends RouterResult { sources: Hit[] }
+export interface KyleAnswer extends RouterResult {
+  sources: Hit[];
+  /** Asked about their own results, which HIMMEL was not allowed to send online. */
+  needsProgress: boolean;
+}
+
+/** "How am I doing?", "What should I study?", "Saan ako mahina?": questions only the study records can answer. */
+export const asksAboutProgress = (text: string) => /\b(my|ko|aking?|ako)\b.*\b(progress|weak(ness(es)?|est)?|strong(est)?|strengths?|scores?|readiness|streak|mistakes?|performance|results?|mahina|malakas|marka|kahinaan|kalakasan|pagkakamali)\b|\b(weak(ness(es)?|est)?|strengths?|scores?|readiness|streak|progress|mahina|malakas|marka|kahinaan|kalakasan)\b.*\b(ko|ako|am i|i have)\b|\bam i ready\b|\bready na ba ako\b|\bhow am i doing\b|\bwhat should i (study|review|focus)|\b(ano|alin)\b.*\b(dapat|kailangan)\b.*\b(aralin|pag-?aralan|i-?review|unahin)\b/i.test(text);
+
+/** The same calculated results the Statistics page shows, as a short text for HIMMEL. */
+export async function studySummary(): Promise<string> {
+  const data = await loadLearning();
+  const profile = await db.profile.get('me');
+  const r = computeReadiness(data);
+  const today = localDate(data.now);
+  return progressSummary({
+    analysis: analyzeWeakness(data), readiness: r.ready ? `${r.score}% (${r.level})` : 'not enough data yet', streak: currentStreak(data), waiting: waitingCards(data.cards).length,
+    today: data.planner.filter((p) => p.date === today && !p.skipped && p.kind !== 'rest').map((p) => `${p.title}${p.done ? ' (done)' : ''}`), next: recommend(data, 3),
+    daysLeft: profile?.examDate ? daysBetween(data.now, parseLocalDate(profile.examDate)) : null,
+  });
+}
 
 export async function askKyle(opts: { history: ChatMsg[]; userText: string; signal?: AbortSignal; onToken?: (t: string) => void; extraContext?: Hit[]; retry?: boolean }): Promise<KyleAnswer> {
   const s = await settings();
   const name = await nickname();
   const retrieved = await retrieve(opts.userText, 5);
   const sources = [...(opts.extraContext ?? []), ...retrieved.filter((r) => !opts.extraContext?.some((x) => x.id === r.id))].slice(0, 6);
+  // On this device HIMMEL may always use the results; online only when the student has allowed it.
+  const summary = s.shareProgress || asksAboutProgress(opts.userText) ? await studySummary().catch(() => undefined) : undefined;
   const res = await getRouter().chat({
-    build: (target) => buildMessages({ history: opts.history, userText: opts.userText, passages: sources, nickname: name, language: s.language, local: target === 'local', faith: s.faithContent }),
+    build: (target) => buildMessages({ history: opts.history, userText: opts.userText, passages: sources, nickname: name, language: s.language, local: target === 'local', faith: s.faithContent, progress: target === 'local' || s.shareProgress ? summary : undefined }),
     maxTokens: 900,
     localMaxTokens: 380,
     temperature: 0.5,
     signal: opts.signal,
     onToken: opts.onToken,
     retry: opts.retry,
-    dedupeKey: `chat:${hashString(JSON.stringify([opts.history.slice(-4), opts.userText]))}`,
+    dedupeKey: `chat:${hashString(JSON.stringify([opts.history.slice(-4), opts.userText, !!s.shareProgress]))}`,
   }, s.aiMode);
-  return { ...res, sources };
+  return { ...res, sources, needsProgress: res.provider !== 'local' && !s.shareProgress && asksAboutProgress(opts.userText) };
 }
 
 /** Pulls the first JSON object/array out of model output (models sometimes add prose or fences). */
@@ -110,4 +139,67 @@ export async function generatePracticeQuestions(topic: string, subject: SubjectI
     invalidateQuestionCache();
   }
   return { questions, provider: res.provider, model: res.model };
+}
+
+export type CardHelpKind = 'explain' | 'simplify' | 'example';
+const CARD_ASK: Record<CardHelpKind, string> = {
+  explain: 'Explain why the answer is correct. If the student chose a wrong answer, say what makes it tempting and how to tell the two apart.',
+  simplify: 'Explain the idea in very simple words, as if to someone hearing it for the first time, then give one short memory aid.',
+  example: 'Give one short, realistic example from everyday life or practice (in the Philippines if it fits) that shows the idea, and say in one line how it connects to the answer.',
+};
+
+/** HIMMEL's help with one flashcard. The card's stored answer is the authority: he explains it, he does not re-decide it. */
+export async function helpWithCard(card: Flashcard, kind: CardHelpKind, opts: { signal?: AbortSignal; onToken?: (t: string) => void } = {}) {
+  const s = await settings();
+  const name = await nickname();
+  const passages = await retrieve(`${card.topic ?? ''} ${card.concept ?? ''} ${card.front}`.slice(0, 300), 3);
+  const wrong = card.wrongAnswers?.[card.wrongAnswers.length - 1];
+  const userText = [
+    `Flashcard: ${card.front}`,
+    card.choices?.length ? `Choices: ${card.choices.join(' | ')}` : '',
+    `Answer: ${card.correctAnswer ?? card.back}`,
+    card.explanation ? `Explanation on the card: ${card.explanation}` : '',
+    wrong ? `The student once answered: ${wrong}` : '',
+    '',
+    `${CARD_ASK[kind]} Treat the answer on the card as given. Keep it under 120 words.`,
+  ].filter((l, i) => l || i === 5).join('\n');
+  return getRouter().chat({
+    build: (target) => buildMessages({ history: [], userText, passages, nickname: name, language: s.language, local: target === 'local', faith: 'on-request' }),
+    maxTokens: 420, localMaxTokens: 220, temperature: 0.4, signal: opts.signal, onToken: opts.onToken, dedupeKey: `card:${kind}:${hashString(userText)}`,
+  }, s.aiMode);
+}
+
+/**
+ * HIMMEL's explanation of the calculated weakness analysis, saved for reading offline. When no AI
+ * can be reached, or its answer does not match the results, this device's own wording is saved
+ * instead and labelled as such (`provider: 'device'`).
+ */
+export async function explainWeakness(analysis: WeaknessAnalysis, next: Recommendation[], opts: { signal?: AbortSignal } = {}): Promise<{ saved: SavedAnalysis; reason?: string }> {
+  const s = await settings();
+  const profile = await db.profile.get('me');
+  const name = profile ? callName(profile) : '';
+  const facts = analysisFacts(analysis, next);
+  const own = localSections(analysis, next, name, s.language);
+  let sections: AnalysisSection[] = own;
+  let provider = 'device';
+  let model: string | undefined;
+  let reason: string | undefined;
+  try {
+    const res = await getRouter().chat({
+      build: (target) => explainMessages(facts, { name, language: s.language, firstLook: analysis.firstLook, local: target === 'local', identity: identityLine() }),
+      maxTokens: 1300, localMaxTokens: 600, temperature: 0.4, json: true, signal: opts.signal,
+    }, s.aiMode);
+    const merged = mergeSections(extractJson<Record<string, unknown>>(res.content), facts, own);
+    if (merged) { sections = merged; provider = res.provider; model = res.model; } else reason = 'HIMMEL’s answer did not match your results, so it was not used.';
+  } catch (e) {
+    if (opts.signal?.aborted) throw e;
+    reason = e instanceof Error ? e.message : String(e);
+  }
+  const saved: SavedAnalysis = { id: uid('an'), createdAt: nowIso(), answered: analysis.answered, exams: analysis.exams, language: s.language, provider, model, sections };
+  await db.transaction('rw', db.analyses, async () => {
+    await db.analyses.put(saved);
+    const old = (await db.analyses.orderBy('createdAt').reverse().primaryKeys()).slice(KEEP_ANALYSES);
+    if (old.length) await db.analyses.bulkDelete(old);
+  });
+  return { saved, reason };
 }

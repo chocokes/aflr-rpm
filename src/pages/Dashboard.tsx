@@ -2,19 +2,25 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { ReactNode } from 'react';
 import { motion, type Variants } from 'framer-motion';
-import { BookOpen, Bot, CalendarClock, ChevronRight, ClipboardCheck, Flame, Layers, PlayCircle, Target, Timer, Trophy, Zap } from 'lucide-react';
+import { Bot, CalendarCheck, CalendarClock, CheckCircle2, ChevronRight, Circle, ClipboardCheck, Flame, Layers, PlayCircle, Sparkles, Target, Timer, Trophy, Zap } from 'lucide-react';
 import { db } from '@/db/db';
 import { useApp } from '@/state/AppState';
 import { APP, dashboardHeadline } from '@/db/defaults';
 import { SUBJECTS } from '@/data/subjects';
-import { Card, IconOrb, ProgressBar, Stat, useToast, type Tone } from '@/components/ui';
+import { Card, IconOrb, KyleAvatar, ProgressBar, Stat, useToast, type Tone } from '@/components/ui';
+import { ReadinessCard } from '@/components/ReadinessCard';
+import { useGreetingVisible } from '@/components/WelcomeGreeting';
 import { HimmelAvatar3D } from '@/kyle/avatar/HimmelAvatar3D';
-import { activeDatesFrom, studyStreak, subjectPerformance, weakTopics } from '@/lib/analytics';
+import { subjectPerformance } from '@/lib/analytics';
+import { useLearning, waitingCards, type LearningData } from '@/lib/learning/data';
+import { overdueTasks } from '@/lib/learning/plan';
+import { completedLessons, recommend, weakSpots } from '@/lib/learning/recommend';
+import { useStartTask } from '@/lib/learning/tasks';
+import { currentStreak, levelFor } from '@/lib/learning/xp';
 import { daysBetween, formatDate, localDate, parseLocalDate, pct, useMediaQuery } from '@/lib/utils';
 import { createAttempt } from '@/lib/exam/service';
 import { defaultConfig } from '@/lib/exam/generator';
 import { headlineScore, scoreText } from '@/lib/exam/scoring';
-import { isDue } from '@/lib/srs';
 
 // Restrained entrance: sections rise in one after another (skipped under reduced motion).
 const list: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
@@ -38,35 +44,23 @@ export default function Dashboard() {
   const toast = useToast();
   const today = localDate();
 
-  const data = useLiveQuery(async () => {
-    const [attempts, stats, log, lessons, progress, cards] = await Promise.all([
-      db.attempts.toArray(), db.questionStats.toArray(), db.studyLog.toArray(), db.lessons.toArray(),
-      db.lessonProgress.toArray(), db.flashcards.toArray(),
-    ]);
-    return { attempts, stats, log, lessons, progress, cards };
-  }, []);
-
+  const greetingShown = useGreetingVisible();
+  const data = useLearning();
   if (!data) return null;
-  const { attempts, stats, log, lessons, progress, cards } = data;
-  const submitted = attempts.filter((a) => a.status === 'submitted' && a.result).sort((a, b) => (b.submittedAt ?? '').localeCompare(a.submittedAt ?? ''));
-  const inProgress = attempts.filter((a) => a.status === 'in-progress').sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
+  const { log, lessons, stats, scored } = data;
+  const submitted = [...data.attempts].reverse();
+  const inProgress = data.inProgress;
   const todayLog = log.filter((l) => l.date === today);
   const todayQuestions = todayLog.reduce((n, l) => n + (l.questions ?? 0), 0);
   const todayMinutes = Math.round(todayLog.reduce((n, l) => n + l.minutes, 0));
-  const streak = studyStreak(activeDatesFrom(log, attempts));
+  const streak = currentStreak(data);
   // Unscored practice (unverified answer keys) is listed but never averaged.
-  const scored = submitted.filter((a) => a.config.scored !== false);
-  const avgScore = scored.length ? Math.round(scored.slice(0, 10).reduce((n, a) => n + headlineScore(a), 0) / Math.min(10, scored.length)) : null;
-  const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonId));
+  const recent = scored.slice(-10);
+  const avgScore = recent.length ? Math.round(recent.reduce((n, a) => n + headlineScore(a), 0) / recent.length) : null;
+  const completed = completedLessons(data);
   const perf = subjectPerformance(stats);
-  const weak = weakTopics(stats, 4, 3);
-  const dueCards = cards.filter((c) => isDue(c)).length;
+  const dueCards = waitingCards(data.cards).length;
   const daysLeft = profile.examDate ? daysBetween(new Date(), parseLocalDate(profile.examDate)) : null;
-
-  // Recommended lesson: first incomplete lesson in the weakest subject (or the next in order).
-  const weakestSubject = weak[0]?.subject ?? [...perf].filter((p) => p.total > 0).sort((a, b) => a.lower - b.lower)[0]?.subject;
-  const ordered = [...lessons].sort((a, b) => (a.subject === weakestSubject ? -1 : 0) - (b.subject === weakestSubject ? -1 : 0) || a.order - b.order);
-  const recommended = ordered.find((l) => !completed.has(l.id) && (weak[0] ? l.topics.includes(weak[0].topic) : true)) ?? ordered.find((l) => !completed.has(l.id));
 
   async function quickExam(mode: 'random' | 'mock-board' | 'weakness') {
     const cfg = mode === 'random' ? { ...defaultConfig('random'), count: 20, timeLimitMinutes: 25, title: 'Quick 20' } : defaultConfig(mode);
@@ -85,7 +79,7 @@ export default function Dashboard() {
           {showHeroAvatar && (
             <div className="relative shrink-0 self-start md:self-center">
               <div className="absolute -inset-3 rounded-full bg-[radial-gradient(circle,rgba(120,110,255,0.55),transparent_70%)] blur-md" aria-hidden />
-              <div className="relative"><HimmelAvatar3D size={92} expression="friendly" debugId="dashboard" /></div>
+              <div className="relative">{greetingShown ? <KyleAvatar size={92} /> : <HimmelAvatar3D size={92} expression="friendly" debugId="dashboard" />}</div>
             </div>
           )}
           <div className="min-w-0 flex-1">
@@ -120,6 +114,11 @@ export default function Dashboard() {
         <Stat label="Study time today" value={`${todayMinutes} min`} hint={`Goal: ${settings.dailyGoalMinutes} min`} icon={<Timer size={19} />} tone="success" />
         <Stat label="Study streak" value={`${streak} day${streak === 1 ? '' : 's'}`} hint={streak ? 'Keep it going!' : 'Study today to start one'} icon={<Flame size={19} />} tone="warning" />
         <Stat label="Recent average" value={avgScore == null ? '—' : `${avgScore}%`} hint={`${scored.length} ${scored.length !== submitted.length ? 'scored ' : ''}exam${scored.length === 1 ? '' : 's'} taken`} icon={<Trophy size={19} />} tone="violet" />
+      </motion.div>
+
+      <motion.div variants={item} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <ReadinessCard data={data} />
+        <TodayPlan data={data} today={today} onPractice={weakSpots(stats).length ? () => quickExam('weakness') : undefined} />
       </motion.div>
 
       <motion.div variants={item} className="grid grid-cols-1 gap-4 xl:grid-cols-3">
@@ -167,30 +166,14 @@ export default function Dashboard() {
               <QuickTile icon={<Bot size={17} />} label="Ask HIMMEL" tone="success" to="/himmel" />
             </div>
           </Card>
-          <Card>
-            <h2 className="section-title mb-2">Recommended next</h2>
-            {recommended ? (
-              <Link to={`/lessons/${recommended.id}`} className="glass-soft glass-interactive flex items-start gap-3 p-3">
-                <IconOrb tone="accent" small><BookOpen size={17} /></IconOrb>
-                <div className="min-w-0 break-words">
-                  <div className="font-semibold">{recommended.title}</div>
-                  <div className="text-xs text-muted">{SUBJECTS.find((s) => s.id === recommended.subject)?.short} · {recommended.readingMinutes} min read{weak[0] ? ` · targets your weak topic "${weak[0].topic}"` : ''}</div>
-                </div>
-              </Link>
-            ) : ordered.length === 0 ? (
-              <p className="text-sm text-muted">Lessons are not installed in this version yet. Start with a quick practice exam or ask HIMMEL about a topic.</p>
-            ) : <p className="text-sm text-muted">You've completed every lesson — amazing! Keep practising with mock exams.</p>}
-            {weak.length > 0 && (
-              <button className="btn btn-sm mt-3 w-full" onClick={() => quickExam('weakness')}><Target size={15} /> Practice my weak topics</button>
-            )}
-          </Card>
+          <LevelLine streak={streak} />
         </div>
       </motion.div>
 
       <motion.div variants={item}><Card>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="section-title">Recent activity</h2>
-          <Link to="/analytics" className="link-tap text-sm font-semibold text-accent hover:underline">Analytics</Link>
+          <Link to="/analytics" className="link-tap text-sm font-semibold text-accent hover:underline">Statistics</Link>
         </div>
         {submitted.length === 0 && completed.size === 0 ? (
           <p className="text-sm text-muted">Nothing yet. Start with a lesson or a quick 20-question exam — HIMMEL will track your progress here.</p>
@@ -213,5 +196,57 @@ export default function Dashboard() {
         )}
       </Card></motion.div>
     </motion.div>
+  );
+}
+
+/** Today's planned tasks, or what the results suggest when nothing is planned. */
+function TodayPlan({ data, today, onPractice }: { data: LearningData; today: string; onPractice?: () => void }) {
+  const { start, starting } = useStartTask();
+  const tasks = data.planner.filter((p) => p.date === today && !p.skipped && p.kind !== 'rest').sort((a, b) => Number(a.done) - Number(b.done));
+  const overdue = overdueTasks(data.planner, data.now).length;
+  // The first recommendation is already on the readiness card.
+  const more = tasks.length ? [] : recommend(data, 4).slice(1);
+  const row = (key: string, icon: ReactNode, title: string, detail: ReactNode, action?: ReactNode) => (
+    <li key={key} className="glass-soft flex items-center gap-3 p-3">{icon}<div className="min-w-0 flex-1"><div className="break-words text-sm font-semibold">{title}</div><div className="text-xs text-muted">{detail}</div></div>{action}</li>
+  );
+  return (
+    <Card data-testid="today-plan">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h2 className="section-title">Today’s study plan</h2>
+        <Link to="/planner" className="link-tap shrink-0 text-sm font-semibold text-accent hover:underline">Open planner</Link>
+      </div>
+      {tasks.length > 0 && <p className="mb-2 text-sm text-muted">{tasks.filter((t) => t.done).length} of {tasks.length} done</p>}
+      {tasks.length > 0 ? (
+        <ul className="flex flex-col gap-2">
+          {tasks.slice(0, 4).map((t) => row(t.id, t.done ? <CheckCircle2 size={20} className="shrink-0 text-success" aria-label="Done" /> : <Circle size={20} className="shrink-0 text-muted" aria-label="To do" />, t.title, <>{t.minutes} min{t.reason ? ` · ${t.reason}` : ''}</>,
+            !t.done && t.task ? <button className="btn btn-sm shrink-0" disabled={starting} aria-label={`Start: ${t.title}`} onClick={() => start(t.task!)}><PlayCircle size={15} /> Start</button> : undefined))}
+        </ul>
+      ) : (
+        <>
+          <p className="mb-2 text-sm text-muted">Nothing is planned for today. {more.length ? 'Your results suggest:' : 'The planner can make a plan from your results.'}</p>
+          <ul className="flex flex-col gap-2">
+            {more.map((r) => row(r.id, <CalendarCheck size={20} className="shrink-0 text-accent" aria-hidden />, r.title, r.reason, <button className="btn btn-sm shrink-0" disabled={starting} aria-label={`Start: ${r.title}`} onClick={() => start(r.task)}><PlayCircle size={15} /> Start</button>))}
+          </ul>
+        </>
+      )}
+      {(overdue > 0 || tasks.length > 4) && <p className="mt-2 text-xs text-muted">{[tasks.length > 4 ? `${tasks.length - 4} more today` : '', overdue ? `${overdue} overdue ${overdue === 1 ? 'task' : 'tasks'} in the planner` : ''].filter(Boolean).join(' · ')}</p>}
+      {onPractice && <button className="btn btn-sm mt-3 w-full" onClick={onPractice}><Target size={15} /> Practice my weak topics</button>}
+    </Card>
+  );
+}
+
+function LevelLine({ streak }: { streak: number }) {
+  // The saved awards, as on the Achievements page.
+  const xp = useLiveQuery(async () => (await db.xpEvents.toArray()).reduce((n, e) => n + e.amount, 0), [], 0);
+  const level = levelFor(xp);
+  return (
+    <Card data-testid="dashboard-level">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h2 className="section-title">Level {level.level}</h2>
+        <Link to="/achievements" className="link-tap text-sm font-semibold text-accent hover:underline">Achievements</Link>
+      </div>
+      <ProgressBar value={level.percent} label={`Progress to level ${level.level + 1}`} />
+      <p className="mt-2 flex items-center gap-1.5 text-sm text-muted"><Sparkles size={15} className="shrink-0 text-accent" aria-hidden /> {level.title} · {level.toNext} XP to level {level.level + 1}{streak > 1 ? ` · ${streak}-day streak` : ''}</p>
+    </Card>
   );
 }

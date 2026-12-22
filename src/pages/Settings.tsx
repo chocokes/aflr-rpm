@@ -12,6 +12,7 @@ import { BackupPanel } from '@/components/settings/BackupPanel';
 import { ONBOARDING_META_KEY, replayIntro, replayTour, type OnboardingState } from '@/components/onboarding/Onboarding';
 import { eraseEverything } from '@/lib/backup';
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/lib/storage';
+import { HimmelPreferences } from '@/components/settings/GreetingSettings';
 import { VoiceSection } from '@/components/settings/VoiceSettings';
 import { Section } from '@/components/settings/Section';
 import { HimmelAvatar3D, type AvatarStatus } from '@/kyle/avatar/HimmelAvatar3D';
@@ -36,6 +37,7 @@ export default function SettingsPage() {
         <ProfileSection />
         <AppearanceSection />
         <StudySection />
+        <HimmelPreferences />
         <VoiceSection />
         <AvatarSection />
         <AiSection />
@@ -97,6 +99,8 @@ function StudySection() {
     <Section icon={<RouteIcon size={18} />} title="Study preferences">
       <Toggle checked={settings.shuffleChoices} onChange={(v) => updateSettings({ shuffleChoices: v })} label="Shuffle answer choices" description="Prevents memorising answer positions." />
       <Toggle checked={settings.includeUnreviewedImports} onChange={(v) => updateSettings({ includeUnreviewedImports: v })} label="Use my unreviewed imported questions in exams" description="Imported questions whose answers you haven't checked are labelled “Review required”. Off by default because their keys may contain errors." />
+      <Toggle checked={settings.autoFlashcards !== false} onChange={(v) => updateSettings({ autoFlashcards: v })} label="Make flashcards from my mistakes" description="Every question you answer incorrectly in a scored exam becomes a Smart Flashcard. Blank answers do not." />
+      <Toggle checked={settings.planAuto !== false} onChange={(v) => updateSettings({ planAuto: v })} label="Adjust my study plan when my results change" description="Only planner tasks from tomorrow on that you have not changed." />
       <div className="mt-2 grid grid-cols-3 gap-2">
         <label><span className="label">Daily minutes</span><NumberField min={5} max={720} value={settings.dailyGoalMinutes} onChange={(v) => updateSettings({ dailyGoalMinutes: v })} /></label>
         <label><span className="label">Daily questions</span><NumberField min={5} max={500} value={settings.dailyGoalQuestions} onChange={(v) => updateSettings({ dailyGoalQuestions: v })} /></label>
@@ -279,9 +283,10 @@ function DangerSection() {
   const [eraseOpen, setEraseOpen] = useState(false);
   const [typed, setTyped] = useState('');
   async function resetProgress() {
-    if (!(await confirm({ title: 'Reset study progress?', body: 'Deletes exam history, answer statistics, study log and flashcard schedules. Notes, bookmarks, imports and your profile are kept.', danger: true, confirmLabel: 'Reset progress' }))) return;
-    await db.transaction('rw', [db.attempts, db.questionStats, db.studyLog, db.flashcards, db.lessonProgress], async () => {
+    if (!(await confirm({ title: 'Reset study progress?', body: 'Deletes exam history, answer statistics, study log, flashcard schedules and review history, the Readiness Score history, XP, badges and HIMMEL’s saved analyses. Your flashcards, planner, notes, bookmarks, imports and profile are kept.', danger: true, confirmLabel: 'Reset progress' }))) return;
+    await db.transaction('rw', [db.attempts, db.questionStats, db.studyLog, db.flashcards, db.lessonProgress, db.flashcardReviews, db.readiness, db.xpEvents, db.badges, db.analyses], async () => {
       await db.attempts.clear(); await db.questionStats.clear(); await db.studyLog.clear(); await db.lessonProgress.clear();
+      await Promise.all([db.flashcardReviews, db.readiness, db.xpEvents, db.badges, db.analyses].map((t) => t.clear()));
       await db.flashcards.toCollection().modify((c) => { c.ease = 2.5; c.interval = 0; c.reps = 0; c.lapses = 0; c.due = new Date().toISOString(); c.confidence = []; c.lastReviewedAt = undefined; });
     });
     toast('Progress reset.', 'success');

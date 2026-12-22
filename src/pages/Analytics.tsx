@@ -1,29 +1,35 @@
-import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, PolarAngleAxis, PolarGrid, Radar, RadarChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { BarChart3, Clock, Flame, ListChecks } from 'lucide-react';
-import { db } from '@/db/db';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
 import { Card, EmptyState, PageHeader, Stat } from '@/components/ui';
-import { activeDatesFrom, lastNDays, minutesByDate, studyStreak, subjectPerformance, topicPerformance } from '@/lib/analytics';
+import { StatsNav } from '@/components/StatsNav';
+import { NOT_A_PREDICTION, subjectChanges } from '@/components/ReadinessCard';
+import { useLearning, type LearningData } from '@/lib/learning/data';
+import { computeReadiness, readinessChange } from '@/lib/learning/readiness';
+import { lastNDays, minutesByDate, studyStreak, subjectPerformance, topicPerformance } from '@/lib/analytics';
 import { headlineScore } from '@/lib/exam/scoring';
-import { formatDate } from '@/lib/utils';
+import { formatDate, localDate } from '@/lib/utils';
 
 const tooltipStyle = { background: 'var(--surface-strong)', border: '1px solid var(--border-strong)', borderRadius: 12, color: 'var(--text)', fontSize: 12 };
 const axis = { stroke: 'var(--text-faint)', fontSize: 11 };
 
 export default function Analytics() {
-  const data = useLiveQuery(async () => ({
-    attempts: (await db.attempts.where('status').equals('submitted').toArray()).sort((a, b) => (a.submittedAt ?? '').localeCompare(b.submittedAt ?? '')),
-    stats: await db.questionStats.toArray(),
-    log: await db.studyLog.toArray(),
-  }), []);
+  const data = useLearning();
+  const { hash } = useLocation();
+  const ready = !!data;
+  useEffect(() => {
+    if (!hash || !ready) return;
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' }), 200);
+    return () => clearTimeout(t);
+  }, [hash, ready]);
   if (!data) return null;
-  const { attempts: all, stats, log } = data;
   // Scores and trends use scored exams only; unscored practice still counts as study activity.
-  const attempts = all.filter((a) => a.config.scored !== false);
+  const { stats, log, scored: attempts } = data;
   const totalMinutes = Math.round(log.reduce((n, l) => n + l.minutes, 0));
   const answered = stats.reduce((n, s) => n + s.seen, 0);
-  const streak = studyStreak(activeDatesFrom(log, all));
+  const streak = studyStreak(data.activeDates);
   const best = attempts.reduce((m, a) => Math.max(m, headlineScore(a)), 0);
 
   const scoreSeries = attempts.map((a, i) => ({ n: i + 1, label: formatDate(a.submittedAt, { month: 'short', day: 'numeric' }), score: Math.round(headlineScore(a)), title: a.config.title }));
@@ -41,7 +47,8 @@ export default function Analytics() {
 
   return (
     <>
-      <PageHeader eyebrow="Your performance" title="Analytics" subtitle="Everything here is calculated from data stored on this device." />
+      <PageHeader eyebrow="Your performance" title="Statistics" subtitle="Everything here is calculated from data stored on this device." />
+      <StatsNav />
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Exams taken" value={attempts.length} hint={best ? `Best: ${Math.round(best)}%` : undefined} icon={<BarChart3 size={18} />} />
         <Stat label="Questions answered" value={answered} hint={`${stats.length} unique`} icon={<ListChecks size={18} />} tone="success" />
@@ -53,6 +60,7 @@ export default function Analytics() {
         <EmptyState icon={<BarChart3 size={32} />} title="No data yet" body="Take an exam or review flashcards and your charts will appear here." />
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <ReadinessHistory data={data} />
           <Card>
             <h2 className="section-title mb-3">Exam scores over time</h2>
             <div className="h-64">
@@ -134,5 +142,58 @@ export default function Analytics() {
         </div>
       )}
     </>
+  );
+}
+
+/** The saved Readiness Score of each day it was calculated, and what changed in each subject. */
+function ReadinessHistory({ data }: { data: LearningData }) {
+  const r = computeReadiness(data);
+  const today = localDate(data.now);
+  if (!r.ready && data.snapshots.length === 0) {
+    return <Card id="readiness" className="scroll-mt-24 lg:col-span-2"><h2 className="section-title mb-2">RPm Readiness Score over time</h2><p className="text-sm text-muted">Complete more practice examinations to calculate your RPm Readiness Score.</p></Card>;
+  }
+  const series = data.snapshots.map((s) => ({ t: new Date(`${s.date}T00:00:00`).getTime(), score: s.score }));
+  const day = (t: number) => formatDate(new Date(t).toISOString(), { month: 'short', day: 'numeric' });
+  const change = r.ready ? readinessChange(r.score, data.snapshots, data.now) : null;
+  const rows = r.ready ? subjectChanges(r, data.snapshots, today) : [];
+  const since = rows[0]?.since;
+  const say = (n: number | null, when: string) => (n == null ? null : `${n > 0 ? `${n} points higher` : n < 0 ? `${-n} points lower` : 'the same'} ${when}`);
+  const words = change ? [say(change.week, 'than a week ago'), say(change.month, 'than a month ago')].filter(Boolean) : [];
+  return (
+    <Card id="readiness" className="scroll-mt-24 lg:col-span-2" data-testid="readiness-history">
+      <h2 className="section-title">RPm Readiness Score over time</h2>
+      <p className="mb-3 mt-1 text-sm text-muted">{r.ready ? `Now ${r.score}%${words.length ? `: ${words.join(', ')}` : ''}. ` : ''}{NOT_A_PREDICTION}</p>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {series.length < 2 ? <p className="self-center text-sm text-muted">The line starts once there are results from two different days.</p> : (
+          <div className="h-56">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={series} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
+                <CartesianGrid stroke="var(--border)" vertical={false} />
+                <XAxis dataKey="t" type="number" scale="time" domain={['dataMin', 'dataMax']} tickFormatter={day} minTickGap={36} {...axis} />
+                <YAxis domain={[0, 100]} {...axis} />
+                <Tooltip contentStyle={tooltipStyle} labelFormatter={(t) => day(Number(t))} />
+                <Line type="linear" dataKey="score" name="Readiness %" stroke="var(--accent)" strokeWidth={2} dot={series.length <= 20 ? { r: 4, fill: 'var(--accent)', stroke: 'var(--surface-strong)', strokeWidth: 2 } : false} activeDot={{ r: 6 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+        {rows.length > 0 && (
+          <table className="w-full self-center text-left text-sm">
+            <caption className="pb-2 text-left text-xs text-muted">Estimated mastery by subject</caption>
+            <thead className="text-xs text-muted"><tr><th className="py-1.5 pr-2">Subject</th>{since && <th className="pr-2">{formatDate(`${since}T00:00:00`, { month: 'short', day: 'numeric' })}</th>}<th className="pr-2">Now</th>{since && <th>Change</th>}</tr></thead>
+            <tbody>
+              {rows.map(({ subject, now, then }) => (
+                <tr key={subject.id} className="border-t border-line">
+                  <th scope="row" className="py-2 pr-2 font-medium">{subject.short}</th>
+                  {since && <td className="pr-2 text-muted">{then == null ? '—' : `${Math.round(then)}%`}</td>}
+                  <td className="pr-2 font-semibold">{now}%</td>
+                  {since && <td className={then == null || now === Math.round(then) ? 'text-muted' : now > then ? 'text-success' : 'text-danger'}>{then == null ? '—' : now === Math.round(then) ? 'Same' : `${now > then ? '▲ +' : '▼ '}${now - Math.round(then)}`}</td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </Card>
   );
 }

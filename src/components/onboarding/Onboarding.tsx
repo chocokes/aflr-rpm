@@ -47,10 +47,10 @@ const STEPS: TourStep[] = [
   { route: '/', targets: ['quick-actions'], title: 'Quick actions', body: 'Jump straight into a mock board exam, a quick quiz, flashcards or a chat with me.' },
   { targets: ['nav-subjects'], title: 'Subjects & lessons', body: 'Developmental, Abnormal, Industrial-Organizational Psychology and Psychological Assessment — with lessons, theories, definitions and researchers.' },
   { targets: ['nav-exams'], title: 'Examinations', body: 'Eight exam modes, from a 200-item mock board exam with PRC weighting to weakness-based drills. Progress autosaves, even offline.' },
-  { targets: ['nav-flashcards'], title: 'Flashcards', body: 'Spaced repetition schedules each card for the day you are about to forget it.' },
+  { targets: ['nav-flashcards'], title: 'Smart Flashcards', body: 'Questions you miss become cards by themselves, and each card comes back on the day you are about to forget it.' },
   { targets: ['nav-kyle'], title: 'Ask HIMMEL', body: 'Ask me anything in English, Filipino or Taglish. I check the app\'s lessons first and tell you which sources I used.' },
   { targets: ['kyle-status', 'nav-kyle'], title: 'My connection status', body: 'Shows whether I\'m online (Groq or Gemini) or running offline on your device. If one service is busy I switch automatically.' },
-  { targets: ['nav-analytics', 'nav-more'], title: 'Analytics & more', body: 'Analytics, weakness analysis, the study planner, notes, reviewer import and PDF reports are here.' },
+  { targets: ['nav-analytics', 'nav-more'], title: 'Statistics & more', body: 'Your study planner, statistics, weakness analysis, achievements, notes, reviewer import and PDF reports are here.' },
   { targets: ['theme-toggle'], title: 'Light, dark or system', body: 'Switch themes any time. Your choice is remembered on this device.' },
   { targets: ['nav-settings', 'nav-more'], title: 'Settings & backups', body: 'Edit your profile, install my offline AI model, and back up your data. Each device keeps its own data, so export a backup regularly.' },
 ];

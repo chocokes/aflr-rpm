@@ -351,7 +351,7 @@ export type StudyTask =
   | { type: 'quiz'; subject: SubjectId; topic?: string; count: number }
   | { type: 'mistakes'; count: number }
   | { type: 'flashcards'; subject?: SubjectId; topic?: string }
-  | { type: 'exam'; mode: 'random' | 'mock-board'; count: number }
+  | { type: 'exam'; mode: 'random' | 'mock-board' | 'weakness'; count: number }
   | { type: 'resume'; attemptId: string };
 
 /* ---------- Learning records (schema v3) ---------- */

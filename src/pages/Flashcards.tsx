@@ -1,16 +1,39 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Layers, Pencil, Plus, RotateCcw, Search, Sparkles, Trash2 } from 'lucide-react';
+import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, CircleAlert, Clock, History, Layers, ListChecks, Pencil, Plus, RotateCcw, Search, Sparkles, Trash2 } from 'lucide-react';
 import { db } from '@/db/db';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
-import { Card, Dialog, EmptyState, PageHeader, Spinner, Stat, Tabs, useConfirm, useToast } from '@/components/ui';
-import { confidenceScore, isDue, newCard, RATING_LABEL, review, type Rating } from '@/lib/srs';
+import { Card, Dialog, EmptyState, KyleAvatar, PageHeader, Spinner, Stat, Tabs, useConfirm, useToast } from '@/components/ui';
+import { CardHelp, CardHistory, mistakeNote, NoteField } from '@/components/flashcards/CardHelp';
+import { cardStatus, isRepeatedMistake } from '@/lib/learning/cards';
+import { addEarlierMistakes, earlierMistakes } from '@/lib/learning/cardStore';
+import { overdueCards, waitingCards } from '@/lib/learning/data';
+import { confidenceScore, isDue, isMistakeCard, newCard, RATING_LABEL, review, type Rating } from '@/lib/srs';
 import { logStudy } from '@/lib/studyTimer';
-import { toggleBookmark } from '@/lib/userdata';
-import { cx, uid } from '@/lib/utils';
-import type { Flashcard, SubjectId } from '@/types';
+import { deleteCard, rateCard, toggleBookmark } from '@/lib/userdata';
+import { cx, formatDate, uid } from '@/lib/utils';
+import type { Difficulty, Flashcard, SubjectId } from '@/types';
 
 type Tab = 'review' | 'browse' | 'create';
+type Source = 'all' | 'mistake' | 'glossary' | 'custom' | 'ai';
+type Show = 'all' | 'due' | 'new' | 'learning' | 'learned' | 'repeated' | 'bookmarked';
+interface Filters { subject: SubjectId | 'all'; topic: string; difficulty: Difficulty | 'all'; source: Source; show: Show }
+const SOURCE_LABEL: Record<Source, string> = { all: 'All cards', mistake: 'My mistakes', glossary: 'Glossary', custom: 'My own cards', ai: 'AI-generated' };
+const SHOW_LABEL: Record<Show, string> = { all: 'Any status', due: 'Waiting for review', new: 'New', learning: 'Learning', learned: 'Learned', repeated: 'Missed again and again', bookmarked: 'Bookmarked' };
+const sourceOf = (c: Flashcard): Source => (isMistakeCard(c) ? 'mistake' : (c.source as Source));
+
+function matches(c: Flashcard, f: Filters, marked: Set<string>): boolean {
+  return (f.subject === 'all' || c.subject === f.subject) && (!f.topic || c.topic === f.topic) && (f.difficulty === 'all' || c.difficulty === f.difficulty)
+    && (f.source === 'all' || sourceOf(c) === f.source)
+    && (f.show === 'all' || (f.show === 'bookmarked' ? marked.has(c.id) : f.show === 'repeated' ? isRepeatedMistake(c) : f.show === 'due' ? waitingCards([c]).length > 0 : cardStatus(c) === f.show));
+}
+/** What to review first: cards already being learned and mistakes, the longest waiting first; then new cards. */
+const reviewOrder = (cards: Flashcard[]) => {
+  const waiting = waitingCards(cards).sort((a, b) => a.due.localeCompare(b.due));
+  const ids = new Set(waiting.map((c) => c.id));
+  return [...waiting, ...cards.filter((c) => isDue(c) && !ids.has(c.id))];
+};
 
 function intervalPreview(card: Flashcard, r: Rating): string {
   const next = review(card, r);
@@ -21,32 +44,65 @@ function intervalPreview(card: Flashcard, r: Rating): string {
 }
 
 export default function Flashcards() {
+  const [params] = useSearchParams();
+  const toast = useToast();
   const [tab, setTab] = useState<Tab>('review');
-  const [subject, setSubject] = useState<SubjectId | 'all'>('all');
+  const [filters, setFilters] = useState<Filters>(() => ({
+    subject: SUBJECTS.some((s) => s.id === params.get('subject')) ? (params.get('subject') as SubjectId) : 'all', topic: params.get('topic') ?? '', difficulty: 'all',
+    source: (['mistake', 'glossary', 'custom', 'ai'] as const).find((x) => x === params.get('source')) ?? 'all', show: 'all',
+  }));
   const cards = useLiveQuery(() => db.flashcards.toArray(), [], undefined);
+  const earlier = useLiveQuery(async () => (await earlierMistakes()).length, [], 0);
   const marked = useLiveQuery(async () => new Set((await db.bookmarks.where('type').equals('flashcard').toArray()).map((b) => b.refId)), [], new Set<string>());
+  const [adding, setAdding] = useState(false);
   if (!cards) return null;
-  const scoped = cards.filter((c) => subject === 'all' || c.subject === subject);
-  const due = scoped.filter((c) => isDue(c));
-  const learned = scoped.filter((c) => c.reps >= 2).length;
+  const set = (patch: Partial<Filters>) => setFilters((f) => ({ ...f, ...patch }));
+  const scoped = cards.filter((c) => matches(c, filters, marked));
+  const queue = reviewOrder(scoped);
+  const waiting = waitingCards(scoped).length;
+  const overdue = overdueCards(cards).length;
+  const topics = filters.subject === 'all' ? [] : [...new Set(cards.filter((c) => c.subject === filters.subject && c.topic).map((c) => c.topic!))].sort();
+  const filtered = JSON.stringify({ ...filters }) !== JSON.stringify({ subject: 'all', topic: '', difficulty: 'all', source: 'all', show: 'all' });
+
+  async function addEarlier() {
+    setAdding(true);
+    try { const n = await addEarlierMistakes(); toast(`${n} ${n === 1 ? 'card' : 'cards'} made from your earlier mistakes.`, 'success'); } catch { toast('The cards could not be saved. This device’s storage may be full.', 'error'); } finally { setAdding(false); }
+  }
 
   return (
     <>
-      <PageHeader eyebrow="Spaced repetition" title="Flashcards" subtitle="Cards you find hard come back sooner; easy ones are spaced further apart (SM-2 algorithm)." />
-      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Due now" value={due.length} icon={<RotateCcw size={18} />} tone="warning" />
-        <Stat label="Total cards" value={scoped.length} icon={<Layers size={18} />} />
-        <Stat label="Learned" value={learned} hint="Reviewed successfully 2+ times" icon={<Sparkles size={18} />} tone="success" />
-        <div className="glass p-4">
-          <label className="label" htmlFor="fc-subject">Deck</label>
-          <select id="fc-subject" className="select" value={subject} onChange={(e) => setSubject(e.target.value as SubjectId | 'all')}>
-            <option value="all">All subjects</option>
-            {SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
+      <PageHeader eyebrow="Spaced repetition" title="Smart Flashcards" subtitle="Questions you get wrong become cards by themselves. Hard cards come back sooner, easy ones later." />
+      {overdue >= 5 && tab === 'review' && (
+        <div className="glass mb-4 flex items-center gap-3 p-3.5 text-sm" role="note" data-testid="cards-overdue">
+          <KyleAvatar size={40} />
+          <p className="min-w-0"><b>{overdue} cards have been waiting since before today.</b> You don’t have to finish them all. Ten good minutes already helps you remember.</p>
         </div>
+      )}
+      {earlier > 0 && (
+        <div className="glass mb-4 flex flex-wrap items-center gap-3 p-3.5 text-sm" role="note" data-testid="cards-earlier">
+          <CircleAlert size={18} className="shrink-0 text-accent" aria-hidden />
+          <p className="min-w-0 flex-[1_1_14rem]">{earlier} {earlier === 1 ? 'question you missed has' : 'questions you missed have'} no card yet.</p>
+          <button className="btn btn-sm btn-primary" disabled={adding} onClick={addEarlier}>{adding ? <Spinner size={14} /> : <Plus size={15} />} Make {earlier === 1 ? 'the card' : 'these cards'}</button>
+        </div>
+      )}
+      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Stat label="Waiting for review" value={waiting} icon={<RotateCcw size={18} />} tone="warning" />
+        <Stat label="From my mistakes" value={scoped.filter(isMistakeCard).length} icon={<ListChecks size={18} />} tone="danger" />
+        <Stat label="New cards" value={scoped.filter((c) => cardStatus(c) === 'new').length} hint={`of ${scoped.length} cards`} icon={<Layers size={18} />} />
+        <Stat label="Learned" value={scoped.filter((c) => c.reps >= 2).length} hint="Reviewed well 2+ times" icon={<Sparkles size={18} />} tone="success" />
       </div>
-      <Tabs label="Flashcard sections" value={tab} onChange={setTab} tabs={[{ id: 'review', label: `Review (${due.length})` }, { id: 'browse', label: 'Browse' }, { id: 'create', label: 'Create' }]} />
-      {tab === 'review' && <ReviewSession key={subject} due={due} marked={marked} />}
+      <Card className="mb-4" aria-label="Filter cards">
+        <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-5">
+          <label><span className="label">Subject</span><select className="select" value={filters.subject} onChange={(e) => set({ subject: e.target.value as Filters['subject'], topic: '' })}><option value="all">All subjects</option>{SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+          <label><span className="label">Topic</span><select className="select" value={filters.topic} disabled={filters.subject === 'all'} onChange={(e) => set({ topic: e.target.value })}><option value="">{filters.subject === 'all' ? 'Choose a subject first' : 'All topics'}</option>{topics.map((t) => <option key={t} value={t}>{t}</option>)}</select></label>
+          <label><span className="label">Difficulty</span><select className="select" value={filters.difficulty} onChange={(e) => set({ difficulty: e.target.value as Filters['difficulty'] })}><option value="all">Any difficulty</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="difficult">Difficult</option></select></label>
+          <label><span className="label">Made from</span><select className="select" value={filters.source} onChange={(e) => set({ source: e.target.value as Source })}>{(Object.keys(SOURCE_LABEL) as Source[]).map((x) => <option key={x} value={x}>{SOURCE_LABEL[x]}</option>)}</select></label>
+          <label><span className="label">Status</span><select className="select" value={filters.show} onChange={(e) => set({ show: e.target.value as Show })}>{(Object.keys(SHOW_LABEL) as Show[]).map((x) => <option key={x} value={x}>{SHOW_LABEL[x]}</option>)}</select></label>
+        </div>
+        {filtered && <button className="btn btn-sm mt-3" onClick={() => setFilters({ subject: 'all', topic: '', difficulty: 'all', source: 'all', show: 'all' })}>Clear filters</button>}
+      </Card>
+      <Tabs label="Flashcard sections" value={tab} onChange={setTab} tabs={[{ id: 'review', label: `Review (${queue.length})` }, { id: 'browse', label: `Browse (${scoped.length})` }, { id: 'create', label: 'Create' }]} />
+      {tab === 'review' && <ReviewSession key={JSON.stringify(filters)} due={queue} all={cards} marked={marked} />}
       {tab === 'browse' && <Browse cards={scoped} marked={marked} />}
       {tab === 'create' && <Create />}
     </>
@@ -61,27 +117,31 @@ function BookmarkButton({ id, on, className }: { id: string; on: boolean; classN
   );
 }
 
-function ReviewSession({ due, marked }: { due: Flashcard[]; marked: Set<string> }) {
-  const [queue, setQueue] = useState<Flashcard[]>(() => due.slice().sort((a, b) => a.due.localeCompare(b.due)));
+function ReviewSession({ due, all, marked }: { due: Flashcard[]; all: Flashcard[]; marked: Set<string> }) {
+  const [queue, setQueue] = useState<Flashcard[]>(due);
   const [flipped, setFlipped] = useState(false);
+  const [choices, setChoices] = useState(false);
   const [done, setDone] = useState(0);
   const [at, setAt] = useState(0);
   const pos = Math.min(at, Math.max(0, queue.length - 1));
-  const card = queue[pos];
+  // The stored card, so a note written a moment ago is there when coming back to it.
+  const card = all.find((c) => c.id === queue[pos]?.id) ?? queue[pos];
   /** Look at another card of this session without rating this one. */
-  const move = (step: number) => { setAt(Math.max(0, Math.min(queue.length - 1, pos + step))); setFlipped(false); };
+  const move = (step: number) => { setAt(Math.max(0, Math.min(queue.length - 1, pos + step))); setFlipped(false); setChoices(false); };
+  /** A related card: bring it to the front of this session, whether or not it is due. */
+  const openCard = (c: Flashcard) => { setQueue((q) => [c, ...q.filter((x) => x.id !== c.id)]); setAt(0); setFlipped(false); setChoices(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   useEffect(() => {
     // Pick up newly-due cards only when the session is empty (avoids reshuffling mid-review).
-    if (!queue.length && due.length) setQueue(due.slice().sort((a, b) => a.due.localeCompare(b.due)));
+    if (!queue.length && due.length) setQueue(due);
   }, [due, queue.length]);
 
   async function rate(r: Rating) {
     if (!card) return;
-    const updated = review(card, r);
-    await db.flashcards.put(updated);
+    const updated = await rateCard(card, r);
     setDone((n) => n + 1);
     setFlipped(false);
+    setChoices(false);
     setQueue((q) => {
       const rest = q.filter((_, i) => i !== pos);
       return r === 0 ? [...rest, updated] : rest; // "Again" cards come back in this session
@@ -104,9 +164,12 @@ function ReviewSession({ due, marked }: { due: Flashcard[]; marked: Set<string> 
   });
 
   if (!card) {
-    return <EmptyState icon={<Sparkles size={32} />} title={done ? `Session complete — ${done} reviews!` : 'No cards due right now'} body="Come back later, or create new cards from lessons, your mistakes, or with HIMMEL." />;
+    return <EmptyState icon={<Sparkles size={32} />} title={done ? `Session complete: ${done} ${done === 1 ? 'review' : 'reviews'}!` : 'No cards to review here'} body={done ? 'Well done. The cards come back on the day you are about to forget them.' : 'Nothing is waiting with these filters. Take an exam, and the questions you miss will appear here.'} />;
   }
   const conf = confidenceScore(card);
+  const mistake = isMistakeCard(card);
+  const note = mistake ? mistakeNote(card) : null;
+  const late = overdueCards([card]).length > 0;
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <div className="flex items-center justify-between gap-2 text-sm text-muted">
@@ -114,23 +177,37 @@ function ReviewSession({ due, marked }: { due: Flashcard[]; marked: Set<string> 
         <span className="flex items-center gap-2">{done} reviewed <BookmarkButton id={card.id} on={marked.has(card.id)} /></span>
       </div>
       <div className="flip-scene">
-        <button className={cx('flip-card block h-72 w-full sm:h-80', flipped && 'is-flipped')} onClick={() => setFlipped((f) => !f)} aria-label={flipped ? 'Show question side' : 'Reveal answer'} aria-live="polite">
-          <div className="flip-face glass flex flex-col items-center justify-center gap-3 p-6 text-center">
-            <span className="chip chip-muted">{card.subject ? SUBJECT_MAP[card.subject].short : 'General'} · {card.source === 'ai' ? 'AI-generated' : card.source === 'glossary' ? 'Glossary' : 'My card'}</span>
-            <div className="max-h-48 overflow-y-auto text-lg font-semibold sm:text-xl">{card.front}</div>
-            <span className="text-xs text-faint">Tap or press Space to flip</span>
+        <button className={cx('flip-card block h-80 w-full sm:h-[22rem]', flipped && 'is-flipped')} onClick={() => setFlipped((f) => !f)} aria-label={flipped ? 'Show question side' : 'Reveal answer'} aria-live="polite">
+          <div className="flip-face glass flex flex-col items-center justify-center gap-3 p-5 text-center sm:p-6">
+            <span className="flex max-w-full flex-wrap justify-center gap-1.5">
+              <span className="chip chip-wrap chip-muted">{card.subject ? SUBJECT_MAP[card.subject].short : 'General'}{mistake && card.topic ? ` · ${card.topic}` : ''}</span>
+              <span className={cx('chip', mistake ? 'chip-danger' : 'chip-muted')}>{mistake ? 'From a mistake' : card.source === 'ai' ? 'AI-generated' : card.source === 'glossary' ? 'Glossary' : 'My card'}</span>
+              {late && <span className="chip chip-warning"><Clock size={12} aria-hidden /> Overdue</span>}
+            </span>
+            <span className="max-h-52 overflow-y-auto text-base font-semibold sm:text-lg">{card.front}</span>
+            <span className="text-xs text-muted">Tap or press Space to flip</span>
           </div>
-          <div className="flip-face flip-back glass-strong flex flex-col items-center justify-center gap-3 p-6 text-center">
-            <div className="max-h-56 overflow-y-auto whitespace-pre-wrap text-base">{card.back}</div>
-            {card.source === 'ai' && <span className="chip chip-warning">AI-generated — verify with your lessons</span>}
+          <div className="flip-face flip-back glass-strong flex flex-col items-center justify-center gap-3 p-5 text-center sm:p-6">
+            {mistake && card.correctAnswer ? (
+              <span className="flex max-h-full flex-col gap-2 overflow-y-auto text-left text-sm sm:text-base" data-testid="card-answer">
+                <span className="rounded-xl bg-success-soft px-3 py-2"><b>Answer:</b> {card.correctAnswer}</span>
+                {card.wrongAnswers?.length ? <span className="rounded-xl bg-danger-soft px-3 py-2"><b>You answered:</b> {card.wrongAnswers.join('; ')}</span> : null}
+                {card.explanation && <span>{card.explanation}</span>}
+                {card.concept && <span className="text-sm text-muted"><b>Key concept:</b> {card.concept}</span>}
+              </span>
+            ) : <span className="max-h-60 overflow-y-auto whitespace-pre-wrap text-base">{card.back}</span>}
+            {card.source === 'ai' && <span className="chip chip-warning">AI-generated: check with your lessons</span>}
           </div>
         </button>
       </div>
+      {!flipped && card.choices && (choices
+        ? <ul className="grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2" aria-label="Choices">{card.choices.map((c) => <li key={c} className="glass-soft px-3 py-2">{c}</li>)}</ul>
+        : <button className="btn btn-sm self-center" onClick={() => setChoices(true)}>Show the choices</button>)}
       {flipped ? (
         <div className="grid grid-cols-4 gap-2">
           {([0, 1, 2, 3] as Rating[]).map((r) => (
-            <button key={r} className={cx('btn flex-col gap-0.5 py-2', r === 0 && 'btn-danger', r === 2 && 'btn-primary')} onClick={() => rate(r)}>
-              <span>{RATING_LABEL[r]}</span><span className="text-[0.7rem] font-normal opacity-80">{intervalPreview(card, r)}</span>
+            <button key={r} className={cx('btn flex-col gap-0.5 px-1 py-2', r === 0 && 'btn-danger', r === 2 && 'btn-primary')} onClick={() => rate(r)}>
+              <span>{RATING_LABEL[r]}</span><span className="text-[0.7rem] font-normal">{intervalPreview(card, r)}</span>
             </button>
           ))}
         </div>
@@ -139,55 +216,82 @@ function ReviewSession({ due, marked }: { due: Flashcard[]; marked: Set<string> 
       )}
       <div className="flex items-center justify-between gap-2">
         <button className="btn btn-sm" onClick={() => move(-1)} disabled={pos === 0}><ChevronLeft size={15} /> Previous</button>
-        <p className="text-center text-xs text-faint">Card {pos + 1} of {queue.length} · Confidence: {conf == null ? 'new' : `${conf}%`}<span className="hidden sm:inline"> · Keys 1–4 rate after flipping, ← → move</span></p>
+        <p className="text-center text-xs text-muted">Card {pos + 1} of {queue.length} · Confidence: {conf == null ? 'new' : `${conf}%`}<span className="hidden sm:inline"> · Keys 1–4 rate after flipping, ← → move</span></p>
         <button className="btn btn-sm" onClick={() => move(1)} disabled={pos >= queue.length - 1}>Next <ChevronRight size={15} /></button>
       </div>
+      {flipped && note && (
+        <div className="glass flex items-start gap-3 p-3.5 text-sm" role="note" data-testid="mistake-note"><KyleAvatar size={34} /><p className="min-w-0">{note}</p></div>
+      )}
+      {flipped && <CardHelp card={card} all={all} onOpenCard={openCard} />}
     </div>
   );
 }
 
 function Browse({ cards, marked }: { cards: Flashcard[]; marked: Set<string> }) {
   const [q, setQ] = useState('');
-  const [onlyMarked, setOnlyMarked] = useState(false);
   const [editing, setEditing] = useState<Flashcard | null>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  const [history, setHistory] = useState<Flashcard | null>(null);
   const { confirm, confirmNode } = useConfirm();
-  const matches = useMemo(() => cards.filter((c) => (!onlyMarked || marked.has(c.id)) && (!q || (c.front + c.back).toLowerCase().includes(q.toLowerCase()))), [cards, q, onlyMarked, marked]);
-  const filtered = matches.slice(0, 300);
+  const found = useMemo(() => {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    return cards.filter((c) => { const text = [c.front, c.back, c.topic, c.concept, c.note].join(' ').toLowerCase(); return words.every((w) => text.includes(w)); });
+  }, [cards, q]);
+  const shown = found.slice(0, 200);
+  const opened = cards.find((c) => c.id === open) ?? null;
   return (
     <>
       <label className="relative mb-3 block">
         <span className="sr-only">Search cards</span>
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-faint" aria-hidden />
-        <input className="input pl-9" placeholder="Search cards…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input pl-9" placeholder="Search questions, answers, topics and notes…" value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
-      <label className="mb-3 flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-[var(--accent)]" checked={onlyMarked} onChange={(e) => setOnlyMarked(e.target.checked)} /> Bookmarked only ({cards.filter((c) => marked.has(c.id)).length})</label>
-      {matches.length === 0 && <p className="text-sm text-muted">{onlyMarked ? 'No bookmarked cards here yet. Tap the bookmark on a card to keep it.' : 'No cards match.'}</p>}
+      {found.length === 0 && <p className="text-sm text-muted">No cards match.</p>}
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-        {filtered.map((c) => {
+        {shown.map((c) => {
           const conf = confidenceScore(c);
+          const own = sourceOf(c) === 'custom' || c.source === 'ai';
           return (
-            <Card key={c.id} as="div" className="flex flex-col gap-1 p-4">
+            <Card key={c.id} as="div" className="flex min-w-0 flex-col gap-1 p-4">
               <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0 font-semibold">{c.front}</div>
+                <div className="min-w-0 break-words font-semibold">{c.front}</div>
                 <div className="-mr-2 -mt-1 flex shrink-0">
                   <BookmarkButton id={c.id} on={marked.has(c.id)} />
-                  {c.source !== 'glossary' && (<>
-                    <button className="btn btn-ghost btn-sm btn-icon" aria-label="Edit card" onClick={() => setEditing(c)}><Pencil size={15} /></button>
-                    <button className="btn btn-ghost btn-sm btn-icon" aria-label="Delete card" onClick={async () => { if (await confirm({ title: 'Delete this card?', body: c.front, confirmLabel: 'Delete', danger: true })) { await db.flashcards.delete(c.id); await db.bookmarks.delete(`flashcard:${c.id}`); } }}><Trash2 size={15} /></button>
-                  </>)}
+                  {own && <button className="btn btn-ghost btn-sm btn-icon" aria-label="Edit card" onClick={() => setEditing(c)}><Pencil size={15} /></button>}
+                  {c.source !== 'glossary' && <button className="btn btn-ghost btn-sm btn-icon" aria-label="Delete card" onClick={async () => { if (await confirm({ title: 'Delete this card?', body: isMistakeCard(c) ? `${c.front} (It is made again if you miss the question in another exam.)` : c.front, confirmLabel: 'Delete', danger: true })) await deleteCard(c.id); }}><Trash2 size={15} /></button>}
                 </div>
               </div>
               <div className="line-clamp-3 whitespace-pre-wrap text-sm text-muted">{c.back}</div>
+              {c.note && <div className="line-clamp-2 text-sm"><b>My note:</b> {c.note}</div>}
               <div className="mt-1 flex flex-wrap gap-1.5 text-xs">
-                <span className="chip chip-muted">{c.source === 'ai' ? 'AI-generated' : c.source}</span>
-                <span className="chip chip-muted">Due {new Date(c.due).toLocaleDateString()}</span>
-                <span className="chip chip-muted">Confidence {conf == null ? '—' : `${conf}%`}</span>
+                <span className={cx('chip', isMistakeCard(c) ? 'chip-danger' : 'chip-muted')}>{isMistakeCard(c) ? `Missed ${c.timesMissed ?? 0}×` : SOURCE_LABEL[sourceOf(c)]}</span>
+                {c.topic && c.source !== 'ai' && <span className="chip chip-wrap chip-muted">{c.topic}</span>}
+                {c.difficulty && <span className="chip chip-muted">{c.difficulty}</span>}
+                <span className="chip chip-muted">{cardStatus(c) === 'new' ? 'New' : `Due ${formatDate(c.due, { month: 'short', day: 'numeric' })}`}</span>
+                {conf != null && <span className="chip chip-muted">Confidence {conf}%</span>}
+              </div>
+              <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+                <button className="btn btn-sm" onClick={() => setOpen(c.id)}>Open and add a note</button>
+                <button className="btn btn-sm btn-ghost" onClick={() => setHistory(c)}><History size={15} /> History</button>
               </div>
             </Card>
           );
         })}
       </div>
-      {matches.length > 300 && <p className="mt-3 text-center text-xs text-muted">Showing the first 300 of {matches.length} — search to narrow down.</p>}
+      {found.length > 200 && <p className="mt-3 text-center text-xs text-muted">Showing the first 200 of {found.length}. Search or filter to narrow them down.</p>}
+      <Dialog open={!!opened} onClose={() => setOpen(null)} title="Flashcard">
+        {opened && (
+          <div className="flex flex-col gap-3 text-sm">
+            <p className="text-base font-semibold">{opened.front}</p>
+            {opened.choices && <ul className="flex flex-col gap-1.5">{opened.choices.map((c) => <li key={c} className={cx('rounded-xl px-3 py-2', c === opened.correctAnswer ? 'bg-success-soft' : opened.wrongAnswers?.includes(c) ? 'bg-danger-soft' : 'bg-surface-soft')}>{c}{c === opened.correctAnswer ? <b className="text-success"> · Correct</b> : opened.wrongAnswers?.includes(c) ? <b className="text-danger"> · You answered this</b> : null}</li>)}</ul>}
+            <p className="whitespace-pre-wrap">{opened.choices ? opened.explanation : opened.back}</p>
+            {opened.concept && <p className="text-muted"><b>Key concept:</b> {opened.concept}</p>}
+            {isMistakeCard(opened) && <p className="text-xs text-muted">Card made {formatDate(opened.createdAt)}.</p>}
+            <NoteField card={opened} />
+          </div>
+        )}
+      </Dialog>
+      <CardHistory card={history} onClose={() => setHistory(null)} />
       <EditCard card={editing} onClose={() => setEditing(null)} />
       {confirmNode}
     </>

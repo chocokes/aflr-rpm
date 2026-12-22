@@ -86,6 +86,8 @@ export interface LoadOptions {
   cueFor?: (sentence: string, index: number) => { intent: Intent; expression?: Expression } | undefined;
   /** Measure the pitch of the audio as it plays (cloud voice only), for the voice preview. */
   measurePitch?: boolean;
+  /** 0–1, for this text only (the welcome greeting has its own volume). */
+  volume?: number;
   /** Voice preview: speak with this engine (and device voice) even when the voice is muted. */
   preview?: { engine: 'device' | 'cloud'; voice?: SpeechSynthesisVoice };
 }
@@ -119,6 +121,7 @@ export class SpeechController {
   };
   private cfg: SpeechConfig = { pitch: DEFAULT_PITCH, rate: 1, volume: 1, muted: false, preferCloud: false, cloudAllowed: false };
   private measure = false;
+  private ownVolume: number | undefined;
   private preview: LoadOptions['preview'] = undefined;
   private pitchTracker = new PitchTracker();
   private pitchTimer: ReturnType<typeof setInterval> | null = null;
@@ -181,11 +184,13 @@ export class SpeechController {
     });
     this.idleExpression = opts.idleExpression ?? 'friendly';
     this.measure = !!opts.measurePitch;
+    this.ownVolume = opts.volume;
+    this.applyVolume();
     this.preview = opts.preview;
     if (opts.preview?.engine === 'cloud') this.cloudFailed = false; // a preview tries the cloud voice again
     this.pitchTracker.reset();
     this.set({
-      measuredPitchHz: null, voiceName: null,
+      measuredPitchHz: null, voiceName: null, volume: this.volume(),
       segments, index: 0, word: null, state: 'idle', error: null, notice: null, sourceId: opts.sourceId ?? null,
       loadId: this.snap.loadId + 1, expression: segments[0]?.expression ?? this.idleExpression, engine: this.pickEngine(), lipSync: 'none',
     });
@@ -253,11 +258,12 @@ export class SpeechController {
   /** Volume 0–1. Cloud audio changes at once; device voices from the next sentence. */
   setVolume(volume: number) {
     this.cfg.volume = volume;
+    this.ownVolume = undefined;
     this.set({ volume: this.volume() });
     this.applyVolume();
   }
 
-  private volume() { return Math.min(1, Math.max(0, this.cfg.volume ?? 1)); }
+  private volume() { return Math.min(1, Math.max(0, this.ownVolume ?? this.cfg.volume ?? 1)); }
   private applyVolume() {
     const v = this.volume();
     if (this.gain) this.gain.gain.value = v;

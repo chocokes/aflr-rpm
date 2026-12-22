@@ -165,3 +165,12 @@ export function readinessChange(score: number, snapshots: ReadinessSnapshot[], n
   const previous = earlier[earlier.length - 1] ?? null;
   return { previous, since: diff(previous ?? undefined), week: diff(at(7)), month: diff(at(30)) };
 }
+
+/** The score just before and just after one exam, from the answers given up to then. */
+export function readinessAround(data: LearningData, attempt: Pick<ExamAttempt, 'id' | 'submittedAt'>): { before: Readiness; after: Readiness } {
+  const at = attempt.submittedAt ?? '';
+  const upTo = (keep: (id: string, when: string) => boolean) => computeReadiness({
+    ...data, answers: data.answers.filter((a) => keep(a.attemptId, a.at)), scored: data.scored.filter((a) => keep(a.id, a.submittedAt!)),
+  }, localDate(new Date(at)));
+  return { before: upTo((id, when) => id !== attempt.id && when <= at), after: upTo((_id, when) => when <= at) };
+}

@@ -311,6 +311,7 @@ body::after {
   .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
   .btn-ghost:hover { background: var(--hover); border-color: var(--glass-border-soft); }
   .btn-sm { min-height: 2.25rem; padding: 0.35rem 0.75rem; font-size: 0.85rem; border-radius: 0.75rem; }
+  .btn-wrap { white-space: normal; text-align: left; overflow-wrap: anywhere; }
   .btn-icon { min-height: 2.75rem; min-width: 2.75rem; padding: 0.5rem; }
 
   .input, .select, .textarea {

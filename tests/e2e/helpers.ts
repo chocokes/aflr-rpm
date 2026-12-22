@@ -10,6 +10,9 @@ export const MOCK_SPEECH = fileURLToPath(new URL('./fixtures/mock-speech.js', im
  */
 export const REAL_LAUNCH = () => { Object.defineProperty(window, '__aflrLaunchMinMs', { value: Infinity, writable: false, configurable: false }); };
 
+/** Init script: let HIMMEL's welcome greeting appear (fixtures.ts turns it off for other tests). */
+export const GREETING = () => { Object.defineProperty(window, '__aflrNoGreeting', { value: false, writable: false, configurable: false }); };
+
 /** Installs the speech-engine double and the debug hooks, then opens the app. */
 export async function openApp(page: Page, path = '/') {
   await page.addInitScript({ path: MOCK_SPEECH });

@@ -29,6 +29,9 @@ export const TUTOR_MODE_LABEL: Record<KyleMode, string> = {
   unavailable: 'HIMMEL AI Temporarily Unavailable',
 };
 
+/** Who wrote an AI answer, for the labels beside it. */
+export const PROVIDER_NAME: Record<string, string> = { groq: 'Groq', gemini: 'Gemini', other: 'other online provider', local: 'on-device AI' };
+
 let status: KyleStatus = { mode: 'idle', updatedAt: Date.now() };
 const listeners = new Set<() => void>();
 

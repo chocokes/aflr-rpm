@@ -46,6 +46,8 @@ export async function openTask(task: StudyTask, settings: Pick<Settings, 'shuffl
       ...defaultConfig(task.topic ? 'topic' : 'subject'), subjects: [task.subject], topics: task.topic ? [task.topic] : [], count: task.count, timeLimitMinutes: minutes(task.count),
       title: `Practice: ${task.topic ?? SUBJECT_MAP[task.subject].name}`, instantFeedback: true,
     };
+  } else if (task.type === 'exam' && task.mode === 'weakness') {
+    config = { ...defaultConfig('weakness'), count: task.count, timeLimitMinutes: minutes(task.count) };
   } else {
     config = task.type === 'exam' && task.mode === 'mock-board'
       ? { ...defaultConfig('mock-board'), ...(task.count < 200 ? { count: task.count, timeLimitMinutes: minutes(task.count), title: `Short mock board (${task.count})` } : {}) }

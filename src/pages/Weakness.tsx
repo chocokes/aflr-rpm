@@ -1,96 +1,90 @@
-import { useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, Target, TrendingDown, TrendingUp } from 'lucide-react';
-import { db } from '@/db/db';
+import { AlertTriangle, Minus, PlayCircle, RotateCcw, Target, TrendingDown, TrendingUp } from 'lucide-react';
 import { getQuestionsByIds } from '@/db/content';
 import { SUBJECT_MAP } from '@/data/subjects';
-import { Card, EmptyState, PageHeader, ProgressBar, useToast } from '@/components/ui';
-import { improvementTrend, repeatedMistakes, subjectPerformance, topicPerformance, weakTopics } from '@/lib/analytics';
-import { createAttempt } from '@/lib/exam/service';
-import { defaultConfig } from '@/lib/exam/generator';
-import { headlineScore } from '@/lib/exam/scoring';
-import { useApp } from '@/state/AppState';
+import { Card, EmptyState, PageHeader, ProgressBar } from '@/components/ui';
+import { StatsNav } from '@/components/StatsNav';
+import { WeaknessExplanation } from '@/components/WeaknessExplanation';
+import { useLearning } from '@/lib/learning/data';
+import { lessonFor, recommend, weakSpots } from '@/lib/learning/recommend';
+import { useStartTask } from '@/lib/learning/tasks';
+import { analyzeWeakness, answeredCount, answerTrend, MIN_TOPIC_ANSWERS, NOT_ENOUGH_DATA } from '@/lib/learning/weakness';
+import { repeatedMistakes, subjectPerformance } from '@/lib/analytics';
 
 export default function Weakness() {
-  const navigate = useNavigate();
-  const toast = useToast();
-  const { settings } = useApp();
-  const data = useLiveQuery(async () => {
-    const stats = await db.questionStats.toArray();
-    const attempts = (await db.attempts.where('status').equals('submitted').toArray()).filter((a) => a.config.scored !== false).sort((a, b) => (a.submittedAt ?? '').localeCompare(b.submittedAt ?? ''));
-    const mistakes = repeatedMistakes(stats).slice(0, 15);
-    const mq = await getQuestionsByIds(mistakes.map((m) => m.questionId));
-    const lessons = await db.lessons.toArray();
-    return { stats, attempts, mistakes, mq: new Map(mq.map((q) => [q.id, q])), lessons };
-  }, []);
+  const data = useLearning();
+  const { start, starting } = useStartTask();
+  const mistakes = data ? repeatedMistakes(data.stats).slice(0, 15) : [];
+  const ids = mistakes.map((m) => m.questionId).join();
+  const mq = useLiveQuery(async () => new Map((await getQuestionsByIds(ids ? ids.split(',') : [])).map((q) => [q.id, q])), [ids]);
   if (!data) return null;
-  const { stats, attempts, mistakes, mq, lessons } = data;
-  const answered = stats.reduce((n, s) => n + s.seen, 0);
+  const { stats, scored, lessons } = data;
+  const answered = answeredCount(stats);
+  const analysis = analyzeWeakness(data);
 
   if (answered < 10) {
     return (
       <>
         <PageHeader eyebrow="Based on your real results" title="Weakness Analysis" />
-        <EmptyState icon={<Target size={32} />} title="Not enough data yet" body={`Answer at least 10 exam questions so HIMMEL can find patterns (you have ${answered}). All analysis uses only your results stored on this device.`}
+        <StatsNav />
+        <EmptyState icon={<Target size={32} />} title="Not enough study data yet" body={`${NOT_ENOUGH_DATA.replace('Not enough study data yet. ', '')} You have ${answered} answers so far. Everything here comes from your own results on this device.`}
           action={<Link className="btn btn-primary" to="/exams">Take an exam</Link>} />
       </>
     );
   }
 
-  const weak = weakTopics(stats, 4, 10);
+  const weak = weakSpots(stats).slice(0, 10);
   const subjects = subjectPerformance(stats).filter((s) => s.total > 0).sort((a, b) => a.lower - b.lower);
-  const trend = improvementTrend(attempts.map(headlineScore));
-  const strong = topicPerformance(stats).filter((t) => t.total >= 4 && t.accuracy >= 0.85).sort((a, b) => b.lower - a.lower).slice(0, 5);
-
-  async function drill(subject: string, topic: string) {
-    const cfg = { ...defaultConfig('topic'), subjects: [subject as never], topics: [topic], count: 15, timeLimitMinutes: 20, title: `Weak-topic drill: ${topic}`, instantFeedback: true, shuffleChoices: settings.shuffleChoices };
-    const { attempt, warnings } = await createAttempt(cfg);
-    warnings.forEach((w) => toast(w));
-    if (attempt) navigate(`/exams/take/${attempt.id}`);
-  }
-  async function weaknessExam() {
-    const { attempt, warnings } = await createAttempt({ ...defaultConfig('weakness'), shuffleChoices: settings.shuffleChoices });
-    warnings.forEach((w) => toast(w));
-    if (attempt) navigate(`/exams/take/${attempt.id}`);
-  }
+  const trend = answerTrend(data.answers);
+  const next = recommend(data, 4);
 
   return (
     <>
-      <PageHeader eyebrow="Based on your real results" title="Weakness Analysis" subtitle={`From ${answered} answers across ${attempts.length} submitted exams on this device. Topics need at least 4 answers to be rated.`}
-        actions={<button className="btn btn-primary" onClick={weaknessExam}><Target size={16} /> Weakness-based exam</button>} />
+      <PageHeader eyebrow="Based on your real results" title="Weakness Analysis" subtitle={`From ${answered} answers in ${scored.length} scored ${scored.length === 1 ? 'exam' : 'exams'} on this device. Questions left blank are not counted as wrong.`}
+        actions={<>
+          <button className="btn" disabled={starting} onClick={() => start({ type: 'mistakes', count: 20 })}><RotateCcw size={16} /> Missed questions</button>
+          <button className="btn btn-primary" disabled={starting} onClick={() => start({ type: 'exam', mode: 'weakness', count: 30 })}><Target size={16} /> Weakness-based exam</button>
+        </>} />
+      <StatsNav />
+      <WeaknessExplanation data={data} analysis={analysis} answered={answered} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <h2 className="section-title mb-3">Subjects, weakest first</h2>
           <ul className="flex flex-col gap-3">
-            {subjects.map((s) => (
-              <li key={s.subject}>
-                <div className="mb-1 flex justify-between text-sm"><span className="font-semibold">{SUBJECT_MAP[s.subject].name}</span><span className="text-muted">{Math.round(s.accuracy * 100)}% · {s.total} answers</span></div>
-                <ProgressBar value={s.accuracy * 100} label={`${s.name} accuracy`} />
-              </li>
-            ))}
+            {subjects.map((s) => {
+              const t = analysis?.subjectTrends[s.subject];
+              return (
+                <li key={s.subject}>
+                  <div className="mb-1 flex flex-wrap justify-between gap-x-3 text-sm"><span className="font-semibold">{SUBJECT_MAP[s.subject].name}</span><span className="text-muted">{Math.round(s.accuracy * 100)}% · {s.total} answers</span></div>
+                  <ProgressBar value={s.accuracy * 100} label={`${s.name} accuracy`} />
+                  {t && t.direction !== 'steady' && <div className="mt-1 text-xs text-muted">{t.direction === 'up' ? 'Rising' : 'Falling'}: {t.earlier}% earlier, {t.later}% lately</div>}
+                </li>
+              );
+            })}
           </ul>
-          <div className="mt-4 flex items-center gap-2 text-sm">
-            {trend == null ? <span className="text-muted">Take 4+ exams to see your improvement trend.</span>
-              : trend >= 0 ? <><TrendingUp className="text-success" size={18} /> Your recent exams average <b>{trend} points higher</b> than your earlier ones.</>
-                : <><TrendingDown className="text-danger" size={18} /> Your recent exams average <b>{Math.abs(trend)} points lower</b> than earlier ones — time for focused review.</>}
+          <div className="mt-4 flex items-start gap-2 text-sm" data-testid="weakness-trend">
+            {trend == null ? <span className="text-muted">Answer 30 or more questions to see your trend.</span>
+              : trend.direction === 'up' ? <><TrendingUp className="shrink-0 text-success" size={18} /><span>Improving: <b>{trend.earlier}%</b> in your earlier answers, <b>{trend.later}%</b> in your later ones.</span></>
+                : trend.direction === 'down' ? <><TrendingDown className="shrink-0 text-danger" size={18} /><span>Lower lately: <b>{trend.earlier}%</b> in your earlier answers, <b>{trend.later}%</b> in your later ones.</span></>
+                  : <><Minus className="shrink-0 text-muted" size={18} /><span>Steady: <b>{trend.earlier}%</b> earlier and <b>{trend.later}%</b> lately.</span></>}
           </div>
         </Card>
         <Card>
           <h2 className="section-title mb-3">Weak topics</h2>
-          {weak.length === 0 ? <p className="text-sm text-muted">No topic is below 75% with enough answers. Keep going!</p> : (
+          {weak.length === 0 ? <p className="text-sm text-muted">No topic with {MIN_TOPIC_ANSWERS} or more answers is below 75%. Keep going!</p> : (
             <ul className="flex flex-col gap-2">
               {weak.map((t) => {
-                const lesson = lessons.find((l) => l.subject === t.subject && l.topics.includes(t.topic));
+                const lesson = lessonFor(lessons, t.subject, t.topic);
                 return (
                   <li key={t.subject + t.topic} className="glass-soft flex flex-wrap items-center justify-between gap-2 p-3">
                     <div className="min-w-0">
                       <div className="text-sm font-semibold">{t.topic}</div>
-                      <div className="text-xs text-muted">{SUBJECT_MAP[t.subject].short} · {Math.round(t.accuracy * 100)}% of {t.total} answers</div>
+                      <div className="text-xs text-muted">{SUBJECT_MAP[t.subject].short} · {t.percent}% of {t.total} answers</div>
                     </div>
-                    <div className="flex gap-1.5">
+                    <div className="flex flex-wrap gap-1.5">
                       {lesson && <Link className="btn btn-sm" to={`/lessons/${lesson.id}`}>Review lesson</Link>}
-                      <button className="btn btn-sm btn-primary" onClick={() => drill(t.subject, t.topic)}>Drill</button>
+                      <button className="btn btn-sm btn-primary" disabled={starting} onClick={() => start({ type: 'quiz', subject: t.subject, topic: t.topic, count: 15 })}>Drill</button>
                     </div>
                   </li>
                 );
@@ -98,28 +92,48 @@ export default function Weakness() {
             </ul>
           )}
         </Card>
+        <Card className="lg:col-span-2" data-testid="weakness-actions">
+          <h2 className="section-title mb-3">Recommended actions</h2>
+          <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">
+            {next.map((r) => (
+              <li key={r.id} className="glass-soft flex flex-wrap items-center gap-3 p-3">
+                <div className="min-w-0 flex-[1_1_11rem]"><div className="text-sm font-semibold">{r.title}</div><div className="text-xs text-muted">{r.reason} About {r.minutes} min.</div></div>
+                <button className="btn btn-sm btn-primary" disabled={starting} onClick={() => start(r.task)}><PlayCircle size={15} /> Start</button>
+              </li>
+            ))}
+          </ul>
+        </Card>
+        {analysis && analysis.concepts.length > 0 && (
+          <Card className="lg:col-span-2">
+            <h2 className="section-title mb-2">Concepts you miss most</h2>
+            <div className="flex flex-wrap gap-2">{analysis.concepts.map((c) => <span key={c.topic + c.concept} className="chip chip-wrap chip-warning">{c.concept} · {c.wrong} wrong of {c.total}</span>)}</div>
+          </Card>
+        )}
         <Card className="lg:col-span-2">
           <h2 className="section-title mb-3 flex items-center gap-2"><AlertTriangle size={18} className="text-warning" /> Repeated mistakes</h2>
           {mistakes.length === 0 ? <p className="text-sm text-muted">No question has been missed twice yet.</p> : (
             <ul className="flex flex-col gap-2">
               {mistakes.map((m) => {
-                const q = mq.get(m.questionId);
+                const q = mq?.get(m.questionId);
                 if (!q) return null;
                 return (
                   <li key={m.questionId} className="glass-soft p-3 text-sm">
                     <div className="font-medium">{q.stem}</div>
                     <div className="mt-1 text-xs text-muted">Missed {m.wrong}× of {m.seen} · Answer: <b className="text-ink">{q.choices[q.answer]}</b></div>
-                    <Link className="mt-1 inline-block text-xs font-semibold text-accent" to={`/himmel?question=${q.id}`}>Ask HIMMEL why</Link>
+                    <Link className="link-tap mt-1 text-xs font-semibold text-accent" to={`/himmel?question=${q.id}`}>Ask HIMMEL why</Link>
                   </li>
                 );
               })}
             </ul>
           )}
         </Card>
-        {strong.length > 0 && (
+        {analysis && (analysis.strongSubjects.length > 0 || analysis.strongTopics.length > 0) && (
           <Card className="lg:col-span-2">
             <h2 className="section-title mb-2">Strengths</h2>
-            <div className="flex flex-wrap gap-2">{strong.map((t) => <span key={t.topic} className="chip chip-wrap chip-success">{t.topic} · {Math.round(t.accuracy * 100)}%</span>)}</div>
+            <div className="flex flex-wrap gap-2">
+              {analysis.strongSubjects.map((s) => <span key={s.subject} className="chip chip-wrap chip-success">{s.name} · {s.percent}%</span>)}
+              {analysis.strongTopics.map((t) => <span key={t.subject + t.topic} className="chip chip-wrap chip-success">{t.topic} · {t.percent}%</span>)}
+            </div>
           </Card>
         )}
       </div>

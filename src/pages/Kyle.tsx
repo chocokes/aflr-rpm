@@ -34,7 +34,7 @@ const STAGE_KEY = 'aflr-himmel-stage';
 /** Within this many pixels of the end, the conversation counts as "at the latest message". */
 const NEAR_END_PX = 96;
 
-interface UiMessage extends ChatMessage { streaming?: boolean; errorCode?: string; sourceHits?: Hit[] }
+interface UiMessage extends ChatMessage { streaming?: boolean; errorCode?: string; sourceHits?: Hit[]; needsProgress?: boolean }
 
 function readStagePref(): boolean | null {
   try { const v = localStorage.getItem(STAGE_KEY); return v === '1' ? true : v === '0' ? false : null; } catch { return null; }
@@ -231,7 +231,10 @@ export default function Kyle() {
   /** Asks again after a failed answer: the same question, once in the chat. */
   function retry(failed: UiMessage) {
     const asked = messages[messages.findIndex((m) => m.id === failed.id) - 1];
-    if (asked?.role === 'user') void send(asked.content, { asked, failed });
+    if (asked?.role !== 'user') return;
+    // The new answer replaces this one in the saved chat too.
+    void db.chatMessages.delete(failed.id).catch(() => undefined);
+    void send(asked.content, { asked, failed });
   }
 
   async function send(textArg?: string, again?: { asked: UiMessage; failed: UiMessage }) {
@@ -274,7 +277,7 @@ export default function Kyle() {
         id: pendingId, threadId: tid, role: 'assistant', content: res.content, createdAt: nowIso(), provider: res.provider, model: res.model,
         sources: res.sources.map((s) => ({ id: s.id, title: s.title, kind: s.kind, verified: s.verified })), sourceHits: res.sources,
       };
-      setMessages((m) => m.map((x) => (x.id === pendingId ? done : x)));
+      setMessages((m) => m.map((x) => (x.id === pendingId ? { ...done, needsProgress: res.needsProgress } : x)));
       void persist(done, text);
       if (settings.kyleAutoSpeak) listen(done);
     } catch (e) {
@@ -441,6 +444,16 @@ export default function Kyle() {
                           ) : <Markdown text={m.content} />}
                           {!m.error && !m.streaming && !m.official && <VerseNotes text={m.content} />}
                           {m.errorCode === 'LOCAL_MODEL_REQUIRED' && <Link className="btn btn-sm mt-2 mr-2" to="/settings#kyle-ai"><Download size={14} /> Get the offline model</Link>}
+                          {m.needsProgress && !m.streaming && m.id === messages[messages.length - 1].id && !busy && (
+                            <div className="glass-soft mt-2 p-3 text-sm" data-testid="share-progress">
+                              <p>HIMMEL cannot see your results in online chat unless you allow it. A short summary (scores by subject and topic, readiness, streak and today’s plan) would then go to the online AI with your messages.</p>
+                              <div className="mt-2 flex flex-wrap gap-2">
+                                <button className="btn btn-sm btn-primary" onClick={async () => { await updateSettings({ shareProgress: true }); retry(m); }}>Allow and answer again</button>
+                                <Link className="btn btn-sm" to="/weakness">Open Weakness Analysis</Link>
+                              </div>
+                              <p className="mt-2 text-xs text-muted">You can turn this off any time in Settings, Himmel Preferences.</p>
+                            </div>
+                          )}
                           {m.error && m.id === messages[messages.length - 1].id && !busy && <button className="btn btn-sm mt-2" onClick={() => retry(m)}><RotateCcw size={14} /> Try again</button>}
                           {!m.error && !m.streaming && (m.provider || m.official) && (
                             <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2 text-[0.7rem] text-muted">

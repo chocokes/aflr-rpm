@@ -7,7 +7,10 @@ import { SUBJECT_MAP } from '@/data/subjects';
 import { Card, PageHeader, ProgressBar, StatusBadge, Tabs, useToast } from '@/components/ui';
 import { attemptQuestions, createAttemptFromIds, isScored } from '@/lib/exam/service';
 import { scoreText } from '@/lib/exam/scoring';
-import { newCard } from '@/lib/srs';
+import { cardFromQuestion, mistakeCardId } from '@/lib/learning/cards';
+import { normalizeText, nowIso } from '@/lib/utils';
+import { isMistakeCard } from '@/lib/srs';
+import { ExamChanges } from '@/components/ExamChanges';
 import { cx, formatDate, formatDuration, LETTERS } from '@/lib/utils';
 import type { Question, SubjectId } from '@/types';
 import NotFound from '../NotFound';
@@ -69,6 +72,10 @@ export default function ExamResults() {
   const attempt = useLiveQuery(() => db.attempts.get(attemptId), [attemptId]);
   const [questions, setQuestions] = useState<Map<string, Question>>(new Map());
   const [filter, setFilter] = useState<Filter>('all');
+  const cards = useLiveQuery(async () => {
+    const all = await db.flashcards.toArray();
+    return { ids: new Set(all.map((c) => c.id)), texts: new Set(all.filter(isMistakeCard).map((c) => normalizeText(c.front))) };
+  }, []);
   // Imported questions still on this device (HIMMEL can only discuss those).
   const [present, setPresent] = useState<Set<string>>(new Set());
 
@@ -83,7 +90,8 @@ export default function ExamResults() {
     return attempt.questionIds.map((id, i) => {
       const q = questions.get(id);
       const a = attempt.answers[i];
-      return { i, q, a, order: attempt.choiceOrder[i], marked: attempt.marked[i], ok: q ? a === q.answer : false };
+      // As marked when the exam was submitted, even if the question was corrected since.
+      return { i, q, a, order: attempt.choiceOrder[i], marked: attempt.marked[i], ok: attempt.marks?.[i] ?? (q ? a === q.answer : false) };
     }).filter((r) => r.q);
   }, [attempt, questions]);
 
@@ -92,6 +100,8 @@ export default function ExamResults() {
   const r = attempt.result;
   const shown = rows.filter((x) => filter === 'all' || (filter === 'incorrect' && x.a != null && !x.ok) || (filter === 'correct' && x.ok) || (filter === 'marked' && x.marked) || (filter === 'unanswered' && x.a == null));
   const missedIds = rows.filter((x) => !x.ok).map((x) => x.q!.id);
+  // Wrong answers become cards by themselves; this is what is left (blank answers, practice, or the setting is off).
+  const withoutCard = cards ? rows.filter((x) => !x.ok && !cards.ids.has(mistakeCardId(x.q!.id)) && !cards.texts.has(normalizeText(x.q!.stem))) : [];
   const mock = attempt.config.mode === 'mock-board';
   const reviewerMode = attempt.config.mode === 'reviewer-import';
   const scored = isScored(attempt);
@@ -117,14 +127,9 @@ export default function ExamResults() {
   }
 
   async function addMissedToFlashcards() {
-    const cards = rows.filter((x) => !x.ok).map((x) => newCard({
-      id: `q-${x.q!.id}`, front: x.q!.stem, back: `${x.q!.choices[x.q!.answer]}\n\n${x.q!.explanation}`, source: 'custom', subject: x.q!.subject, topic: x.q!.topic,
-    }));
-    // Cards made earlier keep their review schedule.
-    const existing = new Set((await db.flashcards.bulkGet(cards.map((c) => c.id))).filter(Boolean).map((c) => c!.id));
-    const fresh = cards.filter((c) => !existing.has(c.id));
-    await db.flashcards.bulkPut(fresh);
-    toast(`${fresh.length} flashcards added from your mistakes${existing.size ? ` (${existing.size} already existed)` : ''}`, 'success');
+    const at = nowIso();
+    await db.flashcards.bulkPut(withoutCard.map((x) => cardFromQuestion(x.q!, x.a != null && !x.ok ? x.q!.choices[x.a] : null, at)));
+    toast(`${withoutCard.length} ${withoutCard.length === 1 ? 'flashcard' : 'flashcards'} added.`, 'success');
   }
 
   async function downloadPdf() {
@@ -192,10 +197,12 @@ export default function ExamResults() {
         <div className="relative mt-4 flex flex-wrap gap-2">
           <button className="btn btn-sm" onClick={retakeAll}><RotateCcw size={15} /> Retake exam</button>
           {missedIds.length > 0 && <button className="btn btn-sm" onClick={retakeMissed}><RotateCcw size={15} /> Retake {missedIds.length} missed</button>}
-          {missedIds.length > 0 && <button className="btn btn-sm" onClick={addMissedToFlashcards}><Layers size={15} /> Mistakes → flashcards</button>}
+          {withoutCard.length > 0 && <button className="btn btn-sm" onClick={addMissedToFlashcards}><Layers size={15} /> Add {withoutCard.length} {withoutCard.every((x) => x.a == null) ? 'unanswered' : 'missed'} to flashcards</button>}
           <Link className="btn btn-sm" to="/weakness">See weak topics</Link>
         </div>
       </Card>
+
+      <ExamChanges attempt={attempt} />
 
       <Tabs label="Filter answers" value={filter} onChange={setFilter} tabs={[
         { id: 'all', label: `All (${rows.length})` },
