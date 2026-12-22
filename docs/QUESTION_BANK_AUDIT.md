@@ -151,23 +151,23 @@ No two items are the same. These groups test the same concept with different que
 
 | Source | Items |
 | --- | ---: |
-| dictionary.apa.org | 461 |
-| openstax.org | 204 |
-| courses.lumenlearning.com | 151 |
-| eric.ed.gov | 100 |
-| isaactpetersen.github.io | 93 |
-| ncbi.nlm.nih.gov | 72 |
-| pubmed.ncbi.nlm.nih.gov | 72 |
-| saylordotorg.github.io | 61 |
+| dictionary.apa.org | 459 |
+| openstax.org | 201 |
+| courses.lumenlearning.com | 152 |
+| eric.ed.gov | 101 |
+| isaactpetersen.github.io | 92 |
+| pubmed.ncbi.nlm.nih.gov | 73 |
+| ncbi.nlm.nih.gov | 71 |
+| saylordotorg.github.io | 60 |
 | onetcenter.org | 22 |
 | lawphil.net | 17 |
 | msdmanuals.com | 15 |
+| github.com | 11 |
 | pap.ph | 11 |
-| github.com | 10 |
 | opm.gov | 9 |
+| pmc.ncbi.nlm.nih.gov | 8 |
 | hr-guide.com | 8 |
 | indigenouspsych.org | 7 |
-| pmc.ncbi.nlm.nih.gov | 6 |
 | conjointly.com | 6 |
 | nbme.org | 6 |
 | catalogimages.wiley.com | 3 |
@@ -178,11 +178,13 @@ No two items are the same. These groups test the same concept with different que
 | wku.edu | 1 |
 | ebsco.com | 1 |
 | dare.uva.nl | 1 |
+| hse.gov.uk | 1 |
 | digitalcommons.memphis.edu | 1 |
 | ets.org | 1 |
 | gutenberg.org | 1 |
 | prc.gov.ph | 1 |
 | law.cornell.edu | 1 |
+| vpr.psych.umn.edu | 1 |
 
 These are open sources that could be read directly. Printed textbooks and test manuals were not available, so none is cited as checked. Links go to the page that was read; pages can change later.
 

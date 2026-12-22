@@ -21,10 +21,10 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Suite | Result |
 |---|---|
 | Type-check (`tsc -b`) | Pass |
-| Unit and integration (`npm test`, Vitest) | **42 files, 414 tests passing** (1 file of opt-in live tests skipped) |
-| End-to-end (`npm run test:e2e`, Playwright) | All 266 tests run on 2026-12-22 with HIMMEL's new 3D model: the launch-screen group alone (its timing is measured), then three groups at the same time. **142 passed, 4 failed, 120 skipped** (skipped tests are the phone-only or desktop-only variants of a test, and the opt-in live tests). The 4 failures were one race in `responsive.spec` itself (see the bug table); with the test corrected, all 12 of its size checks pass. An earlier run on the same day, stopped part-way, had 2 failures: the chat pull-down bug, now fixed (see the bug table), and one launch-screen timing check that was running beside other tests and passed when run alone. |
+| Unit and integration (`npm test`, Vitest) | **44 files, 425 tests passing** (1 file of opt-in live tests skipped) |
+| End-to-end (`npm run test:e2e`, Playwright) | **Final regression still running.** Finished groups: 64 passed, 0 failed (45 desktop, 19 phone; tests written for the other screen type are skipped). See [the complete QA report](../AFLR_RPM_COMPLETE_QA_REPORT.md#16-actual-test-evidence). |
 | Offline AI end-to-end (opt-in, real 363 MB model download) | **1 passed** in an earlier release. Not rerun for the full-screen chat: its last check now reads HIMMEL's status from the chat header (the top bar is hidden there). |
-| Production build (`npm run build`) | Pass. Content: 1,500 valid questions, 1,491 exam-ready, 0 structural errors. |
+| Production build (`npm run build`) | Pass. Content: 1,500 valid questions, 1,488 exam-ready, 0 structural errors. |
 | Lesson fact-check (`scripts/review-lessons.mjs`, two reviewer models) | **47 of 47 lessons AI-checked, 0 open flags**: 14 statements corrected and re-checked, the other flags answered with cited sources (see the bug table and the QC report). **0 VERIFIED**: no named human expert has reviewed them. |
 | Live AI gateway → Groq | **Pass** (chat and JSON mode) |
 | Live faith persona → Groq | **Pass on `gpt-oss-20b`, 11 of 11 scenarios, in two runs** (the second with `npm run faith:live`); on `gpt-oss-120b` (the default model) 6 scenarios ran before the daily token limit was reached, which found two problems that were fixed (see Faith persona) |
@@ -44,6 +44,23 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Explanation by the real AI | The gateway code with a real Groq key (`gpt-oss-120b`) in English, Filipino and Taglish | Pass: 18 of 18 parts passed the number check. Found and fixed: Taglish came back in English; "later half" was read as one exam. |
 | Layout | `layout-audit.spec`: every screen with and without a study history, 46 sizes | Pass, 0 defects |
 | Contrast | Rendered pixels behind every text, dark and light at 390 px, dark at 1366 px, 8 screens | Pass. The samples the tool listed were checked by eye: text sliding under the header, and chart tick marks, not text. |
+
+## Question bank audit
+
+| What | How | Result |
+|---|---|---|
+| Structure of all 1,500 items | `npm run qc`: four different options, valid key, topic, difficulty, explanation, references, unique IDs and texts | Pass, 0 errors |
+| Every answer against a source | Named source and quote per item in `content/validation/evidence.json`; calculations repeated by a script | 1,353 verified (1,294 academic source, 25 Philippine law or PRC document, 34 calculation), 145 without an open source, 2 duplicates |
+| Every answer against two AI models that do not see the key | `npm run crosscheck` | 1,488 full agreement; 12 disputed items are held out of every exam |
+| Corrections | IDs and option positions compared with the previous release; before and after recorded | 547 corrections in 522 items; no key moved to another option |
+| Status in the app | `audit-status.spec`, desktop and phone: mock exam uses only verified items, label in results, filter and record in Content Review, nothing revealed before submission | Pass |
+| Review by a licensed professional | – | **Not done** |
+
+Details: [QUESTION_BANK_AUDIT.md](QUESTION_BANK_AUDIT.md).
+
+## Whole-app health check
+
+`health.spec` opens 22 addresses, follows every internal link found on them, and fails on a console error, an unexpected warning, a failed request, a broken picture, an unhandled promise rejection or a "Page not found". It also requests every file that the installed app stores. Result: pass on desktop and phone. Three known warnings are allowed by name: software graphics, no WebGPU adapter on the test machine, and a deprecation notice inside `@react-three/fiber`. The AI gateway does not exist on the local test server, so its requests are left out here and were checked on the live site.
 
 ## Functional testing
 
@@ -195,8 +212,10 @@ Also checked:
 | Service worker and web app manifest are served with the right types | Pass |
 | No Groq or Gemini key pattern in the main JavaScript file | Pass |
 | `/api/ai/status` | Groq and Gemini are configured, "other provider" is not |
+| One question through Groq, asked from the live page | Pass: HTTP 200, correct answer (`gpt-oss-120b`) |
+| The same question through Gemini | **Fail: HTTP 502, `AUTH_ERROR`.** Google refuses the key set on Netlify. |
 | Answers through Groq, HIMMEL in 3D, speech started | Seen in the owner's screenshot (Android phone, Chrome) |
-| Gemini answers, installing as an app, offline use of the installed app | **Not tested** on the live site |
+| Installing as an app, offline use of the installed app | **Not tested** on the live site |
 
 ## HIMMEL's new 3D model
 
@@ -317,6 +336,14 @@ None were available, so none are marked as passed. Fill in this table when testi
 
 | Found by | Bug | Fix |
 |---|---|---|
+| Final regression (`features.spec`) | **Old XP came back after "Reset study progress"** when the reset was pressed while XP, badges and readiness were being updated in the background. The update had read the old records and saved its result after the reset. Restoring a backup with "replace" had the same gap. | A reset or a replacing restore marks the records as new; an update that started before it saves nothing and runs again. `sync.test` reproduces both cases (they fail without the fix). |
+| Final regression | Two mistakes in the tests: `offline.spec` left the page before the note was stored (the list shows it a moment before the dialog closes), and `qa-study.spec` looked for the Edit button before the card was drawn | Both tests wait for the right moment |
+| Layout check at 320 px | **The filter lists of Content Review ran off the screen** after a third list ("Reference check") was added; long option texts made each list wider than the page. | The lists are limited to the width of the page, also in Import and Notes. |
+| Question bank audit | **6 answers and 57 explanations needed a correction**: outdated terms or editions, a wrong agency or law, one factual error, and 43 explanations that said "the first option" although the choices are shuffled. No key pointed at the wrong option. | Corrected; before and after in [QUESTION_BANK_CORRECTIONS.md](QUESTION_BANK_CORRECTIONS.md). |
+| Question bank audit | **The right answer was the longest option in 57% of the items**, so an examinee could guess it by length. | 481 answers shortened. It is now 46%; still above chance (25%), see the limitations. |
+| Question bank audit | Questions without a confirmed answer could appear in the mock board exam, without a label. | The mock uses verified items only; every other place shows the status. |
+| Failure tests (blocked database, missing code file) | **A page that crashed left a blank white screen, and a stuck download or database left the launch screen on forever.** | An error page with Reload, a clear message when start-up is stuck, and time limits on the connections. |
+| axe-core on every page | 9 kinds of accessibility violations (one critical), and an exam timer that screen readers never announced. | Labels, landmarks and headings corrected; the timer announces the remaining time. 0 violations now. |
 | **Owner's screenshot, Android phone** (Chrome, 360 px wide) | **In the chat's 3D view, the subtitle ran over the pause, replay and stop buttons.** The panel's height is fixed on phones; when the status, a long lip-sync note, three subtitle lines and two rows of buttons did not fit, the subtitle's box shrank but its text did not. An earlier check had noticed that the speed selector was cut off there and wrongly left it as cosmetic. | On phones the panel has one status line, one row of buttons and gives the rest to the subtitle, in whole lines (up to 5 instead of 3). The text can no longer leave its own space. Volume, speed and the subtitles switch are in the chat settings. A new test checks 8 screen sizes and large text; on the old build it fails at the owner's screen size (33 px of overlap), with the fix it passes. |
 | Same screenshot | HIMMEL was cut off in a straight line above the panel's lower edge. | He now stands behind the panel's edge. |
 | `chat-layout.spec` (one failure on a busy machine) | **Scrolling up in the HIMMEL chat right after tapping the message box could jump back to the newest message.** About a third of a second after the box is focused (when a keyboard is up) the chat returned to the end if the reader *had been* there, without looking at where they were now. | That step now uses the same check as new messages: it follows only if the reader is still near the end. A new test at 8 screen sizes holds the delayed step and runs it right after a scroll; against the old code it fails, with the fix it passes. |

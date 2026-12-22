@@ -135,7 +135,12 @@
    {
     "title": "15.1 What Are Psychological Disorders? - Psychology 2e | OpenStax",
     "url": "https://openstax.org/books/psychology-2e/pages/15-1-what-are-psychological-disorders",
-    "quote": "However, one of the more influential conceptualizations was proposed by Wakefield (1992), who defined psychological disorder as a harmful dysfunction. Wakefield argued that natural internal mechanisms—that is, psychological processes honed by evolution, such as"
+    "quote": "Dysfunction occurs when an internal mechanism breaks down and can no longer perform its normal function."
+   },
+   {
+    "title": "15.1 What Are Psychological Disorders? - Psychology 2e | OpenStax",
+    "url": "https://openstax.org/books/psychology-2e/pages/15-1-what-are-psychological-disorders",
+    "quote": "The dysfunction must be harmful in that it leads to negative consequences for the individual or for others, as judged by the standards of the individual’s culture."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -172,9 +177,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "Mental Health Treatment in the Past | Abnormal Psychology",
-    "url": "https://courses.lumenlearning.com/wm-abnormalpsych/chapter/mental-health-treatment-past-and-present/",
-    "quote": "James Braid (1795–1860) shifted this belief in mesmerism to one in hypnosis, thereby proposing a psychogenic treatment for the removal of symptoms."
+    "title": "Deeley (2016). Hypnosis as therapy for functional neurologic disorders.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27719873/",
+    "quote": "We consider the derivation of hypnosis from these practices not only to illustrate the range of suggestive processes, but also the consistency with which suggestion has been applied to the production and removal of dissociative and functional neurologic symptoms over many centuries."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -390,9 +395,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "15.1 What Are Psychological Disorders? - Psychology 2e | OpenStax",
-    "url": "https://openstax.org/books/psychology-2e/pages/15-1-what-are-psychological-disorders",
-    "quote": "Disturbances in thoughts, feelings, and behaviors must be socially unacceptable responses to certain events that often happen in life."
+    "title": "What are Psychological Disorders? | Introduction to Psychology",
+    "url": "https://courses.lumenlearning.com/waymaker-psychology/chapter/what-are-psychological-disorders/",
+    "quote": "The disturbances do not reflect expected or culturally approved responses to certain events."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -1651,9 +1656,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "Reas, Rø (2017). Investigating the DSM-5 severity specifiers based on thinness for adults with anorexia nervosa. Int J Eat Disord",
+    "title": "Reas, Rø (2017). Investigating the DSM-5 severity specifiers based on thinness for adults with anorexia nervosa.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/28593630/",
-    "quote": "… and assessed with the Eating Disorder Examination-Questionnaire (EDE-Q) and Clinical Impairment Assessment (CIA). A total of 34 (23.3%) patients were categorized as mild (>=17.0 BMI), 35 (24.0%) as moderate (16-16.99 BMI), 32 (21.9%) as severe (15-15.99 BMI), and 45 (30.8%) as extreme"
+    "quote": "A total of 34 (23.3%) patients were categorized as mild (>=17.0 BMI), 35 (24.0%) as moderate (16-16.99 BMI), 32 (21.9%) as severe (15-15.99 BMI), and 45 (30.8%) as extreme (<15 BMI)"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -2737,7 +2742,7 @@
    {
     "title": "Obsessive-Compulsive Personality Disorder - StatPearls",
     "url": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-157532/",
-    "quote": "Obsessive-Compulsive Disorder Obsessive-compulsive disorder (OCD) is characterized by unwanted and intrusive recurring thoughts or obsessions and behaviors or compulsions. In contrast, OCPD is a personality disorder characterized by a general pattern of"
+    "quote": "The symptoms seen in OCPD, although repetitive, are not linked with the repulsive thoughts, images, or urges seen in OCD. OCPD characteristics and behaviors are ego-syntonic"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -2971,7 +2976,12 @@
    {
     "title": "Intellectual Disabilities | Abnormal Psychology",
     "url": "https://courses.lumenlearning.com/wm-abnormalpsych/chapter/intellectual-disabilities/",
-    "quote": "An individual in this IQ range would be considered to have an intellectual development disorder and exhibit deficits in intellectual functioning and adaptive behavior (American Association on Intellectual and Developmental Disabilities, 2013)."
+    "quote": "An individual in this IQ range would be considered to have an intellectual development disorder and exhibit deficits in intellectual functioning and adaptive behavior"
+   },
+   {
+    "title": "7.5 Measures of Intelligence - Psychology 2e | OpenStax",
+    "url": "https://openstax.org/books/psychology-2e/pages/7-5-measures-of-intelligence",
+    "quote": "major deficits in adaptive functioning, and these cognitive and adaptive deficits were present before the age of 18, they could be diagnosed as having an intellectual disability (ID)."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -3158,7 +3168,7 @@
    {
     "title": "15.10 Disorders in Childhood - Psychology 2e | OpenStax",
     "url": "https://openstax.org/books/psychology-2e/pages/15-10-disorders-in-childhood",
-    "quote": "The exact causes of autism spectrum disorder remain unknown despite massive research efforts over the last two decades (Meek, Lemery-Chalfant, Jahromi, & Valiente, 2013). Autism appears to be strongly influenced"
+    "quote": "Autism appears to be strongly influenced by genetics, as identical twins show concordance rates of 60%–90%, whereas concordance rates for fraternal twins and siblings are 5%–10%"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -3184,7 +3194,7 @@
    {
     "title": "Autism Spectrum Disorder | Abnormal Psychology",
     "url": "https://courses.lumenlearning.com/wm-abnormalpsych/chapter/autism-spectrum-disorder/",
-    "quote": "Current estimates from the Center for Disease Control and Prevention’s Autism and Developmental Disabilities Monitoring Network indicate that one in 59 children in the United States has autism spectrum disorder; the disorder"
+    "quote": "The disorder is four times more common among boys (one in 38) than in girls (one in 152)"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -4373,9 +4383,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "2.1 Genetics and Environment - Lifespan Development | OpenStax",
-    "url": "https://openstax.org/books/lifespan-development/pages/2-1-genetics-and-environment",
-    "quote": "How do epigenetic effects influence gene expression?"
+    "title": "Szyf, Bick (2013). DNA Methylation: A Mechanism for Embedding Early Life Experiences in the Genome",
+    "url": "https://eric.ed.gov/?id=EJ1010152",
+    "quote": "Recent data from human and animal literature suggest that epigenetic changes, such as DNA methylation, are involved not only in cellular differentiation but also in the modulation of genome function in response to early life experience affecting gene function and the phenotype."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -4934,7 +4944,7 @@
    {
     "title": "Sleep and Health | Lifespan Development",
     "url": "https://courses.lumenlearning.com/wm-lifespandevelopment/chapter/sleep-and-health/",
-    "quote": "For the first three months, newborns sleep between 14 and 17 hours a day, then they become increasingly alert for longer periods of time."
+    "quote": "For the first three months, newborns sleep between 14 and 17 hours a day, then they become increasingly alert for longer periods of time. About one-half of an infant’s sleep is rapid eye movement (REM) sleep"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -4997,9 +5007,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "Piagetian theory - APA Dictionary of Psychology",
-    "url": "https://dictionary.apa.org/piagetian-theory",
-    "quote": "Finally, in the formal operational stage (roughly 12 years and beyond), abstract logical reasoning (i.e., hypothetico-deductive reasoning ) and moral reasoning develop."
+    "title": "Exploring Cognition | Lifespan Development",
+    "url": "https://courses.lumenlearning.com/wm-lifespandevelopment/chapter/exploring-cognition/",
+    "quote": "He proposed a theory of cognitive development that unfolds in four stages: sensorimotor, preoperational, concrete operational, and formal operational."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -5064,7 +5074,7 @@
    {
     "title": "object permanence - APA Dictionary of Psychology",
     "url": "https://dictionary.apa.org/object-permanence",
-    "quote": "According to Jean Piaget, object permanence develops gradually in infants during the sensorimotor stage of cognitive development. Milestones that indicate the acquisition of object permanence include reaching"
+    "quote": "Milestones that indicate the acquisition of object permanence include reaching for and retrieving a covered object (about 8 months), retrieving an object at Location B even though it was previously hidden several times at Location A (the A-not-B task ; about 12 months)"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -5725,9 +5735,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "3.5 Language in Infants and Toddlers - Lifespan Development | OpenStax",
-    "url": "https://openstax.org/books/lifespan-development/pages/3-5-language-in-infants-and-toddlers",
-    "quote": "language development. Research on language and sound perception found that infants may begin as universal listener, able to hear and distinguish the unique sounds within their native"
+    "title": "Palmer, Fais, Golinkoff et al. (2012). Perceptual Narrowing of Linguistic Sign Occurs in the 1st Year of Life",
+    "url": "https://eric.ed.gov/?id=EJ959566",
+    "quote": "Over their 1st year of life, infants' \"universal\" perception of the sounds of language narrows to encompass only those contrasts made in their native language"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -6398,14 +6408,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "Personality - Introduction to Psychology (Saylor)",
-    "url": "https://saylordotorg.github.io/text_introduction-to-psychology/s15-personality.html",
-    "quote": "In one relevant study, Hartshorne, May, Maller, & Shuttleworth (1928) examined the correlations among various behavioral indicators of honesty in children."
-   },
-   {
-    "title": "Personality - Introduction to Psychology (Saylor)",
-    "url": "https://saylordotorg.github.io/text_introduction-to-psychology/s15-personality.html",
-    "quote": "there was only a relatively low correlation (about r = .30) between the traits that a person expressed in one situation and those that they expressed in other situations."
+    "title": "Zhao, Yan, Peng et al. (2025). Moral Judgment and Cheating: Evidence of A Knowledge-Behavior Link in Early Childhood.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208014/",
+    "quote": "Hartshorne and May's “Doctrine of Specificity” (1928) posits that situational factors are the main influence on dishonest behavior, and there is no specific connection between moral knowledge and dishonest behavior."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -8496,7 +8501,7 @@
    {
     "title": "2.4 Personality and Work Behavior - Organizational Behavior | OpenStax",
     "url": "https://openstax.org/books/organizational-behavior/pages/2-4-personality-and-work-behavior",
-    "quote": "Research evidence suggests that both types of people have a role to play in organizations.16 Extroverts more often succeed in first-line management roles, where only superficial “people skills” are required;"
+    "quote": "Extroverts more often succeed in first-line management roles, where only superficial “people skills” are required; they also do better in field assignments—for example, as sales representatives"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -9127,9 +9132,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "Error Management Training in Medical Simulation - StatPearls",
-    "url": "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-63814/",
-    "quote": "… in the simulation environment, may allow for improvements in training procedural skills and critical decision making.[27] Ultimately for EMT to be effective in medical training there must be evidence of improvement in performance, skill retention, and adaptive transfer to similar tasks …"
+    "title": "Keith, Frese (2008). Effectiveness of error management training: a meta-analysis.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18211135/",
+    "quote": "Results suggest that EMT may be better suited than error-avoidant training methods for promotion of transfer to novel tasks."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -9142,7 +9147,7 @@
    {
     "title": "The ADDIE Model | Human Resources Management",
     "url": "https://courses.lumenlearning.com/wm-humanresourcesmgmt/chapter/the-addie-model/",
-    "quote": "Interim evaluations, referred to as formative evaluations, are those that are conducted prior to implementation to confirm that the learning resources meet the specifications established in the design phase."
+    "quote": "ADDIE stands for Analysis, Design, Development, Implementation and Evaluation, the five steps in the design process"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -10619,7 +10624,7 @@
    {
     "title": "12.3 Leader Emergence - Organizational Behavior | OpenStax",
     "url": "https://openstax.org/books/organizational-behavior/pages/12-3-leader-emergence",
-    "quote": "The use of referent power produces identification with the leader and his cause. The use of rationality, expert power, and/or moralistic appeal generally elicits commitment and the"
+    "quote": "The use of rationality, expert power, and/or moralistic appeal generally elicits commitment and the internalization of the leader’s goals"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -10981,9 +10986,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "slip - APA Dictionary of Psychology",
-    "url": "https://dictionary.apa.org/slip",
-    "quote": "an error, such as a slip of the tongue , that is committed unintentionally, even while knowing that it is an error. It implies a momentary loss of deliberate control."
+    "title": "Managing human failures: Overview - Health and Safety Executive (UK)",
+    "url": "https://www.hse.gov.uk/humanfactors/topics/humanfail.htm",
+    "quote": "Some errors are slips or lapses, often \"actions that were not as planned\" or unintended actions. They occur during a familiar task and include slips (eg pressing the wrong button or reading the wrong gauge)"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -11695,7 +11700,7 @@
    {
     "title": "2 Scores and Scales – Principles of Psychological Assessment: With Applied Examples in R - Petersen, Principles of Psychological Assessment",
     "url": "https://isaactpetersen.github.io/Principles-Psychological-Assessment/scores-scales.html",
-    "quote": "Figure 2.9: Histogram of z Scores. T scores have a mean of 50 and a standard deviation of 10."
+    "quote": "Stanine scores (short for STANdard Nine) have a mean of 5 and a standard deviation of 2."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -13450,14 +13455,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "4 Reliability – Principles of Psychological Assessment",
-    "url": "https://isaactpetersen.github.io/Principles-Psychological-Assessment/reliability.html",
-    "quote": "4.9 Effect of Measurement Error on Associations 4.9 Effect of Measurement Error on Associations As we describe in greater detail in the chapter on validity in Section 5.6, (random) measurement error weakens (or attenuates) the association between variables."
-   },
-   {
-    "title": "Manning (1978). The Role of Testing in Affirmative Action.",
-    "url": "https://eric.ed.gov/?id=ED202370",
-    "quote": "validity coefficients for five predictors of success in graduate school in nine fields;"
+    "title": "Patterson, Rowett, Hale et al. (2016). The predictive validity of a situational judgement test and multiple-mini interview for entry into postgraduate training in Australia.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4784338/",
+    "quote": "As this is the first analysis of predictive validity, we have adapted a conservative approach to data analysis and have not corrected for restriction of range in the present study; therefore these results are likely to have underestimated the magnitude of relationships between selection …"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -13942,9 +13942,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "1.3 Frequency, Frequency Tables, and Levels of Measurement - Introductory Statistics 2e | OpenStax",
-    "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-3-frequency-frequency-tables-and-levels-of-measurement",
-    "quote": "Data that is measured using a nominal scale is qualitative (categorical)."
+    "title": "categorical scale - APA Dictionary of Psychology",
+    "url": "https://dictionary.apa.org/categorical-scale",
+    "quote": "A sequence of numbers that identifies items as belonging to mutually exclusive categories. For example, a categorical scale for the political party affiliation of a group of Americans might use 1 to denote Republican, 2 to denote Democrat, and 3 to denote Independent."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -14730,7 +14730,7 @@
    {
     "title": "2.1 Genetics and Environment - Lifespan Development | OpenStax",
     "url": "https://openstax.org/books/lifespan-development/pages/2-1-genetics-and-environment",
-    "quote": "As described in 1.2 Themes of Development, heritability estimates indicate the degree to which genetics contribute to individual differences for a trait within a population. A high"
+    "quote": "A high heritability estimate, near 100 percent, indicates that genetic effects explain a lot of variability within a population; a low heritability, closer to 0 percent, indicates that most of the variability is environmental"
    }
   ],
   "checkedAt": "2026-12-22"
@@ -15193,9 +15193,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "formative evaluation - APA Dictionary of Psychology",
-    "url": "https://dictionary.apa.org/formative-evaluation",
-    "quote": "A process intended to improve or guide the development of a program in its early stages through the use of qualitative or quantitative research methodology."
+    "title": "Testing Applications - Albano, Introduction to Educational and Psychological Measurement Using R",
+    "url": "https://github.com/talbano/intro-measurement/blob/master/03-applications.Rmd",
+    "quote": "Thus, formative assessments are designed to inform teaching and form learning."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -15273,7 +15273,7 @@
    {
     "title": "Vaughn, Miciak, Clemens et al. (2024). The critical role of instructional response in defining and identifying students with dyslexia: a case for updating existing definitions.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38526758/",
-    "quote": "We review proposed definitions of dyslexia, evidence for proposed definitional attributes, and emphasize the role of instructional response in identifying students with dyslexia."
+    "quote": "We identify dyslexia as individuals with specific deficits in reading and spelling single words combined with inadequate response to evidence-based instruction."
    }
   ],
   "checkedAt": "2026-12-22"
@@ -17522,9 +17522,9 @@
   "basis": "reference",
   "sources": [
    {
-    "title": "Lo, Li (2005). Content validation on the Work Performance Rating Scale for sheltered workshop workers.",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/16340111/",
-    "quote": "The expert panel agreed that the amended version of the WPRS was related to the concept of job satisfactoriness which could be used to assess the work performance of sheltered workshop workers."
+    "title": "Theory of Work Adjustment - University of Minnesota, Vocational Psychology Research",
+    "url": "https://vpr.psych.umn.edu/theory-work-adjustment",
+    "quote": "Work adjustment is indicated by the satisfaction of the individual with the work environment, and by the satisfaction of the work environment with the individual--by the individual's satisfactoriness"
    }
   ],
   "checkedAt": "2026-12-22"

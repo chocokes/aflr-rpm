@@ -10,7 +10,7 @@ It is a progressive web app (PWA). One codebase runs in the browser on iPhone, i
 
 | Area | What it does |
 |---|---|
-| **Question bank** | 1,500 original questions: Developmental 300, Abnormal 300, Industrial-Organizational 300, Psychological Assessment 600. Each has a topic, difficulty, explanation and references. 1,491 are exam-ready; 9 with a disputed answer key stay out of exams until a person reviews them ([QC report](docs/QC_REPORT.md)). None are official PRC questions. |
+| **Question bank** | 1,500 original questions: Developmental 300, Abnormal 300, Industrial-Organizational 300, Psychological Assessment 600. Each has a topic, difficulty, explanation and references. 1,488 are exam-ready; 12 with a disputed answer key stay out of exams until a person reviews them. Each question shows whether a source supports its answer: 1,353 are Verified, 145 Unverified, 2 Duplicate ([audit](docs/QUESTION_BANK_AUDIT.md)). Only verified ones enter the mock board exam. No human expert has reviewed them, and none are official PRC questions. |
 | **Lessons** | 47 lessons across the four subjects, each showing its review status. |
 | **Examinations** | 9 modes: Random, Sequential, Subject, Topic, Reviewer Import, Weakness-Based, Difficult Questions, Custom, and Full Mock Board (PRC subject weights). Timer, autosave and resume, practice feedback, results with explanations. |
 | **Reviewer Import Examination** | Exams built only from the questions you saved from your own reviewers (one or several), exactly as saved: same wording, choices in their original order, answer key and explanation. Scored exams use only answer keys you verified; questions with unverified keys are available only as unscored practice, clearly marked and never counted. Works offline, no AI. |
@@ -89,6 +89,9 @@ docs/               deployment, environment, rollback, testing report, limitatio
 - [Rollback guide](docs/ROLLBACK.md)
 - [Testing report](docs/TESTING_REPORT.md): what was tested and the results
 - [Known limitations and blockers](docs/KNOWN_LIMITATIONS.md)
+- [Complete QA report](AFLR_RPM_COMPLETE_QA_REPORT.md)
+- [Final QA report: testing, question bank audit, board exam alignment](docs/FINAL_QA_REPORT.md)
+- [Question bank audit](docs/QUESTION_BANK_AUDIT.md), [corrections](docs/QUESTION_BANK_CORRECTIONS.md), [questions for review](docs/QUESTIONS_FOR_REVIEW.md), [coverage](docs/TOS_COVERAGE.md)
 - [Question bank QC report](docs/QC_REPORT.md)
 - [HIMMEL persona](docs/HIMMEL_PERSONA.md) and [3D avatar](docs/HIMMEL_AVATAR.md)
 

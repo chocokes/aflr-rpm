@@ -1030,7 +1030,7 @@ AI checkers: A, B (key B).
 
 Author's note: Key re-checked: hiring only high scorers restricts the range of test scores, which weakens the correlation, so the test's validity is underestimated. One checker chose overestimate.
 
-Source: 4 Reliability – Principles of Psychological Assessment, https://isaactpetersen.github.io/Principles-Psychological-Assessment/reliability.html; Manning (1978). The Role of Testing in Affirmative Action., https://eric.ed.gov/?id=ED202370
+Source: Patterson, Rowett, Hale et al. (2016). The predictive validity of a situational judgement test and multiple-mini interview for entry into postgraduate training in Australia., https://pmc.ncbi.nlm.nih.gov/articles/PMC4784338/
 
 ### PAS-74b89a7cb8
 
