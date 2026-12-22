@@ -142,6 +142,27 @@ export interface Settings {
    * discouraged, anxious or asks; 'on-request' only when the student asks (academic otherwise).
    */
   faithContent?: 'when-helpful' | 'on-request';
+  /** HIMMEL's welcome greeting, once each time the app is opened. */
+  greetingEnabled?: boolean;
+  /** Say the greeting aloud when the browser allows it. */
+  greetingVoice?: boolean;
+  /** 0–1, for the greeting only. */
+  greetingVolume?: number;
+  greetingLanguage?: 'app' | TutorLanguage;
+  /** personal: from the study records; encouraging: warm, few facts; simple: the time of day and the name. */
+  greetingStyle?: 'personal' | 'encouraging' | 'simple';
+  /** Make a flashcard from every question answered incorrectly in a scored exam. */
+  autoFlashcards?: boolean;
+  /** My Study Planner. */
+  planAuto?: boolean;
+  /** 0 Sunday … 6 Saturday, 7 no rest day. */
+  planRestDay?: number;
+  /** Preferred length of one task, in minutes. */
+  planSessionMinutes?: number;
+  /** "HH:MM": gives planned tasks a time of day, so reminders can work. */
+  planStartTime?: string;
+  /** Let HIMMEL see a short summary of the study results in chat, also with online AI services. */
+  shareProgress?: boolean;
 }
 
 export type ExamMode =
@@ -214,8 +235,12 @@ export interface ExamAttempt {
   startedAt: string;
   updatedAt: string;
   submittedAt?: string;
+  /** The local calendar date of the submission (yyyy-mm-dd), so a later change of time zone never moves the day. */
+  submittedOn?: string;
   elapsedMs: number;
   result?: ExamResult;
+  /** How each question was marked at submission (null = unanswered), so later corrections to the bank never change past results. */
+  marks?: (boolean | null)[];
   /**
    * Reviewer Import Examination: a read-only copy of the questions as they were when the exam
    * started, so the exam and its results stay complete if the reviewer is later deleted.
@@ -242,7 +267,21 @@ export interface Flashcard {
   back: string;
   subject?: SubjectId;
   topic?: string;
-  source: 'glossary' | 'custom' | 'ai';
+  /** 'mistake' = made automatically from a question answered incorrectly. */
+  source: 'glossary' | 'custom' | 'ai' | 'mistake';
+  /** Cards about a practice question. */
+  questionId?: string;
+  choices?: string[];
+  correctAnswer?: string;
+  /** The examinee's own wrong answers to the question, newest last. */
+  wrongAnswers?: string[];
+  timesMissed?: number;
+  lastMissedAt?: string;
+  explanation?: string;
+  concept?: string;
+  difficulty?: Difficulty;
+  /** The examinee's personal note. */
+  note?: string;
   ease: number;
   interval: number; // days
   reps: number;
@@ -286,12 +325,82 @@ export interface PlannerItem {
   id: string;
   date: string; // yyyy-mm-dd
   title: string;
-  kind: 'study' | 'exam' | 'review' | 'rest';
+  kind: 'study' | 'exam' | 'review' | 'flashcards' | 'rest';
   subject?: SubjectId;
   minutes?: number;
   time?: string; // HH:mm
   done: boolean;
   createdAt: string;
+  doneAt?: string;
+  /** Skipped on purpose: neither pending nor overdue. */
+  skipped?: boolean;
+  /** 'auto' = made by the planner and still as it made it (it may be adjusted as results change). Anything the examinee adds or edits is theirs. */
+  origin?: 'auto' | 'manual';
+  /** Why the planner chose it, in words, from the examinee's own results. */
+  reason?: string;
+  /** What "Start" opens. */
+  task?: StudyTask;
+  /** The date it was first planned for, when it has been moved. */
+  movedFrom?: string;
+}
+
+/** Something the examinee can do in the app right now. Used by the planner, the recommendations and HIMMEL. */
+export type StudyTask =
+  | { type: 'lesson'; lessonId: string }
+  | { type: 'subject'; subject: SubjectId }
+  | { type: 'quiz'; subject: SubjectId; topic?: string; count: number }
+  | { type: 'mistakes'; count: number }
+  | { type: 'flashcards'; subject?: SubjectId; topic?: string }
+  | { type: 'exam'; mode: 'random' | 'mock-board'; count: number }
+  | { type: 'resume'; attemptId: string };
+
+/* ---------- Learning records (schema v3) ---------- */
+
+export interface FlashcardReview {
+  id: string;
+  cardId: string;
+  /** 0 Again, 1 Hard, 2 Good, 3 Easy */
+  rating: 0 | 1 | 2 | 3;
+  at: string;
+  /** Local calendar date (yyyy-mm-dd). */
+  date: string;
+  /** Days until the next review after this one. */
+  interval: number;
+}
+
+export type ReadinessPart = 'subjects' | 'topics' | 'recent' | 'exams' | 'consistency' | 'improvement';
+
+/** One readiness result per local day (the last of that day). */
+export interface ReadinessSnapshot {
+  date: string;
+  score: number;
+  parts: Partial<Record<ReadinessPart, number>>;
+  /** Mastery per subject, 0–100. */
+  subjects: Partial<Record<SubjectId, number>>;
+  answered: number;
+  exams: number;
+  at: string;
+}
+
+export type XpKind = 'exam' | 'flashcards' | 'planner' | 'lesson' | 'improvement' | 'consistency' | 'mastery';
+/** One XP award. The key names what earned it, so nothing can be paid twice. */
+export interface XpEvent { key: string; date: string; kind: XpKind; amount: number; label: string; at: string }
+
+export type BadgeId = 'first-exam' | 'first-100' | 'flashcard-beginner' | 'consistent-learner' | 'seven-day-streak' | 'subject-master' | 'improvement-champion' | 'mock-finisher';
+export interface EarnedBadge { id: BadgeId; earnedAt: string; detail: string }
+
+export interface AnalysisSection { id: 'weaknesses' | 'why' | 'strengths' | 'trend' | 'next' | 'encouragement'; text: string }
+/** HIMMEL's explanation of the calculated weakness analysis, kept for offline reading. */
+export interface SavedAnalysis {
+  id: string;
+  createdAt: string;
+  /** Answers counted when it was written: shows whether there is meaningful new data since. */
+  answered: number;
+  exams: number;
+  language: TutorLanguage;
+  provider: string;
+  model?: string;
+  sections: AnalysisSection[];
 }
 
 /** A question found in an imported reviewer, awaiting the examinee's review. */

@@ -48,6 +48,16 @@ export function defaultSettings(): Settings {
     avatarAllowMetered: false,
     avatarPreviewUnapproved: false,
     kylePanelMinimized: false,
+    greetingEnabled: true,
+    greetingVoice: true,
+    greetingVolume: 0.9,
+    greetingLanguage: 'app',
+    greetingStyle: 'personal',
+    autoFlashcards: true,
+    planAuto: true,
+    planRestDay: 0,
+    planSessionMinutes: 25,
+    shareProgress: false,
   };
 }
 

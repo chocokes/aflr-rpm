@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/db/db';
-import { buildIcs, generatePlan } from './planner';
+import { buildIcs } from './planner';
+import { generatePlan } from './learning/plan';
 import type { PlannerItem } from '@/types';
 
 beforeEach(async () => {

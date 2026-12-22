@@ -51,3 +51,6 @@ export function confidenceScore(card: Flashcard): number | null {
 export function newCard(partial: Pick<Flashcard, 'id' | 'front' | 'back' | 'source'> & Partial<Flashcard>, now = new Date()): Flashcard {
   return { ease: 2.5, interval: 0, reps: 0, lapses: 0, due: now.toISOString(), confidence: [], createdAt: now.toISOString(), ...partial };
 }
+
+/** Made from a question answered incorrectly (cards made with the older "Mistakes" button have the same ids). */
+export const isMistakeCard = (c: Pick<Flashcard, 'source' | 'id'>) => c.source === 'mistake' || c.id.startsWith('q-');

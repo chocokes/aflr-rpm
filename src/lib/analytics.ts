@@ -67,8 +67,26 @@ export function studyStreak(activeDates: Set<string>, today = new Date()): numbe
 export function activeDatesFrom(log: StudyLogEntry[], attempts: ExamAttempt[]): Set<string> {
   const set = new Set<string>();
   for (const l of log) if (l.minutes >= 1 || (l.questions ?? 0) > 0) set.add(l.date);
-  for (const a of attempts) if (a.submittedAt) set.add(localDate(new Date(a.submittedAt)));
+  for (const a of attempts) if (a.submittedAt) set.add(submissionDate(a));
   return set;
+}
+
+/** The local day an exam was submitted: the date recorded then, so travelling to another time zone never moves it. */
+export function submissionDate(a: Pick<ExamAttempt, 'submittedAt' | 'submittedOn'>): string {
+  return a.submittedOn ?? localDate(new Date(a.submittedAt!));
+}
+
+/** The longest run of consecutive study days, and its last day. */
+export function longestStreak(activeDates: Set<string>): { days: number; end: string | null } {
+  let best = { days: 0, end: null as string | null };
+  let run = 0;
+  let prev: string | null = null;
+  for (const d of [...activeDates].sort()) {
+    run = prev && localDate(addDays(parseLocalDate(prev), 1)) === d ? run + 1 : 1;
+    if (run > best.days) best = { days: run, end: d };
+    prev = d;
+  }
+  return best;
 }
 
 export function minutesByDate(log: StudyLogEntry[]): Map<string, number> {

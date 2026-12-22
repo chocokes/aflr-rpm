@@ -1,6 +1,7 @@
 import { db, getMeta, setMeta } from './db';
 import type { Flashcard, Lesson, Question, ReviewOverride } from '@/types';
 import { normalizeText } from '@/lib/utils';
+import { withQuestion } from '@/lib/learning/cards';
 
 export interface ContentManifest {
   version: string;
@@ -99,6 +100,10 @@ export async function ensureContent(onProgress?: ContentProgress): Promise<{ ver
     await db.lessons.clear();
     await db.lessons.bulkPut(lessons);
     await db.flashcards.bulkPut(await glossaryCardsToAdd(lessons));
+    // Cards made from mistakes follow corrections to their questions; their schedule is kept.
+    const byId = new Map(questions.map((q) => [q.id, q]));
+    const linked = await db.flashcards.filter((c) => !!c.questionId && byId.has(c.questionId)).toArray();
+    await db.flashcards.bulkPut(linked.map((c) => withQuestion(c, byId.get(c.questionId!)!)));
     await db.meta.put({ key: 'contentVersion', value: manifest.version });
   });
   invalidateQuestionCache();

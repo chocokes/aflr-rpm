@@ -1,58 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { db, getMeta, setMeta } from '@/db/db';
-import { SUBJECTS } from '@/data/subjects';
-import { subjectPerformance } from '@/lib/analytics';
-import { addDays, localDate, parseLocalDate, uid } from '@/lib/utils';
-import type { PlannerItem, SubjectId } from '@/types';
-
-/* ---------------- Plan generation ---------------- */
-
-/**
- * Builds a study plan for `days` days starting tomorrow. Subjects rotate in proportion to
- * PRC weight, boosted for subjects where the examinee's accuracy is low. One rest day a week.
- */
-export async function generatePlan(opts: { days: number; minutesPerDay: number; restWeekday: number; startDate?: Date; examDate?: string }): Promise<PlannerItem[]> {
-  const stats = await db.questionStats.toArray();
-  const perf = new Map(subjectPerformance(stats).map((s) => [s.subject, s]));
-  const weights = SUBJECTS.map((s) => {
-    const p = perf.get(s.id);
-    const weakness = p && p.total >= 10 ? 1 + Math.max(0, 0.8 - p.accuracy) * 2 : 1.15;
-    return { id: s.id, name: s.name, w: s.prcWeight * weakness };
-  });
-  const total = weights.reduce((n, w) => n + w.w, 0);
-  const credit = new Map<SubjectId, number>(weights.map((w) => [w.id, 0]));
-  const items: PlannerItem[] = [];
-  const start = opts.startDate ?? addDays(new Date(), 1);
-  const exam = opts.examDate ? parseLocalDate(opts.examDate) : null;
-  const now = new Date().toISOString();
-  let studySince = 0;
-  for (let i = 0; i < opts.days; i++) {
-    const d = addDays(start, i);
-    const date = localDate(d);
-    if (exam && d >= exam) break;
-    if (d.getDay() === opts.restWeekday) {
-      items.push({ id: uid('plan'), date, title: 'Rest day — recharge, sleep well, light review only', kind: 'rest', done: false, createdAt: now });
-      continue;
-    }
-    // Weighted round-robin (largest accumulated credit wins).
-    for (const w of weights) credit.set(w.id, credit.get(w.id)! + w.w / total);
-    const pick = [...credit.entries()].sort((a, b) => b[1] - a[1])[0][0];
-    credit.set(pick, credit.get(pick)! - 1);
-    const s = weights.find((w) => w.id === pick)!;
-    const studyMin = Math.round(opts.minutesPerDay * 0.65);
-    items.push({ id: uid('plan'), date, title: `Study ${s.name}: lessons + flashcards`, kind: 'study', subject: pick, minutes: studyMin, done: false, createdAt: now });
-    // Weekly mixed exam: on the last study day before the rest day (after at least 3 study
-    // days), or every 7th study day when no rest day is set.
-    studySince++;
-    const nextIsRest = addDays(d, 1).getDay() === opts.restWeekday;
-    const isWeekEnd = nextIsRest ? studySince >= 3 : studySince >= 7;
-    if (isWeekEnd) studySince = 0;
-    items.push(isWeekEnd
-      ? { id: uid('plan'), date, title: 'Weekly mixed exam (50 items, timed)', kind: 'exam', minutes: opts.minutesPerDay - studyMin, done: false, createdAt: now }
-      : { id: uid('plan'), date, title: `Practice quiz: ${s.name}`, kind: 'review', subject: pick, minutes: opts.minutesPerDay - studyMin, done: false, createdAt: now });
-  }
-  return items;
-}
+import { addDays, localDate, parseLocalDate } from '@/lib/utils';
+import type { PlannerItem } from '@/types';
 
 /* ---------------- Calendar export (.ics) ---------------- */
 
@@ -117,7 +66,7 @@ export function useReminders(enabled: boolean, toast: (msg: string) => void) {
       const now = new Date();
       const hhmm = now.getHours() * 60 + now.getMinutes();
       const due = items.filter((it) => {
-        if (!it.time || it.done || fired.includes(it.id)) return false;
+        if (!it.time || it.done || it.skipped || fired.includes(it.id)) return false;
         const [h, m] = it.time.split(':').map(Number);
         const t = h * 60 + m;
         return hhmm >= t && hhmm - t <= 15;

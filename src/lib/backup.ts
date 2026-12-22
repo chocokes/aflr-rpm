@@ -33,7 +33,7 @@ export type BackupFile = PlainBackup | EncryptedBackup;
 const KEY_FIELD: Record<UserTable, string> = {
   meta: 'key', profile: 'id', settings: 'id', reviewOverrides: 'questionId', attempts: 'id', questionStats: 'questionId',
   flashcards: 'id', notes: 'id', bookmarks: 'id', lessonProgress: 'lessonId', studyLog: 'date', planner: 'id', imports: 'id',
-  chats: 'id', chatMessages: 'id', reviewLog: 'questionId',
+  chats: 'id', chatMessages: 'id', reviewLog: 'questionId', flashcardReviews: 'id', readiness: 'date', xpEvents: 'key', badges: 'id', analyses: 'id',
 };
 
 /* ---------- encoding helpers ---------- */
@@ -179,6 +179,15 @@ export async function restorePayload(p: BackupPayload, mode: 'replace' | 'merge'
         // Append-only event log: an event already on this device (same question, action and time) is skipped.
         const seen = new Set((await db.reviewLog.toArray()).map(reviewKey));
         list = list.filter((r) => !seen.has(reviewKey(r as unknown as ReviewLogEntry))).map(({ id: _id, ...rest }) => rest);
+      }
+      if (mode === 'merge' && name === 'xpEvents') {
+        // The same award on two devices counts once, at the larger amount.
+        const mine = new Map((await db.xpEvents.toArray()).map((e) => [e.key, e.amount]));
+        list = list.filter((r) => Number(r.amount) > (mine.get(String(r.key)) ?? 0));
+      }
+      if (mode === 'merge' && name === 'badges') {
+        const mine = new Set(await db.badges.toCollection().primaryKeys());
+        list = list.filter((r) => !mine.has(r.id as never));
       }
       if (list.length) await db.table(name).bulkPut(list);
     }

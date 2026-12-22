@@ -4,7 +4,8 @@ import { choiceOrders, selectQuestions } from './generator';
 import { scoreAttempt } from './scoring';
 import { answerKeyNotes, eligiblePool, pickReviewerQuestions, reviewerOrder } from './reviewer';
 import { logStudy } from '@/lib/studyTimer';
-import { nowIso, uid } from '@/lib/utils';
+import { cardsFromExam } from '@/lib/learning/cards';
+import { localDate, nowIso, uid } from '@/lib/utils';
 import type { ExamAttempt, ExamConfig, ImportRecord, Question, QuestionStat } from '@/types';
 
 /** Unscored practice (unverified answer keys) never counts towards scores, analytics or weakness stats. */
@@ -107,10 +108,17 @@ export async function submitAttempt(id: string): Promise<ExamAttempt> {
   const qmap = new Map(qs.map((q) => [q.id, q]));
   const result = scoreAttempt(attempt, qmap);
   const now = nowIso();
-  const done: ExamAttempt = { ...attempt, status: 'submitted', submittedAt: now, updatedAt: now, result };
+  const marks = attempt.questionIds.map((qid, i) => {
+    const q = qmap.get(qid);
+    const a = attempt.answers[i];
+    return !q || a == null ? null : a === q.answer;
+  });
+  const done: ExamAttempt = { ...attempt, status: 'submitted', submittedAt: now, submittedOn: localDate(), updatedAt: now, result, marks };
+  // Only from checked answer keys: a card must never teach a wrong answer.
+  const makeCards = isScored(attempt) && (await db.settings.get('app'))?.autoFlashcards !== false;
 
   // The same exam can be open in two tabs: the first submission counts, the second only reads it.
-  const already = await db.transaction('rw', db.attempts, db.questionStats, async () => {
+  const already = await db.transaction('rw', db.attempts, db.questionStats, db.flashcards, async () => {
     const cur = await db.attempts.get(id);
     if (cur?.status === 'submitted' && cur.result) return cur;
     await db.attempts.put(done);
@@ -135,6 +143,7 @@ export async function submitAttempt(id: string): Promise<ExamAttempt> {
       });
     });
     await db.questionStats.bulkPut(updates);
+    if (makeCards) await db.flashcards.bulkPut(cardsFromExam(attempt, qmap, await db.flashcards.toArray(), now).cards);
     return null;
   });
   if (already) return already;
