@@ -93,7 +93,7 @@ export function VoiceSection() {
     const info = describeVoice(v);
     const selected = settings.voiceURI === v.voiceURI;
     return (
-      <li key={v.voiceURI} className={cx('flex items-center gap-2 rounded-xl border px-2.5 py-2', selected ? 'border-[var(--accent)] bg-accent-soft' : 'border-line')}>
+      <div key={v.voiceURI} className={cx('flex items-center gap-2 rounded-xl border px-2.5 py-2', selected ? 'border-[var(--accent)] bg-accent-soft' : 'border-line')}>
         <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-2">
           <input type="radio" name="himmel-voice" className="mt-1 accent-[var(--accent)]" checked={selected} onChange={() => void updateSettings({ voiceURI: v.voiceURI })} />
           <span className="min-w-0">
@@ -102,7 +102,7 @@ export function VoiceSection() {
           </span>
         </label>
         <button className="btn btn-ghost btn-sm shrink-0" onClick={() => preview('device', v)} aria-label={`Preview ${v.name}`} data-testid="voice-preview"><PlayCircle size={16} /> <span className="hidden sm:inline">Preview</span></button>
-      </li>
+      </div>
     );
   };
 
@@ -155,8 +155,8 @@ export function VoiceSection() {
               </div>
             )}
             {savedMissing && <p className="mb-2 text-xs text-warning">The voice you chose isn’t on this device (voices differ between devices), so HIMMEL uses {auto ? `“${auto.name}”` : 'the default voice'} here.</p>}
-            <ul className="flex max-h-80 flex-col gap-1.5 overflow-y-auto pr-1" role="radiogroup" aria-label="HIMMEL's device voice" data-testid="voice-list">
-              <li className={cx('flex items-center gap-2 rounded-xl border px-2.5 py-2', !settings.voiceURI ? 'border-[var(--accent)] bg-accent-soft' : 'border-line')}>
+            <div className="flex max-h-80 flex-col gap-1.5 overflow-y-auto pr-1" role="radiogroup" aria-label="HIMMEL's device voice" data-testid="voice-list">
+              <div className={cx('flex items-center gap-2 rounded-xl border px-2.5 py-2', !settings.voiceURI ? 'border-[var(--accent)] bg-accent-soft' : 'border-line')}>
                 <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-2">
                   <input type="radio" name="himmel-voice" className="mt-1 accent-[var(--accent)]" checked={!settings.voiceURI} onChange={() => void updateSettings({ voiceURI: undefined })} />
                   <span className="min-w-0">
@@ -165,10 +165,10 @@ export function VoiceSection() {
                   </span>
                 </label>
                 <button className="btn btn-ghost btn-sm shrink-0" onClick={() => preview('device', auto)} aria-label="Preview the automatic voice"><PlayCircle size={16} /> <span className="hidden sm:inline">Preview</span></button>
-              </li>
+              </div>
               {males.map(voiceRow)}
               {showAll && others.map(voiceRow)}
-            </ul>
+            </div>
             {others.length > 0 && (
               <label className="mt-2 flex items-center gap-2 text-xs text-muted">
                 <input type="checkbox" className="accent-[var(--accent)]" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} />

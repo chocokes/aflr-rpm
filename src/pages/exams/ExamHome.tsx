@@ -105,7 +105,7 @@ export default function ExamHome() {
         </Card>
       )}
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_26rem]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div className="grid grid-cols-1 content-start gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Examination type" data-tour="exam-modes">
           {MODES.map((m) => (
             <button key={m} role="radio" aria-checked={config.mode === m} onClick={() => pickMode(m)} data-mode={m}
@@ -239,9 +239,9 @@ export default function ExamHome() {
       <Card className="mt-4">
         <h2 className="section-title mb-3 flex items-center gap-2"><History size={18} /> Examination history</h2>
         {history.length === 0 ? <p className="text-sm text-muted">Your submitted exams will appear here.</p> : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto" role="region" aria-label="Examination history" tabIndex={0}>
             <table className="w-full min-w-[36rem] text-left text-sm">
-              <thead className="text-xs text-muted"><tr><th className="py-2 pr-3">Exam</th><th className="pr-3">Date</th><th className="pr-3">Items</th><th className="pr-3">Time</th><th className="pr-3">Score</th><th /></tr></thead>
+              <thead className="text-xs text-muted"><tr><th className="py-2 pr-3">Exam</th><th className="pr-3">Date</th><th className="pr-3">Items</th><th className="pr-3">Time</th><th className="pr-3">Score</th><th><span className="sr-only">Open</span></th></tr></thead>
               <tbody>
                 {history.map((a) => (
                   <tr key={a.id} className="border-t border-line">

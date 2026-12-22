@@ -9,7 +9,7 @@ describe('Markdown', () => {
     const out = html('Compare:\n\n| Theory | Stages | Key idea |\n|---|:---:|---|\n| Piaget | 4 | Schemas |\n| Vygotsky | — | ZPD |');
     expect(out).toContain('<div class="md-table" role="region"');
     expect(out).toContain('tabindex="0"');
-    expect(out).toContain('aria-label="Table with 3 columns (scrolls sideways when wide)"');
+    expect(out).toContain('aria-label="Table: Theory, Stages, Key idea (scrolls sideways when wide)"');
     const cell = (t: string) => `<span class="md-cell">${t}</span>`;
     expect(out).toContain(`<thead><tr><th scope="col">${cell('Theory')}</th><th scope="col">${cell('Stages')}</th><th scope="col">${cell('Key idea')}</th></tr></thead>`);
     expect(out).toContain(`<td>${cell('Vygotsky')}</td><td>${cell('—')}</td><td>${cell('ZPD')}</td>`);

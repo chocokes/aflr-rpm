@@ -168,14 +168,14 @@ export default function ExamTake() {
   const low = remaining != null && remaining < 5 * 60_000;
 
   const Navigator = (
-    <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8 xl:grid-cols-6" role="list" aria-label="Question navigator">
+    <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8 xl:grid-cols-6" role="group" aria-label="Question navigator">
       {attempt.questionIds.map((id, i) => {
         const ans = attempt.answers[i] != null;
         const mk = attempt.marked[i];
         const qq = questions.get(id);
         const wrong = attempt.config.instantFeedback && ans && qq && attempt.answers[i] !== qq.answer;
         return (
-          <button key={id} role="listitem" onClick={() => go(i)} aria-label={`Question ${i + 1}${ans ? ', answered' : ''}${mk ? ', marked for review' : ''}`} aria-current={i === idx ? 'step' : undefined}
+          <button key={id} onClick={() => go(i)} aria-label={`Question ${i + 1}${ans ? ', answered' : ''}${mk ? ', marked for review' : ''}`} aria-current={i === idx ? 'step' : undefined}
             className={cx('relative h-9 rounded-lg border text-xs font-semibold', i === idx ? 'border-accent bg-brand text-white' : wrong ? 'border-transparent bg-danger-soft text-danger' : ans ? 'border-transparent bg-accent-soft text-accent' : 'border-line bg-surface-soft text-muted')}>
             {i + 1}
             {mk && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-warning" aria-hidden />}
@@ -187,13 +187,16 @@ export default function ExamTake() {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-4">
+      <h1 className="sr-only">{attempt.config.title}</h1>
       <div className="glass exam-bar sticky top-[5.25rem] z-20 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
         <div className="min-w-0">
           <div className="truncate text-sm font-semibold">{attempt.config.title}</div>
           <div className="text-xs text-muted">Question {idx + 1} of {total} · {counts.answered} answered{counts.marked ? ` · ${counts.marked} marked` : ''}</div>
         </div>
+        {/* Said once a minute near the end, not every second. */}
+        <span className="sr-only" role="status">{low && remaining != null ? `${Math.ceil(remaining / 60_000)} ${Math.ceil(remaining / 60_000) === 1 ? 'minute' : 'minutes'} left` : ''}</span>
         <div className="flex items-center gap-2">
-          <span className={cx('chip', low ? 'chip-danger' : 'chip-muted')} role="timer" aria-live={low ? 'polite' : 'off'}>
+          <span className={cx('chip', low ? 'chip-danger' : 'chip-muted')} role="timer" aria-live="off">
             <Clock size={13} aria-hidden /> {remaining != null ? formatDuration(remaining) : formatDuration(elapsed)}
           </span>
           <button className="btn btn-sm xl:hidden" onClick={() => setNavOpen(true)} aria-label="Open question navigator"><Grid3x3 size={15} /></button>
@@ -257,7 +260,7 @@ export default function ExamTake() {
               <button className={cx('btn btn-sm', attempt.marked[idx] && 'bg-warning-soft text-warning')} onClick={toggleMark} aria-pressed={attempt.marked[idx]}>
                 <Flag size={15} /> {attempt.marked[idx] ? 'Marked' : 'Mark for review'}
               </button>
-              <button className="btn btn-sm" aria-pressed={bookmarks.has(q.id)} onClick={async () => {
+              <button className="btn btn-sm" aria-label="Save this question" aria-pressed={bookmarks.has(q.id)} onClick={async () => {
                 const on = await toggleBookmark('question', q.id);
                 setBookmarks((s) => { const n = new Set(s); if (on) n.add(q.id); else n.delete(q.id); return n; });
               }}>{bookmarks.has(q.id) ? <BookmarkCheck size={15} className="text-accent" /> : <Bookmark size={15} />}<span className="hidden sm:inline">Save</span></button>

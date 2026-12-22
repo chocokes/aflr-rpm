@@ -290,7 +290,7 @@ body::after {
   .icon-orb-cyan { --from: #34bdf6; --to: #4f63f5; --orb-glow: rgba(56, 189, 248, 0.55); }
 
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; max-width: 100%;
     min-height: 2.75rem; padding: 0.55rem 1.05rem; border-radius: 0.95rem;
     font-weight: 600; font-size: 0.925rem; line-height: 1.2;
     border: 1px solid var(--glass-border-soft); background: var(--glass-soft-fill); color: var(--text);
@@ -330,7 +330,7 @@ body::after {
     display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px;
     font-size: 0.75rem; font-weight: 600; background: var(--accent-soft); color: var(--accent-on-bg);
     border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-    white-space: nowrap;
+    white-space: nowrap; max-width: 100%;
   }
   /* For names that can be long: the text takes a second line instead of leaving the screen. */
   .chip-wrap { max-width: 100%; white-space: normal; overflow-wrap: anywhere; border-radius: 0.9rem; }

@@ -96,8 +96,9 @@ function Table({ rows, header }: { rows: string[][]; header: boolean }) {
   const pad = (r: string[]) => (r.length < cols ? [...r, ...Array<string>(cols - r.length).fill('')] : r);
   const head = header ? rows[0] : undefined;
   const body = header ? rows.slice(1) : rows;
+  const about = head ? `Table: ${pad(head).map((c) => c.replace(/[*_`]/g, '').trim()).filter(Boolean).join(', ')}` : `Table with ${cols} columns`;
   return (
-    <div className="md-table" role="region" aria-label={`Table with ${cols} columns (scrolls sideways when wide)`} tabIndex={0} data-testid="md-table">
+    <div className="md-table" role="region" aria-label={`${about} (scrolls sideways when wide)`} tabIndex={0} data-testid="md-table">
       <table>
         {head && <thead><tr>{pad(head).map((c, j) => <th key={j} scope="col"><span className="md-cell">{inline(c)}</span></th>)}</tr></thead>}
         <tbody>{body.map((r, ri) => <tr key={ri}>{pad(r).map((c, j) => <td key={j}><span className="md-cell">{inline(c)}</span></td>)}</tr>)}</tbody>

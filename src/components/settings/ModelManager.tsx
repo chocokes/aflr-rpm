@@ -137,7 +137,7 @@ export function ModelManager() {
                     {loaded && <span className="chip">Loaded</span>}
                   </div>
                   <p className="text-xs text-muted">{m.note}</p>
-                  <p className="text-xs text-faint">Languages: {m.languages} · License: {m.license} · Source: huggingface.co/{m.repo} @ {m.revision.slice(0, 8)}</p>
+                  <p className="break-words text-xs text-faint [overflow-wrap:anywhere]">Languages: {m.languages} · License: {m.license} · Source: huggingface.co/{m.repo} @ {m.revision.slice(0, 8)}</p>
                   <p className="text-xs text-faint">Download: {size ? formatBytes(size) : '…'} for the {backend === 'webgpu' ? 'WebGPU' : 'CPU'} engine (model + runtime){rec?.lastLoadMs ? ` · last load ${Math.round(rec.lastLoadMs / 1000)} s` : ''}{rec?.lastLoadOk === false ? ' · last load failed on this device' : ''}</p>
                   {rec?.error && <p className="mt-1 text-xs text-danger">{rec.error}</p>}
                 </div>

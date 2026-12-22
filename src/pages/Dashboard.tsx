@@ -212,7 +212,7 @@ function TodayPlan({ data, today, onPractice }: { data: LearningData; today: str
   );
   return (
     <Card data-testid="today-plan">
-      <div className="mb-3 flex items-center justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="section-title">Today’s study plan</h2>
         <Link to="/planner" className="link-tap shrink-0 text-sm font-semibold text-accent hover:underline">Open planner</Link>
       </div>
@@ -242,7 +242,7 @@ function LevelLine({ streak }: { streak: number }) {
   const level = levelFor(xp);
   return (
     <Card data-testid="dashboard-level">
-      <div className="mb-2 flex items-center justify-between gap-2">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <h2 className="section-title">Level {level.level}</h2>
         <Link to="/achievements" className="link-tap text-sm font-semibold text-accent hover:underline">Achievements</Link>
       </div>

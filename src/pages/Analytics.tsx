@@ -122,7 +122,7 @@ export default function Analytics() {
           <Card className="lg:col-span-2">
             <h2 className="section-title mb-3">Topic performance</h2>
             {topics.length === 0 ? <p className="text-sm text-muted">Topics appear after 3+ answers each.</p> : (
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto" role="region" aria-label="Topic performance" tabIndex={0}>
                 <table className="w-full min-w-[32rem] text-left text-sm">
                   <thead className="text-xs text-muted"><tr><th className="py-2 pr-3">Topic</th><th className="pr-3">Subject</th><th className="pr-3">Answers</th><th className="pr-3">Accuracy</th></tr></thead>
                   <tbody>
@@ -178,7 +178,8 @@ function ReadinessHistory({ data }: { data: LearningData }) {
           </div>
         )}
         {rows.length > 0 && (
-          <table className="w-full self-center text-left text-sm">
+          <div className="relative min-w-0 self-center overflow-x-auto" role="region" aria-label="Mastery by subject" tabIndex={0}>
+          <table className="w-full text-left text-sm">
             <caption className="pb-2 text-left text-xs text-muted">Estimated mastery by subject</caption>
             <thead className="text-xs text-muted"><tr><th className="py-1.5 pr-2">Subject</th>{since && <th className="pr-2">{formatDate(`${since}T00:00:00`, { month: 'short', day: 'numeric' })}</th>}<th className="pr-2">Now</th>{since && <th>Change</th>}</tr></thead>
             <tbody>
@@ -192,6 +193,7 @@ function ReadinessHistory({ data }: { data: LearningData }) {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
     </Card>

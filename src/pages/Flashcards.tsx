@@ -179,8 +179,8 @@ function ReviewSession({ due, all, marked }: { due: Flashcard[]; all: Flashcard[
         <span className="flex items-center gap-2">{done} reviewed <BookmarkButton id={card.id} on={marked.has(card.id)} /></span>
       </div>
       <div className="flip-scene">
-        <button className={cx('flip-card block h-80 w-full sm:h-[22rem]', flipped && 'is-flipped')} onClick={() => setFlipped((f) => !f)} aria-label={flipped ? 'Show question side' : 'Reveal answer'} aria-live="polite">
-          <div className="flip-face glass flex flex-col items-center justify-center gap-3 p-5 text-center sm:p-6">
+        <button className={cx('flip-card block h-80 w-full sm:h-[22rem]', flipped && 'is-flipped')} onClick={() => setFlipped((f) => !f)} aria-live="polite">
+          <div aria-hidden={flipped} className="flip-face glass flex flex-col items-center justify-center gap-3 p-5 text-center sm:p-6">
             <span className="flex max-w-full flex-wrap justify-center gap-1.5">
               <span className="chip chip-wrap chip-muted">{card.subject ? SUBJECT_MAP[card.subject].short : 'General'}{mistake && card.topic ? ` · ${card.topic}` : ''}</span>
               <span className={cx('chip', mistake ? 'chip-danger' : 'chip-muted')}>{mistake ? 'From a mistake' : card.source === 'ai' ? 'AI-generated' : card.source === 'glossary' ? 'Glossary' : 'My card'}</span>
@@ -189,7 +189,7 @@ function ReviewSession({ due, all, marked }: { due: Flashcard[]; all: Flashcard[
             <span className="max-h-52 overflow-y-auto text-base font-semibold sm:text-lg">{card.front}</span>
             <span className="text-xs text-muted">Tap or press Space to flip</span>
           </div>
-          <div className="flip-face flip-back glass-strong flex flex-col items-center justify-center gap-3 p-5 text-center sm:p-6">
+          <div aria-hidden={!flipped} className="flip-face flip-back glass-strong flex flex-col items-center justify-center gap-3 p-5 text-center sm:p-6">
             {mistake && card.correctAnswer ? (
               <span className="flex max-h-full flex-col gap-2 overflow-y-auto text-left text-sm sm:text-base" data-testid="card-answer">
                 <span className="rounded-xl bg-success-soft px-3 py-2"><b>Answer:</b> {card.correctAnswer}</span>
@@ -216,7 +216,7 @@ function ReviewSession({ due, all, marked }: { due: Flashcard[]; all: Flashcard[
       ) : (
         <button className="btn btn-primary" onClick={() => setFlipped(true)}>Show answer</button>
       )}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <button className="btn btn-sm" onClick={() => move(-1)} disabled={pos === 0}><ChevronLeft size={15} /> Previous</button>
         <p className="text-center text-xs text-muted">Card {pos + 1} of {queue.length} · Confidence: {conf == null ? 'new' : `${conf}%`}<span className="hidden sm:inline"> · Keys 1–4 rate after flipping, ← → move</span></p>
         <button className="btn btn-sm" onClick={() => move(1)} disabled={pos >= queue.length - 1}>Next <ChevronRight size={15} /></button>

@@ -139,7 +139,7 @@ export default function Planner() {
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2">
-          <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="section-title">Week of {formatDate(`${week}T00:00:00`, { month: 'short', day: 'numeric' })}</h2>
             <div className="flex items-center gap-1">
               {week !== weekStart() && <button className="btn btn-sm btn-ghost" onClick={() => showWeek(weekStart())}>This week</button>}
@@ -155,11 +155,11 @@ export default function Planner() {
               const rest = !tasks.length && all.some((it) => it.kind === 'rest');
               return (
                 <button key={d} aria-pressed={day === d} onClick={() => setDay(d)}
-                  aria-label={`${longDay(d)}: ${rest ? 'rest day' : tasks.length ? `${done} of ${tasks.length} tasks done` : 'nothing planned'}${d === today ? ', today' : ''}`}
-                  className={cx('glass-soft glass-interactive flex min-h-[4.5rem] min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 text-center', day === d && 'ring-2 ring-accent')}>
+                  className={cx('glass-soft glass-interactive relative flex min-h-[4.5rem] min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 text-center', day === d && 'ring-2 ring-accent')}>
                   <span className={cx('text-[0.7rem] font-semibold', d === today ? 'text-accent' : 'text-muted')}>{formatDate(`${d}T00:00:00`, { weekday: 'short' })}</span>
                   <span className="text-base font-bold leading-none">{Number(d.slice(8))}</span>
                   <span className={cx('text-[0.7rem] leading-none', tasks.length > 0 && done === tasks.length ? 'font-bold text-success' : 'text-muted')}>{rest ? 'Rest' : tasks.length ? `${done}/${tasks.length}` : '–'}</span>
+                  <span className="sr-only">{longDay(d)}: {rest ? 'rest day' : tasks.length ? `${done} of ${tasks.length} tasks done` : 'nothing planned'}{d === today ? ', today' : ''}</span>
                 </button>
               );
             })}

@@ -114,7 +114,7 @@ function StudyCalendar({ active, minutes, today }: { active: Set<string>; minute
     <Card className="lg:col-span-2" data-testid="study-calendar">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-x-2">
         <h2 className="section-title">Study calendar</h2>
-        <div className="-mr-2 flex items-center">
+        <div className="flex flex-wrap items-center sm:-mr-2">
           <button className="btn btn-sm btn-ghost btn-icon" aria-label="Previous month" onClick={() => step(-1)}><ChevronLeft size={18} /></button>
           <span className="min-w-28 whitespace-nowrap text-center text-sm font-semibold" aria-live="polite">{formatDate(first.toISOString(), { month: 'long', year: 'numeric' })}</span>
           <button className="btn btn-sm btn-ghost btn-icon" aria-label="Next month" disabled={month >= today.slice(0, 7)} onClick={() => step(1)}><ChevronRight size={18} /></button>

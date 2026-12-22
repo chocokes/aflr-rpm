@@ -128,7 +128,7 @@ export function HimmelAvatar3D({ size = 96, framing = 'portrait', bindSpeech = f
   return (
     <div
       ref={ref}
-      role="img"
+      role={status.mode === 'consent' ? 'group' : 'img'}
       aria-label={label}
       data-avatar-mode={status.mode}
       className={cx('relative shrink-0 overflow-hidden', round && 'himmel-disc rounded-full ring-2 ring-accent/50 shadow-[var(--shadow-glow)]', size === 'fill' && 'h-full w-full', className)}

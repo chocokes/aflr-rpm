@@ -52,7 +52,7 @@ export function ProgressBar({ value, label, className }: { value: number; label?
   );
 }
 
-export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; title: string; body?: ReactNode; action?: ReactNode }) {
+export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; title: ReactNode; body?: ReactNode; action?: ReactNode }) {
   return (
     <div className="glass-soft flex flex-col items-center gap-2 px-6 py-10 text-center">
       {icon && <div className="mb-1 text-accent" aria-hidden>{icon}</div>}

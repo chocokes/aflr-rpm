@@ -44,7 +44,7 @@ export function ReadinessCard({ data, className }: { data: LearningData; classNa
   const next = recommend(data, 1)[0];
   return (
     <Card className={className} data-testid="readiness-card" data-tour="readiness">
-      <div className="mb-3 flex items-center justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="section-title">RPm Readiness Score</h2>
         <button className="btn btn-sm btn-ghost -mr-2 shrink-0 !gap-1 !px-2" onClick={() => setHow(true)}><Info size={15} /> How it works</button>
       </div>

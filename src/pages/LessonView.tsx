@@ -75,7 +75,7 @@ export default function LessonView() {
         <p className="mt-2 text-muted">{lesson.summary}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           <LessonStatusChip status={lesson.status} reviewer={lesson.reviewer} />
-          {lesson.topics.map((t) => <span key={t} className="chip">{t}</span>)}
+          {lesson.topics.map((t) => <span key={t} className="chip chip-wrap">{t}</span>)}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <button className={completed ? 'btn' : 'btn btn-primary'} onClick={async () => { await setLessonComplete(lesson.id, lesson.subject, !completed); toast(completed ? 'Marked as not complete' : 'Lesson completed — nice work!', 'success'); }}>
