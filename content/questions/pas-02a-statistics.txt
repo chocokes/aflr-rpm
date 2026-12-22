@@ -41,7 +41,7 @@ Assigning numbers to sports positions, such as 1 = goalkeeper and 2 = defender, 
 
 ::M | Scales of measurement | Explain why ratio statements about IQ are invalid
 Why is it inappropriate to say that an IQ of 140 represents twice as much intelligence as an IQ of 70?
-+ The IQ scale has no true zero point, so ratio statements are not meaningful.
++ The IQ scale has no true zero point.
 - IQ is measured on a nominal scale.
 - IQ tests are too unreliable to compare scores.
 - An IQ of 140 is beyond the range of most tests.
@@ -91,7 +91,7 @@ A test that is far too difficult for a group produces a floor effect. The result
 - scores are spread evenly across the entire range
 - the mean, median and mode are all equal
 = With a floor effect most examinees score near the minimum, and only a few obtain higher scores, creating a tail to the right.
-~ The second option describes a ceiling effect; a floor effect produces neither a uniform nor a symmetric distribution.
+~ Scores piled up at the high end with a tail toward low scores describe a ceiling effect; a floor effect produces neither a uniform nor a symmetric distribution.
 
 ::E | Variability | Compute the range
 The range of the scores 4, 9, 12, 15 and 20 is:
@@ -212,7 +212,7 @@ In the stanine system, approximately what percentage of a normal distribution fa
 
 ::M | Percentiles | Interpret a percentile rank
 A percentile rank of 80 means that the examinee:
-+ scored at or above about 80% of the people in the norm group
++ scored at or above about 80% of the norm group
 - answered 80% of the items correctly
 - is ranked 80th in the norm group
 - obtained a z score of 0.80
@@ -221,7 +221,7 @@ A percentile rank of 80 means that the examinee:
 
 ::D | Percentiles | Explain the unequal units of percentile ranks
 Why can differences in percentile ranks be misleading near the middle of a normal distribution?
-+ Percentile units are unequal, so a small raw-score difference near the mean produces a large change in percentile rank.
++ Percentile units are unequal, so a small raw-score difference looks large.
 - Percentile ranks form an interval scale with equal units.
 - Percentile ranks cannot be computed for scores near the mean.
 - Percentile ranks are identical to z scores.
@@ -293,7 +293,7 @@ The point-biserial correlation is used when:
 
 ::D | Correlation | Distinguish the biserial from the point-biserial correlation
 The biserial correlation differs from the point-biserial correlation because the biserial correlation assumes that the dichotomous variable:
-+ is an artificial dichotomy of an underlying, normally distributed continuous variable
++ is an artificial dichotomy of a continuous variable
 - is a true dichotomy such as biological sex
 - consists of ranks
 - has three or more categories

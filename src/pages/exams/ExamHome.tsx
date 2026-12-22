@@ -150,7 +150,7 @@ export default function ExamHome() {
               <ul className="grid grid-cols-2 gap-1 text-muted">
                 {Object.entries(mockBoardDistribution(config.count)).map(([s, n]) => <li key={s}>{SUBJECT_MAP[s as SubjectId].short}: <b className="text-ink">{n}</b></li>)}
               </ul>
-              <p className="mt-2 text-xs text-muted">Passing follows RA 10029 §18: weighted average ≥ 75% and no subject below 60%. The real exam is 3 hours per subject; the full mock uses one combined timer.</p>
+              <p className="mt-2 text-xs text-muted">Passing follows RA 10029 §18: weighted average ≥ 75% and no subject below 60%. The real exam is 3 hours per subject; the full mock uses one combined timer. The mock uses only built-in questions whose answer was verified against a reference or by calculation. It is practice, not an official PRC examination.</p>
             </div>
           )}
 

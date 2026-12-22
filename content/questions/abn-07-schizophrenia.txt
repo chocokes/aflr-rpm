@@ -11,12 +11,12 @@ A man firmly believes that the government has implanted a chip in his teeth to r
 - hallucination
 - negative symptom
 - compulsion
-= Delusions are fixed beliefs that are not amenable to change in light of conflicting evidence; this example is persecutory and also involves thought broadcasting themes.
+= Delusions are fixed beliefs that are not amenable to change in light of conflicting evidence; this example is a persecutory delusion that includes the belief that others are reading his thoughts.
 ~ A hallucination is a perception without a stimulus; negative symptoms are reductions in normal functions; compulsions are repetitive behaviors.
 
 ::E | Positive symptoms | Identify the most common hallucination
 In schizophrenia, the most common type of hallucination is:
-+ auditory, typically hearing voices
++ auditory
 - visual
 - olfactory
 - tactile
@@ -43,7 +43,7 @@ When asked how he is feeling, a patient replies, "I'm fine, fine like the dining
 
 ::E | Catatonia | Recognize catatonic features
 A patient remains in a rigid, unusual posture for hours, does not speak and allows the examiner to move his arm into a new position, where it stays. These features indicate:
-+ catatonia, including posturing, mutism and waxy flexibility
++ catatonia
 - tardive dyskinesia
 - a dissociative fugue
 - conversion paralysis
@@ -52,25 +52,25 @@ A patient remains in a rigid, unusual posture for hours, does not speak and allo
 
 ::E | Biological factors | State the dopamine hypothesis
 The classic dopamine hypothesis of schizophrenia was supported by the observation that:
-+ drugs that block dopamine receptors reduce positive symptoms, while drugs that increase dopamine activity, such as amphetamines, can produce psychotic symptoms
++ drugs that block dopamine receptors reduce positive symptoms
 - people with schizophrenia have no dopamine in the brain
 - serotonin-blocking drugs cure all symptoms
 - schizophrenia is caused solely by low GABA
-= The effectiveness of D2-blocking antipsychotics and the psychosis-inducing effects of dopamine agonists suggested excess dopamine activity; the hypothesis has since been refined to involve specific pathways and other neurotransmitters.
+= The effectiveness of D2-blocking antipsychotics and the psychosis-inducing effects of dopamine agonists suggested excess dopamine activity; the hypothesis has since been refined to involve specific pathways and other neurotransmitters. In full: Drugs that block dopamine receptors reduce positive symptoms, while drugs that increase dopamine activity, such as amphetamines, can produce psychotic symptoms.
 ~ Dopamine is present, though its regulation may be abnormal; serotonin and GABA explanations alone do not account for these findings.
 
 ::E | Schizophrenia | Recall the duration criterion
 For a diagnosis of schizophrenia, continuous signs of the disturbance must persist for at least:
-+ six months, including at least one month of active-phase symptoms (less if successfully treated)
++ six months
 - two weeks
 - one month in total
 - two years
-= The six-month period can include prodromal and residual phases; this duration distinguishes schizophrenia from schizophreniform and brief psychotic disorders.
+= The six-month period can include prodromal and residual phases; this duration distinguishes schizophrenia from schizophreniform and brief psychotic disorders. In full: Six months, including at least one month of active-phase symptoms (less if successfully treated).
 ~ One month of active symptoms alone is insufficient; two weeks and two years are not the schizophrenia criteria.
 
 ::E | Brief psychotic disorder | Identify brief psychotic disorder
 After the sudden death of her husband, a woman with no prior psychiatric history begins hearing voices and talking incoherently. Ten days later, her symptoms disappear completely and she returns to her usual functioning. The most likely diagnosis is:
-+ brief psychotic disorder, with marked stressor
++ brief psychotic disorder
 - schizophrenia
 - schizophreniform disorder
 - delusional disorder
@@ -169,7 +169,7 @@ Which structural brain finding has been reported most consistently in groups of 
 
 ::M | Sociocultural factors | Distinguish social causation and social drift
 Schizophrenia is more common in lower socioeconomic groups. The social drift hypothesis explains this by proposing that:
-+ the disorder's effects on functioning cause people to drift downward in socioeconomic status
++ the disorder's effects cause people to drift downward in status
 - the stresses of poverty cause schizophrenia
 - people in poverty receive more accurate diagnoses
 - schizophrenia is caused by urban pollution alone
@@ -178,11 +178,11 @@ Schizophrenia is more common in lower socioeconomic groups. The social drift hyp
 
 ::M | Cognitive deficits | Identify the role of cognitive impairment
 Which statement about cognitive impairments in schizophrenia, such as deficits in attention, working memory and executive function, is accurate?
-+ They are common, often present before the first psychotic episode, and strongly predict everyday functioning
++ They are common and strongly predict everyday functioning
 - They appear only during hallucinations
 - They are fully corrected by antipsychotic medication
 - They are rare and unimportant for outcome
-= Cognitive deficits are a core feature of schizophrenia; they predict social and occupational outcome better than positive symptoms do, and antipsychotics improve them little.
+= Cognitive deficits are a core feature of schizophrenia; they predict social and occupational outcome better than positive symptoms do, and antipsychotics improve them little. In full: They are common, often present before the first psychotic episode, and strongly predict everyday functioning.
 ~ They persist outside acute episodes, are not corrected by medication and are common and important.
 
 ::M | Disorganized thinking | Identify clang associations
@@ -196,38 +196,38 @@ A patient says, "I'm the king, the sting, the ring, the thing that will sing." C
 
 ::D | Biological factors | Relate dopamine pathways to symptoms
 Current versions of the dopamine hypothesis propose that positive and negative symptoms of schizophrenia reflect different dopamine abnormalities. Which pattern is proposed?
-+ Excess dopamine activity in the mesolimbic pathway for positive symptoms, and reduced dopamine activity in the mesocortical pathway to the prefrontal cortex for negative and cognitive symptoms
++ Excess mesolimbic activity for positive symptoms and reduced mesocortical activity for negative symptoms
 - Reduced mesolimbic activity for positive symptoms and excess mesocortical activity for negative symptoms
 - Excess dopamine everywhere in the brain for all symptoms
 - No dopamine involvement in any symptoms
 = This regional model helps explain why D2-blocking drugs reduce positive symptoms but do little for negative symptoms; blockade of the nigrostriatal pathway produces movement side effects.
-~ The second option reverses the pattern; dopamine changes are regional rather than global; dopamine is clearly involved.
+~ Reduced mesolimbic and excess mesocortical activity reverses the pattern; dopamine changes are regional rather than global; dopamine is clearly involved.
 
 ::D | Biological factors | Explain the glutamate hypothesis
 The glutamate hypothesis of schizophrenia is supported by the finding that:
-+ drugs that block NMDA glutamate receptors, such as PCP and ketamine, produce both positive and negative symptoms in healthy people
++ drugs that block NMDA receptors can produce psychotic symptoms
 - glutamate is the main inhibitory neurotransmitter
 - SSRIs cure schizophrenia by raising glutamate
 - glutamate is absent from the prefrontal cortex
-= Because NMDA antagonists can mimic the full range of symptoms, reduced NMDA receptor function has been proposed as a factor in schizophrenia, possibly interacting with dopamine abnormalities.
+= Because NMDA antagonists can mimic the full range of symptoms, reduced NMDA receptor function has been proposed as a factor in schizophrenia, possibly interacting with dopamine abnormalities. In full: Drugs that block NMDA glutamate receptors, such as PCP and ketamine, produce both positive and negative symptoms in healthy people.
 ~ Glutamate is the main excitatory neurotransmitter; SSRIs act on serotonin; glutamate is abundant in the cortex.
 
 ::D | Environmental risk factors | Identify prenatal and developmental risks
 Which set of factors has been associated with an increased risk of schizophrenia?
-+ Maternal infection or famine during pregnancy, obstetric complications involving oxygen deprivation, advanced paternal age and heavy cannabis use in adolescence
++ Prenatal infection, obstetric complications and heavy adolescent cannabis use
 - High birth weight, breastfeeding and early reading
 - Being born in summer, having older siblings and attending private school
 - Regular exercise and a Mediterranean diet in adolescence
-= These environmental factors appear to interact with genetic vulnerability, consistent with a neurodevelopmental model of schizophrenia; each increases risk modestly.
+= These environmental factors appear to interact with genetic vulnerability, consistent with a neurodevelopmental model of schizophrenia; each increases risk modestly. In full: Maternal infection or famine during pregnancy, obstetric complications involving oxygen deprivation, advanced paternal age and heavy cannabis use in adolescence.
 ~ The other factors have not been established as risk factors for schizophrenia.
 
 ::D | DSM-5-TR changes | Recognize the handling of shared delusions
 DSM-IV's "shared psychotic disorder" (folie à deux) is not a separate diagnosis in DSM-5-TR. A person who adopts the delusion of a partner with delusional disorder is now classified as:
-+ other specified schizophrenia spectrum and other psychotic disorder (delusional symptoms in the partner of an individual with delusional disorder), unless criteria for delusional disorder are met
++ other specified schizophrenia spectrum and other psychotic disorder
 - having schizotypal personality disorder
 - having a dissociative disorder
 - having no mental health concern at all
-= DSM-5 removed shared psychotic disorder; if the partner meets criteria for delusional disorder, that diagnosis is made; otherwise the "other specified" category is used.
+= DSM-5 removed shared psychotic disorder. If the person meets criteria for delusional disorder, that diagnosis is made; otherwise the "other specified" category is used. DSM-5 called this example "delusional symptoms in partner of individual with delusional disorder"; DSM-5-TR renamed it because the relationship need not be romantic and the other person need not have delusional disorder. In full: Other specified schizophrenia spectrum and other psychotic disorder (delusional symptoms in the context of relationship with an individual with prominent delusions), unless criteria for delusional disorder are met.
 ~ Schizotypal personality disorder and dissociative disorders do not describe adopting a partner's delusion, and the problem may still warrant clinical attention.
 
 ::D | Psychosis risk | Identify attenuated psychosis syndrome
@@ -250,27 +250,27 @@ Adding family psychoeducation and skills training to medication for schizophreni
 
 ::D | History of schizophrenia | Identify Bleuler's contribution
 Eugen Bleuler, who coined the term "schizophrenia," emphasized fundamental symptoms often summarized as the "four As." Which set lists them?
-+ Associations (loosening), affect (blunted or inappropriate), ambivalence and autism (withdrawal into an inner world)
++ Associations, affect, ambivalence and autism
 - Anxiety, anger, aggression and amnesia
 - Apathy, agitation, anorexia and alcohol use
 - Attention, arousal, awareness and anhedonia
-= Bleuler saw a "splitting" of psychic functions (not multiple personalities) as central; Kraepelin had earlier emphasized a deteriorating course under the term dementia praecox.
+= Bleuler saw a "splitting" of psychic functions (not multiple personalities) as central; Kraepelin had earlier emphasized a deteriorating course under the term dementia praecox. In full: Associations (loosening), affect (blunted or inappropriate), ambivalence and autism (withdrawal into an inner world).
 ~ The other sets list symptoms of other disorders or general terms, not Bleuler's four As.
 
 ::D | History of schizophrenia | Identify Schneider's first-rank symptoms
 Kurt Schneider proposed "first-rank symptoms" that he considered highly characteristic of schizophrenia. Which set consists of first-rank symptoms?
-+ Hearing voices commenting on one's actions, thought insertion or withdrawal, thought broadcasting and experiences of one's actions being controlled by outside forces
++ Voices commenting on one's actions, thought insertion and thought broadcasting
 - Depressed mood, guilt, weight loss and insomnia
 - Excessive worry, muscle tension and restlessness
 - Grandiosity, decreased need for sleep and pressured speech
-= First-rank symptoms were influential in diagnosis, but research showed that they also occur in other disorders, and DSM-5 removed the special diagnostic weight once given to bizarre delusions and such hallucinations.
+= First-rank symptoms were influential in diagnosis, but research showed that they also occur in other disorders, and DSM-5 removed the special diagnostic weight once given to bizarre delusions and such hallucinations. In full: Hearing voices commenting on one's actions, thought insertion or withdrawal, thought broadcasting and experiences of one's actions being controlled by outside forces.
 ~ The other sets describe depression, generalized anxiety and mania.
 
 ::D | Catatonia | Apply DSM-5-TR's approach to catatonia
 In DSM-5-TR, catatonia is:
-+ diagnosed with the same criteria across contexts and can be associated with schizophrenia, mood disorders or medical conditions, rather than being only a subtype of schizophrenia
++ associated with several disorders, not only schizophrenia
 - a subtype of schizophrenia only
 - a personality disorder
 - diagnosed only in children
-= DSM-5 eliminated schizophrenia subtypes and allows catatonia to be specified with another mental disorder, diagnosed as catatonic disorder due to another medical condition, or recorded as unspecified catatonia; it is common in mood disorders.
+= DSM-5 eliminated schizophrenia subtypes and allows catatonia to be specified with another mental disorder, diagnosed as catatonic disorder due to another medical condition, or recorded as unspecified catatonia; it is common in mood disorders. In full: Diagnosed with the same criteria across contexts and can be associated with schizophrenia, mood disorders or medical conditions, rather than being only a subtype of schizophrenia.
 ~ Catatonia is not limited to schizophrenia, is not a personality disorder and occurs at any age.

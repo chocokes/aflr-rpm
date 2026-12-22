@@ -44,7 +44,7 @@ Freud proposed that overly harsh and early toilet training could lead to an adul
 
 ::M | Freud's psychosexual theory | Explain the resolution of the Oedipus complex
 According to Freud, a boy resolves the Oedipus complex mainly by:
-+ identifying with his father, adopting his values and forming the superego
++ identifying with his father and forming the superego
 - rejecting both parents and turning to peers
 - regressing to the oral stage
 - forming a romantic relationship with a peer
@@ -62,7 +62,7 @@ In Freud's account of girls' development during the phallic stage, which concept
 
 ::E | Freud's psychosexual theory | Describe the latency stage
 In Freud's theory, the latency stage of middle childhood is a period in which:
-+ sexual impulses are repressed and children focus on developing social and intellectual skills
++ sexual impulses are repressed while other skills develop
 - the Oedipus complex first appears
 - pleasure centers on toilet training
 - mature sexual relationships first develop
@@ -85,11 +85,11 @@ A hungry toddler wants to grab a cookie at once but learns to wait until snack t
 - moral principle of the superego toward the pleasure principle of the id
 - latency principle toward the genital principle
 = The id seeks immediate gratification (pleasure principle), whereas the ego works to satisfy the id's needs in realistic, socially acceptable ways and can delay gratification (reality principle).
-~ The shift described is from immediate gratification toward realistic delay, which is the reverse of the second option; the superego is not governed by a "moral principle" toward impulsivity; latency and genital are stages, not principles.
+~ The shift described is from immediate gratification toward realistic delay, so moving from the reality principle to the pleasure principle is the reverse; the superego is not governed by a "moral principle" toward impulsivity; latency and genital are stages, not principles.
 
 ::D | Evaluating psychoanalytic theory | Identify a major criticism of Freud
 Which is a major criticism of Freud's psychosexual theory?
-+ It was based largely on the recollections of adult patients and contains concepts that are difficult to test scientifically
++ Its concepts are difficult to test scientifically
 - It ignored the role of early childhood experience
 - It placed too much emphasis on the influence of culture
 - It proposed that development continues throughout the entire life span
@@ -188,11 +188,11 @@ Erikson's statement that each part of personality has its own time of special as
 
 ::D | Identity development | Define the psychosocial moratorium
 Erikson used the term "psychosocial moratorium" to refer to:
-+ the period society allows adolescents to explore roles and values before making adult commitments
++ a period for adolescents to explore roles before adult commitments
 - a permanent failure to form an identity
 - the stage of old age in which people withdraw from society
 - a legal ban on adolescent employment
-= The psychosocial moratorium is the gap between childhood security and adult autonomy in which adolescents are relatively free to experiment with roles; Marcia later used "moratorium" as the name of one identity status.
+= The psychosocial moratorium is the gap between childhood security and adult autonomy in which adolescents are relatively free to experiment with roles; Marcia later used "moratorium" as the name of one identity status. In full: The period society allows adolescents to explore roles and values before making adult commitments.
 ~ Permanent failure to form an identity resembles identity diffusion; withdrawal in old age is disengagement; the term has no legal meaning in Erikson's theory.
 
 ::M | Identity statuses | Identify identity achievement
@@ -296,11 +296,11 @@ In Freud's theory, the main developmental result of a child's identification wit
 
 ::D | Self-development | Interpret Harter's model of self-esteem
 Susan Harter's research on school-age children found that global self-worth:
-+ rests on several separate self-evaluations, such as scholastic competence, social acceptance and physical appearance, with perceived appearance most strongly related to self-worth
++ rests on several self-evaluations, with perceived appearance the most influential
 - is a single global feeling that cannot be separated into domains
 - is most strongly predicted by athletic skill in every age group
 - does not change between early childhood and adolescence
-= Harter's Self-Perception Profile showed that children evaluate themselves in distinct domains; perceived physical appearance correlates most strongly with global self-worth, particularly in adolescence.
+= Harter's Self-Perception Profile showed that children evaluate themselves in distinct domains; perceived physical appearance correlates most strongly with global self-worth, particularly in adolescence. In full: Rests on several separate self-evaluations, such as scholastic competence, social acceptance and physical appearance, with perceived appearance most strongly related to self-worth.
 ~ Self-esteem is multidimensional rather than unitary; appearance, not athletic skill, is the strongest correlate; self-evaluations become more differentiated and realistic with age.
 
 ::D | Identity development | Apply Phinney's model of ethnic identity
@@ -310,11 +310,11 @@ A Filipino-American adolescent who had never thought much about her heritage beg
 - achieved ethnic identity
 - ethnic identity foreclosure through rejection
 = Phinney described ethnic identity development as moving from an unexamined identity, through a period of search or exploration, to an achieved, secure ethnic identity; this adolescent is actively exploring.
-~ Unexamined identity involves little thought about ethnicity; achieved identity follows exploration with a confident commitment; the last option is not a stage in Phinney's model.
+~ Unexamined identity involves little thought about ethnicity; achieved identity follows exploration with a confident commitment; "foreclosure through rejection" is not a stage in Phinney's model.
 
 ::D | Erikson's psychosocial theory | Interpret crisis resolution
 According to Erikson, healthy resolution of the trust-versus-mistrust crisis means that the infant:
-+ develops a favorable balance of trust over mistrust, while some mistrust remains adaptive
++ develops a favorable balance of trust over mistrust
 - experiences only trust and no mistrust at all
 - develops more mistrust than trust to stay safe
 - skips the crisis entirely if caregivers are responsive

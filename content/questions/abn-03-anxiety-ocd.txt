@@ -16,11 +16,11 @@ For at least six months, a woman has worried excessively, more days than not, ab
 
 ::E | Panic | Define a panic attack
 DSM-5-TR defines a panic attack as:
-+ an abrupt surge of intense fear or discomfort that reaches a peak within minutes, with physical and cognitive symptoms such as palpitations, shortness of breath and fear of dying
++ an abrupt surge of intense fear that peaks within minutes
 - a gradual build-up of worry over several weeks
 - a persistent fear of one specific object, such as dogs
 - a period of low mood lasting at least two weeks
-= A panic attack requires at least four of thirteen symptoms, peaks within minutes and can occur in many disorders; recurrent unexpected attacks are central to panic disorder.
+= A panic attack requires at least four of thirteen symptoms, peaks within minutes and can occur in many disorders; recurrent unexpected attacks are central to panic disorder. In full: An abrupt surge of intense fear or discomfort that reaches a peak within minutes, with physical and cognitive symptoms such as palpitations, shortness of breath and fear of dying.
 ~ Gradual worry describes GAD, a fear of one object describes specific phobia, and two weeks of low mood describes a depressive episode.
 
 ::E | Agoraphobia | Identify agoraphobia
@@ -52,12 +52,12 @@ A young man avoids speaking in class, eating in the cafeteria and going to parti
 
 ::E | Obsessive-compulsive disorder | Distinguish obsessions and compulsions
 In obsessive-compulsive disorder, which statement correctly distinguishes obsessions from compulsions?
-+ Obsessions are intrusive, unwanted thoughts, urges or images that cause anxiety; compulsions are repetitive behaviors or mental acts performed to reduce that anxiety
++ Obsessions are intrusive thoughts and compulsions are repetitive acts
 - Obsessions are behaviors and compulsions are thoughts
 - Obsessions are pleasurable and compulsions are distressing
 - Obsessions occur only in children and compulsions only in adults
-= Compulsions, such as washing, checking, counting or praying, are performed in response to obsessions or according to rigid rules, aimed at preventing distress or a feared event.
-~ The terms are reversed in the second option; obsessions are distressing rather than pleasurable; both occur at all ages.
+= Compulsions, such as washing, checking, counting or praying, are performed in response to obsessions or according to rigid rules, aimed at preventing distress or a feared event. In full: Obsessions are intrusive, unwanted thoughts, urges or images that cause anxiety; compulsions are repetitive behaviors or mental acts performed to reduce that anxiety.
+~ Obsessions are distressing rather than pleasurable; calling obsessions behaviors and compulsions thoughts reverses the terms; both occur at all ages.
 
 ::E | Treatment of OCD | Identify exposure and response prevention
 A therapist has a client with contamination obsessions touch a doorknob and then refrain from washing her hands, repeating this until her anxiety decreases. This treatment is:
@@ -97,7 +97,7 @@ An older man's apartment is so full of old newspapers, broken appliances and emp
 
 ::E | Obsessive-compulsive related disorders | Identify trichotillomania
 A teenager repeatedly pulls out hair from her scalp and eyebrows, resulting in noticeable hair loss, and has tried many times to stop. The diagnosis is:
-+ trichotillomania (hair-pulling disorder)
++ trichotillomania
 - excoriation disorder
 - body dysmorphic disorder
 - tic disorder
@@ -106,7 +106,7 @@ A teenager repeatedly pulls out hair from her scalp and eyebrows, resulting in n
 
 ::M | Panic disorder | Apply the panic disorder criteria
 After several unexpected panic attacks, a woman spends the next two months worrying constantly about having another attack and stops exercising because a racing heart might trigger one. Which feature confirms a diagnosis of panic disorder rather than isolated panic attacks?
-+ At least one month of persistent worry about further attacks or a significant maladaptive change in behavior related to the attacks
++ A month or more of worry about attacks or of changed behavior
 - Having at least one panic attack in her lifetime
 - Attacks that occur only during a feared social situation
 - A family history of depression
@@ -115,7 +115,7 @@ After several unexpected panic attacks, a woman spends the next two months worry
 
 ::M | Specific phobia | Identify the blood-injection-injury response
 Unlike people with other phobias, people with blood-injection-injury phobia often faint when they see blood. This occurs because of:
-+ a vasovagal response in which heart rate and blood pressure rise briefly and then drop sharply
++ a brief rise and then a sharp drop in heart rate and blood pressure
 - a sustained rise in blood pressure throughout exposure
 - hyperventilation that is unrelated to blood pressure
 - a seizure triggered by the sight of blood
@@ -187,11 +187,11 @@ A woman with OCD believes that having an intrusive thought about her child being
 
 ::M | Cognitive factors | Apply Clark's model of panic
 According to David Clark's cognitive model, panic attacks occur when a person:
-+ catastrophically misinterprets normal bodily sensations, such as a racing heart, as signs of an imminent disaster like a heart attack
++ misinterprets normal bodily sensations as signs of catastrophe
 - has an unconscious conflict about separation
 - is conditioned to fear a specific animal
 - lacks serotonin in the brain
-= In Clark's model, misinterpretation increases anxiety, which intensifies the sensations, creating a vicious cycle that escalates into panic; cognitive therapy targets these interpretations.
+= In Clark's model, misinterpretation increases anxiety, which intensifies the sensations, creating a vicious cycle that escalates into panic; cognitive therapy targets these interpretations. In full: Catastrophically misinterprets normal bodily sensations, such as a racing heart, as signs of an imminent disaster like a heart attack.
 ~ Clark's model is cognitive, not psychodynamic; animal phobias are a separate disorder; the model does not attribute panic to a serotonin deficit.
 
 ::M | Social anxiety disorder | Apply the performance-only specifier
@@ -205,7 +205,7 @@ A violinist plays comfortably with friends but becomes intensely anxious, trembl
 
 ::M | Treatment of anxiety | Evaluate benzodiazepines
 Benzodiazepines provide fast relief of anxiety, but they are generally not recommended as long-term, first-line treatment mainly because:
-+ they can produce tolerance, dependence and withdrawal, and may interfere with the benefits of exposure therapy
++ they can produce tolerance, dependence and withdrawal
 - they take several months to have any effect
 - they cause severe weight gain and tardive dyskinesia
 - they are illegal in most countries
@@ -223,25 +223,25 @@ People who believe that symptoms of anxiety, such as a pounding heart or dizzine
 
 ::D | Agoraphobia | Apply DSM-5-TR criteria for agoraphobia
 Which statement about agoraphobia in DSM-5-TR is accurate?
-+ It requires marked fear about at least two of five types of situations (such as public transport, open spaces, enclosed places, crowds or lines, and being outside the home alone) and can be diagnosed regardless of whether panic disorder is present
++ It requires marked fear of at least two of five types of situations
 - It can be diagnosed only when panic disorder is also present
 - It requires fear of only one specific situation, such as elevators
 - It is classified as a personality disorder
-= Since DSM-5, agoraphobia has been a separate diagnosis; fear of a single situation would be better described as a specific phobia.
+= Since DSM-5, agoraphobia has been a separate diagnosis; fear of a single situation would be better described as a specific phobia. In full: It requires marked fear about at least two of five types of situations (such as public transport, open spaces, enclosed places, crowds or lines, and being outside the home alone) and can be diagnosed regardless of whether panic disorder is present.
 ~ It no longer depends on panic disorder; one situation suggests specific phobia; it is an anxiety disorder, not a personality disorder.
 
 ::D | Generalized anxiety disorder | Apply Borkovec's avoidance theory of worry
 According to Borkovec's avoidance theory, chronic worry in GAD persists because:
-+ verbal, abstract worrying suppresses vivid emotional imagery and physiological arousal, so worrying is negatively reinforced and emotional processing of fears is blocked
++ worrying suppresses distressing imagery and arousal, so it is reinforced
 - worry produces intense panic attacks that the person enjoys
 - worry is caused only by low intelligence
 - people with GAD never think about the future
-= Worry functions as cognitive avoidance: it dampens immediate somatic anxiety, but by preventing full emotional processing it keeps the underlying fears alive.
+= Worry functions as cognitive avoidance: it dampens immediate somatic anxiety, but by preventing full emotional processing it keeps the underlying fears alive. In full: Verbal, abstract worrying suppresses vivid emotional imagery and physiological arousal, so worrying is negatively reinforced and emotional processing of fears is blocked.
 ~ GAD involves worry rather than panic attacks, is unrelated to intelligence and centers on future threats.
 
 ::D | Biological factors | Identify the neural circuit in OCD
 Brain-imaging research most consistently implicates which circuit in obsessive-compulsive disorder?
-+ A loop involving the orbitofrontal cortex, the caudate nucleus (striatum) and the thalamus
++ The orbitofrontal cortex, the caudate nucleus and the thalamus
 - The occipital lobe and the primary visual cortex
 - The cerebellum and the brainstem only
 - Broca's and Wernicke's areas
@@ -250,7 +250,7 @@ Brain-imaging research most consistently implicates which circuit in obsessive-c
 
 ::D | Biological factors | Identify PANDAS
 A 7-year-old suddenly develops severe obsessions, compulsions and tics shortly after a streptococcal throat infection. Researchers have proposed that such cases may reflect:
-+ PANDAS, an autoimmune reaction in which antibodies against streptococcal bacteria affect the basal ganglia
++ PANDAS, an autoimmune reaction affecting the basal ganglia
 - a conditioned fear learned from the illness
 - an unconscious conflict triggered by being sick
 - a vitamin deficiency caused by antibiotics
@@ -268,16 +268,16 @@ A man with OCD has had motor tics, such as eye blinking and shoulder shrugging, 
 
 ::D | Obsessive-compulsive related disorders | Distinguish hoarding from OCD
 Which feature most clearly distinguishes typical hoarding disorder from OCD with hoarding-like symptoms?
-+ In hoarding disorder, saving is motivated by a perceived need for the items and distress about discarding, rather than by intrusive obsessions such as fears of contamination or harm
++ In hoarding disorder, saving is driven by a perceived need for the items
 - In hoarding disorder, the person always has excellent insight into the problem
 - Hoarding disorder never causes clutter
 - Hoarding disorder is diagnosed only in children
-= Hoarding disorder became a separate diagnosis in DSM-5 because, for most people who hoard, saving is not driven by classic obsessions; insight is often poor, and onset is typically in adolescence with worsening over the life span.
+= Hoarding disorder became a separate diagnosis in DSM-5 because, for most people who hoard, saving is not driven by classic obsessions; insight is often poor, and onset is typically in adolescence with worsening over the life span. In full: In hoarding disorder, saving is motivated by a perceived need for the items and distress about discarding, rather than by intrusive obsessions such as fears of contamination or harm.
 ~ Insight is frequently poor, clutter is a defining feature, and the disorder is most often recognized in adults.
 
 ::D | Separation anxiety disorder | Apply the duration criterion
 For a diagnosis of separation anxiety disorder, DSM-5-TR requires that the fear, anxiety or avoidance last at least:
-+ 4 weeks in children and adolescents, and typically 6 months or more in adults
++ 4 weeks in children and typically 6 months in adults
 - 2 weeks at any age
 - 6 months in children and 2 years in adults
 - 12 months at any age
@@ -286,7 +286,7 @@ For a diagnosis of separation anxiety disorder, DSM-5-TR requires that the fear,
 
 ::D | Etiology of anxiety | Apply Barlow's triple vulnerability theory
 Barlow's triple vulnerability theory proposes that anxiety disorders develop from three interacting vulnerabilities. Which set lists them?
-+ A generalized biological vulnerability, a generalized psychological sense that events are uncontrollable, and a specific psychological vulnerability learned from early experience
++ General biological, general psychological and specific psychological
 - An oral fixation, an anal fixation and a phallic fixation
 - Low intelligence, poor diet and lack of exercise
 - A single gene, a single trauma and a single phobia
@@ -304,7 +304,7 @@ A woman's intense fear of thunderstorms and deep water would be classified under
 
 ::D | Anxiety disorders | Distinguish fear and anxiety
 DSM-5-TR distinguishes fear from anxiety. Which statement reflects this distinction?
-+ Fear is the emotional response to real or perceived imminent threat, whereas anxiety is anticipation of future threat
++ Fear responds to imminent threat, whereas anxiety anticipates future threat
 - Fear lasts for months, whereas anxiety lasts for seconds
 - Fear is always irrational, whereas anxiety is always rational
 - Fear occurs only in phobias, whereas anxiety occurs only in GAD
@@ -313,7 +313,7 @@ DSM-5-TR distinguishes fear from anxiety. Which statement reflects this distinct
 
 ::D | Social anxiety disorder | Explain safety behaviors
 In Clark and Wells' model of social anxiety disorder, behaviors such as avoiding eye contact, rehearsing sentences and gripping a glass tightly to hide trembling are called safety behaviors. They maintain social anxiety because they:
-+ prevent the person from learning that feared outcomes are unlikely and increase self-focused attention
++ keep the person from learning that feared outcomes are unlikely
 - reduce self-focused attention and correct negative beliefs
 - are a form of exposure therapy
 - are caused by a fear of contamination

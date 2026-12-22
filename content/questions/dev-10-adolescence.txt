@@ -34,11 +34,11 @@ When asked whether they have reached adulthood, many 18- to 25-year-olds answer,
 
 ::E | Family relationships | Evaluate attachment in adolescence
 Research on adolescents' relationships with their parents shows that:
-+ secure attachment to parents is linked to better peer relationships, self-esteem and adjustment, alongside growing autonomy
++ secure attachment to parents is linked to better adjustment
 - adolescents must break all emotional ties with parents to develop normally
 - attachment to parents matters only in infancy
 - autonomy and attachment cannot coexist
-= Contemporary views see autonomy and connectedness to parents as complementary: securely attached adolescents tend to explore more confidently and show better emotional and social adjustment.
+= Contemporary views see autonomy and connectedness to parents as complementary: securely attached adolescents tend to explore more confidently and show better emotional and social adjustment. In full: Secure attachment to parents is linked to better peer relationships, self-esteem and adjustment, alongside growing autonomy.
 ~ Healthy development does not require severing ties; attachment remains important after infancy; autonomy develops within, not against, supportive relationships.
 
 ::E | Peer relationships | Identify Sullivan's view of adolescent friendship
@@ -52,11 +52,11 @@ Harry Stack Sullivan emphasized that in early adolescence the need for _____ int
 
 ::M | Adolescent brain | Apply the dual-systems model
 Steinberg's dual-systems model explains adolescent risk-taking mainly by:
-+ a reward-sensitive socioemotional system that becomes highly active around puberty, while the prefrontal cognitive-control system matures gradually into the twenties
++ a reward system that becomes highly active before cognitive control matures
 - a prefrontal cortex that is fully mature by age 12
 - a decline in sensitivity to rewards during puberty
 - the complete absence of logical reasoning ability in adolescents
-= The gap between early-maturing reward systems (such as the ventral striatum) and later-maturing control systems in the prefrontal cortex helps explain why adolescents take more risks, especially in emotionally charged situations.
+= The gap between early-maturing reward systems (such as the ventral striatum) and later-maturing control systems in the prefrontal cortex helps explain why adolescents take more risks, especially in emotionally charged situations. In full: A reward-sensitive socioemotional system that becomes highly active around puberty, while the prefrontal cognitive-control system matures gradually into the twenties.
 ~ The prefrontal cortex continues maturing into the twenties; reward sensitivity increases rather than declines at puberty; adolescents can reason logically, especially in calm conditions.
 
 ::M | Peer relationships | Identify the peak of peer conformity
@@ -79,16 +79,16 @@ In a high school, students are known by reputation as "jocks," "brains" or "arti
 
 ::M | Family relationships | Describe parent–adolescent conflict
 Research on parent–adolescent conflict shows that it:
-+ increases in early adolescence and usually concerns everyday issues such as chores, clothing and curfews, while most relationships remain positive
++ increases in early adolescence and usually concerns everyday issues
 - is usually about major moral and political disagreements
 - typically leads to a complete breakdown of family relationships
 - does not occur in families with authoritative parents
-= Moderate conflict over everyday matters is common and may serve the development of autonomy; serious, prolonged conflict is found in a minority of families.
+= Moderate conflict over everyday matters is common and may serve the development of autonomy; serious, prolonged conflict is found in a minority of families. In full: Increases in early adolescence and usually concerns everyday issues such as chores, clothing and curfews, while most relationships remain positive.
 ~ Conflict rarely concerns major values, breakdowns are uncommon, and even warm, authoritative families experience some conflict.
 
 ::M | Adolescent health | Explain adolescent sleep patterns
 Many adolescents find it hard to fall asleep before late at night and to wake early for school. Research attributes this mainly to:
-+ a pubertal shift in the circadian rhythm, with melatonin released later in the evening
++ a pubertal shift in the circadian rhythm
 - laziness and lack of motivation
 - a reduced need for sleep compared with childhood
 - the end of REM sleep after puberty
@@ -97,7 +97,7 @@ Many adolescents find it hard to fall asleep before late at night and to wake ea
 
 ::D | Adolescent risk-taking | Interpret the effect of peers on risk-taking
 In a simulated driving game, adolescents took far more risks when friends were watching than when they played alone, whereas adults' risk-taking changed little. This finding suggests that:
-+ the presence of peers activates reward sensitivity in adolescents, increasing risky decisions
++ the presence of peers activates reward sensitivity in adolescents
 - adolescents do not understand the dangers of risky driving
 - adults are more influenced by peers than adolescents are
 - risk-taking is unaffected by social context
@@ -106,11 +106,11 @@ In a simulated driving game, adolescents took far more risks when friends were w
 
 ::D | Gender development | Apply the gender intensification hypothesis
 Hill and Lynch proposed that psychological and behavioral differences between boys and girls become greater in early adolescence. They attributed this mainly to:
-+ increased socialization pressure to conform to traditional gender roles as pubertal changes make adolescents look more adult
++ increased pressure to conform to gender roles
 - the disappearance of gender identity
 - a sudden decrease in sex hormones
 - a return to Freud's phallic stage
-= The gender intensification hypothesis holds that puberty signals to parents, peers and teachers that adolescents are approaching adulthood, prompting stronger pressure toward gender-typical behavior; evidence for it is mixed.
+= The gender intensification hypothesis holds that puberty signals to parents, peers and teachers that adolescents are approaching adulthood, prompting stronger pressure toward gender-typical behavior; evidence for it is mixed. In full: Increased socialization pressure to conform to traditional gender roles as pubertal changes make adolescents look more adult.
 ~ Gender identity does not disappear; sex hormones increase at puberty; the hypothesis is not psychoanalytic.
 
 ::D | Delinquency | Distinguish Moffitt's two pathways
@@ -124,11 +124,11 @@ Terrie Moffitt distinguished two groups of antisocial youth. The group whose pro
 
 ::D | Emerging adulthood | Evaluate the universality of emerging adulthood
 A major limitation of the concept of emerging adulthood is that:
-+ it describes mainly young people in industrialized societies with extended education and delayed marriage, and may not apply where youth assume adult roles early
++ it mainly describes young people in industrialized societies
 - it applies equally to every culture and social class
 - it was proposed to describe people aged 40 to 60
 - it denies that identity exploration occurs after adolescence
-= Arnett himself noted that emerging adulthood depends on social and economic conditions that allow prolonged exploration; young people who must work full time or marry early, including many in developing countries and poorer families, may experience little of it.
+= Arnett himself noted that emerging adulthood depends on social and economic conditions that allow prolonged exploration; young people who must work full time or marry early, including many in developing countries and poorer families, may experience little of it. In full: It describes mainly young people in industrialized societies with extended education and delayed marriage, and may not apply where youth assume adult roles early.
 ~ The concept is not culturally universal, concerns people in their late teens and twenties, and emphasizes, rather than denies, continued identity exploration.
 
 ::D | Mental health in adolescence | Identify the emergence of sex differences in depression

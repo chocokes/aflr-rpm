@@ -10,7 +10,7 @@ The WAIS-IV is designed for examinees aged approximately:
 - 2 years 6 months to 7 years 7 months
 - 6 to 16 years
 - 2 to 85 years and older
-= The WAIS-IV covers ages 16:0 to 90:11.
+= The WAIS-IV covers ages 16:0 to 90:11. The newer WAIS-5 (2024) covers the same ages.
 ~ 2:6 to 7:7 is the WPPSI-IV; 6 to 16 is the WISC-V; 2 to 85+ is the Stanford-Binet 5.
 
 ::E | Wechsler scales | Identify the WISC-V age range
@@ -28,8 +28,8 @@ The WAIS-IV yields a Full Scale IQ and which four index scores?
 - Verbal, Performance, Memory and Attention
 - Fluid Reasoning, Knowledge, Quantitative Reasoning and Visual-Spatial Processing
 - Planning, Attention, Simultaneous and Successive
-= The WAIS-IV dropped the old Verbal and Performance IQs in favor of four indexes.
-~ Verbal and Performance IQs belong to earlier editions; the third option lists Stanford-Binet factors; the fourth lists PASS processes.
+= The WAIS-IV dropped the old Verbal and Performance IQs in favor of four indexes. The newer WAIS-5 (2024) reports five primary indexes: Verbal Comprehension, Visual Spatial, Fluid Reasoning, Working Memory and Processing Speed.
+~ Verbal and Performance IQs belong to earlier editions; Fluid Reasoning, Knowledge, Quantitative Reasoning and Visual-Spatial Processing are Stanford-Binet factors; Planning, Attention, Simultaneous and Successive are the PASS processes.
 
 ::D | Wechsler scales | Identify the WISC-V primary indexes
 Compared with the WAIS-IV, the WISC-V splits perceptual reasoning into which two primary indexes?
@@ -46,7 +46,7 @@ On the WAIS-IV, Digit Span contributes to which index?
 - Processing Speed
 - Verbal Comprehension
 - Perceptual Reasoning
-= Digit Span and Arithmetic are the core Working Memory subtests on the WAIS-IV.
+= Digit Span and Arithmetic are the core Working Memory subtests on the WAIS-IV. On the newer WAIS-5 (2024), the primary Working Memory subtests are Digit Sequencing and Running Digits.
 ~ Processing Speed uses Symbol Search and Coding; Verbal Comprehension uses Similarities, Vocabulary and Information; Perceptual Reasoning uses Block Design, Matrix Reasoning and Visual Puzzles.
 
 ::M | Wechsler scales | Classify Coding by index
@@ -60,7 +60,7 @@ Coding, in which the examinee copies symbols paired with numbers as quickly as p
 
 ::E | Wechsler scales | Classify Block Design
 Block Design, in which examinees arrange colored blocks to copy a pattern, is a measure of:
-+ visual-spatial (perceptual) reasoning
++ visual-spatial reasoning
 - verbal comprehension
 - working memory
 - vocabulary knowledge
@@ -73,7 +73,7 @@ The General Ability Index (GAI) on the WAIS-IV is derived from the:
 - Working Memory and Processing Speed subtests
 - supplementary subtests only
 - Processing Speed subtests only
-= The GAI estimates reasoning ability with less influence from working memory and processing speed, which make up the Cognitive Proficiency Index.
+= The GAI estimates reasoning ability with less influence from working memory and processing speed, which make up the Cognitive Proficiency Index. The newer WAIS-5 (2024) also offers a GAI but divides perceptual reasoning into Visual Spatial and Fluid Reasoning.
 ~ Working memory and processing speed form the CPI; supplementary or speed-only subtests do not define the GAI.
 
 ::D | Wechsler scales | Identify "hold" subtests
@@ -92,11 +92,11 @@ The Stanford-Binet Intelligence Scales, Fifth Edition, measures which five facto
 - Planning, Attention, Simultaneous, Successive and Knowledge
 - Linguistic, Logical, Spatial, Musical and Bodily
 = Each SB5 factor is measured in both verbal and nonverbal domains, giving ten subtests.
-~ The second list mixes Wechsler indexes; the third adds knowledge to PASS; the fourth lists Gardner's intelligences.
+~ Verbal Comprehension, Perceptual Reasoning, Working Memory and Processing Speed are Wechsler indexes; Planning, Attention, Simultaneous and Successive are PASS processes; Linguistic, Logical, Spatial, Musical and Bodily are among Gardner's intelligences.
 
 ::M | Stanford-Binet | Identify routing subtests
 In the Stanford-Binet 5, routing subtests are used to:
-+ determine the starting level for the remaining subtests in each domain
++ determine the starting level for the other subtests
 - measure the examinee's motor speed
 - estimate the examinee's personality type
 - replace the need for basal and ceiling rules
@@ -119,15 +119,15 @@ In individually administered tests, the basal level is:
 - the average score of the norm group
 - the first item of the test, regardless of the examinee's age
 = Establishing a basal avoids administering items that are far too easy.
-~ The second option describes a ceiling; the norm mean and fixed starting item are not the basal.
+~ The point above which the examinee is assumed to fail all harder items is the ceiling; the norm mean and a fixed starting item are not the basal.
 
 ::M | Administration concepts | Define a ceiling level
 A ceiling level is reached when:
-+ the examinee fails enough consecutive items that harder items are assumed to be failed as well
++ the examinee fails enough consecutive items to stop testing
 - the examinee passes every item on the test
 - the examiner runs out of time
 - the examinee's score reaches the mean of the norm group
-= Discontinue rules stop testing once a ceiling is reached, sparing the examinee frustration.
+= Discontinue rules stop testing once a ceiling is reached, sparing the examinee frustration. In full: The examinee fails enough consecutive items that harder items are assumed to be failed as well.
 ~ Passing every item indicates a ceiling effect of the test; time and the norm mean do not define a ceiling level.
 
 ::D | Administration concepts | Identify testing the limits
@@ -141,11 +141,11 @@ After completing a standardized administration, an examiner gives extra time and
 
 ::E | Nonverbal tests | Identify Raven's Progressive Matrices
 Raven's Progressive Matrices is best described as a:
-+ nonverbal test of abstract reasoning, often used as a measure of g
++ nonverbal test of abstract reasoning
 - verbal test of vocabulary
 - projective personality test
 - test of fine motor speed
-= Examinees choose the piece that completes a matrix pattern; the test minimizes reliance on language.
+= Examinees choose the piece that completes a matrix pattern; the test minimizes reliance on language. In full: Nonverbal test of abstract reasoning, often used as a measure of g.
 ~ It is not verbal, projective or motor.
 
 ::M | Nonverbal tests | Identify the Coloured Progressive Matrices
@@ -168,7 +168,7 @@ Which test is designed to be administered entirely through gestures and demonstr
 
 ::D | Nonverbal tests | Identify a limitation of "culture-fair" tests
 Why are nonverbal "culture-fair" tests such as the Culture Fair Intelligence Test not completely free of cultural influence?
-+ Familiarity with test-taking, abstract figures and timed tasks still varies across cultures.
++ Familiarity with such tasks still varies across cultures.
 - They contain only vocabulary items.
 - They can be given only in English.
 - They are scored by projective interpretation.
@@ -186,11 +186,11 @@ The Kaufman Assessment Battery for Children, Second Edition (KABC-II) allows int
 
 ::D | Kaufman scales | Choose the KABC-II index for a bilingual child
 For a child from a non-mainstream linguistic background, examiners using the KABC-II often prefer the Mental Processing Index because it:
-+ excludes measures of acquired knowledge, reducing the influence of language and cultural exposure
++ excludes measures of acquired knowledge
 - includes more vocabulary items than any other index
 - is based entirely on reading achievement
 - does not require standardized administration
-= The Luria-based MPI omits crystallized knowledge tests, which depend heavily on language and schooling.
+= The Luria-based MPI omits crystallized knowledge tests, which depend heavily on language and schooling. In full: Excludes measures of acquired knowledge, reducing the influence of language and cultural exposure.
 ~ The MPI has fewer, not more, vocabulary items; it is not a reading measure; it still requires standardized administration.
 
 ::M | Other individual tests | Identify a CHC-based battery
@@ -213,25 +213,25 @@ Which instrument is designed to assess the cognitive, language and motor develop
 
 ::D | Infant and preschool tests | Evaluate infant test prediction
 Scores on infant developmental scales generally:
-+ predict later IQ poorly for typically developing children, although very low scores have more predictive value
++ predict later IQ poorly for typically developing children
 - predict adult IQ almost perfectly
 - are identical in content to adult intelligence tests
 - cannot be standardized
-= Infant tests emphasize sensorimotor skills that differ from later verbal reasoning; they are more useful for detecting significant delays.
+= Infant tests emphasize sensorimotor skills that differ from later verbal reasoning; they are more useful for detecting significant delays. In full: Predict later IQ poorly for typically developing children, although very low scores have more predictive value.
 ~ Prediction is weak, content differs from adult tests, and the scales are standardized.
 
 ::M | Other individual tests | Identify a receptive vocabulary test
 In the Peabody Picture Vocabulary Test, the examinee:
-+ points to the one picture out of four that best matches a word spoken by the examiner
++ points to a picture for each spoken word
 - defines words orally
 - reads a passage aloud
 - draws a picture of a person
-= The PPVT measures receptive vocabulary and requires no spoken or written response.
+= The PPVT measures receptive vocabulary and requires no spoken or written response. In full: Points to the one picture out of four that best matches a word spoken by the examiner.
 ~ Defining words is an expressive task; reading aloud measures decoding; drawing a person is the Goodenough-Harris approach.
 
 ::M | Group tests | Identify a group school-ability test
 Which test is a group-administered measure of school ability?
-+ Otis-Lennon School Ability Test
++ OLSAT 8
 - WISC-V
 - Stanford-Binet 5
 - KABC-II
@@ -240,29 +240,29 @@ Which test is a group-administered measure of school ability?
 
 ::D | Group tests | Compare group and individual intelligence tests
 Compared with individual intelligence tests, group intelligence tests:
-+ are efficient for screening many people but give the examiner little chance to observe behavior or maintain rapport
++ are efficient but give little chance to observe behavior
 - always provide more accurate scores for each person
 - require a trained psychologist for each examinee
 - cannot be standardized
-= Group tests sacrifice individual observation for efficiency; low scores often call for individual follow-up testing.
+= Group tests sacrifice individual observation for efficiency; low scores often call for individual follow-up testing. In full: Are efficient for screening many people but give the examiner little chance to observe behavior or maintain rapport.
 ~ They are not more accurate per person, do not need one examiner per person and are standardized.
 
 ::M | Interpretation | Interpret large index discrepancies
 A WAIS-IV profile shows a Verbal Comprehension Index of 120 and a Processing Speed Index of 82. The most appropriate interpretation is that:
-+ the Full Scale IQ may not summarize this person's abilities well, and the discrepancy should be examined with base-rate and clinical data
++ the Full Scale IQ may not summarize this person's abilities well
 - the Full Scale IQ is the only score that should be reported
 - the examinee must have brain damage
 - the test results are invalid and must be discarded
-= Large index discrepancies reduce the meaning of a single global score; their significance and rarity are checked in the manual.
+= Large index discrepancies reduce the meaning of a single global score; their significance and rarity are checked in the manual. In full: The Full Scale IQ may not summarize this person's abilities well, and the discrepancy should be examined with base-rate and clinical data.
 ~ Ignoring the discrepancy, inferring brain damage from it alone, or discarding the test are all unjustified.
 
 ::D | Interpretation | Identify a caution about subtest profile analysis
 Why do many psychometricians caution against interpreting small differences among individual subtest scores?
-+ Subtest scores are less reliable than composite scores, so many apparent strengths and weaknesses reflect measurement error.
++ Subtest scores are less reliable than composite scores.
 - Subtests are never normed.
 - Subtest scores are always identical to the Full Scale IQ.
 - Profile analysis is prohibited by law.
-= Composites are more reliable and valid; subtest "scatter" is common in the normal population and seldom diagnostic by itself.
+= Composites are more reliable and valid; subtest "scatter" is common in the normal population and seldom diagnostic by itself. In full: Subtest scores are less reliable than composite scores, so many apparent strengths and weaknesses reflect measurement error.
 ~ Subtests are normed, differ from the FSIQ, and profile analysis is not illegal, only limited.
 
 ::E | Other individual tests | Identify the Draw-a-Person approach to ability

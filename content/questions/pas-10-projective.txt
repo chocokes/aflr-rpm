@@ -5,11 +5,11 @@
 
 ::E | Projective hypothesis | State the projective hypothesis
 The projective hypothesis holds that:
-+ when people respond to ambiguous stimuli, they reveal their own needs, conflicts and ways of perceiving the world
++ responses to ambiguous stimuli reveal a person's needs and conflicts
 - people answer true-false items honestly when tests are anonymous
 - intelligence is best measured with timed puzzles
 - behavior is determined only by situational factors
-= Lawrence Frank popularized the term "projective methods" in 1939 to describe this approach.
+= Lawrence Frank popularized the term "projective methods" in 1939 to describe this approach. In full: When people respond to ambiguous stimuli, they reveal their own needs, conflicts and ways of perceiving the world.
 ~ The other statements describe self-report assumptions, ability testing and situationism, not projection.
 
 ::E | Projective vs objective | Contrast projective and objective tests
@@ -23,7 +23,7 @@ Compared with objective inventories, projective techniques typically:
 
 ::M | Projective vs objective | Identify a claimed advantage of projective techniques
 A commonly cited advantage of projective techniques is that:
-+ their purpose is less obvious, so it is harder for test takers to deliberately fake responses
++ their purpose is less obvious, so they are harder to fake
 - they always have higher validity than objective tests
 - they require no training to administer and score
 - they produce identical results for every examiner
@@ -50,7 +50,7 @@ The Rorschach Inkblot Test consists of how many inkblot cards?
 
 ::M | Rorschach | Identify the location category
 In Rorschach scoring, "location" refers to:
-+ the part of the inkblot used in a response, such as the whole blot or a detail
++ the part of the inkblot used in a response
 - the place where the test is administered
 - the color that determined the response
 - whether the response is commonly given
@@ -59,16 +59,16 @@ In Rorschach scoring, "location" refers to:
 
 ::M | Rorschach | Identify determinants
 In Rorschach scoring, "determinants" are:
-+ the features of the blot, such as form, color, shading or perceived movement, that shaped the response
++ the features of the blot that shaped the response
 - the number of responses given to each card
 - the examiner's diagnostic conclusions
 - the time taken to give the first response
-= Determinants describe why the blot looked like the reported object.
+= Determinants describe why the blot looked like the reported object. In full: The features of the blot, such as form, color, shading or perceived movement, that shaped the response.
 ~ Response counts, diagnoses and reaction times are recorded but are not determinants.
 
 ::D | Rorschach | Interpret human movement responses
 In Rorschach interpretation, human movement (M) responses have traditionally been associated with:
-+ ideational activity, imagination and capacity for inner life
++ imagination and inner life
 - impulsive emotional discharge
 - organic brain damage
 - poor reality testing in every case
@@ -77,38 +77,38 @@ In Rorschach interpretation, human movement (M) responses have traditionally bee
 
 ::D | Rorschach | Identify form quality
 Form quality in Rorschach scoring indicates:
-+ how well the reported percept fits the actual shape of the blot area used, an index related to reality testing
++ how well the percept fits the blot area
 - the artistic beauty of the inkblot
 - the speed of the examinee's response
 - whether color was mentioned
-= Many responses with poor form quality suggest distorted perception, as seen in some psychotic conditions.
+= Many responses with poor form quality suggest distorted perception, as seen in some psychotic conditions. In full: How well the reported percept fits the actual shape of the blot area used, an index related to reality testing.
 ~ Aesthetic value, speed and color use are not form quality.
 
 ::M | Rorschach | Identify the Comprehensive System
 John Exner's Comprehensive System contributed to Rorschach practice by:
-+ integrating earlier scoring approaches into a standardized system with norms and research-based indices
++ integrating earlier approaches into one standardized system
 - replacing the inkblots with photographs
 - eliminating the inquiry phase
 - converting the test into a true-false questionnaire
-= The Comprehensive System standardized administration, scoring and interpretation; R-PAS later updated it.
+= The Comprehensive System standardized administration, scoring and interpretation; R-PAS later updated it. In full: Integrating earlier scoring approaches into a standardized system with norms and research-based indices.
 ~ The inkblots, inquiry phase and open response format were kept.
 
 ::M | Rorschach | Identify the inquiry phase
 In standard Rorschach administration, the inquiry phase follows the response phase and is used to:
-+ clarify where on the blot the examinee saw each response and what made it look that way
++ clarify where and how the examinee saw each response
 - present a new set of blots
 - ask the examinee to tell stories about each card
 - teach the examinee how to give better responses
-= Inquiry information is needed to score location and determinants accurately.
+= Inquiry information is needed to score location and determinants accurately. In full: Clarify where on the blot the examinee saw each response and what made it look that way.
 ~ No new blots or stories are introduced, and examiners do not coach responses.
 
 ::D | Rorschach | Identify R-PAS
 The Rorschach Performance Assessment System (R-PAS) was developed mainly to:
-+ base scoring and interpretation on variables with the strongest empirical support and updated international norms
++ base interpretation on the variables with the strongest support
 - replace the inkblots with Thematic Apperception Test cards
 - remove all standardized scoring rules
 - restrict the test to children under six
-= R-PAS also controls the number of responses (R-optimized administration) to reduce variability in protocol length.
+= R-PAS also controls the number of responses (R-optimized administration) to reduce variability in protocol length. In full: Base scoring and interpretation on variables with the strongest empirical support and updated international norms.
 ~ R-PAS keeps the original blots, increases standardization and is used across ages.
 
 ::D | Rorschach | Identify a criticism of the Rorschach
@@ -122,11 +122,11 @@ Which criticism of the Rorschach has been raised in research reviews?
 
 ::E | Thematic Apperception Test | Identify the TAT task
 On the Thematic Apperception Test, the examinee is asked to:
-+ tell a story about each picture, including what led up to the scene, what is happening, and how it ends
++ tell a story about each picture
 - describe what an inkblot looks like
 - complete unfinished sentences
 - draw a house, a tree and a person
-= Stories are analyzed for themes, needs and the characteristics of the hero.
+= Stories are analyzed for themes, needs and the characteristics of the hero. In full: Tell a story about each picture, including what led up to the scene, what is happening, and how it ends.
 ~ Inkblots, sentence stems and drawings belong to other projective methods.
 
 ::M | Thematic Apperception Test | Identify Murray's concepts
@@ -158,16 +158,16 @@ Bellak's Children's Apperception Test originally used pictures of:
 
 ::D | Thematic Apperception Test | Identify a culturally adapted storytelling test
 The TEMAS (Tell-Me-A-Story) test was developed as a storytelling technique for:
-+ minority children, especially Hispanic and African American youth, using culturally relevant pictures
++ Hispanic and African American youth
 - adults with dementia
 - job applicants in banking
 - people who are blind
-= TEMAS uses colorful pictures with minority characters and urban settings to improve relevance.
+= TEMAS uses colorful pictures with minority characters and urban settings to improve relevance. In full: Minority children, especially Hispanic and African American youth, using culturally relevant pictures.
 ~ It was not designed for dementia, employment selection or blind examinees.
 
 ::M | Thematic Apperception Test | Identify scoring approaches for the TAT
 A frequent criticism of TAT practice is that:
-+ many clinicians interpret stories intuitively, with no standard set of cards or scoring system
++ many clinicians use no standard set of cards or scoring
 - the TAT has only one scoring system that everyone uses
 - the TAT cannot elicit any themes about relationships
 - the stories must be exactly ten words long
@@ -185,7 +185,7 @@ A frequent criticism of TAT practice is that:
 
 ::M | Sentence completion | Identify the Rotter Incomplete Sentences Blank
 The Rotter Incomplete Sentences Blank is used mainly as:
-+ a screening measure of overall adjustment based on scored sentence completions
++ a screening measure of overall adjustment
 - a measure of intelligence
 - a structured diagnostic interview
 - a test of visual-motor coordination
@@ -194,11 +194,11 @@ The Rotter Incomplete Sentences Blank is used mainly as:
 
 ::D | Sentence completion | Explain why sentence completion is semi-structured
 Sentence completion tests are often described as among the more structured projective methods because:
-+ the stems direct responses toward specific topics, while still allowing open-ended answers
++ the stems direct responses toward specific topics
 - every stem has a single correct answer
 - they are scored with true-false keys
 - they use ambiguous inkblots as stimuli
-= The stems focus responses on areas such as family or fears, making the content more direct and the technique easier to fake than inkblots.
+= The stems focus responses on areas such as family or fears, making the content more direct and the technique easier to fake than inkblots. In full: The stems direct responses toward specific topics, while still allowing open-ended answers.
 ~ No single correct answer exists; the stems are not true-false items or inkblots.
 
 ::E | Word association | Identify early word association research
@@ -212,7 +212,7 @@ Who used word association in clinical work to detect emotional "complexes"?
 
 ::D | Word association | Identify the Kent-Rosanoff list
 The Kent-Rosanoff Free Association Test contributed to word association testing by providing:
-+ normative frequencies of common responses to a standard list of words
++ normative frequencies of common responses
 - a set of inkblots
 - a structured diagnostic interview
 - a drawing scoring system
@@ -221,7 +221,7 @@ The Kent-Rosanoff Free Association Test contributed to word association testing 
 
 ::E | Drawing techniques | Identify the House-Tree-Person
 In the House-Tree-Person technique, the examinee:
-+ draws a house, a tree and a person and may answer questions about the drawings
++ draws a house, a tree and a person
 - arranges blocks to form a house
 - tells stories about pictures of houses
 - chooses which house photograph they prefer
@@ -257,16 +257,16 @@ Chapman and Chapman found that clinicians and naive students "saw" relationships
 
 ::M | Other projective methods | Identify the Rosenzweig Picture-Frustration Study
 The Rosenzweig Picture-Frustration Study presents:
-+ cartoons of frustrating situations, and the examinee writes what the frustrated person would say
++ cartoons of frustrating situations to respond to
 - inkblots printed on cards
 - words to which the examinee responds with associations
 - objects to be arranged in a sandbox
-= Responses are scored for direction of aggression, such as extrapunitive, intropunitive or impunitive.
+= Responses are scored for direction of aggression, such as extrapunitive, intropunitive or impunitive. In full: Cartoons of frustrating situations, and the examinee writes what the frustrated person would say.
 ~ Inkblots, word lists and sandbox objects belong to other techniques.
 
 ::D | Other projective methods | Identify the Holtzman Inkblot Technique
 The Holtzman Inkblot Technique was designed to improve on the Rorschach psychometrically by:
-+ using 45 cards in each of two parallel forms and allowing one response per card
++ allowing only one response to each of 45 cards
 - using only one inkblot
 - asking examinees to tell stories about each blot
 - eliminating all scoring
@@ -275,7 +275,7 @@ The Holtzman Inkblot Technique was designed to improve on the Rorschach psychome
 
 ::M | Other projective methods | Identify the Hand Test
 The Hand Test, in which examinees say what hands in various pictures might be doing, was developed mainly to assess:
-+ action tendencies, including potential for aggressive behavior
++ aggressive tendencies
 - intelligence
 - vocational interests
 - reading skill
@@ -284,7 +284,7 @@ The Hand Test, in which examinees say what hands in various pictures might be do
 
 ::D | Other projective methods | Evaluate the Szondi Test
 The Szondi Test, in which examinees choose liked and disliked photographs of psychiatric patients, is now generally regarded as:
-+ lacking adequate empirical support for its theoretical assumptions
++ lacking adequate empirical support
 - the most valid projective test available
 - a standard intelligence test
 - a required part of all clinical assessments
@@ -293,7 +293,7 @@ The Szondi Test, in which examinees choose liked and disliked photographs of psy
 
 ::E | Psychometric issues | Identify examiner effects
 In projective testing, the examiner's behavior, sex or comments can influence the examinee's responses. This is a concern about:
-+ examiner and situational variables
++ examiner variables
 - item difficulty
 - ceiling effects
 - equating error
@@ -311,43 +311,43 @@ Which reliability concern is especially important for projective techniques?
 
 ::D | Psychometric issues | Evaluate the use of projective tests in court
 When results of projective techniques are presented in court, a key concern under admissibility standards such as Daubert is whether:
-+ the specific scores and interpretations used have adequate scientific support, known error rates and acceptance
++ the scores and interpretations have adequate scientific support
 - the test has colorful stimuli
 - the examiner personally likes the technique
 - the test is older than fifty years
-= Courts examine the scientific basis of the specific inferences made; well-researched indices are more defensible than intuitive interpretations.
+= Courts examine the scientific basis of the specific inferences made; well-researched indices are more defensible than intuitive interpretations. In full: The specific scores and interpretations used have adequate scientific support, known error rates and acceptance.
 ~ Stimulus appearance, examiner preference and age of the test are not admissibility criteria.
 
 ::M | Performance-based methods | Identify the term "performance-based personality measures"
 Many researchers now prefer the term "performance-based" to "projective" for tests such as the Rorschach because:
-+ it describes what examinees do, solving a task under standardized conditions, without assuming a projection mechanism
++ it describes what examinees do without assuming projection
 - these tests no longer involve any stimuli
 - these tests are now scored as true-false inventories
 - the term means the tests measure job performance
-= Meyer and Kurtz recommended describing such tests by their response method rather than by the theory of projection.
+= Meyer and Kurtz recommended describing such tests by their response method rather than by the theory of projection. In full: It describes what examinees do, solving a task under standardized conditions, without assuming a projection mechanism.
 ~ The tests still use stimuli, remain open-response, and do not measure job performance.
 
 ::E | Uses of projective techniques | Identify a typical use of projective techniques
 In clinical practice, projective techniques are best used:
-+ as part of a multi-method assessment, generating hypotheses that are checked against other data
++ as part of a multi-method assessment
 - as the only basis for a diagnosis
 - to replace interviews and history taking
 - to measure IQ
-= Integrating projective findings with interviews, history and objective tests reduces the risk of overinterpretation.
+= Integrating projective findings with interviews, history and objective tests reduces the risk of overinterpretation. In full: As part of a multi-method assessment, generating hypotheses that are checked against other data.
 ~ Sole reliance, replacing other methods and measuring IQ are inappropriate uses.
 
 ::D | Uses of projective techniques | Identify projective use with children
 Projective drawing and storytelling tasks are sometimes used with young children mainly because:
-+ they can engage children who have difficulty expressing feelings verbally and help build rapport
++ they engage children who have difficulty with words
 - they are the most valid diagnostic tests for children
 - children cannot complete any other type of assessment
 - they require no interpretation
-= These tasks are useful as rapport builders and hypothesis generators, but interpretations need caution and support from other data.
+= These tasks are useful as rapport builders and hypothesis generators, but interpretations need caution and support from other data. In full: They can engage children who have difficulty expressing feelings verbally and help build rapport.
 ~ They are not the most valid diagnostic tools, children can complete other measures, and the tasks still need interpretation.
 
 ::E | Rorschach | Identify popular responses
 In Rorschach scoring, a "popular" response is one that:
-+ is given frequently by people in the normative sample to a particular card or area
++ is frequently given by the normative sample
 - the examiner personally finds appealing
 - is given only by people with psychosis
 - mentions a famous person
@@ -356,9 +356,9 @@ In Rorschach scoring, a "popular" response is one that:
 
 ::M | Thematic Apperception Test | Identify the Roberts Apperception Test
 The Roberts Apperception Test for Children differs from the TAT mainly in that it:
-+ uses pictures of everyday interpersonal situations of children and has a standardized scoring system with norms
++ shows children's everyday situations and has norms
 - uses inkblots instead of pictures
 - is administered only to adults
 - requires no verbal response
-= Its cards depict common situations such as family conflict and school, and responses are scored on clinical and adaptive scales.
+= Its cards depict common situations such as family conflict and school, and responses are scored on clinical and adaptive scales. In full: Uses pictures of everyday interpersonal situations of children and has a standardized scoring system with norms.
 ~ It uses pictures, is designed for children and adolescents, and requires storytelling.

@@ -26,11 +26,11 @@ Harry Harlow found that infant monkeys spent most of their time clinging to a so
 
 ::E | Theories of attachment | Identify Bowlby's ethological view
 John Bowlby argued that attachment behaviors such as crying, smiling and clinging evolved because they:
-+ keep infants close to caregivers, increasing their chances of survival, and the caregiver becomes a secure base for exploration
++ keep infants close to caregivers who protect them
 - are learned because mothers reward them with food
 - represent fixation at the oral stage
 - appear only in cultures that value independence
-= Bowlby's ethological theory views attachment as a biologically based system that promotes proximity to a protective caregiver, who then serves as a secure base from which to explore.
+= Bowlby's ethological theory views attachment as a biologically based system that promotes proximity to a protective caregiver, who then serves as a secure base from which to explore. In full: Keep infants close to caregivers, increasing their chances of survival, and the caregiver becomes a secure base for exploration.
 ~ Bowlby rejected feeding-based learning explanations; oral fixation is a Freudian concept; attachment is universal across cultures.
 
 ::M | Theories of attachment | Identify Bowlby's phases
@@ -89,7 +89,7 @@ On reunion, an infant approaches her mother with her face turned away, then free
 
 ::M | Influences on attachment | Identify caregiver sensitivity
 Ainsworth's home observations and later research show that the factor most consistently related to secure attachment is:
-+ sensitive caregiving, responding promptly, consistently and appropriately to the infant's signals
++ sensitive caregiving that responds to the infant's signals
 - the amount of time the infant spends with other infants
 - the infant's birth order
 - the use of strict feeding schedules
@@ -98,7 +98,7 @@ Ainsworth's home observations and later research show that the factor most consi
 
 ::D | Attachment theory | Explain internal working models
 Bowlby proposed that early attachment experiences lead children to form internal working models. These are:
-+ mental representations of the caregiver's availability and of the self's worth that guide expectations in later relationships
++ mental representations of the caregiver's availability and the self's worth
 - detailed memories of every interaction with the caregiver
 - biological reflexes that disappear by the first birthday
 - rules about which toys to play with
@@ -233,25 +233,25 @@ In Rothbart's model of temperament, the dimension that includes the ability to f
 
 ::D | Child care | Interpret the NICHD Study of Early Child Care
 The large NICHD Study of Early Child Care and Youth Development found that:
-+ the quality of child care was related to children's cognitive and language outcomes, and family factors such as parental sensitivity predicted outcomes more strongly than child care did
++ child care quality was related to cognitive and language outcomes
 - any amount of nonparental care always caused insecure attachment
 - children in child care had no differences of any kind from children cared for at home
 - the number of hours in child care was unrelated to any outcome
-= The study found that higher-quality care predicted better cognitive and language skills; long hours in care were modestly associated with more behavior problems; family characteristics were the strongest predictors of development.
+= The study found that higher-quality care predicted better cognitive and language skills; long hours in care were modestly associated with more behavior problems; family characteristics were the strongest predictors of development. In full: The quality of child care was related to children's cognitive and language outcomes, and family factors such as parental sensitivity predicted outcomes more strongly than child care did.
 ~ Child care did not uniformly cause insecure attachment; some differences were found; hours in care showed small associations with behavior problems.
 
 ::D | Culture and attachment | Interpret cross-cultural attachment patterns
 Cross-cultural Strange Situation studies found relatively more avoidant infants in a sample from northern Germany and more resistant infants in a sample from Japan. These differences are best explained by:
-+ cultural child-rearing practices, such as encouraging early independence in Germany and rarely separating infants from mothers in Japan
++ differences in cultural child-rearing practices
 - genetic differences that make secure attachment impossible in these countries
 - the Strange Situation measuring the same stress level in every culture
 - the absence of secure attachment in non-Western cultures
-= Secure attachment is the most common pattern in nearly every culture studied, but rates of insecure patterns vary with cultural practices that affect how stressful the procedure is and what behavior is valued.
+= Secure attachment is the most common pattern in nearly every culture studied, but rates of insecure patterns vary with cultural practices that affect how stressful the procedure is and what behavior is valued. In full: Cultural child-rearing practices, such as encouraging early independence in Germany and rarely separating infants from mothers in Japan.
 ~ Secure attachment was still common in both countries, the procedure's stressfulness differs across cultures, and the differences reflect child rearing rather than genetic barriers.
 
 ::D | Early deprivation | Interpret research on institutionalized children
 Studies of children adopted from severely depriving Romanian orphanages found that those adopted before about 6 months of age largely caught up, whereas those adopted later more often showed persistent cognitive and social difficulties. This pattern supports:
-+ a sensitive period in which early, responsive caregiving is especially important for development
++ a sensitive period for early, responsive caregiving
 - the view that early experience has no lasting effects
 - the idea that adoption itself causes developmental problems
 - a fixed critical period after which no recovery is possible

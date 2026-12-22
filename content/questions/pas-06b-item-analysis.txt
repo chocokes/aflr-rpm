@@ -23,7 +23,7 @@ The item-reliability index is computed as the product of the item's standard dev
 
 ::D | Item indices | Identify the item-validity index
 The item-validity index helps test developers:
-+ identify items that contribute to the test's correlation with an external criterion
++ identify items that contribute to criterion-related validity
 - identify items that most examinees answer correctly
 - estimate the reliability of the test across time
 - detect items with too many distractors
@@ -32,7 +32,7 @@ The item-validity index helps test developers:
 
 ::M | Distractor analysis | Identify a nonfunctioning distractor
 In distractor analysis, a distractor that no examinee chooses:
-+ should be revised or replaced because it is not contributing to the item
++ should be revised or replaced
 - is ideal and should be kept unchanged
 - shows that the item has negative discrimination
 - proves the key is incorrect
@@ -59,7 +59,7 @@ On a test of 4-option multiple-choice items, an examinee answers 40 items correc
 
 ::D | Guessing | Explain the logic of correction for guessing
 The correction-for-guessing formula assumes that:
-+ wrong answers result from random guessing among all alternatives, so some correct answers were also lucky guesses
++ wrong answers result from random guessing among all alternatives
 - examinees never guess on multiple-choice tests
 - omitted items are always answered correctly
 - every distractor is equally implausible to informed examinees
@@ -68,7 +68,7 @@ The correction-for-guessing formula assumes that:
 
 ::E | Item characteristic curves | Define an item characteristic curve
 An item characteristic curve (ICC) shows:
-+ the probability of a correct response as a function of the examinee's level of the measured trait
++ the probability of a correct response at each level of the trait
 - the distribution of total scores in the norm sample
 - the correlation between two test forms
 - the number of examinees choosing each distractor
@@ -95,11 +95,11 @@ The Rasch model is an IRT model that:
 
 ::D | Item response theory | Interpret the discrimination parameter
 In an item characteristic curve, a steeper slope at its point of inflection indicates that the item:
-+ discriminates more sharply between examinees just below and just above its difficulty level
++ discriminates more sharply around its difficulty level
 - is more difficult than other items
 - has a higher chance of being guessed correctly
 - is less reliable than items with flat curves
-= The a parameter reflects slope; steep items change rapidly in probability of success over a narrow range of ability.
+= The a parameter reflects slope; steep items change rapidly in probability of success over a narrow range of ability. In full: Discriminates more sharply between examinees just below and just above its difficulty level.
 ~ Difficulty is the curve's location, guessing is its lower asymptote, and steep items provide more, not less, information.
 
 ::D | Item response theory | Define the item information function
@@ -113,7 +113,7 @@ In IRT, an item information function shows:
 
 ::D | Item response theory | Explain an advantage of IRT for adaptive testing
 Why is IRT especially suitable for computerized adaptive testing?
-+ Item and person parameters are on a common scale, so different examinees taking different items can be compared.
++ Examinees taking different items can be compared on a common scale.
 - IRT requires every examinee to take every item.
 - IRT makes item difficulty depend on the particular sample tested.
 - IRT eliminates the need to pretest items.
@@ -140,7 +140,7 @@ A memory test is so difficult for patients with moderate dementia that nearly al
 
 ::M | Qualitative item analysis | Identify the think-aloud technique
 Asking examinees to verbalize their thoughts as they answer each item, to discover how they interpret it, is called:
-+ the think-aloud test administration
++ think-aloud administration
 - the Angoff procedure
 - item equating
 - cross-validation
@@ -158,7 +158,7 @@ A panel examines test items for offensive language, stereotypes or content unfai
 
 ::M | Test revision | Define cross-validation in test revision
 Cross-validation refers to:
-+ revalidating a test on a sample other than the one on which it was originally found valid
++ revalidating a test on a new sample
 - validating two tests on the same sample at the same time
 - rewriting items in a second language
 - checking the scoring key with a second scorer
@@ -185,7 +185,7 @@ In tests scored by raters over a long period, a gradual departure from the origi
 
 ::M | Test revision | Identify an anchor protocol
 In quality control of scoring, an anchor protocol is:
-+ a test protocol scored by a highly authoritative scorer and used to check other scorers
++ a protocol scored by an expert and used to check other scorers
 - a common set of items used to link two test forms
 - the first item of a test
 - a protocol that is excluded from scoring

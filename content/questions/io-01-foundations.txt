@@ -25,7 +25,7 @@ Frederick W. Taylor's approach of finding the "one best way" to perform each tas
 
 ::E | History of I-O psychology | Identify the Hawthorne studies' contribution
 The Hawthorne studies at Western Electric in the 1920s and 1930s are credited with launching the human relations movement because they suggested that:
-+ social factors, such as attention, group norms and relationships, strongly influence productivity
++ social factors strongly influence productivity
 - lighting is the only important determinant of productivity
 - pay incentives alone determine worker output
 - workers prefer to be treated like machines
@@ -43,12 +43,12 @@ During World War I, a team led by Robert Yerkes developed group tests to classif
 
 ::E | Scope of I-O psychology | Distinguish the industrial and organizational sides
 Which pair of topics best represents the "industrial" (personnel) side and the "organizational" side of I-O psychology, respectively?
-+ Employee selection and performance appraisal; motivation, leadership and organizational culture
++ Selection and performance appraisal; motivation and leadership
 - Leadership and motivation; selection and job analysis
 - Clinical diagnosis and psychotherapy; advertising and sales
 - Child development; aging and retirement
 = The industrial side focuses on matching people to jobs (job analysis, selection, training, appraisal), whereas the organizational side focuses on how people feel and behave at work and how organizations function.
-~ The second option reverses the two sides; clinical, advertising, child and aging topics belong mainly to other specialties.
+~ Leadership and motivation versus selection and job analysis reverses the two sides; clinical, advertising, child and aging topics belong mainly to other specialties.
 
 ::E | History of I-O psychology | Identify Walter Dill Scott
 Walter Dill Scott, one of the founders of industrial psychology, is especially known for applying psychology to:
@@ -97,7 +97,7 @@ Walter Van Dyke Bingham founded the first academic department devoted to applied
 
 ::M | History of I-O psychology | Relate World War II to human factors
 World War II contributed to the growth of engineering psychology (human factors) mainly because:
-+ complex military equipment, such as aircraft controls and radar, had to be designed to fit human capabilities and limitations
++ complex military equipment had to be designed to fit human capabilities
 - the war ended all interest in employee selection
 - psychologists were barred from working with the military
 - the Hawthorne studies were conducted during the war
@@ -106,7 +106,7 @@ World War II contributed to the growth of engineering psychology (human factors)
 
 ::M | Professional organizations | Identify SIOP
 The main professional organization for I-O psychologists, which is Division 14 of the American Psychological Association, is the:
-+ Society for Industrial and Organizational Psychology (SIOP)
++ Society for Industrial and Organizational Psychology
 - Association for Psychological Science
 - Society for Human Resource Management
 - American Psychiatric Association
@@ -124,7 +124,7 @@ Max Weber's ideal organization featured a clear hierarchy of authority, speciali
 
 ::M | Research methods | Evaluate field experiments
 Compared with laboratory experiments, field experiments conducted in real organizations typically offer:
-+ greater external validity but less control over extraneous variables
++ greater external validity but less control
 - greater control and greater external validity
 - less external validity and more control
 - no ability to manipulate any variables

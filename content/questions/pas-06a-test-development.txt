@@ -95,7 +95,7 @@ Which is an example of a constructed-response item?
 
 ::M | Item formats | Identify parts of a multiple-choice item
 In a multiple-choice item, the incorrect alternatives are called:
-+ distractors or foils
++ distractors
 - stems
 - keys
 - anchors
@@ -131,16 +131,16 @@ Which is a recommended practice when writing multiple-choice items?
 
 ::D | Item writing | Identify the problem with double-barreled items
 The personality item "I enjoy parties and dislike working alone" is flawed mainly because it:
-+ asks about two different things, so a single response cannot be interpreted clearly
++ asks about two different things at once
 - uses a negative phrase that confuses respondents
 - is too short to be reliable
 - measures only aptitude rather than personality
-= Double-barreled items combine two ideas; a person who enjoys parties but also likes working alone cannot answer accurately.
+= Double-barreled items combine two ideas; a person who enjoys parties but also likes working alone cannot answer accurately. In full: Asks about two different things, so a single response cannot be interpreted clearly.
 ~ The main problem is not negation, length or the domain measured.
 
 ::M | Item pools | Define an item pool
 An item pool is:
-+ the reservoir of items from which the final version of a test will be drawn
++ the reservoir of items from which the test will be drawn
 - the set of examinees used to try out the test
 - the scoring key of a test
 - the group of experts who review items
@@ -149,7 +149,7 @@ An item pool is:
 
 ::D | Item pools | Distinguish an item bank
 An item bank differs from a simple item pool in that it usually:
-+ is a large, organized collection of items with stored information on their content and statistical properties
++ is an organized collection with stored information on its items
 - contains only the items of one fixed test form
 - includes the answers of individual examinees
 - excludes items that have been used before
@@ -194,7 +194,7 @@ Of 80 examinees, 60 answered an item correctly. The item-difficulty index is:
 
 ::M | Item difficulty | Interpret a high p value
 An item answered correctly by 95% of examinees is:
-+ a very easy item that contributes little to discriminating among examinees
++ a very easy item that discriminates little
 - a very difficult item
 - an item with high discrimination
 - an item with a negative discrimination index
@@ -212,20 +212,20 @@ For a four-option multiple-choice item, the optimal average item difficulty, tak
 
 ::D | Item difficulty | Explain the optimal difficulty for maximum discrimination
 Why do test developers often aim for items of moderate difficulty when the goal is to differentiate among examinees?
-+ Item variance, and the potential to discriminate, is greatest when about half of examinees pass an item (ignoring guessing).
++ Item variance is greatest when about half of examinees pass an item.
 - Moderate items are always more valid than easy or hard items.
 - Moderate items eliminate measurement error.
 - Moderate items require less time to answer.
-= An item's variance is p(1 - p), which peaks at p = .50; items everyone passes or fails cannot separate examinees.
+= An item's variance is p(1 - p), which peaks at p = .50; items everyone passes or fails cannot separate examinees. In full: Item variance, and the potential to discriminate, is greatest when about half of examinees pass an item (ignoring guessing).
 ~ Moderate difficulty does not guarantee validity, eliminate error or save time.
 
 ::E | Item discrimination | Define item discrimination
 An item has good discrimination when:
-+ examinees with high total scores answer it correctly more often than examinees with low total scores
++ high scorers answer it correctly more often than low scorers
 - most examinees answer it correctly
 - it contains many distractors
 - examinees take a long time to answer it
-= Discrimination reflects how well an item separates those who have more of the measured ability from those who have less.
+= Discrimination reflects how well an item separates those who have more of the measured ability from those who have less. In full: Examinees with high total scores answer it correctly more often than examinees with low total scores.
 ~ Ease, number of distractors and response time do not define discrimination.
 
 ::M | Item discrimination | Compute an item-discrimination index
@@ -239,7 +239,7 @@ In the upper group, 24 of 30 examinees answered an item correctly; in the lower 
 
 ::D | Item discrimination | Interpret a negative discrimination index
 An item has a discrimination index of -.30. The most likely explanation is that:
-+ low scorers answered it correctly more often than high scorers, suggesting a flawed item or a wrong key
++ low scorers answered it correctly more often than high scorers
 - the item is excellent and should be kept
 - the item is too easy for everyone
 - the item measures the construct better than any other item

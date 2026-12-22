@@ -16,12 +16,12 @@ The systematic process of gathering information about the tasks performed in a j
 
 ::E | Job analysis outputs | Distinguish job descriptions and job specifications
 Which statement correctly distinguishes a job description from a job specification?
-+ A job description lists the tasks, duties and working conditions of a job; a job specification lists the KSAOs a person needs to perform it
++ A job description lists tasks and duties; a job specification lists the KSAOs needed
 - A job description lists the KSAOs, whereas a job specification lists the tasks
 - Both documents list only the salary range
 - A job specification describes an individual employee's performance
-= Job descriptions focus on the work; job specifications focus on the worker requirements, which guide recruitment and selection.
-~ The second option reverses the documents; neither is limited to salary; individual performance is assessed in appraisal, not in a job specification.
+= Job descriptions focus on the work; job specifications focus on the worker requirements, which guide recruitment and selection. In full: A job description lists the tasks, duties and working conditions of a job; a job specification lists the KSAOs a person needs to perform it.
+~ Saying that the job description lists the KSAOs reverses the two documents; neither is limited to salary; individual performance is assessed in appraisal, not in a job specification.
 
 ::E | Job analysis | Define KSAOs
 In job analysis, the abbreviation KSAOs refers to:
@@ -43,11 +43,11 @@ A job analysis method that focuses on the human attributes and general behaviors
 
 ::E | Job analysis | Identify uses of job analysis
 Which is the best reason an organization should conduct a job analysis before developing a selection test?
-+ To identify the job's important tasks and KSAOs so the test measures job-related characteristics and is legally defensible
++ To identify the tasks and KSAOs the test must measure
 - To determine how many employees to fire
 - To replace the need for any selection test
 - To set the company's advertising budget
-= Job analysis establishes job relatedness, which supports test validity and helps defend selection decisions against discrimination claims.
+= Job analysis establishes job relatedness, which supports test validity and helps defend selection decisions against discrimination claims. In full: To identify the job's important tasks and KSAOs so the test measures job-related characteristics and is legally defensible.
 ~ Job analysis does not determine terminations, replace testing or set advertising budgets.
 
 ::E | Job analysis methods | Identify direct observation
@@ -115,11 +115,11 @@ The U.S. Department of Labor's online database that replaced the Dictionary of O
 
 ::M | Competency modeling | Distinguish competency modeling from job analysis
 Compared with traditional job analysis, competency modeling typically:
-+ identifies broader characteristics linked to organizational strategy and applying across many jobs, often with less methodological rigor
++ identifies broader characteristics linked to organizational strategy
 - focuses narrowly on the specific tasks of a single job
 - is required by law, whereas job analysis is optional
 - ignores organizational values and goals
-= Shippmann and colleagues found that competency models are more future-oriented and tied to business strategy, whereas job analysis is generally more rigorous and focused on specific jobs; combining the approaches is recommended.
+= Shippmann and colleagues found that competency models are more future-oriented and tied to business strategy, whereas job analysis is generally more rigorous and focused on specific jobs; combining the approaches is recommended. In full: Identifies broader characteristics linked to organizational strategy and applying across many jobs, often with less methodological rigor.
 ~ Narrow task focus describes job analysis; competency modeling is not legally required; it explicitly incorporates organizational values and goals.
 
 ::M | Job evaluation | Identify the point method
@@ -142,7 +142,7 @@ The principle that jobs of equal value to an organization should be paid equally
 
 ::M | Job analysis terminology | Distinguish position, job and job family
 In a hospital, Maria, Jose and Ana each perform the duties of a staff nurse. In job analysis terms:
-+ each person holds a position, the three positions make up one job, and related jobs such as staff nurse and charge nurse form a job family
++ each person holds a position, and the three positions make up one job
 - each person holds a job, and the three together form a position
 - the hospital has three different job families
 - a position and a job family are the same thing
@@ -160,16 +160,16 @@ A job analysis method asks SMEs to rate how much a job requires each of about 50
 
 ::D | Job analysis instruments | Evaluate a limitation of the PAQ
 Which is a well-known limitation of the Position Analysis Questionnaire?
-+ Its items require a high reading level, so it is usually completed by trained analysts rather than by incumbents with limited education
++ Its items require a high reading level
 - It cannot be used to compare different jobs
 - It contains only three items
 - It focuses only on specific tasks of one job
-= Studies found that the PAQ requires roughly a college-level reading ability; its generic items are also less useful for writing detailed job descriptions or training content.
+= Studies found that the PAQ requires roughly a college-level reading ability; its generic items are also less useful for writing detailed job descriptions or training content. In full: Its items require a high reading level, so it is usually completed by trained analysts rather than by incumbents with limited education.
 ~ Comparing jobs is one of the PAQ's strengths; it has many items; it is worker-oriented rather than task-specific.
 
 ::D | Accuracy of job analysis | Identify sources of inaccuracy
 Morgeson and Campion noted that job incumbents sometimes rate their tasks as more important or difficult than they really are. This inflation is best explained by:
-+ impression management, in which incumbents present their jobs in a favorable light
++ impression management
 - a lack of any knowledge of their own jobs
 - the use of observation instead of questionnaires
 - random error with no systematic direction
@@ -187,7 +187,7 @@ To design training for air-traffic controllers, analysts interview experts about
 
 ::D | Functional Job Analysis | Interpret Dictionary of Occupational Titles codes
 In the data, people and things scales used in the Dictionary of Occupational Titles, how do the numerical levels relate to complexity?
-+ Lower numbers indicate more complex functions, such as synthesizing data or mentoring people
++ Lower numbers indicate more complex functions
 - Higher numbers always indicate more complex functions
 - All numbers indicate the same level of complexity
 - The numbers indicate the job's salary grade
@@ -205,11 +205,11 @@ A company planning to introduce new technology wants to identify the tasks and K
 
 ::D | Competency modeling | Evaluate competency models
 Which statement best reflects research comparing competency modeling with traditional job analysis?
-+ Competency models better connect worker characteristics to organizational strategy and are more acceptable to managers, but they are typically less rigorous in methods and documentation
++ Competency models connect better to organizational strategy but are less rigorous
 - Competency models are always more reliable than job analysis
 - Competency modeling makes job analysis legally unnecessary in all cases
 - Competency models never mention organizational values
-= Shippmann and colleagues rated job analysis higher on methodological rigor and competency modeling higher on links to business goals; combining them can capture strengths of both.
+= Shippmann and colleagues rated job analysis higher on methodological rigor and competency modeling higher on links to business goals; combining them can capture strengths of both. In full: Competency models better connect worker characteristics to organizational strategy and are more acceptable to managers, but they are typically less rigorous in methods and documentation.
 ~ Competency models are not always more reliable, do not replace job analysis for legal defensibility and explicitly reflect organizational values.
 
 ::D | Compensation | Distinguish internal and external equity
@@ -219,7 +219,7 @@ An organization uses job evaluation to make sure that jobs requiring more skill 
 - procedural justice and interactional justice
 - comparable worth and the glass ceiling
 = Internal equity concerns fairness of pay relative to other jobs within the organization; external equity concerns pay relative to the labor market.
-~ The second option reverses the terms; procedural and interactional justice concern fairness of procedures and treatment; the glass ceiling concerns barriers to advancement.
+~ "External equity and internal equity" has the terms reversed; procedural and interactional justice concern fairness of procedures and treatment; the glass ceiling concerns barriers to advancement.
 
 ::D | Legal issues | Relate job analysis to content validity
 When an organization defends a selection test on the basis of content validity, why is a thorough job analysis essential?

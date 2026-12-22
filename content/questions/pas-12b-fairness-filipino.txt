@@ -6,7 +6,7 @@
 
 ::E | Fairness | Distinguish bias from fairness
 In testing, "bias" generally refers to:
-+ systematic error that affects the scores of a group in a way unrelated to the construct
++ systematic error that affects the scores of a group
 - any difference in average scores between groups
 - the test developer's personal opinions
 - random error in individual scores
@@ -51,11 +51,11 @@ Providing a large-print booklet to a test taker with low vision, so that the sam
 
 ::D | Fairness | Distinguish accommodations from modifications
 Reading a reading-comprehension test aloud to a student who cannot decode text is considered a modification rather than an accommodation because it:
-+ changes the construct being measured, so scores are no longer comparable to standard scores
++ changes the construct being measured
 - simply removes an irrelevant barrier
 - has no effect on the meaning of scores
 - is required for every student
-= On a reading test, decoding is part of the construct; reading aloud turns it into a listening comprehension task.
+= On a reading test, decoding is part of the construct; reading aloud turns it into a listening comprehension task. In full: Changes the construct being measured, so scores are no longer comparable to standard scores.
 ~ The change is not irrelevant to the construct, does affect score meaning and is not universally required.
 
 ::M | Fairness | Identify stereotype threat
@@ -110,7 +110,7 @@ In Sikolohiyang Pilipino, the core value referring to a shared identity in which
 - utang na loob
 - bahala na
 = Enriquez considered kapwa the core concept of Filipino social psychology.
-~ Hiya, utang na loob and bahala na are surface or accommodative values in Enriquez's framework.
+~ In Enriquez's framework, hiya and utang na loob are accommodative surface values, and bahala na is a confrontative surface value.
 
 ::M | Sikolohiyang Pilipino | Identify pakikiramdam
 The pivotal Filipino interpersonal value that refers to heightened sensitivity to cues and feelings of others is:
@@ -141,34 +141,34 @@ An indigenous research method in which the researcher gathers information throug
 
 ::D | Indigenous research methods | Identify pakapa-kapa
 In Sikolohiyang Pilipino research, pakapa-kapa refers to:
-+ an exploratory "groping" approach of entering a field without fixed preconceptions and letting the data guide inquiry
++ an exploratory approach that lets the data guide inquiry
 - a standardized true-false personality inventory
 - a statistical method for equating test forms
 - a structured interview with fixed questions
-= Pakapa-kapa emphasizes openness and immersion before imposing theoretical categories.
+= Pakapa-kapa emphasizes openness and immersion before imposing theoretical categories. In full: An exploratory "groping" approach of entering a field without fixed preconceptions and letting the data guide inquiry.
 ~ It is not a test, a statistical method or a fixed-question interview.
 
 ::M | Filipino personality tests | Identify the Panukat ng Ugali at Pagkatao
 The Panukat ng Ugali at Pagkatao (PUP) is significant because it is:
-+ an indigenous Filipino personality inventory developed using concepts drawn from Filipino culture
++ a personality inventory based on Filipino culture
 - a translation of the MMPI into Filipino
 - an intelligence test for preschool children
 - a projective inkblot test
-= The PUP, associated with Virgilio Enriquez and Ma. Angeles Guanzon, measures personality traits relevant to Filipino social life.
+= The PUP, associated with Virgilio Enriquez and Ma. Angeles Guanzon, measures personality traits relevant to Filipino social life. In full: An indigenous Filipino personality inventory developed using concepts drawn from Filipino culture.
 ~ It is not an MMPI translation, an intelligence test or an inkblot test.
 
 ::D | Filipino personality tests | Identify the Panukat ng Pagkataong Pilipino
 The Panukat ng Pagkataong Pilipino (PPP), developed by Annadaisy Carlota, was designed to measure:
-+ personality dimensions relevant to Filipinos, organized into intellectual, interpersonal and emotional domains
++ personality traits relevant to Filipinos
 - reading readiness in kindergarten children
 - vocational interests for military assignment
 - neuropsychological impairment after stroke
-= The PPP is an indigenous self-report inventory rather than an adaptation of a Western test.
+= The PPP is an indigenous self-report inventory rather than an adaptation of a Western test. Carlota chose its traits from Filipino respondents' own descriptions of themselves, of a person they liked and of a person they disliked.
 ~ Reading readiness, military vocational interests and neuropsychological impairment are not its focus.
 
 ::E | Filipino assessment | Identify a reason for indigenous tests
 A major reason for developing indigenous Filipino psychological tests is to:
-+ measure constructs in ways that fit Filipino language, values and experience
++ measure constructs in ways that fit Filipino culture
 - avoid all statistical analysis
 - make tests impossible to translate
 - ensure that Western tests are never used

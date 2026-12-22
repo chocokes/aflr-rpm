@@ -25,7 +25,7 @@ A woman with no significant physical symptoms is preoccupied with the idea that 
 
 ::E | Somatic symptom disorders | Identify conversion disorder
 After a frightening argument, a woman suddenly cannot move her right arm. Neurological examination shows findings incompatible with any recognized neurological disease, such as normal reflexes and strength that appears when she is distracted. The diagnosis is:
-+ functional neurological symptom disorder (conversion disorder)
++ functional neurological symptom disorder
 - malingering
 - somatic symptom disorder
 - illness anxiety disorder
@@ -70,11 +70,11 @@ A 5-year-old with no developmental delay repeatedly eats paint chips, soil and p
 
 ::E | Factitious disorder and malingering | Distinguish factitious disorder from malingering
 Both factitious disorder and malingering involve deliberately faking or producing symptoms. What distinguishes them?
-+ In malingering the motive is an obvious external incentive, such as money or avoiding work; in factitious disorder the deception occurs even without obvious external rewards
++ Malingering seeks an external incentive; factitious disorder does not need one
 - Factitious disorder involves unconscious symptoms, whereas malingering involves conscious ones
 - Malingering is a mental disorder, whereas factitious disorder is not
 - Only factitious disorder involves deception
-= Factitious disorder is a mental disorder in which the person deceptively presents as ill; malingering is not a mental disorder but a condition that may be a focus of clinical attention, motivated by external gain.
+= Factitious disorder is a mental disorder in which the person deceptively presents as ill; malingering is not a mental disorder but a condition that may be a focus of clinical attention, motivated by external gain. In full: In malingering the motive is an obvious external incentive, such as money or avoiding work; in factitious disorder the deception occurs even without obvious external rewards.
 ~ Both involve conscious deception, malingering is not classified as a mental disorder, and both involve deception.
 
 ::M | Factitious disorder | Identify factitious disorder imposed on another
@@ -178,7 +178,7 @@ Which change did DSM-5 make to the criteria for anorexia nervosa?
 
 ::D | Anorexia nervosa | Evaluate the seriousness of anorexia
 Which statement about the course and outcome of anorexia nervosa is accurate?
-+ It has one of the highest mortality rates of any mental disorder, from medical complications and suicide
++ It has one of the highest mortality rates of any mental disorder
 - It almost always resolves without treatment within a few weeks
 - It is never associated with cardiac complications
 - It affects only women in Western countries
@@ -187,11 +187,11 @@ Which statement about the course and outcome of anorexia nervosa is accurate?
 
 ::D | Conversion disorder | Apply current diagnostic principles
 In diagnosing conversion disorder (functional neurological symptom disorder), DSM-5-TR emphasizes:
-+ positive clinical signs of inconsistency with neurological disease, such as Hoover's sign, rather than requiring that a psychological cause be proven
++ positive clinical signs of inconsistency with neurological disease
 - the presence of la belle indifférence, which is required for diagnosis
 - proof that the person is deliberately faking symptoms
 - an abnormal brain scan
-= DSM-5 removed the requirement that psychological factors be identified and that feigning be excluded by judgment; diagnosis rests on clinical findings showing incompatibility. La belle indifférence (apparent lack of concern) is not specific to conversion disorder.
+= DSM-5 removed the requirement that psychological factors be identified and that feigning be excluded by judgment; diagnosis rests on clinical findings showing incompatibility. La belle indifférence (apparent lack of concern) is not specific to conversion disorder. In full: Positive clinical signs of inconsistency with neurological disease, such as Hoover's sign, rather than requiring that a psychological cause be proven.
 ~ La belle indifférence is not required or specific; deliberate faking indicates factitious disorder or malingering; brain scans are typically normal.
 
 ::D | Somatic symptom and related disorders | Identify psychological factors affecting other medical conditions
@@ -210,22 +210,22 @@ Two patients both fear having a serious disease. Patient A has persistent, distr
 - Both: conversion disorder
 - Both: malingering
 = The presence of significant, distressing somatic symptoms points to somatic symptom disorder; preoccupation with illness when symptoms are absent or mild points to illness anxiety disorder.
-~ The second option reverses the diagnoses; neither patient shows neurological symptoms incompatible with disease or deliberate feigning.
+~ Giving Patient A illness anxiety disorder and Patient B somatic symptom disorder reverses the diagnoses; neither patient shows neurological symptoms incompatible with disease or deliberate feigning.
 
 ::D | Binge-eating disorder | Apply the binge-eating disorder criteria
 Which set of features best describes the DSM-5-TR criteria for binge-eating disorder?
-+ Recurrent binges with at least three associated features (such as eating rapidly, until uncomfortably full, when not hungry, alone because of embarrassment, or with guilt afterward), marked distress, and no regular compensatory behaviors
++ Recurrent binges with marked distress and no regular compensatory behaviors
 - Recurrent binges followed by vomiting at least once a week
 - Restriction of food intake to a significantly low weight
 - Eating nonfood substances for at least one month
-= Binge-eating disorder is the most common eating disorder; it is associated with obesity in many cases but is defined by the binge pattern and distress, not by weight.
+= Binge-eating disorder is the most common eating disorder; it is associated with obesity in many cases but is defined by the binge pattern and distress, not by weight. In full: Recurrent binges with at least three associated features (such as eating rapidly, until uncomfortably full, when not hungry, alone because of embarrassment, or with guilt afterward), marked distress, and no regular compensatory behaviors.
 ~ Vomiting indicates bulimia; low weight indicates anorexia; nonfood substances indicate pica.
 
 ::D | Etiology of eating disorders | Apply restraint theory
 Polivy and Herman found that chronic dieters who were first given a milkshake then ate more ice cream in a later "taste test" than dieters who had no milkshake, whereas non-dieters ate less after the milkshake. This finding supports:
-+ restraint theory, which proposes that rigid dieting makes people vulnerable to overeating once their restraint is broken
++ restraint theory, in which rigid dieting makes overeating more likely
 - the view that dieting prevents binge eating
 - a purely genetic explanation of binge eating
 - the idea that hunger alone controls how much people eat
-= When dieters believe their diet is "ruined," they tend to abandon restraint and overeat (counterregulation); this helps explain why strict dieting often precedes binge eating.
+= When dieters believe their diet is "ruined," they tend to abandon restraint and overeat (counterregulation); this helps explain why strict dieting often precedes binge eating. In full: Restraint theory, which proposes that rigid dieting makes people vulnerable to overeating once their restraint is broken.
 ~ The results suggest dieting can promote overeating; they do not test genetic explanations; the dieters ate more despite being less hungry.

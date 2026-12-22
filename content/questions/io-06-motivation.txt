@@ -29,7 +29,7 @@ According to Herzberg's two-factor theory, which factors prevent job dissatisfac
 
 ::E | Two-factor theory | Identify motivators
 According to Herzberg, which factors in the content of the job lead to satisfaction and motivation?
-+ Achievement, recognition, responsibility, advancement and the work itself
++ Achievement, recognition and the work itself
 - Salary, job security and working conditions
 - Company policies and administration
 - Relationships with supervisors only
@@ -61,7 +61,7 @@ J. Stacy Adams' equity theory proposes that employees are motivated by:
 - the value of rewards multiplied by the probability of obtaining them only
 - unconscious drives formed in childhood
 = When ratios are unequal, people experience tension and try to restore equity, for example by changing inputs or their perceptions.
-~ The second option describes Maslow; the third resembles expectancy theory; the fourth reflects psychodynamic ideas.
+~ Satisfying needs in a fixed hierarchy describes Maslow; multiplying the value of rewards by the probability of obtaining them resembles expectancy theory; unconscious childhood drives reflect psychodynamic ideas.
 
 ::E | Goal-setting theory | Identify effective goals
 According to Locke and Latham's goal-setting theory, which goals usually lead to the highest performance?
@@ -106,11 +106,11 @@ Clayton Alderfer condensed Maslow's hierarchy into three categories of needs. Wh
 - Hygiene, motivators and valence
 - Autonomy, competence and relatedness
 = ERG theory proposes that more than one need can operate at once and that frustration of a higher need can lead a person to focus on a lower one.
-~ The second set is McClelland's; the third mixes Herzberg and Vroom; the fourth is from self-determination theory.
+~ Achievement, affiliation and power are McClelland's needs; hygiene, motivators and valence mixes Herzberg and Vroom; autonomy, competence and relatedness come from self-determination theory.
 
 ::E | Job design | Define job enrichment
 Giving an employee more responsibility, autonomy and control over planning and checking his or her own work, rather than simply adding more tasks of the same kind, is called:
-+ job enrichment (vertical loading)
++ job enrichment
 - job enlargement
 - job rotation
 - work simplification
@@ -137,7 +137,7 @@ An employee believes that even if she performs well, management will not give he
 
 ::M | Expectancy theory | Apply the multiplicative model
 A salesperson values a promotion highly and believes that strong sales will lead to it, but believes that no amount of effort will improve his sales in a declining market. According to expectancy theory, his motivation to work hard will be:
-+ very low, because expectancy is near zero and the components multiply
++ very low, because expectancy is near zero
 - very high, because valence is high
 - moderate, because the components are added
 - unaffected by beliefs about effort
@@ -200,7 +200,7 @@ A garment worker receives a fixed amount of pay for every 10 shirts completed. T
 
 ::M | Cognitive evaluation theory | Explain the undermining of intrinsic motivation
 Volunteers who enjoyed tutoring children begin to tutor less after the organization starts paying them per session and closely monitoring their hours. Cognitive evaluation theory explains this as:
-+ rewards perceived as controlling reduce feelings of autonomy and therefore intrinsic motivation
++ rewards perceived as controlling reduce intrinsic motivation
 - rewards always increase intrinsic motivation
 - tutoring became too easy
 - the volunteers' expectancy increased
@@ -227,7 +227,7 @@ A data encoder who previously typed only names is now also assigned to type addr
 
 ::M | Social cognitive theory | Relate self-efficacy to goals
 According to research on goal setting and social cognitive theory, employees with high self-efficacy tend to:
-+ set higher goals, commit to them more strongly and persist longer after setbacks
++ set higher goals and persist longer after setbacks
 - avoid difficult goals entirely
 - need no feedback at all
 - perform the same regardless of ability
@@ -245,11 +245,11 @@ A plant shares with all employees a portion of the cost savings achieved through
 
 ::D | Equity theory | Predict responses to overpayment
 In Adams' studies, participants were led to believe that they were overpaid compared with others. How did overpaid participants on piece-rate pay typically respond?
-+ They produced fewer pieces but of higher quality, which restored equity without earning more money
++ They produced fewer pieces of higher quality
 - They produced more pieces of lower quality to earn more money
 - They quit immediately
 - They showed no change in performance
-= Overpaid hourly workers tended to increase quantity, raising their inputs; overpaid piece-rate workers increased quality and reduced quantity, because producing more would increase their overpayment.
+= Overpaid hourly workers tended to increase quantity, raising their inputs; overpaid piece-rate workers increased quality and reduced quantity, because producing more would increase their overpayment. In full: They produced fewer pieces but of higher quality, which restored equity without earning more money.
 ~ Producing more under piece rate would increase inequity; quitting and no change were not the typical findings.
 
 ::D | Expectancy theory | Compute motivational force
@@ -263,16 +263,16 @@ An employee's expectancy that effort leads to high performance is 0.8. High perf
 
 ::D | Two-factor theory | Identify a methodological criticism
 Herzberg's two-factor theory was based on critical incident interviews in which accountants and engineers described times they felt very good or very bad about their jobs. A major criticism of this method is that:
-+ people tend to attribute satisfying events to their own achievements and dissatisfying events to the environment, which may have produced the two factors
++ people may credit themselves for good events and the environment for bad ones
 - the method used only physiological measures
 - it studied only unemployed people
 - it used experimental manipulations of pay
-= Self-serving attributions may explain why motivators appeared in good stories and hygiene factors in bad ones; studies using other methods often fail to replicate the two separate factors.
+= Self-serving attributions may explain why motivators appeared in good stories and hygiene factors in bad ones; studies using other methods often fail to replicate the two separate factors. In full: People tend to attribute satisfying events to their own achievements and dissatisfying events to the environment, which may have produced the two factors.
 ~ The study used interviews of employed professionals, not physiological measures, unemployed people or experiments.
 
 ::D | Need theories | Evaluate research on Maslow's hierarchy
 Wahba and Bridwell's (1976) review of research on Maslow's need hierarchy concluded that:
-+ there was little support for a strict hierarchy in which needs are activated in a fixed order
++ there was little support for needs being activated in a fixed order
 - every study supported the five-level hierarchy exactly
 - needs have no influence on behavior
 - self-actualization is the most common need in all workers
@@ -281,7 +281,7 @@ Wahba and Bridwell's (1976) review of research on Maslow's need hierarchy conclu
 
 ::D | Goal-setting theory | Choose goals for complex tasks
 Employees must learn a complex new task requiring strategies they do not yet have. Research by Winters, Latham and Seijts suggests that, at the start, the most effective goal is:
-+ a specific, challenging learning goal, such as discovering a set number of effective strategies
++ a specific, challenging learning goal
 - a specific, difficult performance outcome goal
 - an instruction to do your best only
 - no goal at all
@@ -326,7 +326,7 @@ A theory of work motivation proposes that people compare feedback about their cu
 
 ::D | Expectancy theory | Describe the Porter–Lawler model
 Porter and Lawler's extension of expectancy theory proposed a relationship between performance and satisfaction that differs from the common belief that satisfied workers perform better. According to their model:
-+ performance leads to rewards, and satisfaction follows when those rewards are perceived as equitable
++ performance leads to rewards, which lead to satisfaction
 - satisfaction always causes performance
 - performance and satisfaction are unrelated in all cases
 - satisfaction depends only on the employee's personality

@@ -27,7 +27,7 @@ Before applicants accept an offer, a call center shows them a video of agents ha
 
 ::E | Recruitment sources | Identify an advantage of internal recruitment
 Which is an advantage of filling a supervisor position through internal recruitment (promotion from within) rather than external recruitment?
-+ The organization already has information about the candidate's performance, and promotion opportunities can motivate employees
++ The organization already has information about the candidate's performance
 - It always brings in new ideas and perspectives from other companies
 - It always produces the largest pool of applicants
 - It eliminates the need to evaluate the candidate at all
@@ -45,16 +45,16 @@ An interview in which every applicant is asked the same job-related questions an
 
 ::E | Employment interviews | Identify a behavioral description question
 Which interview question is an example of a behavioral description (past-behavior) question?
-+ "Tell me about a time you had to handle an angry customer. What did you do, and what was the result?"
++ "Tell me about a time you had to handle an angry customer."
 - "What would you do if a customer started shouting at you?"
 - "What is your greatest weakness?"
 - "How many tennis balls would fit inside this room?"
 = Behavioral description interviews ask about real past situations, based on the principle that past behavior predicts future behavior.
-~ The second question is situational (hypothetical); the third is a traditional question; the fourth is a brainteaser with little job relevance.
+~ Asking what the applicant would do if a customer started shouting is a situational (hypothetical) question; asking for the greatest weakness is a traditional question; the tennis-ball question is a brainteaser with little job relevance.
 
 ::E | Selection predictors | Identify the best single predictor
 Large meta-analyses of selection methods have found that the best single predictor of job performance across most jobs is:
-+ general mental (cognitive) ability
++ general mental ability
 - years of education
 - age
 - graphology
@@ -126,7 +126,7 @@ An interviewer gives higher ratings to an applicant who graduated from the same 
 
 ::M | Recruitment sources | Explain why insider sources reduce turnover
 Research on recruitment sources has found that employees hired through employee referrals tend to stay longer than those hired through job advertisements. A common explanation is that referrals:
-+ give applicants more accurate and realistic information about the job and the organization
++ give applicants more realistic information about the job
 - always come with higher starting pay
 - make selection testing unnecessary
 - guarantee higher cognitive ability
@@ -207,11 +207,11 @@ A company identifies application form items, such as distance from home to work 
 
 ::M | References | Explain the low validity of reference letters
 Reference letters generally have low validity for predicting job performance mainly because:
-+ they are overwhelmingly positive, since applicants choose writers likely to praise them
++ they are overwhelmingly positive
 - they are always written by trained psychologists
 - they contain only objective test scores
 - they are prohibited by law in most countries
-= Leniency, restricted range and the writer's limited knowledge of the applicant reduce the usefulness of references; they are more useful for verifying information.
+= Leniency, restricted range and the writer's limited knowledge of the applicant reduce the usefulness of references; they are more useful for verifying information. In full: They are overwhelmingly positive, since applicants choose writers likely to praise them.
 ~ Writers are usually not psychologists, letters are subjective rather than test-based, and references are generally legal.
 
 ::M | Philippine employment law | Identify the anti-age discrimination law
@@ -243,7 +243,7 @@ An employer refuses to interview any women for a warehouse job, saying the work 
 
 ::M | Applicant reactions | Apply organizational justice to selection
 Gilliland's model proposes that applicants judge a selection system as fair when procedures are job related, give them a chance to show their abilities and include honest two-way communication. These judgments are important because they influence:
-+ applicants' attraction to the organization, their intentions to accept offers and their likelihood of legal challenges
++ applicants' attraction to the organization
 - only the reliability of the tests
 - the organization's tax obligations
 - the validity coefficients of every predictor
@@ -279,12 +279,12 @@ A company needs to hire 30 call-center agents. Past data show that 1 of every 5 
 
 ::D | Selection decisions | Describe sliding bands
 In a sliding band approach, what happens after the top-scoring applicant in a band is hired or removed?
-+ The band moves down so that it is defined by the highest remaining score and its standard error of the difference
++ The band moves down to start at the highest remaining score
 - The band stays fixed until every applicant in it is hired
 - All applicants who took the test are selected at random
 - Each applicant's score is adjusted according to his or her group's norms
-= Fixed bands keep the same range until everyone in it is selected; sliding bands are recalculated from the highest remaining score after each selection.
-~ The second option describes fixed bands; random selection and within-group norming are not banding procedures.
+= Fixed bands keep the same range until everyone in it is selected; sliding bands are recalculated from the highest remaining score after each selection. In full: The band moves down so that it is defined by the highest remaining score and its standard error of the difference.
+~ A band that stays until every applicant in it is hired is a fixed band; random selection and within-group norming are not banding procedures.
 
 ::D | Realistic job previews | Identify the mechanisms of RJPs
 Which is NOT a proposed explanation for why realistic job previews reduce turnover?
@@ -297,7 +297,7 @@ Which is NOT a proposed explanation for why realistic job previews reduce turnov
 
 ::D | Adverse impact | Explain the validity–diversity dilemma
 Organizations face a "validity–diversity dilemma" when they rely heavily on cognitive ability tests because:
-+ these tests are among the most valid predictors but often show larger subgroup mean differences, which can produce adverse impact
++ these tests are valid predictors but often show subgroup mean differences
 - cognitive ability tests have no validity for any job
 - cognitive ability tests never show subgroup differences
 - the law forbids the use of any test in hiring
@@ -333,11 +333,11 @@ Applicants who know little about an organization judge how it treats employees f
 
 ::D | Employment interviews | Identify practices that increase structure
 Which practice is NOT recommended by Campion and colleagues for increasing interview structure?
-+ Encouraging interviewers to ask each applicant different spontaneous questions to build rapport
++ Asking applicants different, spontaneous questions
 - Basing questions on a job analysis
 - Asking every applicant the same questions
 - Rating each answer with anchored rating scales
-= Structure improves when questions are job related, standardized and scored with anchored scales, often by trained interviewers who take notes; spontaneous, varied questions reduce structure.
+= Structure improves when questions are job related, standardized and scored with anchored scales, often by trained interviewers who take notes; spontaneous, varied questions reduce structure. In full: Encouraging interviewers to ask each applicant different spontaneous questions to build rapport.
 ~ The three other practices are core components of interview structure.
 
 ::D | Cognitive ability | Relate cognitive ability validity to job complexity

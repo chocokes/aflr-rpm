@@ -4,7 +4,7 @@
 
 ::D | Correlation | Identify when to use the tetrachoric correlation
 The tetrachoric correlation is used when:
-+ both variables are artificial dichotomies of underlying continuous, normally distributed variables
++ both variables are artificial dichotomies of continuous variables
 - both variables are true dichotomies
 - one variable is continuous and the other is a true dichotomy
 - both variables are measured on interval scales
@@ -13,7 +13,7 @@ The tetrachoric correlation is used when:
 
 ::M | Correlation | Distinguish correlation from causation
 A study finds a correlation of .60 between hours of television watched and aggressive behavior in children. The most accurate conclusion is that:
-+ the two variables are related, but the correlation alone cannot show that television causes aggression
++ the two variables are related, but the cause is not established
 - watching television causes aggressive behavior
 - aggressive behavior causes children to watch more television
 - 60% of aggressive behavior is caused by television
@@ -108,7 +108,7 @@ A Type I error occurs when a researcher:
 - correctly rejects a false null hypothesis
 - uses a test with low reliability
 = A Type I error is a false alarm; its probability equals the chosen alpha level.
-~ The second option is a Type II error; the third is a correct decision (power); test reliability is unrelated to the definition.
+~ Failing to reject a null hypothesis that is actually false is a Type II error; correctly rejecting a false null hypothesis is a correct decision (power); test reliability is unrelated to the definition.
 
 ::M | Hypothesis testing | Define a Type II error
 A Type II error occurs when a researcher:
@@ -139,7 +139,7 @@ Cohen's d expresses:
 
 ::D | Sampling | State the central limit theorem
 The central limit theorem states that as sample size increases, the sampling distribution of the mean:
-+ approaches a normal distribution regardless of the shape of the population distribution
++ approaches a normal distribution whatever the population's shape
 - becomes increasingly skewed
 - has a standard deviation that grows larger
 - becomes identical to the population distribution
@@ -193,7 +193,7 @@ A graph in which the frequency of scores in each class interval is shown by the 
 
 ::M | Graphing data | Identify the purpose of a scatterplot
 A scatterplot is used to display:
-+ the relationship between two variables measured on the same individuals
++ the relationship between two variables
 - the frequency of scores on a single variable
 - changes in a group mean over time only
 - percentile ranks for a norm group
@@ -256,7 +256,7 @@ An examinee at the 50th percentile of a normal distribution has a z score of:
 
 ::D | Correlation | Define partial correlation
 Partial correlation is used to:
-+ measure the relationship between two variables while statistically removing the influence of a third variable
++ relate two variables while removing the influence of a third
 - combine several predictors into one prediction equation
 - correlate a part of a test with the whole test
 - estimate reliability from two halves of a test

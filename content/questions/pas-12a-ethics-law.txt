@@ -2,6 +2,7 @@
 # TOPIC: Ethics, Law, Fairness and Filipino Assessment
 # REF: Republic Act No. 10029, Philippine Psychology Act of 2009
 # REF: Republic Act No. 10173, Data Privacy Act of 2012; Republic Act No. 11036, Mental Health Act (2018)
+# REF: PRC Board of Psychology Resolution No. 11, s. 2017, Code of Ethics and Professional Standards for Psychology Practitioners in the Philippines
 # REF: Psychological Association of the Philippines, Code of Ethics for Philippine Psychologists
 # REF: American Psychological Association, Ethical Principles of Psychologists and Code of Conduct, Standard 9 (Assessment)
 
@@ -16,11 +17,11 @@ The practice of psychology and psychometrics in the Philippines is regulated by:
 
 ::E | Philippine law | Identify the agency administering the licensure examination
 The Psychometrician Licensure Examination is administered by:
-+ the Professional Regulatory Commission through the Professional Regulatory Board of Psychology
++ the Professional Regulation Commission
 - the Department of Education
 - the Commission on Higher Education alone
 - the Department of Health alone
-= Under RA 10029, the Board of Psychology under the PRC conducts the licensure examinations.
+= Under RA 10029, the Professional Regulatory Board of Psychology, under the Professional Regulation Commission (PRC), conducts the licensure examinations.
 ~ DepEd, CHED and DOH have other roles and do not administer the board examination.
 
 ::M | Philippine law | Identify the passing rule for the licensure examination
@@ -42,22 +43,23 @@ Under RA 10029, which task falls within the practice of a registered psychometri
 ~ Projective tests are excluded from the psychometrician's scope, and psychotherapy and diagnosis are within the psychologist's practice.
 
 ::D | Psychometrician scope | Identify the supervision requirement for reports
-Under RA 10029, assessment reports prepared by a psychometrician must:
-+ bear the signature of the supervising psychologist, who takes full responsibility for the integrity of the report
+^ PAS-1922cc9f91
+Under the implementing rules and regulations (IRR) of RA 10029, assessment reports prepared by a psychometrician must:
++ bear the signature of the supervising psychologist
 - be signed only by the psychometrician
 - be submitted directly to the PRC
 - remain unsigned to protect confidentiality
-= The law makes the supervising psychologist accountable for reports prepared by psychometricians.
-~ A psychometrician's signature alone is insufficient; reports are not sent to the PRC or left unsigned.
+= Section 3(d) of the IRR (Board Resolution No. 03, series of 2012) requires that all assessment reports done by a psychometrician bear the signature of the supervising psychologist, who takes full responsibility for the integrity of the report. The Act itself requires supervision by a licensed psychologist at all times.
+~ A psychometrician's signature alone is insufficient; the rules do not tell psychometricians to send reports to the PRC or leave them unsigned.
 
 ::D | Psychometrician scope | Identify tests excluded from the psychometrician's practice
 RA 10029 excludes which type of test from the tests a psychometrician may administer and score?
-+ Projective tests and other higher-level forms of psychological tests
++ Projective tests
 - Objective personality tests
 - Structured personality tests
 - Group-administered ability tests
 = The law limits psychometricians to objective and structured instruments; projective and higher-level tests require a psychologist.
-~ Objective, structured and group ability tests fall within the psychometrician's practice.
+~ The Act names objective personality tests and structured personality tests as tests that a psychometrician may administer and score. Group ability tests are not among the tests it excludes by name.
 
 ::E | Philippine law | Identify the Data Privacy Act
 Which Philippine law protects personal and sensitive personal information, including health and psychological records?
@@ -70,7 +72,7 @@ Which Philippine law protects personal and sensitive personal information, inclu
 
 ::M | Philippine law | Identify the Mental Health Act
 Republic Act No. 11036, the Mental Health Act, is significant for psychological practice because it:
-+ establishes the rights of service users, including informed consent and confidentiality, and integrates mental health into the health system
++ establishes service users' rights, including informed consent
 - defines the passing rate for the psychometrician examination
 - regulates the sale of psychological test materials
 - requires all employees to take personality tests
@@ -88,11 +90,11 @@ Before testing, a psychometrician explains the purpose of the assessment, how re
 
 ::M | Ethical principles | Identify an exception to informed consent
 Informed consent for assessment may not be required when:
-+ testing is mandated by law or court order, although the person should still be told the nature and purpose of the assessment
++ testing is mandated by law or court order
 - the examiner is in a hurry
 - the client is a college graduate
 - the test is short
-= Ethics codes allow exceptions for legally mandated testing and certain routine institutional activities, but people should still be informed.
+= The Philippine code (PRC Board of Psychology Resolution No. 11, s. 2017, VII.B) allows assessment without informed consent when it is mandated by law, when consent is implied (such as routine educational, institutional or organizational activity), or when the purpose is to determine the person's decisional capacity. For court-ordered services, the person must still be told the nature of the service and the limits of confidentiality.
 ~ Convenience, education level and test length are not grounds for skipping consent.
 
 ::E | Confidentiality | Define confidentiality
@@ -106,7 +108,7 @@ Confidentiality in psychological assessment means that the psychometrician:
 
 ::M | Confidentiality | Identify a limit of confidentiality
 Which situation is a recognized limit to confidentiality?
-+ The client reveals a serious and imminent intent to harm an identifiable person.
++ The client reveals an imminent intent to harm an identifiable person.
 - The client's employer is curious about the results.
 - The client's neighbor asks how the client is doing.
 - The client scores below average on a test.
@@ -115,16 +117,16 @@ Which situation is a recognized limit to confidentiality?
 
 ::D | Confidentiality | Identify the Tarasoff ruling
 The Tarasoff v. Regents of the University of California case established that mental health professionals may have:
-+ a duty to take reasonable steps to protect an identifiable person when a client poses a serious danger of violence to them
++ a duty to take reasonable steps to protect an identifiable person
 - an absolute duty to keep all information confidential in every situation
 - a duty to release all test materials to any attorney
 - no responsibility for client behavior outside sessions
-= The ruling is often summarized as "the protective privilege ends where the public peril begins".
+= The ruling is often summarized as "the protective privilege ends where the public peril begins". In full: A duty to take reasonable steps to protect an identifiable person when a client poses a serious danger of violence to them.
 ~ Confidentiality is not absolute; releasing test materials is a separate issue; the case created a duty, not an absence of responsibility.
 
 ::E | Competence | Identify practicing within competence
 A newly registered psychometrician is asked to administer a test they have never been trained to use. The most ethical response is to:
-+ decline or obtain appropriate training and supervision before using the test
++ obtain appropriate training first or decline
 - administer it and learn from mistakes
 - ask the client to read the manual and score it
 - change the test procedures to make them easier
@@ -142,25 +144,25 @@ Which action best protects test security?
 
 ::D | Test security | Distinguish test data from test materials
 In the APA Ethics Code, "test data" (which may be released to a client with consent, subject to protections) differ from "test materials" in that test data include:
-+ the client's raw and scaled scores, responses and the psychologist's notes on the client's test behavior
++ the client's raw and scaled scores and responses
 - the test manuals and item booklets
 - the scoring keys and protocols without client responses
 - the copyrighted stimulus materials
-= Ethics codes protect test materials and security while allowing appropriate release of a client's data, with safeguards.
+= Under the APA Ethics Code, test materials are protected, while a client's own test data may be released with consent and safeguards. The Philippine code is stricter: PRC Board of Psychology Resolution No. 11, s. 2017 (VII.F) says practitioners shall not release test data such as raw and scaled scores, test responses or examination notes. Results are explained in non-technical language instead.
 ~ Manuals, booklets, keys and stimuli are test materials.
 
 ::M | Use of assessment results | Identify an obsolete-results problem
 A school wants to place a student in a special class using intelligence test results obtained six years earlier. The most appropriate response is that:
-+ outdated results may no longer reflect the student's current status, so a current assessment is needed
++ a current assessment is needed because old results may be outdated
 - old results are always more accurate than new ones
 - test results never change, so the old score is fine
 - the school should average the old score with a guess
-= Ethics codes caution against basing decisions on obsolete test results or outdated tests.
+= Ethics codes caution against basing decisions on obsolete test results or outdated tests. In full: Outdated results may no longer reflect the student's current status, so a current assessment is needed.
 ~ Old scores are not more accurate, abilities can change, and guessing is never appropriate.
 
 ::E | Use of assessment results | Identify an obligation in reporting results
 When explaining test results to a client, the psychometrician should:
-+ use language the client can understand and explain what the results mean and do not mean
++ explain in plain language what the results do and do not mean
 - provide only raw scores without explanation
 - use technical jargon so the report appears scientific
 - tell the client that scores are perfectly accurate
@@ -169,7 +171,7 @@ When explaining test results to a client, the psychometrician should:
 
 ::D | Use of assessment results | Identify an obligation when using automated interpretation
 A psychometrician uses a computer-scoring service that produces interpretive reports. According to ethical standards, the professional:
-+ remains responsible for the appropriate application, interpretation and use of the results
++ remains responsible for how the results are used
 - transfers all responsibility to the software company
 - may sign the report without reading it
 - does not need to know anything about the test
@@ -178,20 +180,20 @@ A psychometrician uses a computer-scoring service that produces interpretive rep
 
 ::M | Multiple relationships | Identify a problematic multiple relationship
 Which situation creates a potentially harmful multiple relationship in assessment?
-+ Administering a pre-employment personality test to one's own cousin for a company where one works
++ Giving a pre-employment test to one's own cousin
 - Testing a stranger referred by a hospital
 - Scoring tests of anonymous research participants
 - Consulting a supervisor about a difficult case
-= Close personal relationships can impair objectivity and create conflicts of interest; such cases should be referred to another examiner.
+= Close personal relationships can impair objectivity and create conflicts of interest; such cases should be referred to another examiner. In full: Administering a pre-employment personality test to one's own cousin for a company where one works.
 ~ Testing strangers, scoring anonymous protocols and seeking consultation do not create multiple relationships.
 
 ::E | Professional ethics | Identify the basis of the Philippine code of ethics
 The Code of Ethics for Philippine Psychologists of the Psychological Association of the Philippines is anchored on principles that include:
-+ respect for the dignity of persons and peoples, competent caring, integrity, and professional and scientific responsibility to society
++ respect for dignity, competent caring, integrity and responsibility to society
 - maximizing profit, competition, secrecy and obedience
 - beneficence only, without any other principle
 - loyalty to the employer above the welfare of clients
-= These four principles come from the Universal Declaration of Ethical Principles for Psychologists, which informed the Philippine code.
+= These four principles come from the Universal Declaration of Ethical Principles for Psychologists, which informed the Philippine code. In full: Respect for the dignity of persons and peoples, competent caring, integrity, and professional and scientific responsibility to society.
 ~ Profit, secrecy, a single principle and employer loyalty above client welfare are not the code's foundations.
 
 ::M | Assessment with minors | Identify consent for minors
@@ -205,7 +207,7 @@ When assessing a 12-year-old child, the psychometrician should generally:
 
 ::D | Records and privacy | Identify a data privacy principle for assessment records
 Under the Data Privacy Act, a testing center that stores clients' psychological reports should:
-+ collect only data needed for a declared purpose, keep it secure, and retain it no longer than necessary
++ collect only needed data, keep it secure and retain it only as long as necessary
 - keep all data forever in case it becomes useful
 - share reports with marketing partners without consent
 - store reports on a public website for easy access
@@ -214,7 +216,7 @@ Under the Data Privacy Act, a testing center that stores clients' psychological 
 
 ::M | Legal issues in testing | Identify the Daubert standard
 In court, the Daubert standard is used to decide whether:
-+ expert scientific testimony is reliable and relevant enough to be admitted
++ expert scientific testimony may be admitted
 - a defendant is competent to stand trial
 - a person qualifies for disability benefits
 - a test publisher may sell a test
@@ -223,7 +225,7 @@ In court, the Daubert standard is used to decide whether:
 
 ::D | Legal issues in testing | Identify Debra P. v. Turlington
 In Debra P. v. Turlington, the court ruled that a high school graduation test must:
-+ cover material that students had actually been taught (instructional or curricular validity)
++ cover material that students had actually been taught
 - be based on IQ rather than achievement
 - be administered only to students in private schools
 - be scored by teachers rather than machines

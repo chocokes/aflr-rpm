@@ -40,11 +40,11 @@ Which split-half approach estimates reliability from the variance of the differe
 
 ::M | Split-half reliability | Explain why a first-half versus second-half split is discouraged
 Splitting a test into its first half and second half to estimate reliability is generally discouraged because:
-+ fatigue, warm-up, practice and increasing item difficulty can make the two halves non-equivalent
++ fatigue, practice and item difficulty can make the halves unequal
 - the first half of a test always contains more items
 - the Spearman-Brown formula cannot be applied to such halves
 - the method produces coefficients greater than 1.00
-= Items early and late in a test differ in difficulty and in the examinee's state, so the halves are not comparable; odd-even or matched random splits are preferred.
+= Items early and late in a test differ in difficulty and in the examinee's state, so the halves are not comparable; odd-even or matched random splits are preferred. In full: Fatigue, warm-up, practice and increasing item difficulty can make the two halves non-equivalent.
 ~ The halves can have equal numbers of items; Spearman-Brown can be applied; reliability coefficients never exceed 1.00.
 
 ::D | Reliability of difference scores | Identify when difference scores are unreliable
@@ -85,7 +85,7 @@ Which is an example of error variance arising from test administration?
 
 ::E | Domain sampling model | Describe the domain sampling model
 The domain sampling model views a test as:
-+ a sample of items drawn from a larger universe of possible items measuring the same construct
++ a sample of items drawn from a larger universe of possible items
 - a complete list of every possible item measuring a construct
 - a random sample of examinees drawn from a population
 - a set of items selected only to maximize difficulty
@@ -94,7 +94,7 @@ The domain sampling model views a test as:
 
 ::M | Reliability of criterion-referenced tests | Explain why correlational reliability can mislead for mastery tests
 Traditional correlation-based reliability coefficients can be misleading for mastery tests because:
-+ when nearly everyone masters the material, score variability is small, which depresses correlations
++ score variability is small, which depresses correlations
 - mastery tests usually contain projective items
 - mastery tests cannot be scored objectively
 - mastery tests do not use cut scores
@@ -117,15 +117,15 @@ Which statement correctly distinguishes the standard error of measurement from t
 - The SEM is used in validity studies, whereas the standard error of estimate is used only in reliability studies.
 - The SEM is computed from the validity coefficient of a test.
 = The SEM is derived from reliability and describes precision of the test score; the standard error of estimate is derived from the validity (regression) relationship and describes prediction error.
-~ The statistics are different; the roles are reversed in the third option; the SEM uses reliability, not validity.
+~ The statistics are different; linking the SEM to validity studies reverses the roles; the SEM uses reliability, not a validity coefficient.
 
 ::M | Reliable change | Describe the purpose of the Reliable Change Index
 The Reliable Change Index of Jacobson and Truax is used to determine whether:
-+ the difference between a client's pre-treatment and post-treatment scores exceeds what measurement error alone would produce
++ a client's change in scores exceeds measurement error
 - a test measures the construct it claims to measure
 - two raters agree beyond chance
 - a test's items are homogeneous
-= The RCI divides the observed change by the standard error of the difference; values beyond about 1.96 suggest change that is unlikely to be due to measurement error.
+= The RCI divides the observed change by the standard error of the difference; values beyond about 1.96 suggest change that is unlikely to be due to measurement error. In full: The difference between a client's pre-treatment and post-treatment scores exceeds what measurement error alone would produce.
 ~ Construct measurement is validity; rater agreement uses kappa or ICC; item homogeneity is internal consistency.
 
 ::M | Inter-scorer reliability | Identify the weakness of percentage agreement
@@ -197,7 +197,7 @@ Observers record behavior more accurately when they know their work is being che
 - observer drift
 - expectancy bias
 - regression toward the mean
-= Reactivity refers to the improvement in observer reliability that occurs when observers know they are being monitored, so reliability estimates from announced checks may be inflated.
+= In reliability studies of observers, reactivity refers to the improvement that occurs when observers know they are being monitored, so reliability estimates from announced checks may be inflated. The same word is also used when the people being observed change their behavior because they are watched.
 ~ Drift is a gradual change in definitions; expectancy bias arises from knowing the hypothesis; regression toward the mean is a statistical artifact.
 
 ::E | Classical test theory | Relate repeated testing to the true score

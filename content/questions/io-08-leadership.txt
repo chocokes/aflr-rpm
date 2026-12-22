@@ -28,7 +28,7 @@ The Ohio State leadership studies identified two broad dimensions of leader beha
 
 ::E | Behavioral approach | Identify the Michigan studies' orientations
 The University of Michigan leadership studies distinguished leaders who focused on people's needs and relationships from those who focused on technical aspects of the job and production. These orientations are called:
-+ employee-centered and production-centered (job-centered)
++ employee-centered and production-centered
 - transformational and transactional
 - autocratic and laissez-faire only
 - high-LPC and low-LPC
@@ -46,7 +46,7 @@ A leader inspires followers with a compelling vision, serves as a role model, ch
 
 ::E | Transactional leadership | Identify contingent reward
 A supervisor clarifies what employees must accomplish and gives them bonuses when they meet their targets. This behavior is called:
-+ contingent reward, a form of transactional leadership
++ contingent reward
 - intellectual stimulation
 - individualized consideration
 - laissez-faire leadership
@@ -145,7 +145,7 @@ According to path–goal theory, which leader behavior is most likely to increas
 
 ::M | Decision making | Identify the Vroom–Yetton model
 A leadership model asks the leader a series of questions about decision quality, the information available and the importance of subordinate acceptance to decide how much subordinates should participate in a decision, from autocratic to group decision. This is the:
-+ normative decision model of Vroom and Yetton
++ normative decision model
 - Fiedler contingency model
 - managerial grid
 - leader–member exchange model
@@ -172,16 +172,16 @@ On Blake and Mouton's managerial grid, which plots concern for production agains
 
 ::M | Substitutes for leadership | Identify substitutes for leadership
 Kerr and Jermier proposed that some factors make leader behavior unnecessary. Which is an example of a substitute for task-oriented leadership?
-+ Highly experienced, professionally trained employees who know how to do their work
++ Highly experienced, professionally trained employees
 - An inexperienced new hire
 - An ambiguous, constantly changing task
 - A group with no rules or procedures
-= Substitutes include follower ability and professional orientation, routine or intrinsically satisfying tasks and formalized procedures; neutralizers prevent leader behavior from having an effect.
+= Substitutes include follower ability and professional orientation, routine or intrinsically satisfying tasks and formalized procedures; neutralizers prevent leader behavior from having an effect. In full: Highly experienced, professionally trained employees who know how to do their work.
 ~ Inexperience, ambiguity and lack of structure increase the need for direction.
 
 ::M | Leadership perceptions | Identify implicit leadership theories
 Followers judge a person as a leader when the person matches their mental image of what a leader should be like, such as being intelligent, dedicated and articulate. Lord and colleagues explain this through:
-+ implicit leadership theories (leader prototypes)
++ implicit leadership theories
 - the managerial grid
 - equity theory
 - job characteristics theory
@@ -190,7 +190,7 @@ Followers judge a person as a leader when the person matches their mental image 
 
 ::M | Charismatic leadership | Identify charismatic leader behaviors
 According to House's theory of charismatic leadership, which set of behaviors is characteristic of charismatic leaders?
-+ Articulating an appealing vision, showing confidence in followers, role modeling and taking personal risks for the vision
++ Articulating an appealing vision and taking personal risks for it
 - Avoiding decisions and giving no feedback
 - Monitoring errors and intervening only when standards are not met
 - Following procedures exactly with no change
@@ -226,7 +226,7 @@ A newly appointed leader has poor relations with group members, is assigned a va
 
 ::D | Full range leadership | Interpret meta-analytic findings
 Judge and Piccolo's (2004) meta-analysis of the full range leadership model found that:
-+ transformational leadership and contingent reward were both positively related to outcomes, whereas laissez-faire leadership was negatively related
++ transformational leadership and contingent reward were both positively related to outcomes
 - only laissez-faire leadership predicted outcomes positively
 - contingent reward was unrelated to any outcome
 - transformational leadership was negatively related to follower satisfaction
@@ -253,7 +253,7 @@ Graen and Uhl-Bien's leadership-making model describes how a leader–follower r
 
 ::D | Leader motives | Identify the leadership motive pattern
 McClelland and Boyatzis found that managers who were promoted to higher levels in a large company typically showed a "leadership motive pattern." Which combination describes it?
-+ High need for power, low need for affiliation and high activity inhibition (self-control)
++ High need for power, low need for affiliation and high self-control
 - High need for affiliation and low need for power
 - Low need for achievement and low need for power
 - High need for affiliation and low self-control
@@ -316,7 +316,7 @@ In leaderless group studies, researchers record which member others come to see 
 
 ::D | Fiedler's model | Identify Fiedler's recommendation for improving effectiveness
 Because Fiedler viewed leadership style (LPC) as relatively stable, his Leader Match training program recommended that leaders improve their effectiveness by:
-+ changing the situation, such as task structure or relations with members, to fit their style
++ changing the situation to fit their style
 - changing their personality to fit each situation
 - delegating every decision to subordinates
 - ignoring situational factors completely

@@ -175,7 +175,7 @@ function MistakesTab() {
   return (
     <>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <select className="select !w-auto" value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)} aria-label="Filter mistakes">
+        <select className="select !w-auto max-w-full" value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)} aria-label="Filter mistakes">
           <option value="still-wrong">Still wrong on last attempt</option>
           <option value="all">All questions ever missed</option>
         </select>

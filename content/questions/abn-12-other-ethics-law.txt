@@ -34,11 +34,11 @@ For the past eight months, a 9-year-old often loses his temper, argues with adul
 
 ::M | Philippine mental health law | Describe Republic Act 11036
 Which statement best describes the Philippine Mental Health Act of 2018 (Republic Act 11036)?
-+ It establishes a rights-based national mental health policy that protects service users' rights, such as informed consent and confidentiality, integrates mental health into the general health system and promotes community-based services
++ It establishes a rights-based national mental health policy and promotes community-based services
 - It is the law that regulates the licensure of psychologists and psychometricians
 - It makes attempted suicide a criminal offense
 - It requires that all people with mental disorders be confined in national institutions
-= RA 11036 created the Philippine Council for Mental Health and emphasizes accessible, community-based, rights-respecting care; the licensure of psychologists and psychometricians is governed by a different law, RA 10029 (Philippine Psychology Act of 2009).
+= RA 11036 created the Philippine Council for Mental Health and emphasizes accessible, community-based, rights-respecting care; the licensure of psychologists and psychometricians is governed by a different law, RA 10029 (Philippine Psychology Act of 2009). In full: It establishes a rights-based national mental health policy that protects service users' rights, such as informed consent and confidentiality, integrates mental health into the general health system and promotes community-based services.
 ~ Licensure falls under RA 10029; the Act does not criminalize suicide attempts and promotes community care rather than mandatory institutionalization.
 
 ::M | Impulse-control disorders | Identify intermittent explosive disorder
@@ -70,27 +70,27 @@ Under the M'Naghten rule, a defendant may be found not guilty by reason of insan
 
 ::D | Criminal law | Distinguish competence to stand trial from insanity
 A defendant who was clearly psychotic at the time of a crime is now stable on medication, understands the charges and can work with her lawyer. Which statement is accurate?
-+ She is likely competent to stand trial, because competence concerns her present ability to understand the proceedings and assist her attorney, while insanity concerns her mental state at the time of the offense
++ She is likely competent, because competence concerns her present abilities
 - She cannot be tried because she was psychotic at the time of the crime
 - She is automatically found not guilty by reason of insanity
 - Competence and insanity are the same legal question
-= Under the Dusky standard, competence requires a rational and factual understanding of the proceedings and the ability to consult with counsel; whether she was legally insane at the time of the act is decided separately at trial.
+= Under the Dusky standard, competence requires a rational and factual understanding of the proceedings and the ability to consult with counsel; whether she was legally insane at the time of the act is decided separately at trial. In full: She is likely competent to stand trial, because competence concerns her present ability to understand the proceedings and assist her attorney, while insanity concerns her mental state at the time of the offense.
 ~ Past psychosis does not prevent trial or guarantee an insanity verdict, and the two concepts are distinct.
 
 ::D | Professional ethics | Apply the duty to protect
 A client tells his psychologist that he intends to kill a named former coworker and describes a specific plan, and the psychologist judges the threat to be serious. Following the principle established in Tarasoff v. Regents of the University of California, the psychologist should:
-+ take reasonable steps to protect the identifiable victim, such as warning the person and notifying authorities, even though this limits confidentiality
++ take reasonable steps to protect the identifiable victim
 - keep the information strictly confidential under all circumstances
 - end therapy immediately without taking further action
 - wait until the client actually harms someone before acting
-= Tarasoff held that when a therapist determines, or reasonably should determine, that a client poses a serious danger of violence to another, the therapist must use reasonable care to protect the intended victim; "the protective privilege ends where the public peril begins."
+= Tarasoff held that when a therapist determines, or reasonably should determine, that a client poses a serious danger of violence to another, the therapist must use reasonable care to protect the intended victim; "the protective privilege ends where the public peril begins." In full: Take reasonable steps to protect the identifiable victim, such as warning the person and notifying authorities, even though this limits confidentiality.
 ~ Absolute confidentiality, abandoning the client or waiting for harm would fail the duty to protect.
 
 ::D | Civil commitment | Apply principles of involuntary treatment
 In most modern mental health laws, involuntary hospitalization of a person with a mental disorder is permitted only when:
-+ the person poses a serious risk of harm to self or others (or is gravely unable to care for basic needs), with due-process safeguards and use of the least restrictive alternative
++ the person poses a serious risk of harm or is gravely unable to meet basic needs
 - a family member finds the person's behavior embarrassing
 - the person has any mental disorder diagnosis
 - the person refuses to take prescribed medication, even when not dangerous
-= Rights-based laws, including the Philippine Mental Health Act, emphasize voluntary, community-based care; involuntary treatment is an exception reserved for serious risk, subject to legal safeguards and review.
+= Rights-based laws, including the Philippine Mental Health Act, emphasize voluntary, community-based care; involuntary treatment is an exception reserved for serious risk, subject to legal safeguards and review. In full: The person poses a serious risk of harm to self or others (or is gravely unable to care for basic needs), with due-process safeguards and use of the least restrictive alternative.
 ~ Embarrassment, a diagnosis alone and refusing medication without danger do not justify involuntary commitment.

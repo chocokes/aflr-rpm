@@ -24,7 +24,7 @@ The main advantage of a structured interview over an unstructured interview is:
 
 ::E | Mental status examination | Identify the purpose of the mental status examination
 The mental status examination is used to:
-+ describe a person's current appearance, behavior, mood, thinking, perception and cognition
++ describe a person's current behavior, mood and thinking
 - measure IQ with standardized subtests
 - assess vocational interests
 - obtain a complete developmental history
@@ -33,12 +33,12 @@ The mental status examination is used to:
 
 ::M | Mental status examination | Distinguish mood from affect
 In a mental status examination, how does mood differ from affect?
-+ Mood is the client's reported sustained emotional state; affect is the emotional expression observed by the clinician.
++ Mood is the client's reported state; affect is what the clinician observes.
 - Mood is observed by the clinician; affect is reported by the client.
 - Mood refers to thinking; affect refers to perception.
 - They are identical terms.
 = For example, a client may report feeling "fine" (mood) while showing a tearful, constricted expression (affect).
-~ The definitions are reversed in the second option; thinking and perception are separate MSE areas.
+~ Calling mood observed and affect reported reverses the definitions; thinking and perception are separate MSE areas.
 
 ::E | Mental status examination | Identify orientation
 When a clinician asks a client to state their name, the current date and where they are, the clinician is assessing:
@@ -78,7 +78,7 @@ Information about a client obtained from family members, teachers or records is 
 
 ::E | Neuropsychological screening | Identify the MMSE
 The Mini-Mental State Examination is mainly used as a:
-+ brief screening test for cognitive impairment, such as dementia
++ cognitive screening test
 - full measure of intelligence
 - personality inventory
 - vocational aptitude test
@@ -87,7 +87,7 @@ The Mini-Mental State Examination is mainly used as a:
 
 ::M | Neuropsychological screening | Compare the MoCA with the MMSE
 The Montreal Cognitive Assessment (MoCA) is often preferred to the MMSE for detecting mild cognitive impairment because it:
-+ includes more demanding items on executive function and delayed recall
++ includes harder items on executive function
 - takes several hours to administer
 - requires no training
 - measures only orientation
@@ -96,11 +96,11 @@ The Montreal Cognitive Assessment (MoCA) is often preferred to the MMSE for dete
 
 ::D | Neuropsychological screening | Interpret a screening score
 An older adult with a university degree scores 27 out of 30 on the MMSE but has significant everyday memory complaints. The most appropriate conclusion is that:
-+ a normal-range screening score does not rule out cognitive decline, especially in highly educated people, and further assessment may be needed
++ a normal-range screening score does not rule out cognitive decline
 - the person definitely has no cognitive impairment
 - the person definitely has dementia
 - the MMSE score should be doubled to adjust for education
-= Ceiling effects and education reduce the MMSE's sensitivity; a fuller evaluation can clarify the complaints.
+= Ceiling effects and education reduce the MMSE's sensitivity; a fuller evaluation can clarify the complaints. In full: A normal-range screening score does not rule out cognitive decline, especially in highly educated people, and further assessment may be needed.
 ~ A single screen neither rules in nor rules out impairment, and no doubling rule exists.
 
 ::E | Neuropsychological tests | Identify the Bender-Gestalt
@@ -114,7 +114,7 @@ The Bender Visual-Motor Gestalt Test requires the examinee to:
 
 ::M | Neuropsychological tests | Identify the Wisconsin Card Sorting Test
 The Wisconsin Card Sorting Test is mainly used to assess:
-+ executive functions such as concept formation and set shifting
++ executive functions such as set shifting
 - vocabulary knowledge
 - visual acuity
 - long-term autobiographical memory
@@ -123,7 +123,7 @@ The Wisconsin Card Sorting Test is mainly used to assess:
 
 ::M | Neuropsychological tests | Identify Trail Making Test Part B
 Trail Making Test Part B, which requires alternating between numbers and letters (1-A-2-B...), is especially sensitive to:
-+ cognitive flexibility and set-shifting
++ cognitive flexibility
 - vocabulary knowledge
 - auditory discrimination
 - color perception
@@ -132,7 +132,7 @@ Trail Making Test Part B, which requires alternating between numbers and letters
 
 ::M | Neuropsychological tests | Identify the Stroop task
 In the Stroop Color-Word Test, naming the ink color of a color word printed in a different color (such as "RED" in blue ink) measures:
-+ response inhibition and selective attention
++ response inhibition
 - long-term memory for colors
 - color blindness
 - reading speed alone
@@ -150,7 +150,7 @@ The Halstead-Reitan Neuropsychological Battery includes the Category Test, Tactu
 
 ::D | Neuropsychological batteries | Distinguish fixed from flexible batteries
 A neuropsychologist chooses specific tests for each patient based on the referral question and early findings, rather than giving the same full battery to everyone. This is the:
-+ flexible (process-oriented) battery approach
++ flexible battery approach
 - fixed battery approach
 - projective approach
 - actuarial screening approach
@@ -168,16 +168,16 @@ The Luria-Nebraska Neuropsychological Battery was developed by standardizing ite
 
 ::M | Neuropsychological tests | Identify the WMS-IV
 The Wechsler Memory Scale, Fourth Edition, is used to assess:
-+ auditory and visual memory, including immediate and delayed recall
++ auditory and visual memory
 - vocational interests
 - personality traits
 - reading achievement
-= The WMS-IV is often co-administered with the WAIS-IV to compare memory and general ability.
+= The WMS-IV is often co-administered with the WAIS-IV to compare memory and general ability. In full: Auditory and visual memory, including immediate and delayed recall.
 ~ Interests, personality and reading achievement are measured by other instruments.
 
 ::D | Neuropsychological tests | Identify the Rey-Osterrieth Complex Figure
 In the Rey-Osterrieth Complex Figure Test, the examinee copies a complex drawing and later reproduces it from memory. This assesses:
-+ visuoconstructional ability, planning and visual memory
++ visual memory and planning
 - verbal fluency only
 - emotional intelligence
 - reaction time to tones
@@ -186,16 +186,16 @@ In the Rey-Osterrieth Complex Figure Test, the examinee copies a complex drawing
 
 ::D | Neuropsychological interpretation | Estimate premorbid functioning
 To estimate a patient's level of functioning before a brain injury, neuropsychologists often use:
-+ reading tests of irregularly spelled words and demographic information, which are relatively resistant to brain damage
++ reading tests of irregularly spelled words
 - the patient's current processing speed score alone
 - the Rorschach
 - the patient's current memory test score alone
-= Oral reading of irregular words, such as in the Wechsler Test of Adult Reading, reflects prior learning and tends to "hold" after injury.
+= Oral reading of irregular words, such as in the Wechsler Test of Adult Reading, reflects prior learning and tends to "hold" after injury. In full: Reading tests of irregularly spelled words and demographic information, which are relatively resistant to brain damage.
 ~ Current speed and memory scores are affected by the injury; the Rorschach does not estimate premorbid ability.
 
 ::D | Neuropsychological interpretation | Identify a pathognomonic sign
 In neuropsychology, a pathognomonic sign is:
-+ a finding that by itself strongly indicates the presence of a particular disorder
++ a finding that strongly indicates a particular disorder
 - any score below the mean
 - a sign that is common in healthy people
 - the examinee's preferred hand
@@ -204,11 +204,11 @@ In neuropsychology, a pathognomonic sign is:
 
 ::M | Performance validity | Identify the purpose of performance validity tests
 Tests such as the Test of Memory Malingering (TOMM) are used to:
-+ check whether a person is giving adequate effort on cognitive testing
++ check effort on cognitive testing
 - measure intelligence directly
 - diagnose dementia without other tests
 - identify vocational interests
-= Performance validity tests are easy enough that even people with genuine impairment usually pass; failures suggest invalid effort.
+= Performance validity tests are easy enough that even people with genuine impairment usually pass; failures suggest invalid effort. In full: Check whether a person is giving adequate effort on cognitive testing.
 ~ They do not measure IQ, diagnose dementia alone or assess interests.
 
 ::E | Neurological screening | Identify the Glasgow Coma Scale
@@ -231,11 +231,11 @@ In behavioral assessment, the ABC model refers to:
 
 ::M | Behavioral assessment | Identify functional behavioral assessment
 The main goal of a functional behavioral assessment is to:
-+ identify the purpose a problem behavior serves, such as gaining attention or escaping a task
++ identify the purpose of a behavior
 - assign a personality type
 - measure intelligence
 - predict vocational success
-= Knowing the behavior's function allows interventions that teach replacement behaviors meeting the same need.
+= Knowing the behavior's function allows interventions that teach replacement behaviors meeting the same need. In full: Identify the purpose a problem behavior serves, such as gaining attention or escaping a task.
 ~ Personality typing, IQ and vocational prediction are not FBA goals.
 
 ::E | Behavioral observation | Identify event recording
@@ -321,16 +321,16 @@ The Child Behavior Checklist (CBCL), completed by parents, groups problems into 
 
 ::M | Adaptive behavior | Identify an adaptive behavior measure
 The Vineland Adaptive Behavior Scales are used mainly to assess:
-+ everyday functioning in communication, daily living skills and socialization
++ everyday living skills
 - unconscious conflicts
 - vocational interests
 - reading comprehension
-= Adaptive behavior measures are central to diagnosing intellectual disability, along with intelligence tests.
+= Adaptive behavior measures are central to diagnosing intellectual disability, along with intelligence tests. In full: Everyday functioning in communication, daily living skills and socialization.
 ~ Unconscious conflict, interests and reading are measured by other instruments.
 
 ::D | Clinical rating scales | Distinguish clinician-rated from self-report scales
 The Hamilton Rating Scale for Depression differs from the Beck Depression Inventory-II in that the Hamilton scale is:
-+ rated by a clinician on the basis of an interview
++ rated by a clinician after an interview
 - completed by the client alone
 - a projective storytelling task
 - a measure of intelligence
@@ -348,7 +348,7 @@ Which statement best reflects good practice in suicide risk assessment?
 
 ::M | Clinical interview | Identify the purpose of rapport
 In clinical assessment, establishing rapport is important mainly because it:
-+ encourages the client to cooperate and give accurate, complete information
++ encourages cooperation and accurate information
 - guarantees a higher test score
 - replaces the need for standardized procedures
 - makes the interview shorter in every case

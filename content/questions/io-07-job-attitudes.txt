@@ -10,11 +10,11 @@
 
 ::E | Job satisfaction | Define job satisfaction
 In I-O psychology, job satisfaction is best defined as:
-+ the attitude people have about their jobs, including how much they like or dislike the job overall and its facets
++ the attitude people have about their jobs
 - the number of units an employee produces
 - the length of time an employee stays in one job
 - a personality trait that is identical across all situations
-= Job satisfaction is an evaluative attitude with affective and cognitive components; it can be measured globally or by facets such as pay and supervision.
+= Job satisfaction is an evaluative attitude with affective and cognitive components; it can be measured globally or by facets such as pay and supervision. In full: The attitude people have about their jobs, including how much they like or dislike the job overall and its facets.
 ~ Output and tenure are behaviors, and satisfaction is an attitude rather than a fixed trait.
 
 ::E | Measuring satisfaction | Identify the Job Descriptive Index
@@ -118,7 +118,7 @@ Staw and Ross found that employees' job satisfaction was fairly stable over seve
 
 ::M | Measuring satisfaction | Identify the Minnesota Satisfaction Questionnaire
 A job satisfaction instrument developed with the Theory of Work Adjustment measures satisfaction with 20 facets, such as ability utilization, achievement and compensation, and yields intrinsic and extrinsic satisfaction scores. It is the:
-+ Minnesota Satisfaction Questionnaire (MSQ)
++ Minnesota Satisfaction Questionnaire
 - Job Descriptive Index
 - Faces Scale
 - Strong Interest Inventory
@@ -154,7 +154,7 @@ Employees' global beliefs about the extent to which the organization values thei
 
 ::M | Theories of satisfaction | Apply Locke's value–percept theory
 According to Locke's value–percept (range of affect) theory, an employee will be most dissatisfied about a job facet when:
-+ there is a large gap between what she wants and what she has on a facet that is very important to her
++ there is a large gap between what she wants and has on an important facet
 - there is a large gap on a facet she considers unimportant
 - she receives exactly what she wants on every facet
 - she has no values about work at all
@@ -190,7 +190,7 @@ Mitchell and colleagues found that employees' links to other people, their fit w
 
 ::D | Attitude–behavior relationship | Apply the compatibility principle
 Harrison, Newman and Roth (2006) found that a broad overall job attitude (satisfaction plus commitment) predicted a broad overall criterion of individual effectiveness more strongly than specific attitudes predicted specific behaviors. This supports the:
-+ principle of compatibility, in which attitudes best predict behaviors at the same level of generality
++ principle of compatibility between attitudes and behaviors
 - view that job attitudes do not predict any behavior
 - view that attitudes predict only absenteeism
 - dispositional approach to satisfaction only
@@ -226,7 +226,7 @@ A theory proposes that specific events at work, such as a rude customer or prais
 
 ::D | Measuring satisfaction | Evaluate single-item measures
 Wanous, Reichers and Hudy (1997) examined single-item measures of overall job satisfaction, such as "Overall, how satisfied are you with your job?" They concluded that single-item measures:
-+ correlate reasonably well with multi-item scales (about .63) and can be acceptable when space is limited
++ correlate reasonably well with multi-item scales
 - are completely invalid
 - are always more reliable than multi-item scales
 - measure only pay satisfaction

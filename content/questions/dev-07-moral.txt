@@ -8,11 +8,11 @@
 
 ::E | Kohlberg's theory | Identify Kohlberg's method
 Kohlberg studied moral development mainly by:
-+ presenting moral dilemmas, such as whether Heinz should steal a drug to save his wife, and analyzing the reasoning behind people's answers
++ presenting moral dilemmas and analyzing the reasoning behind the answers
 - observing how often children cheat on tests when unsupervised
 - measuring children's physiological responses to rule violations
 - counting the number of rules children could recite
-= Kohlberg scored moral judgment by the structure of reasoning offered for a choice, not by the choice itself; the Heinz dilemma is his best-known story.
+= Kohlberg scored moral judgment by the structure of reasoning offered for a choice, not by the choice itself; the Heinz dilemma is his best-known story. In full: Presenting moral dilemmas, such as whether Heinz should steal a drug to save his wife, and analyzing the reasoning behind people's answers.
 ~ Observing cheating was Hartshorne and May's approach; physiological measures and recalling rules were not Kohlberg's methods.
 
 ::E | Kohlberg's theory | Name Kohlberg's three levels
@@ -22,7 +22,7 @@ Which set correctly names Kohlberg's three levels of moral reasoning, in order?
 - Conventional, preconventional, principled
 - Egocentric, sociocentric, universal
 = Kohlberg described three levels, each with two stages: preconventional (reasoning based on punishment and reward), conventional (reasoning based on social approval and laws) and postconventional (reasoning based on self-chosen principles).
-~ Heteronomous and autonomous are Piaget's terms; the third option is out of order; the last option does not name Kohlberg's levels.
+~ Conventional before preconventional is out of order; heteronomous and autonomous are Piaget's terms; egocentric, sociocentric and universal are not the names of Kohlberg's levels.
 
 ::M | Kohlberg's stages | Identify stage 1 reasoning
 A child says Heinz should not steal the drug "because he'll get caught and put in jail." This reasoning reflects Kohlberg's:
@@ -44,7 +44,7 @@ A boy says, "Heinz should steal the drug, because if his wife lives she can cook
 
 ::E | Kohlberg's stages | Identify stage 3 reasoning
 A 14-year-old says Heinz should steal the drug "because a good husband would do anything for his wife, and people would think badly of him if he let her die." This reasoning reflects Kohlberg's:
-+ stage 3, mutual interpersonal expectations (good boy/good girl orientation)
++ stage 3, mutual interpersonal expectations
 - stage 1, punishment and obedience
 - stage 5, social contract
 - stage 6, universal ethical principles
@@ -116,7 +116,7 @@ To study children's ideas about rules, Piaget:
 
 ::E | Critiques of Kohlberg | Identify Gilligan's critique
 Carol Gilligan criticized Kohlberg's theory because it:
-+ emphasized a justice perspective and undervalued a care perspective focused on relationships and concern for others
++ undervalued a care perspective focused on relationships
 - placed too much emphasis on emotions and too little on reasoning
 - was based mainly on research with female participants
 - proposed that moral development ends in childhood
@@ -125,11 +125,11 @@ Carol Gilligan criticized Kohlberg's theory because it:
 
 ::D | Critiques of Kohlberg | Evaluate research on Gilligan's claims
 What has research generally found regarding Gilligan's claim that Kohlberg's scoring is biased against women?
-+ Most studies find little or no sex difference in Kohlberg stage scores, though women may emphasize care somewhat more in real-life dilemmas
++ Most studies find little or no sex difference in Kohlberg stage scores
 - Women consistently score two stages lower than men on Kohlberg's dilemmas
 - Men consistently use only care reasoning and women only justice reasoning
 - No study has ever examined sex differences in moral reasoning
-= Reviews (for example, by Walker and by Jaffee and Hyde) find small or no differences in justice reasoning, with modest differences in care orientation that vary with the type of dilemma; both sexes use both orientations.
+= Reviews (for example, by Walker and by Jaffee and Hyde) find small or no differences in justice reasoning, with modest differences in care orientation that vary with the type of dilemma; both sexes use both orientations. In full: Most studies find little or no sex difference in Kohlberg stage scores, though women may emphasize care somewhat more in real-life dilemmas.
 ~ Large, consistent stage differences have not been found; both sexes use both orientations; the question has been studied extensively.
 
 ::M | Social domain theory | Distinguish moral and conventional rules
@@ -143,16 +143,16 @@ Preschoolers say it would be wrong to hit another child even if there were no ru
 
 ::D | Critiques of Kohlberg | Evaluate cultural bias
 Snarey's review of cross-cultural studies of Kohlberg's theory found that:
-+ stages 1 through 4 appeared across many cultures, but stage 5 reasoning was found mainly in urban, educated groups, and some cultures' moral concepts were not captured by the scoring
++ stages 1 through 4 appeared across many cultures, but stage 5 mainly in urban, educated groups
 - the stages appeared in reverse order in non-Western cultures
 - no culture outside the United States showed any stage beyond stage 1
 - people in collectivist societies always scored at stage 6
-= Snarey concluded that Kohlberg's early stages are found widely, but higher stages appear mostly in complex urban societies, and that communal or collectivist moral values may be underrepresented in Kohlberg's scoring.
+= Snarey concluded that Kohlberg's early stages are found widely, but higher stages appear mostly in complex urban societies, and that communal or collectivist moral values may be underrepresented in Kohlberg's scoring. In full: Stages 1 through 4 appeared across many cultures, but stage 5 reasoning was found mainly in urban, educated groups, and some cultures' moral concepts were not captured by the scoring.
 ~ The sequence was not reversed, stages above 1 were common, and stage 6 was rarely found anywhere.
 
 ::D | Moral behavior | Interpret Hartshorne and May
 Hartshorne and May observed thousands of children in situations in which they could lie, cheat or steal. Their major conclusion was that:
-+ moral behavior was largely situation-specific, so a child who cheated in one situation did not necessarily cheat in another
++ moral behavior was largely situation-specific
 - children who cheated in one setting always cheated in all settings
 - moral behavior is perfectly predicted by moral reasoning stage
 - older children never cheat
@@ -206,11 +206,11 @@ Kohlberg's longitudinal research found that most adolescents and adults reason m
 
 ::M | Kohlberg's theory | Identify the causes of moral advance
 Kohlberg believed that advances in moral reasoning are promoted mainly by:
-+ perspective-taking opportunities and cognitive conflict, such as peer discussions that expose people to reasoning slightly above their own
++ perspective taking and cognitive conflict in peer discussions
 - reinforcement from parents for obedient behavior
 - memorizing rules taught in school
 - biological maturation alone
-= Kohlberg emphasized that moral reasoning develops as people confront views that create disequilibrium and take others' perspectives; peer discussion of dilemmas (especially reasoning one stage higher) is particularly effective.
+= Kohlberg emphasized that moral reasoning develops as people confront views that create disequilibrium and take others' perspectives; peer discussion of dilemmas (especially reasoning one stage higher) is particularly effective. In full: Perspective-taking opportunities and cognitive conflict, such as peer discussions that expose people to reasoning slightly above their own.
 ~ Reinforcement, rote rules and maturation alone were not the mechanisms Kohlberg proposed.
 
 ::D | Moral identity | Define moral identity

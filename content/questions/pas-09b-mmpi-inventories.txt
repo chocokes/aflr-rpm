@@ -41,7 +41,7 @@ On the MMPI, clinical scale 2 measures:
 
 ::M | MMPI | Identify scale 4
 MMPI clinical scale 4 (Pd) was developed to identify patients with:
-+ psychopathic deviate characteristics, such as rebelliousness and conflict with authority
++ psychopathic deviate characteristics, such as rebelliousness
 - psychasthenia, such as obsessive worry
 - hypomania, such as elevated mood and energy
 - hysteria, such as conversion symptoms
@@ -68,16 +68,16 @@ Which two MMPI clinical scales were not derived by contrasting a psychiatric dia
 
 ::E | MMPI validity scales | Identify the L scale
 The MMPI L (Lie) scale detects:
-+ naive attempts to present oneself in an unrealistically favorable light
++ naive attempts to look unrealistically virtuous
 - random responding to all items
 - severe psychotic symptoms
 - a tendency to answer "true" to everything
-= L items describe minor faults most people admit; denying them suggests an unsophisticated attempt to look good.
+= L items describe minor faults most people admit; denying them suggests an unsophisticated attempt to look good. In full: Naive attempts to present oneself in an unrealistically favorable light.
 ~ Random responding is detected by VRIN; psychosis by clinical scales; acquiescence by TRIN.
 
 ::M | MMPI validity scales | Interpret a high F scale
 A very high score on the MMPI F (Infrequency) scale may indicate:
-+ random responding, exaggeration of symptoms, or severe psychopathology
++ random responding or exaggerated symptoms
 - an especially well-adjusted test taker
 - a defensive, guarded test-taking attitude
 - strong vocational interests
@@ -86,7 +86,7 @@ A very high score on the MMPI F (Infrequency) scale may indicate:
 
 ::D | MMPI validity scales | Identify the K scale and K-correction
 The MMPI K scale measures subtle defensiveness and is used to:
-+ correct several clinical scales for the test taker's defensiveness
++ correct several clinical scales
 - measure intelligence
 - detect left-handedness
 - determine whether the test taker can read
@@ -95,7 +95,7 @@ The MMPI K scale measures subtle defensiveness and is used to:
 
 ::D | MMPI validity scales | Distinguish VRIN from TRIN
 On the MMPI-2, an elevated TRIN (True Response Inconsistency) scale suggests that the test taker:
-+ tended to answer "true" (or "false") indiscriminately regardless of item content
++ answered "true" (or "false") regardless of item content
 - responded randomly without any directional bias
 - was exaggerating psychological symptoms
 - was trying to appear unrealistically virtuous
@@ -131,7 +131,7 @@ An MMPI-2 profile with scales 4 and 9 as the highest elevations is most often as
 
 ::D | MMPI-2 developments | Identify the Restructured Clinical scales
 The Restructured Clinical (RC) scales were developed to:
-+ remove a common demoralization factor from the clinical scales, making them more distinct
++ remove a common demoralization factor
 - measure vocational interests
 - replace all validity scales
 - convert the MMPI into a projective test
@@ -140,11 +140,11 @@ The Restructured Clinical (RC) scales were developed to:
 
 ::M | MMPI-2 developments | Identify the MMPI-2-RF
 The MMPI-2-RF differs from the MMPI-2 chiefly in that it:
-+ uses a shorter set of 338 items scored on restructured scales
++ uses 338 items and restructured scales
 - is a projective inkblot test
 - is designed only for children under 12
 - contains no validity scales
-= The MMPI-2-RF retains validity scales and adds RC, specific problem and interest scales.
+= The MMPI-2-RF retains validity scales and adds RC, specific problem and interest scales. A newer version, the MMPI-3 (335 items, new norms), was published in 2020.
 ~ It is not projective or for young children, and it includes validity scales.
 
 ::E | MMPI-2 developments | Identify the version for adolescents
@@ -153,12 +153,12 @@ Which version of the MMPI was developed for adolescents?
 - MMPI-2
 - MMPI-2-RF
 - MCMI-IV
-= The MMPI-A has adolescent norms and content relevant to teenagers, such as school problems.
+= The MMPI-A has adolescent norms and content relevant to teenagers, such as school problems. A shorter restructured form for adolescents, the MMPI-A-RF, was published in 2016.
 ~ The MMPI-2 and MMPI-2-RF are for adults; the MCMI-IV is Millon's adult inventory.
 
 ::E | Other clinical inventories | Identify the focus of the MCMI
 The Millon Clinical Multiaxial Inventory (MCMI) is especially designed to assess:
-+ personality disorders and clinical syndromes in adults in treatment settings
++ personality disorders and clinical syndromes
 - vocational interests of high school students
 - intelligence in preschool children
 - normal personality in job applicants
@@ -176,7 +176,7 @@ The MCMI reports base rate (BR) scores rather than T scores because:
 
 ::M | Other clinical inventories | Identify the Personality Assessment Inventory
 The Personality Assessment Inventory (PAI) by Morey differs from the MMPI-2 in that it:
-+ uses a four-point response format and scales without overlapping items
++ uses a four-point format and no overlapping items
 - uses true-false items with heavy item overlap
 - is a projective storytelling test
 - measures only vocational interests
@@ -185,7 +185,7 @@ The Personality Assessment Inventory (PAI) by Morey differs from the MMPI-2 in t
 
 ::E | Normal personality inventories | Identify the CPI
 The California Psychological Inventory (CPI), developed by Harrison Gough, mainly assesses:
-+ normal personality characteristics, using "folk concepts" such as dominance and responsibility
++ normal personality, using "folk concepts"
 - severe psychopathology in hospitalized patients
 - intelligence and aptitude
 - neuropsychological impairment
@@ -217,11 +217,11 @@ In MMPI interpretation, the "conversion V" refers to:
 - elevated validity scales L and K with low F
 - elevated scales 4 and 9 with low scale 0
 = The pattern suggests a person expressing distress through physical complaints while denying depression and emotional problems.
-~ The second option describes anxious depression; the third a defensive validity pattern; the fourth an acting-out profile.
+~ High scales 2 and 7 with low 9 describe anxious depression; high L and K with low F describe a defensive validity pattern; high 4 and 9 with low 0 describe an acting-out profile.
 
 ::D | MMPI interpretation | Interpret an elevated F with a low K pattern
 An MMPI-2 profile shows a very high F scale and a low K scale, with many clinical scales elevated. Before interpreting the clinical scales, the psychologist should first:
-+ consider overreporting or random responding, checking scales such as VRIN and F(p)
++ check for overreporting or random responding
 - conclude the client is well adjusted
 - interpret only scale 5
 - assume the client was extremely defensive
@@ -230,11 +230,11 @@ An MMPI-2 profile shows a very high F scale and a low K scale, with many clinica
 
 ::M | MMPI-2 developments | Identify the purpose of the F(p) scale
 The MMPI-2 Infrequency-Psychopathology scale, F(p), was designed to help:
-+ distinguish exaggerated symptom reporting from genuine severe psychopathology
++ distinguish exaggeration from real disorder
 - detect acquiescent responding
 - measure social introversion
 - correct scales for defensiveness
-= F(p) items are rarely endorsed even by psychiatric inpatients, so high scores point to overreporting.
+= F(p) items are rarely endorsed even by psychiatric inpatients, so high scores point to overreporting. In full: Distinguish exaggerated symptom reporting from genuine severe psychopathology.
 ~ Acquiescence is TRIN; social introversion is scale 0; correction for defensiveness uses K.
 
 ::M | Other clinical inventories | Identify a screening measure
@@ -257,7 +257,7 @@ The MMPI-2 is used mainly to:
 
 ::D | MMPI | Identify the uniform T score
 The MMPI-2 introduced uniform T scores for the eight main clinical scales in order to:
-+ make a given T score correspond to the same percentile across those scales
++ make percentiles comparable across those scales
 - make every scale normally distributed
 - eliminate the need for validity scales
 - convert the scales to an ipsative format

@@ -19,8 +19,9 @@ export function sha(s, len = 64) {
  * Question file format:
  *   # SUBJECT: assessment
  *   # TOPIC: Reliability
- *   # REF: default reference for following items
+ *   # REF: topic reading for the following items (several REF lines in a row form one list)
  *   ::E | Subtopic | Learning objective          (E/M/D difficulty)
+ *   ^ DEV-0123456789                             (optional: keeps the original id after the stem was corrected)
  *   Stem (one or more lines)
  *   - distractor
  *   + correct answer
@@ -31,7 +32,7 @@ export function sha(s, len = 64) {
 export function parseQuestionFile(text, file) {
   const items = [];
   const errors = [];
-  let subject = null, topic = null, ref = null;
+  let subject = null, topic = null, refs = [], refOpen = false;
   let cur = null;
   const lines = text.split(/\r?\n/);
   const flush = () => {
@@ -45,14 +46,23 @@ export function parseQuestionFile(text, file) {
     let m;
     if ((m = line.match(/^#\s*SUBJECT:\s*(\w+)/))) { flush(); subject = m[1].trim(); return; }
     if ((m = line.match(/^#\s*TOPIC:\s*(.+)$/))) { flush(); topic = m[1].trim(); return; }
-    if ((m = line.match(/^#\s*REF:\s*(.+)$/))) { flush(); ref = m[1].trim(); return; }
+    if ((m = line.match(/^#\s*REF:\s*(.+)$/))) {
+      flush();
+      // Consecutive REF lines belong together; a REF line after items starts a new list.
+      if (!refOpen) refs = [];
+      refOpen = true;
+      refs.push(m[1].trim());
+      return;
+    }
     if (line.startsWith('#')) return; // comment
     if ((m = line.match(/^::\s*([EMD])\s*\|\s*([^|]+)\|\s*(.+)$/))) {
       flush();
-      cur = { file, line: i + 1, subject, topic, difficulty: DIFF[m[1]], subtopic: m[2].trim(), objective: m[3].trim(), stemLines: [], choices: [], answerIdx: [], explanation: '', distractorRationale: '', references: ref ? [ref] : [], flags: [] };
+      refOpen = false;
+      cur = { file, line: i + 1, subject, topic, difficulty: DIFF[m[1]], subtopic: m[2].trim(), objective: m[3].trim(), stemLines: [], choices: [], answerIdx: [], explanation: '', distractorRationale: '', references: [...refs], flags: [] };
       return;
     }
     if (!cur) { errors.push(`${loc}: text outside of an item: "${line.slice(0, 60)}"`); return; }
+    if ((m = line.match(/^\^\s*([A-Z]{3}-[0-9a-f]{10})$/))) { cur.pinnedId = m[1]; return; }
     if (/^[+-] /.test(line)) {
       if (line[0] === '+') cur.answerIdx.push(cur.choices.length);
       cur.choices.push(line.slice(2).trim());
@@ -85,8 +95,9 @@ export function loadQuestionSources(dir = 'content/questions') {
   return { items: all, errors, files };
 }
 
-/** Stable id from subject + normalized stem. */
+/** Stable id from subject + normalized stem, or the pinned id of an item whose stem was corrected later. */
 export function questionId(item) {
+  if (item.pinnedId) return item.pinnedId;
   return `${SUBJECT_PREFIX[item.subject] ?? 'UNK'}-${sha(`${item.subject}|${normalize(item.stem)}`, 10)}`;
 }
 

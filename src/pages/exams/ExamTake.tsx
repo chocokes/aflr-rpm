@@ -8,6 +8,7 @@ import { Card, Dialog, Spinner, StatusBadge, useToast } from '@/components/ui';
 import { toggleBookmark } from '@/lib/userdata';
 import { cx, formatDuration, LETTERS } from '@/lib/utils';
 import type { ExamAttempt, Question } from '@/types';
+import { AuditBadge } from '@/components/QuestionAudit';
 import { ImportedExplanation, ReviewerItemChips, isImported } from './ReviewerItemInfo';
 
 export default function ExamTake() {
@@ -251,7 +252,7 @@ export default function ExamTake() {
                 ? <ImportedExplanation q={q} keyNote={attempt.keyNotes?.[q.id]} />
                 : <p className="text-ink">{q.explanation}</p>}
               {q.distractorRationale && <p className="mt-2 text-muted"><b>Why not the others:</b> {q.distractorRationale}</p>}
-              {!reviewerMode && <div className="mt-2"><StatusBadge status={q.status} /></div>}
+              {!reviewerMode && <div className="mt-2 flex flex-wrap gap-1.5"><StatusBadge status={q.status} /><AuditBadge q={q} /></div>}
             </div>
           )}
 

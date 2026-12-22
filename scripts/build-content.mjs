@@ -25,6 +25,14 @@ const lessonReview = existsSync(lessonReviewPath) ? JSON.parse(readFileSync(less
 // Author's notes on disputed keys: shown to human reviewers in the report, never used to change a status.
 const keyNotesPath = 'content/validation/key-notes.json';
 const keyNotes = existsSync(keyNotesPath) ? JSON.parse(readFileSync(keyNotesPath, 'utf8')) : {};
+// Reference check of every answer key: which source (or calculation) supports it. Keyed by item id;
+// an entry only counts while its contentHash still matches the item. See docs/QUESTION_BANK_AUDIT.md.
+const evidencePath = 'content/validation/evidence.json';
+const evidence = existsSync(evidencePath) ? JSON.parse(readFileSync(evidencePath, 'utf8')) : {};
+const AUDIT_STATUSES = ['verified', 'unverified', 'academic-review', 'needs-revision', 'duplicate', 'outdated'];
+const AUDIT_BASES = ['reference', 'official', 'computed'];
+const correctionsPath = 'content/validation/corrections.json';
+const correctedIds = new Set((existsSync(correctionsPath) ? JSON.parse(readFileSync(correctionsPath, 'utf8')) : []).map((c) => c.id));
 const { lessons, errors: lessonErrors } = loadLessonSources();
 hardErrors.push(...lessonErrors);
 const lessonIds = new Set();
@@ -123,6 +131,30 @@ function seeded(seed) {
 const counters = Object.fromEntries(SUBJECTS.map((s) => [s, 0]));
 const POSITIONS = [[0, 1, 2, 3], [2, 0, 3, 1], [1, 3, 0, 2], [3, 2, 1, 0]];
 
+/** The reference-check result the app shows. Quotes stay in the repository; the app gets titles and links. */
+function auditOf(id, hash) {
+  const corrected = correctedIds.has(id) || undefined;
+  const e = evidence[id];
+  if (!e) return { status: 'unverified', corrected };
+  if (e.contentHash !== hash) {
+    warnings.push(`${id}: reference check is stale (item edited after it)`);
+    return { status: 'unverified', note: 'The item was edited after its reference check.', corrected };
+  }
+  if (!AUDIT_STATUSES.includes(e.status)) hardErrors.push(`${id}: unknown audit status "${e.status}"`);
+  if (e.status === 'verified') {
+    if (!AUDIT_BASES.includes(e.basis)) hardErrors.push(`${id}: verified without a basis`);
+    else if (e.basis === 'computed' ? !e.computation : !e.sources?.some((s) => s.title && s.url)) hardErrors.push(`${id}: verified without a source or calculation`);
+  }
+  return {
+    status: e.status,
+    basis: e.basis,
+    sources: e.sources?.map(({ title, url }) => ({ title, url })),
+    note: e.note ?? (e.computation ? `Calculation: ${e.computation}` : undefined),
+    checkedAt: e.checkedAt,
+    corrected,
+  };
+}
+
 const now = new Date().toISOString();
 const questions = unique.map((it) => {
   const k = counters[it.subject]++;
@@ -157,6 +189,7 @@ const questions = unique.map((it) => {
   else if (flags.length || !crossCheck || crossCheck.agreement !== 'full') status = 'REVIEW_REQUIRED';
   else status = 'AI_GENERATED';
   if (crossCheck && crossCheck.agreement !== 'full') flags.push(`cross-check ${crossCheck.agreement} agreement`);
+  const audit = auditOf(it.id, hash);
   return {
     id: it.id,
     subject: it.subject,
@@ -172,7 +205,7 @@ const questions = unique.map((it) => {
     references: it.references,
     status,
     source: 'bank',
-    validation: { structural: true, crossCheck, humanReviewed: !!hr, flags: flags.length ? flags : undefined },
+    validation: { structural: true, crossCheck, humanReviewed: !!hr, flags: flags.length ? flags : undefined, audit },
     createdAt: cc?.authoredAt ?? now,
     reviewedAt: hr?.reviewedAt ?? cc?.checkedAt,
     contentHash: hash,
@@ -217,6 +250,13 @@ const report = {
     none: questions.filter((q) => q.validation.crossCheck?.agreement === 'none').length,
     missingOrStale: questions.filter((q) => !q.validation.crossCheck).length,
     models: [...new Set(Object.values(cross).flatMap((c) => c.models ?? []))],
+  },
+  audit: {
+    byStatus: Object.fromEntries(AUDIT_STATUSES.map((s) => [s, questions.filter((q) => q.validation.audit.status === s).length])),
+    byBasis: Object.fromEntries(AUDIT_BASES.map((b) => [b, questions.filter((q) => q.validation.audit.status === 'verified' && q.validation.audit.basis === b).length])),
+    bySubject: Object.fromEntries(SUBJECTS.map((s) => [s, questions.filter((q) => q.subject === s && q.validation.audit.status === 'verified').length])),
+    corrected: questions.filter((q) => q.validation.audit.corrected).length,
+    mockEligible: Object.fromEntries(SUBJECTS.map((s) => [s, examReady.filter((q) => q.subject === s && (q.status === 'VERIFIED' || q.validation.audit.status === 'verified')).length])),
   },
   topics: topicRows,
   unresolved: questions.filter((q) => q.validation.flags?.length).map((q) => ({ id: q.id, subject: q.subject, topic: q.topic, flags: q.validation.flags, note: keyNotes[q.id] })),
@@ -276,6 +316,21 @@ function renderMarkdown(r) {
     row(['Not cross-checked / stale', r.crossCheck.missingOrStale]),
     row(['Cross-check models', r.crossCheck.models.join(', ') || '—']),
     '',
+    '## Reference check of the answer keys',
+    '',
+    'Each key was checked against an academic or official source, or recalculated. "Verified" means a source or a calculation supports the key; it is not a human expert review. "Unverified" means no reliable open source was found, not that the key is wrong. Method, sources and corrections: `docs/QUESTION_BANK_AUDIT.md`.',
+    '',
+    row(['Status', 'Questions']), row(['---', '---']),
+    ...Object.entries(r.audit.byStatus).map(([s, n]) => row([s, n])),
+    '',
+    row(['Basis of verified keys', 'Questions']), row(['---', '---']),
+    ...Object.entries(r.audit.byBasis).map(([s, n]) => row([s, n])),
+    '',
+    row(['Subject', 'Verified keys', 'Allowed in the mock board exam']), row(['---', '---', '---']),
+    ...SUBJECTS.map((s) => row([TAXONOMY[s].name, r.audit.bySubject[s], r.audit.mockEligible[s]])),
+    '',
+    `Questions with a recorded correction: ${r.audit.corrected} (\`content/validation/corrections.json\`).`,
+    '',
     '## Subject distribution',
     '',
     row(['Subject', 'Questions', 'Target']), row(['---', '---', '---']),
@@ -301,7 +356,8 @@ function renderMarkdown(r) {
     '1. **Structural validation**: exactly four distinct options, exactly one key, non-trivial stem and explanation, reference metadata, no "all/none of the above" options, capitalised NOT/EXCEPT in negative stems.',
     '2. **Duplicate detection**: exact duplicates by normalised stem; near-duplicates by Jaccard similarity of word 3-gram shingles of stem + key (≥ 0.72 fails the build; 0.50–0.72 is listed for review).',
     '3. **Independent answer-key cross-check**: each item is answered *blind* (no key, no explanation) by independent models from different families than the author. Only items whose key every checker matches are marked exam-ready. The authoring model never verifies its own key.',
-    '4. **Human review**: the in-app Content Review tool lets a qualified reviewer mark items VERIFIED or REJECTED; decisions can be exported to `content/validation/human-review.json`.',
+    '4. **Reference check**: each key is compared with an open textbook, a journal abstract, an official document or a calculation; the source is recorded in `content/validation/evidence.json`. The mock board exam uses only items that passed steps 1–4.',
+    '5. **Human review**: the in-app Content Review tool lets a qualified reviewer mark items VERIFIED or REJECTED; decisions can be exported to `content/validation/human-review.json`.',
     '',
     '> Items are original and AI-authored. None has been reviewed by a licensed psychometrician or psychologist unless marked VERIFIED. Treat AI-authored items as practice material, not official PRC content.',
     '',

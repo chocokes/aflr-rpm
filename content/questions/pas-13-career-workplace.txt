@@ -99,7 +99,7 @@ E. K. Strong built the occupational scales of the original Strong Vocational Int
 Some interest inventories use forced-choice items in which the respondent picks the most and least preferred of three activities. A limitation of the resulting ipsative scores is that they:
 - cannot be scored by computer
 - always show the same profile for every respondent
-+ show the relative strength of interests within a person, so comparing absolute levels between people is problematic
++ show relative, not absolute, strength of interests within a person
 - measure abilities instead of interests
 = Forced-choice formats make scores interdependent: a high score on one scale forces lower scores elsewhere. The profile shows rank order within the person, not how strong the interests are compared with other people.
 ~ Ipsative scores can be machine-scored and do vary across people; the problem is their interdependence, not their content domain.
@@ -180,7 +180,7 @@ A student asks what job she "should" take, based on her interest inventory. The 
 The defining feature of an assessment center is that it:
 - is a building where psychological tests are stored
 - relies on a single, long paper-and-pencil test
-+ uses several trained assessors to rate candidates' behaviour on several dimensions across multiple exercises, including simulations
++ uses several trained assessors to rate candidates in several exercises
 - is used only to diagnose mental disorders in employees
 = An assessment center is a method, not a place: multiple exercises (often job simulations), multiple dimensions and multiple trained assessors whose ratings are integrated.
 ~ It is neither a single test nor a clinical diagnostic procedure.
@@ -197,7 +197,7 @@ In an assessment center, the exercise in which a candidate works through a set o
 ::E | Workplace assessment | Identify the leaderless group discussion
 A group of candidates is given a problem to solve together, no one is appointed leader, and assessors observe who organises the discussion and influences others. This exercise is used mainly to assess:
 - typing speed and accuracy
-+ emergent leadership and interpersonal skills
++ emergent leadership
 - general intelligence alone
 - honesty and integrity
 = The leaderless group discussion lets assessors observe leadership, persuasion, cooperation and communication as they emerge in a group.
@@ -225,7 +225,7 @@ A test that presents realistic work scenarios and asks candidates to choose or r
 Work sample tests often predict job performance well. The main explanation offered for this is that they:
 - are scored by computers and are therefore free of error
 - measure stable personality traits that do not change
-+ have point-to-point correspondence with job tasks, so they sample the very behaviour to be predicted
++ sample the very behaviour that the job requires
 - are always shorter than other employment tests
-= Work samples rest on behavioural consistency: performance on tasks that closely mirror the job is the best predictor of performance on the job itself.
+= Work samples rest on behavioural consistency: performance on tasks that closely mirror the job is the best predictor of performance on the job itself. In full: Have point-to-point correspondence with job tasks, so they sample the very behaviour to be predicted.
 ~ Their strength is fidelity to the job, not freedom from error, trait measurement or brevity.

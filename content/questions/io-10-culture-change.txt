@@ -37,11 +37,11 @@ A planned, organization-wide effort, often guided by a change agent and based on
 
 ::E | Resistance to change | Identify a source of resistance
 Employees oppose a new computer system because they fear they will not be able to learn it and may lose their jobs or status. This reaction is best described as:
-+ resistance to change based on uncertainty and threatened self-interest
++ resistance to change
 - social facilitation
 - organizational citizenship behavior
 - job enrichment
-= Fear of the unknown, threats to job security or status, habit and distrust of management are common sources of resistance to change.
+= Fear of the unknown, threats to job security or status, habit and distrust of management are common sources of resistance to change. In full: Resistance to change based on uncertainty and threatened self-interest.
 ~ The other options do not describe opposition to change.
 
 ::E | OD interventions | Identify survey feedback
@@ -145,7 +145,7 @@ In Cameron and Quinn's competing values framework, a company that feels like an 
 
 ::D | Person–organization fit | Identify the attraction–selection–attrition model
 Schneider proposed that organizations become more homogeneous over time because similar people are attracted to them, organizations select people who fit, and those who do not fit leave. This is the:
-+ attraction–selection–attrition (ASA) model
++ attraction–selection–attrition model
 - unfolding model of turnover
 - job characteristics model
 - vertical dyad linkage model
@@ -154,16 +154,16 @@ Schneider proposed that organizations become more homogeneous over time because 
 
 ::D | Organizational socialization | Identify institutionalized socialization tactics
 A bank puts all new management trainees through the same formal program together, following a fixed sequence and timetable, with experienced role models and affirmation of their identities. According to research based on Van Maanen and Schein, these institutionalized tactics tend to:
-+ reduce role ambiguity and increase newcomers' commitment, but encourage conformity to existing roles
++ reduce role ambiguity and encourage conformity
 - increase role innovation in every case
 - increase role ambiguity and turnover
 - have no effect on newcomers
-= Institutionalized tactics (collective, formal, sequential, fixed, serial and investiture) promote custodial role orientations, while individualized tactics encourage innovation but may increase uncertainty.
+= Institutionalized tactics (collective, formal, sequential, fixed, serial and investiture) promote custodial role orientations, while individualized tactics encourage innovation but may increase uncertainty. In full: Reduce role ambiguity and increase newcomers' commitment, but encourage conformity to existing roles.
 ~ Institutionalized tactics are associated with less, not more, role innovation and role ambiguity.
 
 ::D | Organizational culture | Identify culture-embedding mechanisms
 According to Schein, which is one of the primary mechanisms through which leaders embed and transmit culture?
-+ What leaders regularly pay attention to, measure and control
++ What leaders regularly pay attention to
 - The color of the company logo
 - The formal organizational chart alone
 - The annual financial audit only
@@ -181,7 +181,7 @@ Using Lewin's force field analysis, a manager identifies pressures for a new sch
 
 ::D | Organizational change | Identify Kotter's final step
 In Kotter's eight-step model, what is the final step in making a change last?
-+ Anchoring the new approaches in the organization's culture
++ Anchoring the changes in the culture
 - Establishing a sense of urgency
 - Forming a guiding coalition
 - Communicating the vision

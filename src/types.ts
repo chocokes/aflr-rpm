@@ -12,11 +12,30 @@ export interface CrossCheck {
   checkedAt: string;
 }
 
+/**
+ * Result of the question-bank audit, kept apart from `status` (which decides whether an item may be
+ * used at all). `verified` means that the answer was found in a named reference or recomputed.
+ * It does not mean that a licensed professional reviewed the item: that is `humanReviewed`.
+ */
+export type AuditStatus = 'verified' | 'unverified' | 'academic-review' | 'needs-revision' | 'duplicate' | 'outdated';
+
+export interface QuestionAudit {
+  status: AuditStatus;
+  /** How the answer was checked: a textbook or dictionary, an official document, or a calculation. */
+  basis?: 'reference' | 'official' | 'computed';
+  sources?: { title: string; url?: string }[];
+  checkedAt?: string;
+  note?: string;
+  /** The item was corrected during the audit (see content/validation/corrections.json). */
+  corrected?: boolean;
+}
+
 export interface QuestionValidation {
   structural: boolean;
   duplicateOf?: string;
   nearDuplicateOf?: string;
   crossCheck?: CrossCheck;
+  audit?: QuestionAudit;
   humanReviewed: boolean;
   flags?: string[];
 }

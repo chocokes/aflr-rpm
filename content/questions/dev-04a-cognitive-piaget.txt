@@ -34,11 +34,11 @@ After calling every four-legged animal "dog," a child learns that some of them a
 
 ::M | Piaget's basic concepts | Explain equilibration
 According to Piaget, a child moves from one stage of thought to the next mainly through:
-+ equilibration, in which cognitive conflict prompts a shift toward a more satisfying balance between assimilation and accommodation
++ equilibration prompted by cognitive conflict
 - reinforcement by adults for correct answers
 - direct instruction in the next stage's concepts
 - an increase in vocabulary size alone
-= Equilibration is the mechanism that drives development: when children experience disequilibrium, they revise their schemas until a new, more stable equilibrium is reached.
+= Equilibration is the mechanism that drives development: when children experience disequilibrium, they revise their schemas until a new, more stable equilibrium is reached. In full: Equilibration, in which cognitive conflict prompts a shift toward a more satisfying balance between assimilation and accommodation.
 ~ Piaget de-emphasized reinforcement and direct teaching in favor of the child's active construction of knowledge; vocabulary growth alone does not produce stage change.
 
 ::E | Piaget's stages | Order Piaget's stages
@@ -124,7 +124,7 @@ A 3-year-old says the sun is "sleeping" behind the clouds and that her toy car i
 
 ::M | Preoperational stage | Explain failure to conserve
 A 5-year-old watches water poured from a short, wide glass into a tall, thin glass and insists the tall glass now has more water. Piaget explained this mainly by:
-+ centration, focusing on the height of the water while ignoring the width
++ centration on the height of the water
 - object permanence, which has not yet developed
 - the imaginary audience
 - a lack of attention to the task

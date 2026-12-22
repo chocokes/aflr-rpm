@@ -44,7 +44,7 @@ Maccoby and Martin added a fourth style to Baumrind's typology: parents who are 
 
 ::M | Culture and parenting | Interpret cultural variations in parenting
 Ruth Chao argued that labeling traditional Chinese parenting as "authoritarian" is misleading because its strict control is:
-+ combined with deep parental involvement and devotion, a concept of "training" that children may experience as caring
++ combined with deep parental involvement and devotion
 - always accompanied by rejection and hostility
 - identical in meaning across all cultures
 - unrelated to children's school achievement
@@ -62,16 +62,16 @@ As children enter middle childhood, parents increasingly exercise general oversi
 
 ::D | Divorce | Interpret Hetherington's findings
 E. Mavis Hetherington's long-term studies of divorced families concluded that:
-+ most children eventually adapt well, although a larger minority of children from divorced families (roughly a quarter) than from nondivorced families (roughly a tenth) show serious adjustment problems
++ most children eventually adapt well, although a minority show serious problems
 - nearly all children of divorce develop lasting psychological disorders
 - divorce has no measurable effect on any children
 - children adjust best when parental conflict continues after divorce
-= Hetherington found that the first year or two after divorce is often difficult, but most children recover; a minority show lasting problems, and continued conflict between parents is especially harmful.
+= Hetherington found that the first year or two after divorce is often difficult, but most children recover; a minority show lasting problems, and continued conflict between parents is especially harmful. In full: Most children eventually adapt well, although a larger minority of children from divorced families (roughly a quarter) than from nondivorced families (roughly a tenth) show serious adjustment problems.
 ~ Lasting disorder is not the typical outcome, divorce does have effects for some children, and ongoing conflict worsens adjustment.
 
 ::M | Divorce | Identify the role of parental conflict
 Research comparing children from high-conflict intact families with children from divorced families suggests that:
-+ high levels of parental conflict harm children, and children may fare better after a divorce that ends intense, ongoing conflict
++ children may fare better after a divorce that ends intense conflict
 - conflict between parents has no effect if the parents stay married
 - divorce always harms children more than any level of marital conflict
 - children are unaware of conflict between their parents
@@ -80,7 +80,7 @@ Research comparing children from high-conflict intact families with children fro
 
 ::D | Family influences | Explain the nonshared environment
 Behavior-genetic research shows that siblings raised in the same home are often quite different in personality. Plomin and Daniels explained this mainly by:
-+ the nonshared environment, the experiences unique to each child, such as different treatment by parents, different peers and different teachers
++ the nonshared environment, the experiences unique to each child
 - the shared environment, which makes siblings more similar
 - passive gene–environment correlation alone
 - the fact that siblings share no genes
@@ -116,7 +116,7 @@ A 4-year-old borrows crayons from the child next to her and chats with him, but 
 
 ::M | Peer status | Describe rejected children
 Sociometric research shows that rejected children, who receive many "like least" nominations and few "like most" nominations, are:
-+ at higher risk for later problems such as delinquency and dropping out, especially when they are aggressive
++ at higher risk for later problems such as delinquency
 - typically well adjusted and simply shy
 - usually the most popular leaders in the class
 - unaffected by their peers' dislike
@@ -188,11 +188,11 @@ Research comparing children raised by lesbian or gay parents with children raise
 
 ::M | Family influences | Evaluate maternal employment
 Research on the effects of mothers working outside the home generally finds that:
-+ maternal employment in itself is not harmful; outcomes depend on factors such as the quality of child care, the mother's satisfaction and the family's resources
++ maternal employment in itself is not harmful to children
 - children of employed mothers always have insecure attachments
 - maternal employment always lowers children's school achievement
 - children of employed mothers are less likely to hold flexible views of gender roles
-= Effects depend on the circumstances: satisfying work, adequate income and good child care are associated with positive outcomes, and daughters of employed mothers often hold more flexible gender-role views.
+= Effects depend on the circumstances: satisfying work, adequate income and good child care are associated with positive outcomes, and daughters of employed mothers often hold more flexible gender-role views. In full: Maternal employment in itself is not harmful; outcomes depend on factors such as the quality of child care, the mother's satisfaction and the family's resources.
 ~ Research does not support uniform harm to attachment or achievement, and maternal employment is associated with more, not less, flexible gender-role attitudes.
 
 ::D | Family influences | Explain coercive family cycles
@@ -251,7 +251,7 @@ Kaufman and Zigler's review of the "cycle of abuse" concluded that among parents
 
 ::D | Resilience | Identify protective factors
 Ann Masten describes resilience as "ordinary magic." Which set of factors is most consistently linked to resilience in children facing adversity?
-+ A close relationship with a caring adult, good cognitive and self-regulation skills, and supportive schools and communities
++ A caring adult, good self-regulation skills and supportive schools
 - Rare genetic gifts that only a few children possess
 - Complete protection from all stress during childhood
 - Wealth alone, regardless of relationships
@@ -269,9 +269,9 @@ Stattin and Kerr found that parents' knowledge of their adolescents' whereabouts
 
 ::E | Discipline | Evaluate physical punishment
 Large reviews of research on spanking and other physical punishment have found that it is associated with:
-+ increased child aggression and poorer parent–child relationships, with no evidence of long-term benefits
++ increased child aggression
 - improved long-term self-control in all children
 - higher moral reasoning scores
 - secure attachment
-= Meta-analyses (for example, by Gershoff) link physical punishment to more aggression, antisocial behavior and mental health problems; it models aggression and may produce only short-term compliance.
+= Meta-analyses (for example, by Gershoff) link physical punishment to more aggression, antisocial behavior and mental health problems; it models aggression and may produce only short-term compliance. In full: Increased child aggression and poorer parent–child relationships, with no evidence of long-term benefits.
 ~ Research does not show long-term benefits for self-control, moral reasoning or attachment.

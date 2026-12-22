@@ -79,7 +79,7 @@ A therapist helps a client with PTSD repeatedly recount the traumatic event in d
 
 ::M | Posttraumatic stress disorder | Identify the four symptom clusters
 DSM-5-TR organizes PTSD symptoms into four clusters. Which set names them?
-+ Intrusion, avoidance, negative alterations in cognitions and mood, and alterations in arousal and reactivity
++ Intrusion, avoidance, negative cognitions and mood, and altered arousal
 - Delusions, hallucinations, disorganized speech and negative symptoms
 - Obsessions, compulsions, tics and insight
 - Mania, hypomania, depression and mixed features
@@ -133,16 +133,16 @@ DSM-5-TR added prolonged grief disorder. For adults, the diagnosis requires that
 
 ::M | Posttraumatic stress disorder | Recognize PTSD in young children
 DSM-5-TR includes a separate set of PTSD criteria for:
-+ children 6 years and younger, with fewer required symptoms and recognition that intrusive memories may appear as play reenactment
++ children 6 years and younger
 - adults over 65
 - people with dissociative identity disorder
 - first responders only
-= Young children may not report distress verbally, so the preschool criteria require fewer symptoms and allow for expressions such as repetitive play that reenacts the trauma.
+= Young children may not report distress verbally, so the preschool criteria require fewer symptoms and allow for expressions such as repetitive play that reenacts the trauma. In full: Children 6 years and younger, with fewer required symptoms and recognition that intrusive memories may appear as play reenactment.
 ~ There are no separate criteria for older adults, people with DID or first responders.
 
 ::M | Treatment of PTSD | Evaluate EMDR
 Eye movement desensitization and reprocessing (EMDR) is an effective treatment for PTSD in many studies. What does research suggest about the role of the eye movements themselves?
-+ The eye movements may add little beyond the exposure to trauma memories that EMDR also includes
++ They may add little beyond the exposure to trauma memories
 - The eye movements alone cure PTSD without any memory recall
 - EMDR is effective only for specific phobias
 - EMDR has been shown to be harmful in all trials
@@ -169,25 +169,25 @@ A woman with PTSD reports frequent experiences of feeling detached from her body
 
 ::D | Dissociative identity disorder | Contrast models of DID
 Researchers disagree about the origins of DID. The sociocognitive model argues that:
-+ DID can develop from therapist suggestion, media portrayals and social expectations, which shape how distressed people understand and present their experiences
++ DID can be shaped by therapist suggestion, media and social expectations
 - DID results only from severe childhood abuse that causes the mind to split
 - DID is caused by a single dominant gene
 - DID is a form of schizophrenia
-= The sociocognitive model (for example, Spanos, Lilienfeld) contrasts with the posttraumatic model, which links DID to severe early trauma; the sharp rise in diagnoses after the 1970s is cited by sociocognitive theorists.
+= The sociocognitive model (for example, Spanos, Lilienfeld) contrasts with the posttraumatic model, which links DID to severe early trauma; the sharp rise in diagnoses after the 1970s is cited by sociocognitive theorists. In full: DID can develop from therapist suggestion, media portrayals and social expectations, which shape how distressed people understand and present their experiences.
 ~ The trauma-only explanation is the posttraumatic model; no single-gene cause has been found; DID is distinct from schizophrenia.
 
 ::D | Biological factors in PTSD | Interpret the hippocampal twin study
 In a study of identical twins in which one twin served in combat and the other did not, veterans with PTSD had smaller hippocampi, and so did their non-combat co-twins. This finding suggests that:
-+ a smaller hippocampus may be a pre-existing risk factor for developing PTSD after trauma, not only a consequence of it
++ a smaller hippocampus may be a pre-existing risk factor for PTSD
 - combat directly shrinks the hippocampus in everyone
 - PTSD is caused only by genes, with no role for trauma
 - hippocampal size has no relation to PTSD
-= Gilbertson and colleagues' findings suggest that reduced hippocampal volume may increase vulnerability; trauma exposure is still necessary for PTSD.
+= Gilbertson and colleagues' findings suggest that reduced hippocampal volume may increase vulnerability; trauma exposure is still necessary for PTSD. In full: A smaller hippocampus may be a pre-existing risk factor for developing PTSD after trauma, not only a consequence of it.
 ~ The co-twins who were never in combat also had smaller hippocampi, so combat was not the sole cause; trauma remains necessary; the study did find a relationship.
 
 ::D | Risk and resilience | Identify risk factors for PTSD
 Most people exposed to trauma do not develop PTSD. Which factors most consistently increase the risk?
-+ Greater severity of trauma, peritraumatic dissociation, prior trauma or psychopathology, and lack of social support afterward
++ Severe trauma, prior psychopathology and low social support afterward
 - Having a high level of social support after the event
 - Being exposed to a mild, nonthreatening stressor
 - Having no history of mental health problems
@@ -205,11 +205,11 @@ Single-session critical incident stress debriefing, in which survivors are encou
 
 ::D | Depersonalization/derealization disorder | Distinguish dissociation from psychosis
 What most clearly distinguishes depersonalization/derealization disorder from a psychotic disorder?
-+ During episodes, the person's reality testing remains intact; they recognize that the experience of unreality is not literally true
++ Reality testing remains intact during depersonalization episodes
 - Depersonalization never causes distress
 - People with depersonalization always hear voices
 - Depersonalization occurs only during sleep
-= People with depersonalization/derealization feel "as if" they are unreal or detached but know that they are not; in psychosis, beliefs about reality are held with conviction.
+= People with depersonalization/derealization feel "as if" they are unreal or detached but know that they are not; in psychosis, beliefs about reality are held with conviction. In full: During episodes, the person's reality testing remains intact; they recognize that the experience of unreality is not literally true.
 ~ The experiences are often very distressing, do not involve hallucinated voices as a feature and occur while awake.
 
 ::D | Posttraumatic stress disorder | Apply the exposure criterion to media
@@ -223,7 +223,7 @@ Which situation meets DSM-5-TR's traumatic exposure criterion for PTSD?
 
 ::D | Acute stress disorder | Relate acute stress disorder to PTSD
 Longitudinal research on acute stress disorder (ASD) and PTSD shows that:
-+ many people with ASD later develop PTSD, but many people who develop PTSD never met criteria for ASD
++ many people who develop PTSD never met the criteria for ASD
 - everyone who develops PTSD must first have had ASD
 - ASD protects people from later developing PTSD
 - ASD and PTSD have completely different symptoms

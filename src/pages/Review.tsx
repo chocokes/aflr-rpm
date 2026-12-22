@@ -7,9 +7,10 @@ import { getAllQuestions, invalidateQuestionCache } from '@/db/content';
 import { invalidateKnowledge } from '@/ai/rag';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
 import { Card, Dialog, PageHeader, Stat, StatusBadge, Tabs, useToast } from '@/components/ui';
+import { AUDIT_LABEL, AuditBadge, QuestionReferences, auditStatus } from '@/components/QuestionAudit';
 import { shingles, jaccard } from '@/lib/import/parse';
 import { cx, downloadBlob, formatDate, formatDateTime, LETTERS, nowIso } from '@/lib/utils';
-import type { Question, QuestionSource, QuestionStatus, SubjectId } from '@/types';
+import type { AuditStatus, Question, QuestionSource, QuestionStatus, SubjectId } from '@/types';
 
 interface QcReport {
   generatedAt: string;
@@ -27,6 +28,8 @@ interface QcReport {
   awaitingReview: number;
   humanVerified: number;
   crossCheck: { full: number; partial: number; none: number; missingOrStale: number; models: string[] };
+  /** Missing in a report cached before the reference check existed. */
+  audit?: { byStatus: Record<string, number>; byBasis: Record<string, number>; bySubject: Record<string, number>; corrected: number; mockEligible: Record<string, number> };
   topics: { subject: string; topic: string; target: number; actual: number }[];
   unresolved: { id: string; subject: string; topic: string; flags: string[] }[];
   warnings: string[];
@@ -76,12 +79,13 @@ function Browser({ all, initialSource }: { all: Question[]; initialSource?: Ques
   const [status, setStatus] = useState<QuestionStatus | ''>('');
   const [subject, setSubject] = useState<SubjectId | ''>('');
   const [source, setSource] = useState<QuestionSource | ''>(initialSource ?? '');
+  const [audit, setAudit] = useState<AuditStatus | ''>('');
   const [flagged, setFlagged] = useState(false);
   const [q, setQ] = useState('');
   const [page, setPage] = useState(0);
   const [editing, setEditing] = useState<Question | null>(null);
 
-  const list = all.filter((x) => (!status || x.status === status) && (!subject || x.subject === subject) && (!source || x.source === source)
+  const list = all.filter((x) => (!status || x.status === status) && (!subject || x.subject === subject) && (!source || x.source === source) && (!audit || auditStatus(x) === audit)
     && (!flagged || !!x.validation?.flags?.length || x.validation?.crossCheck?.agreement !== 'full')
     && (!q || `${x.id} ${x.stem} ${x.topic} ${x.choices.join(' ')}`.toLowerCase().includes(q.toLowerCase())));
   const pages = Math.max(1, Math.ceil(list.length / PAGE));
@@ -119,14 +123,17 @@ function Browser({ all, initialSource }: { all: Question[]; initialSource?: Ques
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
           <input className="input pl-9" placeholder="Search id, stem, topic…" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} aria-label="Search questions" />
         </div>
-        <select className="select !w-auto" value={status} onChange={(e) => { setStatus(e.target.value as QuestionStatus | ''); setPage(0); }} aria-label="Status">
+        <select className="select !w-auto max-w-full" value={status} onChange={(e) => { setStatus(e.target.value as QuestionStatus | ''); setPage(0); }} aria-label="Status">
           <option value="">Any status</option><option value="VERIFIED">Verified</option><option value="AI_GENERATED">AI-authored · cross-checked</option><option value="REVIEW_REQUIRED">Review required</option><option value="REJECTED">Rejected</option><option value="DRAFT">Draft</option>
         </select>
-        <select className="select !w-auto" value={subject} onChange={(e) => { setSubject(e.target.value as SubjectId | ''); setPage(0); }} aria-label="Subject">
+        <select className="select !w-auto max-w-full" value={subject} onChange={(e) => { setSubject(e.target.value as SubjectId | ''); setPage(0); }} aria-label="Subject">
           <option value="">All subjects</option>{SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.short}</option>)}
         </select>
-        <select className="select !w-auto" value={source} onChange={(e) => { setSource(e.target.value as QuestionSource | ''); setPage(0); }} aria-label="Source">
+        <select className="select !w-auto max-w-full" value={source} onChange={(e) => { setSource(e.target.value as QuestionSource | ''); setPage(0); }} aria-label="Source">
           <option value="">All sources</option><option value="bank">Built-in bank</option><option value="import">Imported</option><option value="ai">HIMMEL-generated</option><option value="custom">Custom</option>
+        </select>
+        <select className="select !w-auto max-w-full" value={audit} onChange={(e) => { setAudit(e.target.value as AuditStatus | ''); setPage(0); }} aria-label="Reference check">
+          <option value="">Any reference check</option>{(Object.keys(AUDIT_LABEL) as AuditStatus[]).map((s) => <option key={s} value={s}>{AUDIT_LABEL[s]}</option>)}
         </select>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-[var(--accent)]" checked={flagged} onChange={(e) => { setFlagged(e.target.checked); setPage(0); }} /> Flagged only</label>
         <button className="btn" onClick={exportReviews}><Download size={16} /> Export decisions</button>
@@ -138,6 +145,7 @@ function Browser({ all, initialSource }: { all: Question[]; initialSource?: Ques
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <code className="font-semibold">{x.id}</code>
               <StatusBadge status={x.status} />
+              <AuditBadge q={x} />
               <span className="chip chip-muted">{SUBJECT_MAP[x.subject].short}</span>
               <span className="text-muted">{x.topic} · {x.difficulty}</span>
               <span className="text-faint">{x.source}</span>
@@ -154,7 +162,7 @@ function Browser({ all, initialSource }: { all: Question[]; initialSource?: Ques
                     {x.validation.crossCheck.models.map((m, i) => { const a = x.validation!.crossCheck!.answers[i]; return `${m} → ${a == null || a < 0 ? 'no answer' : LETTERS[a]}${a === x.answer ? ' ✓' : ' ✗'}`; }).join('; ')} · {formatDate(x.validation.crossCheck.checkedAt)}</p>
                 )}
                 {!!x.validation?.flags?.length && <p className="text-warning"><b>Flags:</b> {x.validation.flags.join('; ')}</p>}
-                {x.references.length > 0 && <p><b className="text-ink">References:</b> {x.references.join('; ')}</p>}
+                <QuestionReferences q={x} />
                 {x.sourceFile && <p><b className="text-ink">Source:</b> {x.sourceFile}{x.page ? `, page ${x.page}` : ''}{x.extractionConfidence != null ? ` · extraction confidence ${Math.round(x.extractionConfidence * 100)}%` : ''}</p>}
               </div>
             </details>
@@ -237,7 +245,7 @@ function Duplicates({ all }: { all: Question[] }) {
     <Card>
       <div className="mb-3 flex flex-wrap items-end gap-3">
         <label><span className="label">Similarity threshold</span>
-          <select className="select !w-auto" value={threshold} onChange={(e) => setThreshold(Number(e.target.value))}>{[0.5, 0.6, 0.7, 0.8].map((t) => <option key={t} value={t}>{Math.round(t * 100)}%</option>)}</select></label>
+          <select className="select !w-auto max-w-full" value={threshold} onChange={(e) => setThreshold(Number(e.target.value))}>{[0.5, 0.6, 0.7, 0.8].map((t) => <option key={t} value={t}>{Math.round(t * 100)}%</option>)}</select></label>
         <button className="btn btn-primary" onClick={run} disabled={busy}><ShieldCheck size={16} /> {busy ? 'Checking…' : `Check ${all.length} items`}</button>
       </div>
       <p className="mb-3 text-xs text-muted">Compares question stems plus their correct answers using word 3-gram (Jaccard) similarity. Similar pairs are not always duplicates — review them.</p>
@@ -291,6 +299,18 @@ function ReportView({ report }: { report: QcReport | null }) {
           {row('No agreement', report.crossCheck.none)}
           {row('Not checked / stale', report.crossCheck.missingOrStale)}
         </tbody></table>
+        {report.audit && (
+          <div data-testid="audit-report">
+            <h3 className="section-title mb-2 mt-4">Reference check of the answers</h3>
+            <p className="mb-2 text-xs text-muted">Each answer was compared with a textbook, journal abstract or official document, or recalculated. “Unverified” means no reliable open source was found, not that the answer is wrong. This is not a review by a licensed professional.</p>
+            <table className="w-full text-left text-sm"><tbody>
+              {(Object.keys(AUDIT_LABEL) as AuditStatus[]).map((s) => row(AUDIT_LABEL[s], report.audit!.byStatus[s] ?? 0))}
+              {row('Verified, by subject', kv(report.audit.bySubject))}
+              {row('Allowed in the mock board exam', kv(report.audit.mockEligible))}
+              {row('Items with a recorded correction', report.audit.corrected)}
+            </tbody></table>
+          </div>
+        )}
         {short.length > 0 && <><h3 className="section-title mb-2 mt-4">Topics off target</h3><ul className="text-xs text-muted">{short.map((t) => <li key={t.subject + t.topic}>{SUBJECT_MAP[t.subject as SubjectId]?.short} · {t.topic}: {t.actual}/{t.target}</li>)}</ul></>}
         {report.warnings.length > 0 && <><h3 className="section-title mb-2 mt-4">Warnings</h3><ul className="max-h-48 overflow-auto text-xs text-warning">{report.warnings.slice(0, 50).map((w) => <li key={w}>{w}</li>)}</ul></>}
         <p className="mt-4 text-xs text-faint">{report.unresolved.length} items have open flags (filter “Flagged only” in Browse). The full report is in docs/QC_REPORT.md.</p>

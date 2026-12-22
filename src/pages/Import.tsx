@@ -306,7 +306,7 @@ function ImportReview({ record, onDeleted }: { record: ImportRecord; onDeleted: 
         ) : (
           <>
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <select className="select !w-auto" value={filter} onChange={(e) => { setFilter(e.target.value as typeof filter); setPage(0); }} aria-label="Filter candidates">
+              <select className="select !w-auto max-w-full" value={filter} onChange={(e) => { setFilter(e.target.value as typeof filter); setPage(0); }} aria-label="Filter candidates">
                 <option value="all">All ({list.length})</option><option value="pending">To review ({counts.pending})</option><option value="approved">Approved ({counts.approved})</option>
                 <option value="rejected">Rejected</option><option value="flagged">Flagged</option>
               </select>

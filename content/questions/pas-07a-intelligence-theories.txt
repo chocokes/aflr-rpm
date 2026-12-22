@@ -23,11 +23,11 @@ The finding that scores on different kinds of mental tests tend to correlate pos
 
 ::E | Thurstone | Identify Thurstone's theory
 Louis Thurstone argued that intelligence consists of:
-+ several primary mental abilities, such as verbal comprehension, number and spatial ability
++ several primary mental abilities
 - a single general factor with no other components
 - analytic, creative and practical abilities
 - planning, attention, simultaneous and successive processes
-= Thurstone's factor analyses yielded about seven primary mental abilities rather than one dominant g.
+= Thurstone's factor analyses yielded about seven primary mental abilities rather than one dominant g. In full: Several primary mental abilities, such as verbal comprehension, number and spatial ability.
 ~ A single factor is Spearman's emphasis; the triarchic abilities are Sternberg's; PASS processes come from Das and Naglieri.
 
 ::D | Thurstone | Recall the primary mental abilities
@@ -59,7 +59,7 @@ In Guilford's model, generating many different uses for a brick is an example of
 
 ::E | Cattell-Horn | Define fluid intelligence
 Fluid intelligence (Gf) refers to the ability to:
-+ solve novel problems through reasoning that depends little on prior learning
++ solve novel problems through reasoning
 - recall facts acquired through schooling
 - use vocabulary learned from one's culture
 - perform well-practiced motor skills
@@ -77,34 +77,34 @@ Vocabulary knowledge and general information acquired through education and cult
 
 ::M | Cattell-Horn | Describe age changes in fluid and crystallized abilities
 Research on aging and intelligence generally finds that:
-+ fluid abilities decline earlier in adulthood, while crystallized abilities remain stable or increase into later life
++ fluid abilities decline earlier in adulthood than crystallized abilities
 - crystallized abilities decline earlier than fluid abilities
 - both decline sharply after age 25
 - neither changes at all after adolescence
-= Cross-sectional and longitudinal studies show earlier decline in speeded, novel reasoning than in accumulated knowledge.
+= Cross-sectional and longitudinal studies show earlier decline in speeded, novel reasoning than in accumulated knowledge. In full: Fluid abilities decline earlier in adulthood, while crystallized abilities remain stable or increase into later life.
 ~ The reverse pattern, early sharp decline in both, and no change at all are not supported.
 
 ::D | Carroll and CHC | Identify Carroll's three-stratum theory
 In Carroll's three-stratum theory, the second stratum consists of:
-+ broad abilities, such as fluid intelligence, crystallized intelligence and processing speed
++ broad abilities, such as processing speed
 - a single general factor
 - many narrow, specific abilities
 - the examinee's achievement test scores
-= Stratum III is g, stratum II contains about eight broad abilities, and stratum I contains many narrow abilities.
+= Stratum III is g, stratum II contains about eight broad abilities, and stratum I contains many narrow abilities. In full: Broad abilities, such as fluid intelligence, crystallized intelligence and processing speed.
 ~ g is at the top stratum; narrow abilities form stratum I; achievement scores are not a stratum.
 
 ::M | Carroll and CHC | Identify the CHC model
 The Cattell-Horn-Carroll (CHC) model is important in modern testing because it:
-+ integrates the Gf-Gc theory and Carroll's three-stratum theory into a hierarchical framework used to design many tests
++ integrates Gf-Gc theory and the three-stratum theory
 - rejects all factor-analytic research on intelligence
 - defines intelligence as eight unrelated talents
 - holds that intelligence cannot be measured
-= Tests such as the Woodcock-Johnson IV and later Binet and Kaufman editions use CHC broad abilities to organize subtests.
+= Tests such as the Woodcock-Johnson IV and later Binet and Kaufman editions use CHC broad abilities to organize subtests. In full: Integrates the Gf-Gc theory and Carroll's three-stratum theory into a hierarchical framework used to design many tests.
 ~ CHC is built on factor analysis, keeps a hierarchy, and supports measurement.
 
 ::E | Gardner | Identify Gardner's theory
 Howard Gardner's theory of multiple intelligences proposes that:
-+ people have several relatively independent intelligences, such as musical, bodily-kinesthetic and interpersonal
++ people have several relatively independent intelligences
 - all intelligence is a single general factor
 - intelligence consists of analytic, creative and practical abilities
 - intelligence is the same as the score on any IQ test
@@ -122,7 +122,7 @@ In Gardner's theory, the capacity to understand one's own feelings and motives i
 
 ::D | Gardner | Evaluate a criticism of multiple intelligences
 A common criticism of Gardner's theory of multiple intelligences is that:
-+ some "intelligences" may be talents or skills, and the theory has limited psychometric support for independent abilities
++ there is limited psychometric support for independent abilities
 - it relies entirely on a single IQ score
 - it ignores musical and athletic abilities
 - it was developed only from factor analysis of Wechsler subtests
@@ -194,7 +194,7 @@ Which instrument measures emotional intelligence as an ability, using performanc
 
 ::M | Other theories | Identify Vernon's hierarchical model
 Vernon's hierarchical model places g at the top, followed by two major group factors:
-+ verbal-educational and practical-mechanical-spatial abilities
++ verbal-educational and practical-mechanical
 - fluid and crystallized abilities
 - analytic and creative abilities
 - simultaneous and successive processing
@@ -203,7 +203,7 @@ Vernon's hierarchical model places g at the top, followed by two major group fac
 
 ::D | Other theories | Identify Jensen's levels of ability
 Arthur Jensen distinguished Level I abilities, involving rote memory and association, from Level II abilities, which involve:
-+ abstract reasoning and conceptual thinking
++ abstract reasoning
 - motor speed
 - emotional sensitivity
 - musical aptitude
@@ -221,7 +221,7 @@ The statement "intelligence is what intelligence tests measure" is attributed to
 
 ::M | Definitions | Identify Binet's emphasis
 Binet considered which capacity to be central to intelligence?
-+ Judgment, or good sense, along with reasoning and comprehension
++ Judgment, or good sense
 - Sensory acuity and reaction time
 - Physical strength and coordination
 - Speed of rote memorization only
@@ -230,7 +230,7 @@ Binet considered which capacity to be central to intelligence?
 
 ::E | Heritability | Define heritability
 A heritability estimate for intelligence indicates:
-+ the proportion of variation in intelligence within a population that is attributable to genetic differences
++ the proportion of variation within a population due to genetic differences
 - the percentage of a single person's intelligence that comes from genes
 - that intelligence cannot be changed by the environment
 - the IQ that a child will inherit from the parents
@@ -239,7 +239,7 @@ A heritability estimate for intelligence indicates:
 
 ::D | Heritability | Interpret a heritability estimate
 If the heritability of a trait is high in one population, it follows that:
-+ genetic differences explain much of the variation within that population under its current environments
++ genetic differences explain much of the variation in that population
 - differences between populations must also be genetic
 - the trait cannot be improved by environmental intervention
 - the heritability will be the same in every population
@@ -266,9 +266,9 @@ Approximately what percentage of the population obtains deviation IQs between 85
 
 ::M | Intelligence classification | Relate IQ to intellectual disability criteria
 In DSM-5-TR, intellectual disability involves deficits in intellectual functioning, typically an IQ about two standard deviations below the mean, together with:
-+ deficits in adaptive functioning with onset during the developmental period
++ deficits in adaptive functioning
 - a diagnosis of a psychotic disorder
 - an IQ below 90 alone
 - poor performance on a single subtest
-= Severity levels are defined by adaptive functioning in conceptual, social and practical domains, not by IQ alone.
+= Severity levels are defined by adaptive functioning in conceptual, social and practical domains, not by IQ alone. In full: Deficits in adaptive functioning with onset during the developmental period.
 ~ Psychosis is not required; an IQ below 90 is not the criterion; one subtest score is insufficient.

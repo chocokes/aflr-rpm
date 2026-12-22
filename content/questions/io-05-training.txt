@@ -9,7 +9,7 @@
 
 ::E | Training design | Identify the first step in training
 Before designing a training program, an organization determines what training is needed, where it is needed and who needs it. This first step is called:
-+ needs assessment (needs analysis)
++ needs assessment
 - training evaluation
 - transfer of training
 - job rotation
@@ -126,7 +126,7 @@ Before a computer course, employees who believe they can master the software lea
 
 ::M | Adult learning | Identify principles of andragogy
 Malcolm Knowles' principles of andragogy suggest that adult learners learn best when training:
-+ is self-directed, builds on their experience and addresses problems relevant to their work
++ is self-directed, builds on experience and addresses relevant problems
 - is entirely lecture-based and teacher-controlled
 - ignores their prior experience
 - focuses on content with no immediate application
@@ -189,7 +189,7 @@ Alliger and colleagues' (1997) meta-analysis of training criteria found that tra
 
 ::D | Training methods | Identify error management training
 Trainees learning complex software are told to explore freely and are encouraged to make errors, with messages such as "Errors are a natural part of learning." Compared with error-avoidant training, meta-analysis shows that this approach:
-+ leads to better transfer, especially to novel tasks different from those practiced
++ leads to better transfer to novel tasks
 - always leads to worse performance
 - improves only reactions, not performance
 - has no effect on any outcome
@@ -225,9 +225,9 @@ After a negotiation course that used sales examples, a manager successfully appl
 
 ::D | Training design | Identify a well-written objective
 According to Mager's guidelines, which is the best-written training objective?
-+ "Given a customer complaint form, the trainee will correctly classify the type of complaint with 95% accuracy within two minutes."
++ "Given a complaint form, the trainee will classify the complaint with 95% accuracy."
 - "The trainee will understand customer complaints."
 - "The trainer will cover the complaint-handling chapter."
 - "The trainee will appreciate the importance of customers."
-= Good objectives state the observable performance, the conditions under which it occurs and the criterion for acceptable performance.
+= Good objectives state the observable performance, the conditions under which it occurs and the criterion for acceptable performance. In full: "Given a customer complaint form, the trainee will correctly classify the type of complaint with 95% accuracy within two minutes."
 ~ "Understand" and "appreciate" are not observable, and an objective should describe trainee performance rather than trainer activity.

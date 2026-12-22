@@ -50,7 +50,7 @@ Two forms of a test whose observed-score means and variances are equal, and whic
 
 ::M | Parallel and alternate forms | Identify error sources in delayed alternate-forms reliability
 When alternate forms of a test are administered on different occasions, the resulting coefficient reflects error due to:
-+ both time sampling and content sampling
++ time and content sampling
 - content sampling only
 - time sampling only
 - scorer differences only
@@ -149,12 +149,12 @@ Inter-scorer reliability is most important to establish for which instrument?
 
 ::E | Standard error of measurement | Define the standard error of measurement
 The standard error of measurement (SEM) is best defined as:
-+ the standard deviation of a person's hypothetical distribution of observed scores around the true score
++ the standard deviation of a person's observed scores around the true score
 - the standard deviation of true scores in a population
 - the difference between a person's highest and lowest obtained scores
 - the standard deviation of criterion scores predicted from a test
 = The SEM estimates how much observed scores would vary around a person's true score over repeated testing; it is the standard deviation of measurement errors.
-~ True-score SD is a different quantity; a range is not the SEM; the last option describes the standard error of estimate.
+~ True-score SD is a different quantity; a range is not the SEM; the standard deviation of criterion scores predicted from a test describes the standard error of estimate.
 
 ::M | Standard error of measurement | Compute the standard error of measurement
 A test has a standard deviation of 15 and a reliability coefficient of .91. What is the standard error of measurement?
@@ -203,11 +203,11 @@ Reliability coefficients computed on a sample with a restricted range of ability
 
 ::D | Factors affecting reliability | Explain why odd-even reliability is inappropriate for speed tests
 Why is an odd-even split-half coefficient from a single timed session inappropriate for a pure speed test?
-+ Because nearly every attempted item is answered correctly, the odd and even halves agree almost perfectly and spuriously inflate the estimate
++ Because the odd and even halves agree almost perfectly, inflating the estimate
 - Because pure speed tests contain no true-score variance at all
 - Because a speed test cannot be divided into two halves
 - Because the Spearman-Brown formula cannot be applied to timed tests
-= In a pure speed test, score differences come from how many items an examinee reaches, so odd and even scores are nearly identical. Test-retest or separately timed half-tests are recommended instead.
+= In a pure speed test, score differences come from how many items an examinee reaches, so odd and even scores are nearly identical. Test-retest or separately timed half-tests are recommended instead. In full: Because nearly every attempted item is answered correctly, the odd and even halves agree almost perfectly and spuriously inflate the estimate.
 ~ Speed tests do have true variance in speed; they can be split, and the Spearman-Brown formula can be used when the halves are timed separately.
 
 ::E | Factors affecting reliability | Predict the effect of test length on reliability
@@ -230,16 +230,16 @@ Generalizability theory differs from classical test theory chiefly because it:
 
 ::D | Generalizability theory | Distinguish a G study from a D study
 In generalizability theory, a decision (D) study is conducted to:
-+ examine how changing facets, such as the number of raters or occasions, would affect generalizability for a particular use of the scores
++ examine how changing facets would affect generalizability
 - estimate the variance components for the first time from collected data
 - identify the factor structure of the test
 - set the cut score for a licensure decision
-= A G study estimates the variance components; a D study uses those components to compare measurement designs for a specific decision context.
+= A G study estimates the variance components; a D study uses those components to compare measurement designs for a specific decision context. In full: Examine how changing facets, such as the number of raters or occasions, would affect generalizability for a particular use of the scores.
 ~ Estimating variance components is the purpose of the G study; factor structure and cut scores are separate procedures.
 
 ::D | Item response theory and reliability | Describe precision of measurement in item response theory
 In item response theory, the precision of measurement:
-+ varies across levels of the trait and is described by the test information function
++ varies across levels of the trait
 - is a single value that is the same for every examinee
 - depends only on the number of items in the test
 - is equal to the test-retest correlation
@@ -257,7 +257,7 @@ A researcher wants to know whether scores on a measure of a stable personality t
 
 ::D | Choosing a reliability estimate | Explain limits of test-retest reliability for dynamic traits
 For a measure of a dynamic characteristic such as state anxiety, test-retest reliability is less meaningful because:
-+ genuine changes in the characteristic between occasions are expected and would be counted as error
++ genuine changes in the characteristic would be counted as error
 - internal consistency cannot be computed for anxiety measures
 - state measures cannot be standardized
 - such measures always have reliability above .90

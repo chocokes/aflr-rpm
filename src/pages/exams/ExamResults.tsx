@@ -11,6 +11,7 @@ import { cardFromQuestion, mistakeCardId } from '@/lib/learning/cards';
 import { normalizeText, nowIso } from '@/lib/utils';
 import { isMistakeCard } from '@/lib/srs';
 import { ExamChanges } from '@/components/ExamChanges';
+import { AuditBadge, QuestionReferences } from '@/components/QuestionAudit';
 import { cx, formatDate, formatDuration, LETTERS } from '@/lib/utils';
 import type { Question, SubjectId } from '@/types';
 import NotFound from '../NotFound';
@@ -222,7 +223,7 @@ export default function ExamResults() {
                 </span>
                 <span className="chip chip-wrap chip-muted">{SUBJECT_MAP[q!.subject].short} · {q!.topic}</span>
                 {marked && <span className="chip chip-warning">Marked</span>}
-                {isImported(q!) ? <ReviewerItemChips q={q!} /> : <StatusBadge status={q!.status} />}
+                {isImported(q!) ? <ReviewerItemChips q={q!} /> : <><StatusBadge status={q!.status} /><AuditBadge q={q!} /></>}
               </div>
               <p className="font-semibold leading-relaxed">{q!.stem}</p>
               <ul className="flex flex-col gap-1.5 text-sm">
@@ -247,7 +248,7 @@ export default function ExamResults() {
                   <div className="mb-1 font-semibold">Explanation</div>
                   <p>{q!.explanation}</p>
                   {q!.distractorRationale && <p className="mt-2 text-muted"><b>Why not the others:</b> {q!.distractorRationale}</p>}
-                  <p className="mt-2 text-xs text-faint">Reference: {q!.references.join('; ')}</p>
+                  <div className="mt-2 text-xs text-faint"><QuestionReferences q={q!} /></div>
                 </div>
               )}
               {isImported(q!) ? (present.has(q!.id) && (

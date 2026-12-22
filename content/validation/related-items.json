@@ -1,0 +1,125 @@
+[
+ {
+  "point": "Intercept bias",
+  "ids": [
+   "PAS-3f475e9cfb",
+   "PAS-ecc82675ff"
+  ]
+ },
+ {
+  "point": "Slope bias (differential validity)",
+  "ids": [
+   "PAS-07dbbc52ac",
+   "PAS-1730f36ee4"
+  ]
+ },
+ {
+  "point": "Meaning of test bias",
+  "ids": [
+   "PAS-e9003f7ced",
+   "PAS-68d9d3e9fa"
+  ]
+ },
+ {
+  "point": "Observer drift",
+  "ids": [
+   "PAS-541b7e876b",
+   "PAS-aa6c7e0fc6"
+  ]
+ },
+ {
+  "point": "Shrinkage and cross-validation",
+  "ids": [
+   "PAS-4c9df52aff",
+   "PAS-8f5e9402dc"
+  ]
+ },
+ {
+  "point": "Empirical criterion keying",
+  "ids": [
+   "PAS-ac63a88a49",
+   "PAS-21edaac9d4"
+  ]
+ },
+ {
+  "point": "Forced-choice items and social desirability",
+  "ids": [
+   "IOP-fb2656efb3",
+   "PAS-758416d290",
+   "PAS-c8f9cf125f"
+  ]
+ },
+ {
+  "point": "Power tests",
+  "ids": [
+   "PAS-800266c6f7",
+   "PAS-4efccab6be"
+  ]
+ },
+ {
+  "point": "Restriction of range",
+  "ids": [
+   "PAS-d898754834",
+   "PAS-b168f18031",
+   "PAS-93c03f2f8f"
+  ]
+ },
+ {
+  "point": "Competency modeling compared with job analysis",
+  "ids": [
+   "IOP-3c473a68b0",
+   "IOP-540d45714d"
+  ]
+ },
+ {
+  "point": "Superego",
+  "ids": [
+   "DEV-fec4a2c34f",
+   "DEV-9d6f996c65"
+  ]
+ },
+ {
+  "point": "Halo effect",
+  "ids": [
+   "IOP-05932d071b",
+   "IOP-1e900de3e5"
+  ]
+ },
+ {
+  "point": "Group norms and output",
+  "ids": [
+   "IOP-4a58b04086",
+   "IOP-cd23256100"
+  ]
+ },
+ {
+  "point": "Hawthorne studies and effect",
+  "ids": [
+   "IOP-41b37d2d18",
+   "IOP-59dcac552a",
+   "IOP-0185772898"
+  ]
+ },
+ {
+  "point": "True score in classical test theory",
+  "ids": [
+   "PAS-e59a94870a",
+   "PAS-c7797567b1",
+   "PAS-c93b29b7ee"
+  ]
+ },
+ {
+  "point": "Concurrent validity",
+  "ids": [
+   "PAS-01bb21a436",
+   "PAS-05fd98fc26"
+  ]
+ },
+ {
+  "point": "Outdated norms and the Flynn effect",
+  "ids": [
+   "PAS-063ba862d1",
+   "PAS-0a78c36f06"
+  ]
+ }
+]

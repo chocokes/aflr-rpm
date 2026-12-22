@@ -132,7 +132,7 @@ A researcher compares the memory span of groups of 5-, 10- and 15-year-olds, all
 
 ::M | Research designs | Recognize cohort effects
 The main limitation of a cross-sectional design is that the age differences it finds may be confounded with:
-+ cohort effects, because the age groups were born and raised in different eras
++ cohort effects
 - practice effects from repeated testing
 - selective attrition of participants over time
 - the high cost of following people for decades
@@ -150,7 +150,7 @@ Which problem is most characteristic of longitudinal designs?
 
 ::D | Research designs | Identify the sequential design
 A team tests 6-, 8- and 10-year-olds this year and then retests each group every two years for four years. This combination of cross-sectional and longitudinal approaches is called a:
-+ sequential (cohort-sequential) design
++ sequential design
 - microgenetic design
 - time-lag design
 - case-control design
@@ -186,7 +186,7 @@ Researchers randomly assign preschoolers to watch either an aggressive or a nona
 
 ::D | Research methods | Choose structured observation
 A researcher wants to compare how often 4-year-olds help an adult who "accidentally" drops a box of crayons, but such helping rarely occurs naturally on the playground. The most efficient method is:
-+ structured observation, in which the situation is set up so that every child has the same opportunity to show the behavior
++ structured observation that gives every child the same opportunity
 - naturalistic observation on the playground for several months
 - a self-report questionnaire completed by the children
 - a case study of one child who often helps others
@@ -267,7 +267,7 @@ In his later work, Bronfenbrenner revised his theory to give a larger role to bi
 
 ::D | Contemporary theories | Identify Gottlieb's epigenetic view
 Gilbert Gottlieb's epigenetic view of development holds that:
-+ development results from an ongoing, bidirectional exchange between heredity and all levels of the environment
++ development results from a bidirectional exchange between heredity and environment
 - genes provide a fixed blueprint that the environment cannot alter
 - the environment alone determines which traits appear
 - development ends once the genetic program has been expressed in childhood

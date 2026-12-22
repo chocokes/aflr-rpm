@@ -5,16 +5,16 @@
 
 ::E | Basic concepts | Define an objective personality test
 A personality test is called "objective" mainly because:
-+ it has a fixed response format and standardized scoring that does not depend on the scorer's judgment
++ its scoring does not depend on the scorer's judgment
 - it measures only observable behavior
 - it cannot be faked by the test taker
 - it is free of any theoretical assumptions
-= Objective inventories, such as true-false or rating-scale questionnaires, are scored the same way by any trained scorer.
+= Objective inventories, such as true-false or rating-scale questionnaires, are scored the same way by any trained scorer. In full: It has a fixed response format and standardized scoring that does not depend on the scorer's judgment.
 ~ Objective tests may assess inner experience, can be faked, and are often theory-based.
 
 ::E | Basic concepts | Distinguish traits from types
 How does a personality type differ from a personality trait?
-+ A type is a constellation of traits that places a person in a category; a trait is a dimension on which people vary in degree.
++ A type places a person in a category; a trait is a matter of degree.
 - A type is temporary, whereas a trait lasts a lifetime.
 - A type is measured only by projective tests.
 - A trait can only be inherited, whereas a type is learned.
@@ -23,11 +23,11 @@ How does a personality type differ from a personality trait?
 
 ::M | Basic concepts | Identify the frame of reference in self-report
 In personality assessment, the frame of reference refers to:
-+ the aspect of time or situation that the test taker is asked to consider when responding, such as "how you usually are" or "how you are at work"
++ the time or situation the test taker is asked to consider
 - the theoretical orientation of the test developer
 - the norm group used to interpret scores
 - the scoring template placed over the answer sheet
-= Instructions that change the frame of reference, such as "at work" versus "in general", can change responses and validity.
+= Instructions that change the frame of reference, such as "at work" versus "in general", can change responses and validity. In full: The aspect of time or situation that the test taker is asked to consider when responding, such as "how you usually are" or "how you are at work"
 ~ Theory, norms and scoring templates are separate aspects of a test.
 
 ::D | Basic concepts | Distinguish nomothetic from idiographic approaches
@@ -59,11 +59,11 @@ The 16PF and the NEO Personality Inventory were developed mainly by which strate
 
 ::D | Test construction strategies | Identify a limitation of empirical criterion keying
 A frequently cited drawback of purely empirical criterion keying is that:
-+ scales may contain heterogeneous items with no obvious relationship to the construct, making them hard to interpret
++ scales may be heterogeneous and hard to interpret
 - items must have obvious content related to the trait
 - the method cannot use any external criterion groups
 - it always produces scales with very high internal consistency
-= Because items are selected only for discriminating between groups, empirically keyed scales may mix unrelated content and generalize poorly.
+= Because items are selected only for discriminating between groups, empirically keyed scales may mix unrelated content and generalize poorly. In full: Scales may contain heterogeneous items with no obvious relationship to the construct, making them hard to interpret.
 ~ Obvious content is not required; the method depends on criterion groups; such scales often have modest internal consistency.
 
 ::E | Trait models | Identify the Big Five dimensions
@@ -73,7 +73,7 @@ Which list names the Big Five personality dimensions?
 - Thinking, feeling, sensing, intuiting, judging
 - Dominance, influence, steadiness, compliance, sociability
 = The Five-Factor Model is often remembered with the acronym OCEAN.
-~ The second list mixes Eysenck's dimensions with other scales; the third lists Jungian functions; the fourth resembles DISC-type labels.
+~ Extraversion, neuroticism and psychoticism are Eysenck's dimensions; thinking, feeling, sensing and intuiting are Jungian functions; dominance, influence, steadiness and compliance are DISC-type labels.
 
 ::M | Trait models | Identify the lexical hypothesis
 The lexical hypothesis, which underlies much trait research, proposes that:
@@ -127,7 +127,7 @@ The Eysenck Personality Questionnaire measures which major dimensions?
 - Dominance, sociability and self-control
 - Introversion, intuition and judging
 = Eysenck's PEN model also includes a Lie scale to detect socially desirable responding.
-~ The second list contains Big Five domains not in Eysenck's model; the third and fourth come from other systems.
+~ Openness, agreeableness and conscientiousness are Big Five domains that are not in Eysenck's model; introversion, intuition and judging, and dominance, sociability and self-control, come from other systems.
 
 ::E | Typologies | Identify the theoretical basis of the MBTI
 The Myers-Briggs Type Indicator is based on the theory of:
@@ -140,11 +140,11 @@ The Myers-Briggs Type Indicator is based on the theory of:
 
 ::D | Typologies | Evaluate a criticism of the MBTI
 A major psychometric criticism of the Myers-Briggs Type Indicator is that:
-+ scores on its dimensions are continuous, yet the test forces people into categories, so many people change type on retesting
++ it forces continuous scores into categories
 - it has no items related to Jung's theory
 - it produces only one overall score
 - it can be scored only by psychiatrists
-= Dividing near-midpoint scores into opposite types causes unstable type assignments; the MBTI is not recommended for selection decisions.
+= Dividing near-midpoint scores into opposite types causes unstable type assignments; the MBTI is not recommended for selection decisions. In full: Scores on its dimensions are continuous, yet the test forces people into categories, so many people change type on retesting.
 ~ It is based on Jung, produces four dimension scores, and is scored routinely by trained users.
 
 ::M | Needs-based inventories | Identify the EPPS
@@ -158,7 +158,7 @@ The Edwards Personal Preference Schedule measures needs from Murray's theory and
 
 ::E | Response styles | Define social desirability responding
 The tendency to answer personality items in a way that presents oneself favorably is called:
-+ social desirability responding
++ social desirability
 - acquiescence
 - random responding
 - deviation
@@ -194,11 +194,11 @@ A defendant who exaggerates psychological symptoms on an inventory to appear unf
 
 ::E | Other self-report methods | Identify the Q-sort technique
 In the Q-sort technique, a person:
-+ sorts cards with descriptive statements into piles from "least like me" to "most like me"
++ sorts cards of descriptive statements into piles
 - tells stories about ambiguous pictures
 - completes unfinished sentences
 - answers true-false questions about symptoms
-= Stephenson's Q-sort uses a forced distribution; Rogers used it to compare real-self and ideal-self descriptions.
+= Stephenson's Q-sort uses a forced distribution; Rogers used it to compare real-self and ideal-self descriptions. In full: Sorts cards with descriptive statements into piles from "least like me" to "most like me"
 ~ Storytelling and sentence completion are projective; true-false symptom items describe inventories such as the MMPI.
 
 ::M | Other self-report methods | Identify an adjective checklist
@@ -221,29 +221,29 @@ Clients often accept vague, general personality descriptions (such as "you somet
 
 ::D | Interpretation | Compare clinical and actuarial prediction
 Meehl's review of clinical versus statistical (actuarial) prediction concluded that:
-+ mechanical combination of data generally predicted outcomes as well as or better than clinicians' intuitive judgments
++ mechanical combination of data predicted as well as or better than clinicians
 - clinical judgment was always superior to statistical formulas
 - neither method predicts above chance
 - statistical prediction is unethical in clinical work
-= Later meta-analyses confirmed a modest but consistent advantage for actuarial methods.
+= Later meta-analyses confirmed a modest but consistent advantage for actuarial methods. In full: Mechanical combination of data generally predicted outcomes as well as or better than clinicians' intuitive judgments.
 ~ Clinicians did not outperform formulas, both methods predicted above chance, and actuarial methods are not unethical.
 
 ::E | Self-report limitations | Identify a limitation of self-report inventories
 A basic limitation of self-report personality inventories is that:
-+ results depend on the test taker's willingness and ability to report accurately about themselves
++ they depend on honest, accurate reporting
 - they cannot be scored objectively
 - they can only be given individually
 - they never have norms
-= Lack of insight, reading difficulties and deliberate distortion can all affect self-report; validity indicators help detect some of these problems.
+= Lack of insight, reading difficulties and deliberate distortion can all affect self-report; validity indicators help detect some of these problems. In full: Results depend on the test taker's willingness and ability to report accurately about themselves.
 ~ Inventories are objectively scored, can be group administered, and are normed.
 
 ::M | Self-report limitations | Identify the value of informant reports
 Collecting personality ratings from people who know the examinee well, such as a spouse or close friend, is useful mainly because:
-+ informants provide an additional perspective that can correct for limits in self-insight and self-presentation
++ informants can correct for limits in self-insight
 - informant ratings are always more accurate than self-reports
 - informant ratings remove the need for norms
 - informants know the examinee's test scores
-= Multi-informant assessment increases validity; self and informant reports each have unique strengths.
+= Multi-informant assessment increases validity; self and informant reports each have unique strengths. In full: Informants provide an additional perspective that can correct for limits in self-insight and self-presentation.
 ~ Informants are not always more accurate, still need norms and do not see the test scores.
 
 ::D | Validity of personality tests | Identify incremental validity in personality assessment
@@ -266,7 +266,7 @@ Using a personality inventory developed in another country with Filipino test ta
 
 ::E | Ethics of personality testing | Identify a principle on computer-generated reports
 A computer-generated personality report should be used by a qualified professional:
-+ as one source of hypotheses, integrated with other information about the person
++ as one source of hypotheses among others
 - as a final diagnosis that needs no review
 - only if the client has never been interviewed
 - in place of any feedback to the client

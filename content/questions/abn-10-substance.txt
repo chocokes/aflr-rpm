@@ -43,7 +43,7 @@ DSM-5-TR includes one non-substance ("behavioral") addiction among its official 
 
 ::E | Alcohol | Classify alcohol
 Alcohol is pharmacologically classified as a:
-+ central nervous system depressant
++ depressant
 - stimulant
 - hallucinogen
 - opioid
@@ -70,11 +70,11 @@ A man with long-standing heavy alcohol use is confused, walks unsteadily and has
 
 ::M | Treatment of opioid use disorder | Identify opioid agonist therapy
 Methadone and buprenorphine are used in the long-term treatment of opioid use disorder because they:
-+ act on opioid receptors to reduce craving and withdrawal without producing the same intense high, lowering illicit use and overdose risk
++ act on opioid receptors to reduce craving and withdrawal
 - produce intense nausea whenever opioids are used
 - cure opioid use disorder within a week
 - block all dopamine receptors
-= Opioid agonist (methadone) and partial agonist (buprenorphine) therapies are the most effective treatments for opioid use disorder; they reduce mortality, illicit use and infectious disease transmission.
+= Opioid agonist (methadone) and partial agonist (buprenorphine) therapies are the most effective treatments for opioid use disorder; they reduce mortality, illicit use and infectious disease transmission. In full: Act on opioid receptors to reduce craving and withdrawal without producing the same intense high, lowering illicit use and overdose risk.
 ~ Aversive nausea describes disulfiram with alcohol; treatment is long-term rather than a one-week cure; these drugs act on opioid, not dopamine, receptors.
 
 ::M | Treatment of alcohol use disorder | Identify disulfiram
@@ -106,11 +106,11 @@ A smoker says, "I know smoking is hurting my health, and I'm thinking about quit
 
 ::M | Stimulants | Explain the action of cocaine
 Cocaine produces euphoria and increased energy mainly by:
-+ blocking the reuptake of dopamine (and norepinephrine and serotonin), increasing their levels in the synapse
++ blocking the reuptake of dopamine
 - blocking opioid receptors
 - enhancing GABA activity
 - blocking NMDA glutamate receptors
-= By preventing dopamine reuptake, cocaine strongly activates the brain's reward pathways; amphetamines, by contrast, mainly increase the release of dopamine.
+= By preventing dopamine reuptake, cocaine strongly activates the brain's reward pathways; amphetamines, by contrast, mainly increase the release of dopamine. In full: Blocking the reuptake of dopamine (and norepinephrine and serotonin), increasing their levels in the synapse.
 ~ Opioid blockade describes naloxone; GABA enhancement describes sedatives; NMDA blockade describes ketamine and PCP.
 
 ::M | Biology of addiction | Identify the reward pathway
@@ -124,30 +124,30 @@ Most drugs of abuse increase dopamine activity in a circuit that runs from the v
 
 ::M | Substance use disorders | Recognize changes in DSM-5
 Compared with DSM-IV, DSM-5 changed the diagnosis of substance-related problems by:
-+ combining abuse and dependence into a single substance use disorder, adding craving as a criterion and removing recurrent legal problems
++ combining abuse and dependence into a single substance use disorder
 - adding a separate diagnosis of "substance abuse" for mild cases
 - removing tolerance and withdrawal as criteria
 - requiring a criminal record for diagnosis
-= The single dimensional diagnosis rated by severity replaced the abuse–dependence distinction; legal problems were dropped because of low prevalence and cultural variability in law enforcement.
+= The single dimensional diagnosis rated by severity replaced the abuse–dependence distinction; legal problems were dropped because of low prevalence and cultural variability in law enforcement. In full: Combining abuse and dependence into a single substance use disorder, adding craving as a criterion and removing recurrent legal problems.
 ~ "Abuse" was eliminated rather than retained; tolerance and withdrawal remain criteria; no criminal record is required.
 
 ::D | Cannabis | Recognize cannabis withdrawal
 Which statement about cannabis withdrawal in DSM-5-TR is accurate?
-+ It is a recognized diagnosis, involving symptoms such as irritability, anxiety, sleep difficulty, decreased appetite and depressed mood within about a week after stopping heavy, prolonged use
++ It can include irritability, anxiety, sleep difficulty and decreased appetite
 - Cannabis cannot produce withdrawal, so no such diagnosis exists
 - It involves life-threatening seizures in most users
 - It occurs after a single use of cannabis
-= DSM-5 added cannabis withdrawal because research showed a clinically significant withdrawal syndrome after cessation of heavy use, which can contribute to relapse.
+= DSM-5 added cannabis withdrawal because research showed a clinically significant withdrawal syndrome after cessation of heavy use, which can contribute to relapse. In full: It is a recognized diagnosis, involving symptoms such as irritability, anxiety, sleep difficulty, decreased appetite and depressed mood within about a week after stopping heavy, prolonged use.
 ~ The diagnosis exists, the syndrome is usually uncomfortable rather than life-threatening, and it follows heavy, prolonged use.
 
 ::D | Caffeine | Distinguish caffeine diagnoses
 How does DSM-5-TR treat problems related to caffeine?
-+ Caffeine intoxication and caffeine withdrawal are official diagnoses, whereas caffeine use disorder is a condition for further study in Section III
++ Caffeine withdrawal is an official diagnosis, but caffeine use disorder is not
 - Caffeine use disorder is an official diagnosis, but caffeine withdrawal is not
 - No caffeine-related diagnoses are included
 - Caffeine is classified as a hallucinogen
-= Evidence was considered sufficient for caffeine intoxication and withdrawal (for example, headache, fatigue and difficulty concentrating after abrupt cessation), but not yet for a caffeine use disorder.
-~ The status of caffeine use disorder and withdrawal is reversed in the second option; caffeine diagnoses are included; caffeine is a stimulant.
+= Evidence was considered sufficient for caffeine intoxication and withdrawal (for example, headache, fatigue and difficulty concentrating after abrupt cessation), but not yet for a caffeine use disorder. In full: Caffeine intoxication and caffeine withdrawal are official diagnoses, whereas caffeine use disorder is a condition for further study in Section III.
+~ Making caffeine use disorder official but not caffeine withdrawal reverses their status; caffeine diagnoses are included; caffeine is a stimulant.
 
 ::D | Alcohol withdrawal | Recognize withdrawal delirium
 Two days after being admitted to the hospital for surgery, a man who has been drinking heavily for years becomes disoriented, agitated and tremulous, sees insects crawling on the walls and has a racing heart and fever. The most likely explanation, and the standard treatment, are:
@@ -160,20 +160,20 @@ Two days after being admitted to the hospital for surgery, a man who has been dr
 
 ::D | Theories of addiction | Apply opponent-process theory
 Solomon's opponent-process theory explains addiction by proposing that:
-+ each drug effect triggers an opposing, unpleasant process that grows stronger with repeated use, producing tolerance and withdrawal and shifting motivation from seeking pleasure to avoiding distress
++ repeated use strengthens an opposing, unpleasant process
 - drugs become less pleasant only because of social disapproval
 - all addiction is caused by a single gene
 - people use drugs only to imitate models
-= As the opposing (b) process strengthens, the initial pleasurable (a) process is weaker, and withdrawal becomes more intense, so drug use becomes increasingly negatively reinforced.
+= With repeated use the opposing (b) process grows stronger and lasts longer, while the initial pleasurable (a) process itself changes little. The net pleasure therefore shrinks and withdrawal becomes more intense, so drug use becomes increasingly negatively reinforced. In full: Each drug effect triggers an opposing, unpleasant process that grows stronger with repeated use, producing tolerance and withdrawal and shifting motivation from seeking pleasure to avoiding distress.
 ~ The theory concerns opposing physiological and emotional processes rather than social disapproval, single genes or modeling.
 
 ::D | Treatment approaches | Identify harm reduction
 Needle and syringe programs, naloxone distribution and opioid agonist therapy share a common philosophy. This philosophy is called:
-+ harm reduction, which aims to reduce the negative consequences of substance use without requiring abstinence as a precondition
++ harm reduction
 - abstinence-only treatment
 - aversion therapy
 - zero-tolerance enforcement
-= Harm reduction meets people where they are, lowering risks such as overdose deaths and HIV or hepatitis transmission; research shows that such programs reduce harm without increasing drug use.
+= Harm reduction meets people where they are, lowering risks such as overdose deaths and HIV or hepatitis transmission; research shows that such programs reduce harm without increasing drug use. In full: Harm reduction, which aims to reduce the negative consequences of substance use without requiring abstinence as a precondition.
 ~ Abstinence-only and zero-tolerance approaches require stopping use; aversion therapy pairs use with unpleasant stimuli.
 
 ::D | Hallucinogens | Identify hallucinogen persisting perception disorder

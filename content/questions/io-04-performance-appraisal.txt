@@ -189,7 +189,7 @@ The theoretical concept of everything that makes up successful performance on a 
 
 ::D | Feedback | Interpret feedback intervention research
 Kluger and DeNisi's (1996) meta-analysis of feedback interventions found that:
-+ although feedback improved performance on average, about one-third of feedback interventions actually decreased performance
++ about one-third of feedback interventions decreased performance
 - feedback always improves performance
 - feedback has no effect on performance
 - negative feedback always improves performance more than positive feedback
@@ -216,11 +216,11 @@ Scullen, Mount and Goff (2000) analyzed multisource ratings of managers and foun
 
 ::D | Comparative methods | Evaluate forced distribution
 Which is a major criticism of forced distribution systems?
-+ In a small, high-performing team, some good performers must be placed in a low category, which can damage morale and teamwork
++ Some good performers in a strong team must be placed in a low category
 - They make it impossible to identify any differences among employees
 - They always produce leniency errors
 - They require ratings from customers
-= Forced distribution assumes that performance in every group follows the same distribution; this may be false for small or selected groups and can encourage competition rather than cooperation.
+= Forced distribution assumes that performance in every group follows the same distribution; this may be false for small or selected groups and can encourage competition rather than cooperation. In full: In a small, high-performing team, some good performers must be placed in a low category, which can damage morale and teamwork.
 ~ Forced distribution does create differences, prevents rather than causes leniency and does not require customer ratings.
 
 ::D | Dimensions of performance | Relate predictors to task and contextual performance
@@ -230,11 +230,11 @@ Motowidlo and Van Scotter (1994) found that task performance and contextual perf
 - Neither type of performance was related to any predictor
 - Task and contextual performance were identical constructs
 = Their results supported distinguishing the two performance domains and suggested that personality measures are especially useful for predicting contextual behaviors.
-~ The second option reverses the pattern; the study found distinct predictors and distinct constructs.
+~ Personality predicting task performance and ability predicting contextual performance reverses the pattern; the study found distinct predictors and distinct constructs.
 
 ::D | Rater motivation | Relate rating purpose to leniency
 Meta-analytic research (Jawahar and Williams, 1997) found that ratings collected for administrative purposes, such as pay decisions, tend to be:
-+ more lenient than ratings collected for research or developmental purposes
++ more lenient than developmental ratings
 - more accurate than any other type of rating
 - more severe than developmental ratings
 - identical to ratings collected for research
@@ -243,7 +243,7 @@ Meta-analytic research (Jawahar and Williams, 1997) found that ratings collected
 
 ::D | Fairness in appraisal | Identify the due process approach
 Folger and colleagues proposed a "due process" model of performance appraisal. Which set of elements does it include?
-+ Adequate notice of standards, a fair hearing in which the employee can respond, and judgment based on evidence
++ Adequate notice, a fair hearing and judgment based on evidence
 - Forced distribution, paired comparisons and ranking
 - Halo, leniency and central tendency
 - Self-ratings only, with no supervisor involvement
@@ -261,7 +261,7 @@ In developing behaviorally anchored rating scales, a second group of SMEs indepe
 
 ::D | Sources of ratings | Interpret agreement across rating sources
 Meta-analyses of multisource ratings have found that agreement between self-ratings and supervisor ratings is:
-+ relatively low, suggesting that different sources capture different perspectives on performance
++ relatively low, suggesting different perspectives
 - nearly perfect, so additional sources are unnecessary
 - negative in most studies
 - higher than agreement between two supervisors
@@ -270,9 +270,9 @@ Meta-analyses of multisource ratings have found that agreement between self-rati
 
 ::M | Performance management | Distinguish performance management from appraisal
 Which statement best distinguishes performance management from a traditional annual performance appraisal?
-+ Performance management is an ongoing process of setting goals, coaching, giving feedback and developing employees, linked to organizational goals, rather than a single yearly evaluation
++ Performance management is an ongoing process of goals, coaching and feedback
 - Performance management uses only forced distribution rankings
 - Performance management eliminates the need for any feedback
 - Performance management is used only to decide terminations
-= Performance management integrates appraisal into a continuous cycle of planning, monitoring, feedback and development aligned with organizational strategy.
+= Performance management integrates appraisal into a continuous cycle of planning, monitoring, feedback and development aligned with organizational strategy. In full: Performance management is an ongoing process of setting goals, coaching, giving feedback and developing employees, linked to organizational goals, rather than a single yearly evaluation.
 ~ It is not limited to rankings or terminations, and frequent feedback is central to it.

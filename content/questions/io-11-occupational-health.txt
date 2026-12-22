@@ -11,16 +11,16 @@
 
 ::E | Burnout | Identify the components of burnout
 According to Maslach, job burnout consists of three dimensions. Which set names them?
-+ Emotional exhaustion, depersonalization (cynicism) and reduced personal accomplishment
++ Exhaustion, depersonalization and low accomplishment
 - Alarm, resistance and exhaustion
 - Vigor, dedication and absorption
 - Existence, relatedness and growth
-= Burnout is a response to chronic job stressors and is common in human service work; it is measured by the Maslach Burnout Inventory.
+= Burnout is a response to chronic job stressors and is common in human service work; it is measured by the Maslach Burnout Inventory. In full: Emotional exhaustion, depersonalization (cynicism) and reduced personal accomplishment.
 ~ Alarm, resistance and exhaustion are Selye's GAS stages; vigor, dedication and absorption describe engagement; ERG are Alderfer's needs.
 
 ::E | Human factors | Define human factors psychology
 The field that designs equipment, tools, displays and work environments to fit human capabilities and limitations, in order to improve safety and efficiency, is called:
-+ human factors (engineering psychology or ergonomics)
++ human factors
 - personnel psychology
 - organizational development
 - psychometrics
@@ -74,16 +74,16 @@ A nurse is told by the head nurse to discharge patients quickly but is told by t
 
 ::M | Job demands–resources | Apply the JD–R model
 According to the job demands–resources model, which statement is accurate?
-+ High job demands mainly drive a health-impairment process leading to burnout, whereas job resources mainly drive a motivational process leading to engagement
++ High job demands drive burnout, whereas job resources drive engagement
 - Job resources mainly cause burnout
 - Job demands mainly cause engagement
 - Demands and resources have no relation to well-being
-= Resources such as social support, autonomy and feedback also buffer the effects of demands on strain.
+= Resources such as social support, autonomy and feedback also buffer the effects of demands on strain. In full: High job demands mainly drive a health-impairment process leading to burnout, whereas job resources mainly drive a motivational process leading to engagement.
 ~ The model links demands to strain and resources to motivation and engagement, not the reverse.
 
 ::M | Human error | Distinguish slips and mistakes
 A worker intends to press the "save" button but accidentally presses the adjacent "delete" button. In human error classification, this is a:
-+ slip, in which the intention is correct but the action is executed incorrectly
++ slip, in which a correct intention is executed incorrectly
 - mistake, in which the plan itself is wrong
 - violation, in which a rule is deliberately broken
 - latent condition created by management
@@ -101,7 +101,7 @@ An employee receives news of a major restructuring. After deciding that it threa
 
 ::D | Stress theories | Identify conservation of resources theory
 Hobfoll proposed that people strive to obtain and protect valued resources, such as energy, time, status and support, and that stress occurs when resources are threatened or lost or when investment fails to produce gains. A key principle of this theory is that:
-+ resource loss is psychologically more powerful than an equivalent resource gain
++ resource loss is more powerful than an equivalent resource gain
 - resource gains always matter more than losses
 - resources are irrelevant to stress
 - stress depends only on physiological arousal
@@ -110,11 +110,11 @@ Hobfoll proposed that people strive to obtain and protect valued resources, such
 
 ::D | Accidents | Apply the Swiss cheese model
 James Reason's "Swiss cheese" model of accidents proposes that:
-+ accidents occur when weaknesses in several layers of defense, including latent conditions created by management decisions and active failures by front-line workers, line up
++ accidents occur when weaknesses in several layers of defense line up
 - accidents are always caused only by one careless worker
 - safety barriers have no weaknesses
 - accidents cannot be prevented by system design
-= Each defensive layer has holes; an accident happens when the holes align, so prevention focuses on strengthening systems rather than only blaming individuals.
+= Each defensive layer has holes; an accident happens when the holes align, so prevention focuses on strengthening systems rather than only blaming individuals. In full: Accidents occur when weaknesses in several layers of defense, including latent conditions created by management decisions and active failures by front-line workers, line up.
 ~ The model rejects single-cause, blame-the-worker explanations and emphasizes system design.
 
 ::D | Philippine occupational safety and health | Identify the OSH law

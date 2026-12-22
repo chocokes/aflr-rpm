@@ -1,5 +1,5 @@
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
-import { isExamEligible } from '@/db/content';
+import { isExamEligible, isMockEligible } from '@/db/content';
 import { groupBy, seededRandom, shuffle } from '@/lib/utils';
 import { wilsonLowerBound } from '@/lib/analytics';
 import type { Difficulty, ExamConfig, ExamMode, Question, QuestionStat, SubjectId } from '@/types';
@@ -60,8 +60,9 @@ function filterBase(questions: Question[], config: ExamConfig): Question[] {
   const subjects = new Set(config.subjects.length ? config.subjects : SUBJECTS.map((s) => s.id));
   const diffs = new Set<Difficulty>(config.difficulties.length ? config.difficulties : ['easy', 'moderate', 'difficult']);
   const topics = new Set(config.topics);
+  const mock = config.mode === 'mock-board';
   return questions.filter((q) =>
-    isExamEligible(q, config.includeImported) &&
+    (mock ? isMockEligible(q) : isExamEligible(q, config.includeImported)) &&
     (q.source === 'bank' || config.includeImported) &&
     subjects.has(q.subject) &&
     diffs.has(q.difficulty) &&

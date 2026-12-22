@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SUBJECTS } from '@/data/subjects';
 import { choiceOrders, defaultConfig, mockBoardDistribution, selectQuestions, stratifiedSample } from './generator';
+import { isExamEligible, isMockEligible } from '@/db/content';
 import { seededRandom } from '@/lib/utils';
 import type { Difficulty, ExamConfig, Question, QuestionStat, QuestionStatus, SubjectId } from '@/types';
 
@@ -27,12 +28,14 @@ function q(over: Partial<Question> = {}): Question {
   };
 }
 
+const CHECKED: Question['validation'] = { structural: true, humanReviewed: false, audit: { status: 'verified', basis: 'reference', sources: [{ title: 'Source', url: 'https://example.org' }] } };
+
 function bank(): Question[] {
   const out: Question[] = [];
   const diffs: Difficulty[] = ['easy', 'moderate', 'difficult'];
   for (const s of SUBJECTS) {
     s.topics.forEach((t, ti) => {
-      for (let i = 0; i < 12; i++) out.push(q({ subject: s.id, topic: t.name, difficulty: diffs[(i + ti) % 3] }));
+      for (let i = 0; i < 12; i++) out.push(q({ subject: s.id, topic: t.name, difficulty: diffs[(i + ti) % 3], validation: CHECKED }));
     });
   }
   return out;
@@ -121,6 +124,13 @@ describe('selectQuestions', () => {
     for (let i = 1; i < subj.length; i++) expect(order.indexOf(subj[i])).toBeGreaterThanOrEqual(order.indexOf(subj[i - 1]));
   });
 
+  it('mock board leaves out items without a reference check, other modes keep them', () => {
+    const unchecked = questions.map((x, i) => (i % 3 ? x : { ...x, validation: { structural: true, humanReviewed: false, audit: { status: 'unverified' as const } } }));
+    const ids = new Set(unchecked.filter((x) => x.validation?.audit?.status === 'unverified').map((x) => x.id));
+    expect(selectQuestions(unchecked, defaultConfig('mock-board'), new Map(), 7).ids.some((id) => ids.has(id))).toBe(false);
+    expect(selectQuestions(unchecked, cfg({ count: 10_000 }), new Map(), 7).ids.some((id) => ids.has(id))).toBe(true);
+  });
+
   it('custom distribution warns when a subject has too few items', () => {
     const r = selectQuestions(questions, cfg({ mode: 'custom', count: 10, distribution: { industrial: 5, assessment: 10_000 } as Partial<Record<SubjectId, number>> }), new Map(), 3);
     expect(r.warnings.some((w) => /only \d+ eligible questions for the 10000 requested/.test(w))).toBe(true);
@@ -161,6 +171,25 @@ describe('selectQuestions', () => {
   });
 });
 
+describe('isMockEligible', () => {
+  const audit = (status: NonNullable<NonNullable<Question['validation']>['audit']>['status']) => ({ structural: true, humanReviewed: false, audit: { status } });
+  it('needs a verified reference check or a human verification', () => {
+    expect(isMockEligible(q({ validation: CHECKED }))).toBe(true);
+    expect(isMockEligible(q({ status: 'VERIFIED' }))).toBe(true);
+    expect(isMockEligible(q())).toBe(false);
+    for (const s of ['unverified', 'academic-review', 'needs-revision', 'duplicate', 'outdated'] as const) expect(isMockEligible(q({ validation: audit(s) }))).toBe(false);
+  });
+  it('keeps out rejected, flagged and imported items even when a reference is recorded', () => {
+    expect(isMockEligible(q({ validation: CHECKED, status: 'REJECTED' }))).toBe(false);
+    expect(isMockEligible(q({ validation: CHECKED, status: 'REVIEW_REQUIRED' }))).toBe(false);
+    expect(isMockEligible(q({ validation: CHECKED, source: 'import' }))).toBe(false);
+  });
+  it('does not change what practice exams accept', () => {
+    expect(isExamEligible(q(), false)).toBe(true);
+    expect(isExamEligible(q({ status: 'REVIEW_REQUIRED' }), true)).toBe(false);
+  });
+});
+
 describe('choiceOrders', () => {
   it('keeps the original order when shuffling is off and permutes it when on', () => {
     const qs = Array.from({ length: 30 }, () => q());
@@ -182,6 +211,16 @@ describe('the built question bank', () => {
     expect(r.warnings).toEqual([]);
     const byId = new Map(all.map((x) => [x.id, x]));
     expect(r.ids.every((id) => ['AI_GENERATED', 'VERIFIED'].includes(byId.get(id)!.status))).toBe(true);
+    expect(r.ids.every((id) => isMockEligible(byId.get(id)!))).toBe(true);
+  });
+  it.skipIf(!existsSync(file))('names a source or a calculation for every verified answer', () => {
+    const all = JSON.parse(readFileSync(file, 'utf8')) as Question[];
+    const verified = all.filter((x) => x.validation?.audit?.status === 'verified');
+    expect(verified.length).toBeGreaterThan(0);
+    for (const x of verified) {
+      const a = x.validation!.audit!;
+      expect(a.basis === 'computed' ? /^Calculation: /.test(a.note ?? '') : !!a.sources?.length && a.sources.every((s) => s.title && /^https?:/.test(s.url ?? '')), x.id).toBe(true);
+    }
   });
 });
 

@@ -5,7 +5,7 @@
 
 ::E | Basic concepts | Distinguish testing from assessment
 How does psychological assessment differ from psychological testing?
-+ Assessment integrates data from several sources, such as tests, interviews and observation, to answer a referral question.
++ Assessment integrates data from several sources to answer a referral question.
 - Assessment always yields a single numerical score.
 - Assessment is done by computers, whereas testing requires a psychologist.
 - Assessment uses only projective techniques.
@@ -14,7 +14,7 @@ How does psychological assessment differ from psychological testing?
 
 ::E | Basic concepts | Define a psychological test
 A psychological test is best defined as:
-+ a standardized procedure for obtaining a sample of behavior and describing it with scores or categories
++ a standardized procedure for obtaining a sample of behavior
 - any conversation between a client and a psychologist
 - an unstructured observation without any rules for scoring
 - a list of questions answered only by clinicians
@@ -23,7 +23,7 @@ A psychological test is best defined as:
 
 ::M | Basic concepts | Identify the meaning of standardization
 Standardization of a test refers primarily to:
-+ uniform procedures for administering and scoring the test, and norms from a representative sample
++ uniform procedures for administering and scoring the test
 - making the test as difficult as possible
 - translating the test into many languages
 - ensuring every examinee gets the same score
@@ -32,7 +32,7 @@ Standardization of a test refers primarily to:
 
 ::E | Basic concepts | Distinguish maximal from typical performance tests
 Which is a test of typical performance rather than maximal performance?
-+ A personality inventory asking how one usually behaves
++ A personality inventory
 - An intelligence test
 - An achievement test in mathematics
 - A typing-speed test
@@ -46,7 +46,7 @@ A power test is one in which:
 - there is no fixed set of items
 - the examinee is timed separately on each item
 = Power tests measure the level of difficulty a person can reach; speed tests use easy items under strict time limits.
-~ The second option describes a speed test; power tests have fixed items and are not defined by item-by-item timing.
+~ Easy items scored by how many are completed describe a speed test; power tests have fixed items and are not defined by item-by-item timing.
 
 ::E | Early history | Identify the earliest known civil service examinations
 The earliest recorded system of civil service examinations was developed in:
@@ -59,7 +59,7 @@ The earliest recorded system of civil service examinations was developed in:
 
 ::M | Early history | Identify Galton's contribution
 Sir Francis Galton is credited in testing history with:
-+ measuring sensory and motor abilities to study individual differences, and developing early correlational methods
++ measuring sensory and motor abilities to study individual differences
 - creating the first practical intelligence scale for schoolchildren
 - inventing the inkblot technique
 - coining the term "mental test"
@@ -77,7 +77,7 @@ Who introduced the term "mental test" in an 1890 article?
 
 ::D | Early history | Explain why Galton–Cattell tests were abandoned
 Why did the sensory and reaction-time tests of Galton and Cattell fall out of favor as measures of intelligence?
-+ Wissler found they correlated weakly with academic grades and with one another.
++ Wissler found they correlated weakly with academic grades.
 - They were too expensive to print.
 - They took several days to administer.
 - They were banned by government regulation.
@@ -95,7 +95,7 @@ The first practical intelligence test, published in 1905, was developed by:
 
 ::E | Binet and intelligence testing | State the purpose of the Binet-Simon scale
 The Binet-Simon scale was originally developed to:
-+ identify schoolchildren who needed special educational help
++ identify schoolchildren who needed special help
 - select officers for the French army
 - diagnose psychiatric patients
 - measure the reaction time of adults
@@ -122,11 +122,11 @@ In the original ratio IQ, an intelligence quotient was computed as:
 
 ::D | Binet and intelligence testing | Explain why deviation IQs replaced ratio IQs
 Why did deviation IQs replace ratio IQs in modern intelligence tests?
-+ Mental age stops increasing in adulthood and the spread of ratio IQs differs across ages, so ratio IQs are not comparable.
++ Ratio IQs are not comparable across ages and do not suit adults.
 - Deviation IQs are easier for children to compute.
 - Ratio IQs could not be calculated for children.
 - Deviation IQs no longer compare a person with others.
-= A deviation IQ locates a person relative to same-age peers (mean 100, SD 15) and keeps the same meaning at every age.
+= A deviation IQ locates a person relative to same-age peers (mean 100, SD 15) and keeps the same meaning at every age. In full: Mental age stops increasing in adulthood and the spread of ratio IQs differs across ages, so ratio IQs are not comparable.
 ~ Ratio IQs were designed for children; deviation IQs are norm-referenced comparisons, not less so.
 
 ::M | Binet and intelligence testing | Compute a ratio IQ
@@ -140,7 +140,7 @@ A child has a chronological age of 10 years and a mental age of 8 years. The chi
 
 ::M | Group testing | Identify the first large-scale group intelligence tests
 The Army Alpha and Army Beta tests were developed during World War I for:
-+ group screening of recruits, with Beta for recruits who could not read English
++ group screening of recruits
 - individual diagnosis of shell shock
 - selecting pilots on the basis of motor skills alone
 - measuring vocational interests
@@ -194,16 +194,16 @@ David Wechsler's first intelligence scale, published in 1939, was the:
 
 ::M | Wechsler scales | Describe Wechsler's view of intelligence
 Wechsler defined intelligence as the:
-+ aggregate or global capacity of the individual to act purposefully, think rationally and deal effectively with the environment
++ aggregate or global capacity to act purposefully and think rationally
 - single factor measured by sensory discrimination
 - ability to solve only verbal problems
 - score obtained on the Stanford-Binet
-= Wechsler viewed intelligence as global and multifaceted, which is why his scales combine many different subtests.
-~ He rejected a purely sensory or purely verbal view; the last option is a circular operational definition associated with Boring.
+= Wechsler viewed intelligence as global and multifaceted, which is why his scales combine many different subtests. In full: Aggregate or global capacity of the individual to act purposefully, think rationally and deal effectively with the environment.
+~ He rejected a purely sensory or purely verbal view; defining intelligence as the score obtained on a test is a circular operational definition associated with Boring.
 
 ::D | Ethics and controversies | Recognize the misuse of early testing in immigration
 Henry Goddard's testing of immigrants at Ellis Island is often cited as an example of:
-+ the misuse of tests that were inappropriate for examinees' language and culture
++ the misuse of tests across language and culture
 - the first successful use of nonverbal testing
 - a well-validated screening program
 - the origin of the deviation IQ
@@ -212,7 +212,7 @@ Henry Goddard's testing of immigrants at Ellis Island is often cited as an examp
 
 ::M | Ethics and controversies | Identify a court case on IQ testing and special education
 Larry P. v. Riles concerned the use of intelligence tests to:
-+ place African American children in classes for the educable mentally retarded
++ place African American children in special education classes
 - select employees for factory jobs
 - admit students to law school
 - determine eligibility for military service
@@ -221,7 +221,7 @@ Larry P. v. Riles concerned the use of intelligence tests to:
 
 ::D | Ethics and controversies | Identify a case on employment testing
 Griggs v. Duke Power Company (1971) established that employment tests:
-+ must be job-related when they have an adverse impact on protected groups
++ must be job-related when they have an adverse impact
 - may be used without any validity evidence
 - must be replaced by interviews
 - are illegal in all private companies
@@ -257,7 +257,7 @@ How does a psychological state differ from a psychological trait?
 
 ::E | Basic concepts | Identify the purpose of a referral question
 In psychological assessment, the referral question:
-+ guides which methods are selected and what the report must answer
++ guides the choice of methods and the content of the report
 - is answered only after all tests are scored
 - is chosen by the examinee alone
 - is irrelevant to the choice of tests
@@ -325,29 +325,29 @@ In the classic three-level system for test user qualifications, a Level C test, 
 - only the ability to read the manual
 - that the test be administered by the examinee
 = Level A tests can be used with the manual alone, Level B tests need some technical knowledge, and Level C tests need advanced training.
-~ The first three options describe less restrictive levels or are not valid levels at all.
+~ Reading the manual or having no special qualifications describes less restrictive levels, and tests are not administered by the examinee to himself or herself under any of these levels.
 
 ::M | Test users and settings | Identify the main professional testing standards
 The Standards for Educational and Psychological Testing are published jointly by the:
 + American Educational Research Association, American Psychological Association and National Council on Measurement in Education
 - World Health Organization and the American Psychiatric Association
-- Professional Regulatory Commission and the Commission on Higher Education
+- Professional Regulation Commission and the Commission on Higher Education
 - Educational Testing Service alone
 = The AERA, APA and NCME have jointly revised the Standards several times, most recently in 2014.
 ~ The WHO, APA (psychiatric) and Philippine agencies do not publish this document, and ETS is not its sole publisher.
 
 ::D | Early history | Identify Esquirol's contribution
 Jean-Étienne Esquirol contributed to the history of assessment by:
-+ distinguishing intellectual disability from mental illness and proposing language use as a basis for classifying levels
++ distinguishing intellectual disability from mental illness
 - creating the first group intelligence test
 - inventing the correlation coefficient
 - developing the first projective test
-= Esquirol's work in early nineteenth-century France separated "idiocy" from "dementia" and noted that verbal ability varied with level of disability.
+= Esquirol's work in early nineteenth-century France separated "idiocy" from "dementia" and noted that verbal ability varied with level of disability. In full: Distinguishing intellectual disability from mental illness and proposing language use as a basis for classifying levels.
 ~ Group tests came with the Army program; correlation came from Galton and Pearson; projective tests came later.
 
 ::D | Early history | Identify Seguin's contribution
 Édouard Séguin is remembered in testing history for:
-+ training methods for people with intellectual disability, including the form board
++ training methods for people with intellectual disability
 - the first personality inventory
 - the theory of general intelligence
 - the first reaction-time laboratory
@@ -356,7 +356,7 @@ Jean-Étienne Esquirol contributed to the history of assessment by:
 
 ::M | Early history | Identify Wundt's role
 Wilhelm Wundt's contribution most relevant to the history of testing is that he:
-+ founded the first psychology laboratory in 1879 and emphasized standardized experimental conditions
++ founded the first psychology laboratory in 1879
 - created the first intelligence scale
 - developed factor analysis
 - published the first projective test

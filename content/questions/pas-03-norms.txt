@@ -32,11 +32,11 @@ Which statement best describes criterion-referenced tests used to check mastery?
 
 ::D | Criterion-referenced interpretation | Explain item analysis differences in mastery tests
 Why are traditional item-discrimination indices less useful for a criterion-referenced mastery test given after instruction?
-+ When most examinees master the content, score variability is low, so items may discriminate poorly even if they measure the objectives well.
++ When most examinees master the content, score variability is low.
 - Mastery tests never contain multiple-choice items.
 - Mastery tests always have reliability coefficients of zero.
 - Item discrimination can be computed only for personality tests.
-= Classical discrimination depends on spreading examinees apart; an item everyone answers correctly after good teaching can still be a valid indicator of mastery.
+= Classical discrimination depends on spreading examinees apart; an item everyone answers correctly after good teaching can still be a valid indicator of mastery. In full: When most examinees master the content, score variability is low, so items may discriminate poorly even if they measure the objectives well.
 ~ Mastery tests may use multiple-choice items; their reliability is not zero; discrimination indices apply to ability tests generally.
 
 ::E | Ipsative scores | Define ipsative comparison
@@ -104,7 +104,7 @@ Norms that show the average performance of people at different ages are called:
 
 ::M | Types of norms | Identify a grade-equivalent misinterpretation
 A Grade 4 student obtains a grade-equivalent score of 7.2 on a reading test. The most appropriate interpretation is that the student:
-+ read this test as well as a typical student in the second month of Grade 7 would be expected to read it
++ read this test as well as a typical student in the second month of Grade 7
 - is ready to be placed in a Grade 7 reading class
 - has mastered the Grade 7 reading curriculum
 - reads at the level of the lowest Grade 7 students
@@ -131,11 +131,11 @@ Norms reported separately for groups defined by characteristics such as sex or e
 
 ::D | Types of norms | Distinguish user norms from program norms
 User norms (also called program norms) are based on:
-+ the descriptive statistics of whichever group took the test in a given period, not a designed representative sample
++ whichever group took the test, not a designed representative sample
 - a carefully stratified national standardization sample
 - a fixed reference group used to anchor future forms
 - the performance of examinees who reached a mastery criterion
-= User norms summarize the people who actually took the test, which may not represent any defined population.
+= User norms summarize the people who actually took the test, which may not represent any defined population. In full: The descriptive statistics of whichever group took the test in a given period, not a designed representative sample.
 ~ They are not a designed national sample, an anchor group or a mastery group.
 
 ::D | Types of norms | Identify a fixed reference group scoring system
@@ -176,11 +176,11 @@ For norms to be useful in interpreting a person's score, the normative sample sh
 
 ::M | Norm quality | Recognize outdated norms
 Why should test users be cautious about tests with norms collected several decades ago?
-+ Population performance may have changed, making old norms an inaccurate reference.
++ Population performance may have changed since then.
 - Older norms are always more accurate than recent ones.
 - Norms never change, so age does not matter.
 - Old norms automatically lower everyone's scores.
-= Changes in education, culture and population characteristics can shift average performance, so outdated norms may misclassify examinees.
+= Changes in education, culture and population characteristics can shift average performance, so outdated norms may misclassify examinees. In full: Population performance may have changed, making old norms an inaccurate reference.
 ~ Norms can and do change; outdated norms tend to inflate, not automatically lower, scores on ability tests.
 
 ::D | Norm quality | Explain the Flynn effect's impact on norms
@@ -212,7 +212,7 @@ A psychologist gives a timed subtest without a time limit to a nervous client. T
 
 ::M | Equating and linking | Define test equating
 Equating alternate forms of a test means:
-+ statistically adjusting scores so that scores on different forms have equivalent meaning
++ adjusting scores so that different forms have equivalent meaning
 - making every form contain identical items
 - giving both forms to the same person on the same day
 - ensuring both forms have the same title
@@ -239,25 +239,25 @@ In an equating design, a set of common items included in two test forms to link 
 
 ::M | Norms and culture | Identify a concern with imported norms
 A test standardized in the United States is used in the Philippines with the original US norms. The main concern is that:
-+ the US norm group may not represent Filipino examinees, so score comparisons may be misleading
++ the US norm group may not represent Filipino examinees
 - the test will automatically become more reliable
 - Filipino examinees cannot take multiple-choice tests
 - US norms are always lower than local norms
-= Norms are only as useful as the similarity between the normative sample and the examinee; local norms or adaptation studies may be needed.
+= Norms are only as useful as the similarity between the normative sample and the examinee; local norms or adaptation studies may be needed. In full: The US norm group may not represent Filipino examinees, so score comparisons may be misleading.
 ~ Reliability does not increase automatically; test format is not the issue; the direction of any difference is not fixed.
 
 ::D | Norms and culture | Distinguish translation from adaptation
 A test adaptation, as opposed to a simple translation, includes:
-+ checking cultural relevance of content, establishing equivalence and collecting new norms where needed
++ checking cultural relevance and establishing equivalence
 - only changing the language of the instructions
 - keeping all original norms unchanged
 - removing all items that any examinee fails
-= Adaptation guidelines, such as those of the International Test Commission, call for linguistic, cultural and psychometric equivalence evidence.
+= Adaptation guidelines, such as those of the International Test Commission, call for linguistic, cultural and psychometric equivalence evidence. In full: Checking cultural relevance of content, establishing equivalence and collecting new norms where needed.
 ~ Translation alone is insufficient; original norms may not apply; removing hard items distorts the test.
 
 ::E | Cut scores | Define a cut score
 A cut score is:
-+ a reference point used to divide examinees into categories, such as pass and fail
++ a reference point used to divide examinees into categories
 - the highest possible score on a test
 - the average score of the norm group
 - a score that has been corrected for guessing
@@ -284,7 +284,7 @@ A school sorts reading-test scores into "needs support", "on track" and "advance
 
 ::D | Norms and fairness | Identify race norming
 Converting each applicant's raw score into a percentile computed only within the applicant's own racial group, then ranking applicants on these within-group percentiles, is called:
-+ race norming, a practice prohibited in US employment testing by the Civil Rights Act of 1991
++ race norming, a practice prohibited in US employment testing
 - equating, a practice required by professional standards
 - co-norming, used to compare two tests on one sample
 - the known-groups method of standard setting
@@ -293,7 +293,7 @@ Converting each applicant's raw score into a percentile computed only within the
 
 ::E | Norm quality | Identify information a test manual should report about norms
 When reviewing a test manual, which information about the normative sample is most important for judging whether the norms suit a particular examinee?
-+ The sample's size, demographic make-up, location and the year the data were collected
++ The sample's demographic make-up and the year of data collection
 - The names of the people in the sample
 - The color of the test booklet used for the sample
 - Only the highest score obtained in the sample
@@ -302,7 +302,7 @@ When reviewing a test manual, which information about the normative sample is mo
 
 ::M | Norms | Explain the meaning of a "norm"
 In psychometrics, norms are best described as:
-+ test performance data of a particular group, used as a reference for evaluating individual scores
++ test performance data of a particular group used as a reference
 - rules of proper behavior for test administrators
 - the ideal score every examinee should obtain
 - the passing standard set by law

@@ -101,11 +101,11 @@ Members of a committee who individually favored a slightly risky investment stra
 
 ::M | Group decision making | Prevent groupthink
 Which practice did Janis recommend to reduce the risk of groupthink?
-+ Assigning one or more members to act as devil's advocates and inviting outside experts to challenge the plan
++ Assigning a devil's advocate and inviting outside experts
 - Having the leader state a preferred solution at the start
 - Isolating the group from outside opinions
 - Penalizing members who express doubts
-= Janis recommended that leaders remain impartial, encourage critical evaluation, use devil's advocates and seek outside input.
+= Janis recommended that leaders remain impartial, encourage critical evaluation, use devil's advocates and seek outside input. In full: Assigning one or more members to act as devil's advocates and inviting outside experts to challenge the plan.
 ~ The other practices increase pressure toward conformity and make groupthink more likely.
 
 ::M | Group productivity | Define process loss
@@ -128,7 +128,7 @@ A mountain-climbing team, roped together, can move only as fast as its slowest c
 
 ::M | Communication networks | Compare centralized and decentralized networks
 Research on communication networks found that, compared with decentralized networks such as the all-channel network, centralized networks such as the wheel are:
-+ faster and more accurate for simple tasks, but less satisfying for peripheral members and less effective for complex tasks
++ faster for simple tasks but less effective for complex tasks
 - slower for simple tasks and more satisfying for all members
 - equally effective for every type of task
 - always better for complex problem solving
@@ -155,7 +155,7 @@ In the Thomas–Kilmann model of conflict-handling styles, the style that is hig
 
 ::M | Team cognition | Define shared mental models
 Members of an emergency room team have a common understanding of the task, the equipment and one another's roles, so they can anticipate what teammates need without explicit discussion. This is called:
-+ a shared (team) mental model
++ a shared mental model
 - groupthink
 - social loafing
 - the grapevine
@@ -191,11 +191,11 @@ Which group is most likely to show the lowest productivity?
 
 ::D | Group creativity | Explain the brainstorming paradox
 Research shows that the same number of people working alone and then pooling their ideas (nominal groups) usually produce more unique ideas than interacting brainstorming groups. Diehl and Stroebe attributed this mainly to:
-+ production blocking, because members must wait their turn to speak and may forget or suppress ideas
++ production blocking while members wait for their turn
 - social facilitation of complex tasks
 - greater evaluation apprehension in nominal groups
 - the larger size of nominal groups
-= Production blocking, along with evaluation apprehension and free riding, reduces the output of interactive brainstorming; electronic brainstorming can reduce blocking.
+= Production blocking, along with evaluation apprehension and free riding, reduces the output of interactive brainstorming; electronic brainstorming can reduce blocking. In full: Production blocking, because members must wait their turn to speak and may forget or suppress ideas.
 ~ The nominal and interactive groups were the same size, and evaluation apprehension is greater in interacting groups.
 
 ::D | Communication | Apply media richness theory
@@ -218,11 +218,11 @@ In Stasser and Titus's hidden-profile studies, each group member received some u
 
 ::D | Power and influence | Relate power bases to Kelman's processes of influence
 Based on Kelman's processes of social influence, which pairing of a French and Raven power base with the type of follower response it tends to produce is most accurate?
-+ Expert power tends to produce internalization, because followers accept the influence as consistent with their own values or judgments
++ Expert power tends to produce internalization
 - Coercive power tends to produce internalization
 - Reward power tends to produce identification with no compliance
 - Referent power tends to produce only compliance under surveillance
-= Reward and coercive power tend to produce compliance, which depends on monitoring; referent power tends to produce identification; expert and information-based influence tend to produce internalization.
+= Reward and coercive power tend to produce compliance, which depends on monitoring; referent power tends to produce identification; expert and information-based influence tend to produce internalization. In full: Expert power tends to produce internalization, because followers accept the influence as consistent with their own values or judgments.
 ~ The other pairings mismatch the power bases with the responses they usually produce.
 
 ::D | Team climate | Define psychological safety

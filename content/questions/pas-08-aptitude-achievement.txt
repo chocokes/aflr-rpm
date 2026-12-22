@@ -14,11 +14,11 @@ Achievement tests differ from aptitude tests chiefly in that achievement tests:
 
 ::M | Aptitude vs achievement | Explain the overlap between aptitude and achievement tests
 Why do testing specialists say aptitude and achievement tests differ more in purpose than in content?
-+ Both measure developed abilities; the difference is whether scores are used mainly to describe past learning or to predict future performance.
++ Both measure developed abilities but are used for different purposes.
 - Aptitude tests contain no items related to school learning.
 - Achievement tests cannot predict anything.
 - Aptitude tests measure only innate ability unaffected by experience.
-= A reading test may serve as an achievement measure for this year and an aptitude measure for next year's coursework.
+= A reading test may serve as an achievement measure for this year and an aptitude measure for next year's coursework. In full: Both measure developed abilities; the difference is whether scores are used mainly to describe past learning or to predict future performance.
 ~ Aptitude tests do draw on learning; achievement tests often predict well; no test measures purely innate ability.
 
 ::E | Aptitude tests | Identify a readiness test
@@ -41,7 +41,7 @@ Which is an example of a multiple aptitude battery used for educational and voca
 
 ::M | Aptitude tests | Identify the ASVAB
 The Armed Services Vocational Aptitude Battery (ASVAB) is used mainly to:
-+ determine eligibility for military enlistment and guide assignment to military occupations
++ determine eligibility for military enlistment
 - diagnose personality disorders in recruits
 - measure the vocational interests of college students
 - assess memory in older adults
@@ -50,7 +50,7 @@ The Armed Services Vocational Aptitude Battery (ASVAB) is used mainly to:
 
 ::D | Aptitude tests | Identify the use of the GATB
 The General Aptitude Test Battery (GATB) was developed by the US Employment Service and became controversial mainly because of:
-+ within-group score adjustments (race norming) used in reporting scores
++ within-group score adjustments (race norming)
 - its use of inkblots
 - the absence of any validity studies
 - being given only to children
@@ -131,20 +131,20 @@ Brief, frequent probes of oral reading fluency taken from the student's own curr
 
 ::D | Learning disability identification | Identify response to intervention
 In a response-to-intervention (RTI) approach, a student may be considered for learning disability evaluation when:
-+ the student fails to make adequate progress despite receiving high-quality, evidence-based instruction and targeted intervention
++ the student makes poor progress despite evidence-based instruction
 - the student's IQ is above 130
 - the student obtains a low score on a single group achievement test
 - the student's parents request a personality test
-= RTI uses tiers of increasingly intensive instruction and progress monitoring to identify students who need further evaluation.
+= RTI uses tiers of increasingly intensive instruction and progress monitoring to identify students who need further evaluation. In full: The student fails to make adequate progress despite receiving high-quality, evidence-based instruction and targeted intervention.
 ~ High IQ, a single low score and a personality test request are not the RTI criterion.
 
 ::D | Learning disability identification | Identify a criticism of the discrepancy model
 A major criticism of the IQ-achievement discrepancy model for identifying learning disabilities is that it:
-+ may delay help until a large gap appears, acting as a "wait to fail" approach
++ may delay help until a large gap appears
 - uses no standardized tests
 - identifies only gifted students
 - depends entirely on teacher interviews
-= Young children may not show a large discrepancy until they have struggled for years, and difference scores are often unreliable.
+= Young children may not show a large discrepancy until they have struggled for years, and difference scores are often unreliable. In full: May delay help until a large gap appears, acting as a "wait to fail" approach.
 ~ The discrepancy model uses standardized tests, targets learning difficulties rather than giftedness, and does not rely only on interviews.
 
 ::M | Achievement tests | Identify an individually administered achievement test
@@ -176,7 +176,7 @@ Which test is commonly used for admission to graduate programs?
 
 ::E | Philippine educational assessment | Identify a national achievement test in the Philippines
 The National Achievement Test (NAT) administered by the Department of Education in the Philippines is primarily a measure of:
-+ students' achievement of learning competencies in the curriculum
++ students' achievement in the curriculum
 - students' personality traits
 - students' vocational interests only
 - students' neurological functioning
@@ -185,7 +185,7 @@ The National Achievement Test (NAT) administered by the Department of Education 
 
 ::M | Educational testing issues | Identify teaching to the test
 When a school narrows instruction to practice items closely resembling a high-stakes test, test scores may rise without a matching increase in broader learning. This problem is called:
-+ teaching to the test, which can inflate scores and weaken their validity
++ teaching to the test
 - the Flynn effect
 - regression toward the mean
 - a floor effect
@@ -194,7 +194,7 @@ When a school narrows instruction to practice items closely resembling a high-st
 
 ::D | Educational testing issues | Identify the meaning of high-stakes testing
 A test is described as high stakes when:
-+ important consequences, such as graduation, promotion or licensure, depend on the results
++ important consequences depend on the results
 - it contains more than 100 items
 - it is administered by computer
 - it is used only for classroom feedback
@@ -203,11 +203,11 @@ A test is described as high stakes when:
 
 ::M | Gifted assessment | Identify a principle in assessing giftedness
 Current best practice in identifying gifted students emphasizes:
-+ using multiple sources of information, such as ability tests, achievement, creativity measures and teacher observations
++ using multiple sources of information
 - relying only on a single group IQ test score
 - identifying giftedness only from grades in one subject
 - using projective tests as the main measure
-= Multiple measures reduce misclassification and capture talents that a single test may miss.
+= Multiple measures reduce misclassification and capture talents that a single test may miss. In full: Using multiple sources of information, such as ability tests, achievement, creativity measures and teacher observations.
 ~ Single scores or single subjects are too narrow, and projective tests are not designed for this purpose.
 
 ::M | Aptitude tests | Identify prognostic use of tests
@@ -221,9 +221,9 @@ A foreign-language aptitude test given before a language course, to predict who 
 
 ::D | Educational testing issues | Identify the purpose of value-added models
 Value-added models in educational assessment attempt to:
-+ estimate a teacher's or school's contribution to student learning by analyzing growth in scores while accounting for prior achievement
++ estimate a teacher's contribution to growth in learning
 - rank students only by their latest raw score
 - measure students' vocational interests
 - replace all achievement tests with teacher ratings
-= Value-added approaches focus on growth rather than status, but their estimates can be unstable and are debated for high-stakes use.
+= Value-added approaches focus on growth rather than status, but their estimates can be unstable and are debated for high-stakes use. In full: Estimate a teacher's or school's contribution to student learning by analyzing growth in scores while accounting for prior achievement.
 ~ Ranking by latest raw score ignores prior achievement; interests and ratings are not what value-added models estimate.

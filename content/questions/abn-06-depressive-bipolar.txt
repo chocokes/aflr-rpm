@@ -8,7 +8,7 @@
 
 ::E | Major depressive disorder | Apply the core criteria
 To meet criteria for a major depressive episode, a person must show at least five of nine symptoms during the same two-week period, and at least one of the symptoms must be:
-+ depressed mood or loss of interest or pleasure (anhedonia)
++ depressed mood or loss of interest or pleasure
 - suicidal behavior
 - weight gain
 - psychotic symptoms
@@ -25,7 +25,8 @@ A man with depression says he no longer enjoys fishing, music or time with his g
 ~ Alogia is poverty of speech; avolition is lack of motivation to initiate activities; euphoria is an exaggerated feeling of well-being.
 
 ::E | Persistent depressive disorder | Identify persistent depressive disorder
-For the past three years, a woman has felt down most of the day on more days than not, with low energy, poor self-esteem and hopelessness, though she has never been free of these symptoms for more than a few weeks. The most likely diagnosis is:
+^ ABN-9d5b200b0c
+For the past three years, a woman has felt down most of the day on more days than not, with low energy, poor self-esteem and hopelessness, and she has never been free of these symptoms for more than a few weeks. The most likely diagnosis is:
 + persistent depressive disorder (dysthymia)
 - cyclothymic disorder
 - major depressive disorder, single episode, only
@@ -98,21 +99,21 @@ For more than two years, a man has alternated between periods of mild elation wi
 
 ::E | Behavioral theories of depression | Identify learned helplessness
 Dogs that had received inescapable shocks later failed to escape shocks even when escape was easy. Seligman used this finding to explain depression as a result of:
-+ learned helplessness, the belief that one has no control over outcomes
++ learned helplessness
 - excessive positive reinforcement
 - unconscious anger turned inward
 - an overactive reward system
-= Seligman proposed that repeated uncontrollable events lead to expectations of helplessness, which produce passivity and depressive symptoms; the theory was later revised to emphasize attributions.
+= Seligman proposed that repeated uncontrollable events lead to expectations of helplessness, which produce passivity and depressive symptoms; the theory was later revised to emphasize attributions. In full: Learned helplessness, the belief that one has no control over outcomes.
 ~ Excess reinforcement and an overactive reward system are not features of the theory; anger turned inward is Freud's psychodynamic explanation.
 
 ::M | Mania and hypomania | Distinguish manic and hypomanic episodes
 Which statement correctly distinguishes a manic episode from a hypomanic episode?
-+ A manic episode lasts at least one week (or any duration if hospitalization is needed) and causes marked impairment or psychotic features; a hypomanic episode lasts at least four days and is not severe enough to cause marked impairment
++ Mania lasts at least one week with marked impairment; hypomania lasts at least four days without it
 - A hypomanic episode is more severe than a manic episode
 - Manic episodes last four days and hypomanic episodes last at least one month
 - Hypomanic episodes always include psychotic features
-= Hypomania is an unequivocal change in functioning observable by others but without marked impairment, hospitalization or psychosis; if psychotic features are present, the episode is by definition manic.
-~ Hypomania is milder, the durations are reversed in the third option, and psychotic features rule out hypomania.
+= Hypomania is an unequivocal change in functioning observable by others but without marked impairment, hospitalization or psychosis; if psychotic features are present, the episode is by definition manic. In full: A manic episode lasts at least one week (or any duration if hospitalization is needed) and causes marked impairment or psychotic features; a hypomanic episode lasts at least four days and is not severe enough to cause marked impairment.
+~ Hypomania is milder than mania; psychotic features rule out hypomania; four days is the minimum for hypomania rather than for mania, and hypomania does not need a month.
 
 ::M | Specifiers | Apply the peripartum onset specifier
 A woman develops a major depressive episode two weeks after giving birth. DSM-5-TR would specify the episode as:
@@ -143,7 +144,7 @@ In most menstrual cycles over the past year, a woman experiences marked mood swi
 
 ::M | Cognitive theories of depression | Apply the reformulated helplessness theory
 After failing an exam, a student thinks, "It's because I'm stupid (internal), I'll always be stupid (stable), and I mess up everything I do (global)." According to the reformulated learned helplessness theory, this attributional style:
-+ increases vulnerability to depression after negative events
++ raises vulnerability to depression
 - protects against depression
 - is typical of people with mania
 - is unrelated to mood
@@ -179,7 +180,7 @@ A therapist helps a depressed client schedule and gradually increase rewarding a
 
 ::M | Treatment of depression | Evaluate electroconvulsive therapy
 Modern electroconvulsive therapy (ECT), given under anesthesia with a muscle relaxant, is:
-+ highly effective for severe, psychotic or treatment-resistant depression, with memory problems as the main side effect
++ highly effective for severe or treatment-resistant depression
 - banned in all countries because it has no benefits
 - the first treatment tried for mild depression
 - effective only for schizophrenia
@@ -188,11 +189,11 @@ Modern electroconvulsive therapy (ECT), given under anesthesia with a muscle rel
 
 ::M | Biological factors | Explain the action of SSRIs
 Selective serotonin reuptake inhibitors such as fluoxetine and sertraline work by:
-+ blocking the reabsorption of serotonin into the presynaptic neuron, increasing its availability in the synapse
++ blocking the reuptake of serotonin into the presynaptic neuron
 - destroying serotonin receptors
 - blocking dopamine receptors
 - increasing GABA activity like benzodiazepines
-= SSRIs block the serotonin transporter; although levels change quickly, mood benefits usually take several weeks, suggesting that downstream changes are responsible for their effects.
+= SSRIs block the serotonin transporter; although levels change quickly, mood benefits usually take several weeks, suggesting that downstream changes are responsible for their effects. In full: Blocking the reabsorption of serotonin into the presynaptic neuron, increasing its availability in the synapse.
 ~ SSRIs do not destroy receptors, block dopamine receptors (as antipsychotics do) or act on GABA receptors (as benzodiazepines do).
 
 ::M | Specifiers | Identify rapid cycling
@@ -224,11 +225,11 @@ Which factor is among the strongest predictors of a future suicide attempt or de
 
 ::D | Major depressive disorder | Interpret the removal of the bereavement exclusion
 DSM-IV generally excluded a diagnosis of major depression in the first two months after the death of a loved one. DSM-5 removed this bereavement exclusion. As a result:
-+ clinicians may diagnose a major depressive episode during bereavement when full criteria are met, using clinical judgment to distinguish it from normal grief
++ a major depressive episode can be diagnosed during bereavement if criteria are met
 - all bereaved people must now be diagnosed with major depressive disorder
 - grief can no longer be considered a normal response
 - prolonged grief disorder replaced major depressive disorder
-= The change recognized that depression triggered by loss is not fundamentally different from depression triggered by other stressors; DSM-5-TR provides guidance on distinguishing grief (waves of longing, preserved self-esteem) from a depressive episode.
+= The change recognized that depression triggered by loss is not fundamentally different from depression triggered by other stressors; DSM-5-TR provides guidance on distinguishing grief (waves of longing, preserved self-esteem) from a depressive episode. In full: Clinicians may diagnose a major depressive episode during bereavement when full criteria are met, using clinical judgment to distinguish it from normal grief.
 ~ Grief remains normal and is not automatically depression; prolonged grief disorder is a separate diagnosis that did not replace MDD.
 
 ::D | Specifiers | Identify melancholic features
@@ -269,7 +270,7 @@ Research shows that a first depressive episode is often preceded by a major life
 
 ::D | Suicide | Apply Joiner's interpersonal theory
 According to Thomas Joiner's interpersonal theory, a person is most likely to make a lethal suicide attempt when the desire for death, arising from thwarted belongingness and perceived burdensomeness, is combined with:
-+ an acquired capability for suicide, such as reduced fear of death through repeated exposure to pain or self-harm
++ an acquired capability for suicide
 - an extroverted personality
 - a recent increase in social support
 - high levels of optimism
@@ -278,7 +279,7 @@ According to Thomas Joiner's interpersonal theory, a person is most likely to ma
 
 ::D | Treatment of depression | Identify the risk of MAOIs
 Patients taking monoamine oxidase inhibitors (MAOIs) are told to avoid aged cheese, cured meats and some wines because:
-+ tyramine in these foods can cause a dangerous rise in blood pressure (hypertensive crisis)
++ tyramine in these foods can cause a dangerous rise in blood pressure
 - these foods make the drug completely ineffective
 - these foods cause weight loss
 - these foods trigger manic episodes
@@ -287,20 +288,20 @@ Patients taking monoamine oxidase inhibitors (MAOIs) are told to avoid aged chee
 
 ::D | Bipolar II disorder | Evaluate the severity of bipolar II
 Which statement about bipolar II disorder is supported by DSM-5-TR and research?
-+ It is not a "milder" form of bipolar I, largely because people with it spend much time depressed and experience serious impairment and suicide risk
++ It is not simply a milder form of bipolar I disorder
 - It is a mild condition that rarely needs treatment
 - It always progresses to bipolar I disorder
 - It never involves major depressive episodes
-= Although hypomania is less severe than mania, bipolar II involves major depressive episodes that are often frequent and chronic, so the overall burden of the disorder can be substantial.
+= Although hypomania is less severe than mania, bipolar II involves major depressive episodes that are often frequent and chronic, so the overall burden of the disorder can be substantial. In full: It is not a "milder" form of bipolar I, largely because people with it spend much time depressed and experience serious impairment and suicide risk.
 ~ Bipolar II is not trivial, only a minority of cases progress to mania, and major depressive episodes are required.
 
 ::D | Treatment of bipolar disorder | Explain lithium monitoring
 Patients taking lithium require regular blood tests mainly because:
-+ lithium has a narrow therapeutic range, so the gap between an effective dose and a toxic dose is small
++ the gap between an effective dose and a toxic dose is small
 - lithium is addictive and must be checked for misuse
 - lithium becomes ineffective unless blood sugar is high
 - lithium is used only in emergencies
-= Lithium toxicity can cause tremor, confusion, vomiting and, at high levels, seizures or death; levels are affected by dehydration and some medications, and kidney and thyroid function are also monitored.
+= Lithium toxicity can cause tremor, confusion, vomiting and, at high levels, seizures or death; levels are affected by dehydration and some medications, and kidney and thyroid function are also monitored. In full: Lithium has a narrow therapeutic range, so the gap between an effective dose and a toxic dose is small.
 ~ Lithium is not addictive, does not depend on blood sugar and is used as a long-term maintenance treatment.
 
 ::D | Treatment of depression | Identify the mechanism of ketamine
@@ -314,7 +315,7 @@ Ketamine and its derivative esketamine can relieve treatment-resistant depressio
 
 ::D | Persistent depressive disorder | Apply criteria for children
 How do DSM-5-TR criteria for persistent depressive disorder differ for children and adolescents compared with adults?
-+ Mood can be irritable rather than depressed, and the minimum duration is one year rather than two
++ Mood can be irritable, and the minimum duration is one year
 - The minimum duration is five years for children
 - Children must have psychotic features
 - Children need no additional symptoms beyond low mood

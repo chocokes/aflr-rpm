@@ -13,15 +13,15 @@ Which sequence lists Elisabeth Kübler-Ross's proposed stages of dying in the or
 - Shock, yearning, disorganization, reorganization, acceptance
 - Bargaining, denial, anger, acceptance, depression
 = Kübler-Ross described five stages based on interviews with terminally ill patients; she later stressed that not everyone goes through all of them or in the same order.
-~ The second and fourth options are out of order; the third resembles stage descriptions of grief, not Kübler-Ross's stages.
+~ The lists that begin with anger or with bargaining put the same stages out of order; shock, yearning, disorganization and reorganization come from stage descriptions of grief, not from Kübler-Ross's stages.
 
 ::E | Adult cognition | Distinguish crystallized and fluid intelligence
 According to Horn and Cattell, which pattern describes intelligence across adulthood?
-+ Crystallized intelligence (accumulated knowledge and verbal skills) stays stable or increases, while fluid intelligence (abstract reasoning with novel problems) begins to decline in middle adulthood
++ Crystallized intelligence holds or increases while fluid intelligence declines
 - Both crystallized and fluid intelligence decline steadily from age 20
 - Fluid intelligence increases while crystallized intelligence declines
 - Neither type of intelligence changes after adolescence
-= Crystallized abilities depend on experience and education and are maintained well into late adulthood; fluid abilities depend more on processing speed and working memory and decline earlier.
+= Crystallized abilities depend on experience and education and are maintained well into late adulthood; fluid abilities depend more on processing speed and working memory and decline earlier. In full: Crystallized intelligence (accumulated knowledge and verbal skills) stays stable or increases, while fluid intelligence (abstract reasoning with novel problems) begins to decline in middle adulthood.
 ~ The two abilities follow different courses, and fluid rather than crystallized intelligence declines first.
 
 ::E | Close relationships | Apply Sternberg's triangular theory of love
@@ -44,7 +44,7 @@ A theory of aging states that older adults who remain active and socially involv
 
 ::M | Socioemotional aging | Apply socioemotional selectivity theory
 An 80-year-old spends less time with casual acquaintances and more time with a few close family members and old friends, and reports greater emotional satisfaction than when she was younger. Carstensen's socioemotional selectivity theory explains this as:
-+ a shift toward emotionally meaningful goals as people perceive their remaining time as limited
++ a shift toward emotionally meaningful goals as time feels limited
 - withdrawal caused by society forcing older adults out of roles
 - a sign of depression in late adulthood
 - a decline in the ability to form relationships
@@ -62,16 +62,16 @@ When the concert pianist Arthur Rubinstein was in his 80s, he performed fewer pi
 
 ::M | Adult cognition | Interpret the Seattle Longitudinal Study
 K. Warner Schaie's Seattle Longitudinal Study, which followed many cohorts with a sequential design, found that:
-+ many intellectual abilities peak in middle adulthood, and declines appear later than cross-sectional studies had suggested
++ many abilities peak in middle adulthood and decline later than once thought
 - all intellectual abilities decline steadily from the early twenties
 - intellectual abilities never change in adulthood
 - perceptual speed improves throughout late adulthood
-= Schaie found that abilities such as verbal ability and inductive reasoning peak in middle age, whereas perceptual speed and numerical ability decline earlier; cross-sectional designs had exaggerated decline because of cohort differences.
+= Schaie found that abilities such as verbal ability and inductive reasoning peak in middle age, whereas perceptual speed and numerical ability decline earlier; cross-sectional designs had exaggerated decline because of cohort differences. In full: Many intellectual abilities peak in middle adulthood, and declines appear later than cross-sectional studies had suggested.
 ~ The study found differing courses for different abilities rather than uniform early decline or no change; perceptual speed declines earliest.
 
 ::M | Middle adulthood | Evaluate the midlife crisis
 What does research generally show about the "midlife crisis"?
-+ Only a minority of middle-aged adults experience a true crisis; for most, midlife is a period of relative stability and satisfaction
++ Only a minority of middle-aged adults experience a true crisis
 - Nearly all adults experience a severe crisis at about age 40
 - Midlife crises occur only in women
 - Midlife is the period of lowest life satisfaction for everyone
@@ -80,7 +80,7 @@ What does research generally show about the "midlife crisis"?
 
 ::M | Biological aging | Explain the Hayflick limit
 Leonard Hayflick found that human cells grown in the laboratory can divide only a limited number of times before they stop. This finding underlies which theory of biological aging?
-+ The cellular clock theory, later linked to the shortening of telomeres
++ The cellular clock theory
 - Disengagement theory
 - Socioemotional selectivity theory
 - Activity theory
@@ -107,7 +107,7 @@ The "empty nest syndrome" predicts that parents become depressed and less satisf
 
 ::D | Theories of aging | Evaluate disengagement theory
 Cumming and Henry's disengagement theory proposed that older adults and society mutually withdraw from each other. Why is this theory now largely rejected?
-+ Research shows that most older adults who remain engaged in meaningful activities and relationships are more satisfied than those who withdraw
++ Research shows that most older adults who stay engaged are more satisfied
 - It was based on studies of children rather than adults
 - It proposed that older adults become more active with age
 - It has been confirmed in every culture studied
@@ -125,7 +125,7 @@ A widow spends part of her days looking at photographs and crying for her husban
 
 ::D | Death and dying | Evaluate Kübler-Ross's stage model
 Which criticism of Kübler-Ross's stage model is best supported by research?
-+ Dying people do not necessarily go through the stages in a fixed order, and many do not experience all of them
++ Dying people do not necessarily go through the stages in a fixed order
 - The model ignores emotional reactions to dying
 - The model was based on large experimental studies with random assignment
 - The model applies only to children
@@ -134,7 +134,7 @@ Which criticism of Kübler-Ross's stage model is best supported by research?
 
 ::D | Late adulthood | Identify terminal decline
 Longitudinal studies of older adults show that a marked drop in cognitive performance often occurs in the years shortly before death, regardless of chronological age. This phenomenon is called:
-+ terminal decline (terminal drop)
++ terminal decline
 - the Flynn effect
 - the cohort effect
 - crystallization

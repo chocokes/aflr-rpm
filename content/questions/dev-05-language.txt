@@ -70,11 +70,11 @@ A 2-year-old uses the word "cat" only for the family's own cat and does not appl
 
 ::M | Grammar | Identify overregularization
 A 4-year-old who used to say "went" and "feet" now says "goed" and "foots." This change shows that the child:
-+ has learned general grammatical rules and is applying them to irregular words
++ is overgeneralizing grammatical rules
 - is regressing in language development
 - is imitating adult speech exactly
 - has a specific language impairment
-= Overregularization shows that children are not simply imitating; they have extracted rules such as adding "-ed" for past tense and "-s" for plurals and temporarily overapply them to exceptions.
+= Overregularization shows that children are not simply imitating; they have extracted rules such as adding "-ed" for past tense and "-s" for plurals and temporarily overapply them to exceptions. In full: Has learned general grammatical rules and is applying them to irregular words.
 ~ The errors reflect progress in rule learning, not regression; adults rarely say "goed," so it is not imitation; overregularization is a normal phase, not a sign of impairment.
 
 ::M | Vocabulary growth | Define fast mapping
@@ -124,7 +124,7 @@ A child says, "The dog runned away," and the parent replies, "Yes, the dog ran a
 
 ::M | Theories of language | Evaluate the behaviorist account
 Which observation most strongly challenges B. F. Skinner's view that children learn language mainly through imitation and reinforcement?
-+ Children produce novel sentences and rule-based errors, such as "I goed," that they have never heard
++ Children say rule-based forms, such as "I goed," that they have never heard
 - Children learn the words of the language spoken around them
 - Children's vocabularies are larger when parents talk to them more
 - Children sometimes repeat words that adults say
@@ -133,11 +133,11 @@ Which observation most strongly challenges B. F. Skinner's view that children le
 
 ::D | Word-learning constraints | Apply the mutual exclusivity bias
 A toddler who knows the word "cup" is shown a cup and an unfamiliar kitchen gadget and asked, "Show me the wug." She picks the gadget. She is relying on:
-+ the mutual exclusivity bias, the assumption that each object has only one basic label
++ the mutual exclusivity bias
 - overextension of the word "cup"
 - syntactic bootstrapping from the verb in the sentence
 - the vocabulary spurt alone
-= Markman's mutual exclusivity bias leads children to assume that a new word refers to an object that does not already have a name, which helps them learn new words quickly.
+= Markman's mutual exclusivity bias leads children to assume that a new word refers to an object that does not already have a name, which helps them learn new words quickly. In full: The mutual exclusivity bias, the assumption that each object has only one basic label.
 ~ The child does not apply "cup" too broadly; the sentence contains no informative grammatical frame for bootstrapping; the vocabulary spurt describes a rate of learning, not a strategy.
 
 ::D | Word-learning constraints | Identify syntactic bootstrapping
@@ -160,7 +160,7 @@ Johnson and Newport tested Chinese and Korean immigrants who had moved to the Un
 
 ::D | Speech perception | Interpret perceptual narrowing for speech
 Janet Werker found that 6- to 8-month-olds from English-speaking homes could distinguish speech sounds from Hindi and Nthlakampx, but by 10 to 12 months most could no longer do so. This shows that:
-+ infants' speech perception becomes tuned to the sound contrasts of their native language late in the first year
++ infants' speech perception becomes tuned to their native language
 - infants lose their hearing ability in the second half of the first year
 - infants are born unable to perceive non-native sounds
 - exposure to a language has no effect on speech perception
@@ -178,7 +178,7 @@ Shatz and Gelman found that 4-year-olds used shorter, simpler sentences when exp
 
 ::D | Measuring language | Interpret mean length of utterance
 Roger Brown used the average number of morphemes per utterance to describe children's progress in early grammar. Why is this mean length of utterance (MLU) counted in morphemes rather than words?
-+ Morphemes capture grammatical markers such as "-ed" and "-s," which reflect growing grammatical complexity
++ Morphemes capture grammatical markers such as "-ed" and "-s"
 - Words are too difficult for researchers to count reliably
 - Children do not produce real words until age 3
 - Morphemes measure vocabulary size rather than grammar

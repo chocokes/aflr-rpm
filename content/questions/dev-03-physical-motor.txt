@@ -42,16 +42,16 @@ A loud noise causes a newborn to arch its back, throw its head back and fling ou
 
 ::D | Newborn reflexes | Interpret the Babinski reflex
 When the sole of an infant's foot is stroked from heel to toe, the toes fan out and the foot twists in. Which statement about this reflex is accurate?
-+ It is the Babinski reflex, which normally disappears by about the end of the first year; its persistence later can signal a neurological problem
++ It is the Babinski reflex, which normally fades within the first one to two years
 - It is the Moro reflex, which lasts throughout life
 - It is the plantar grasp, which first appears at about two years of age
 - It is the stepping reflex, which is the direct basis of walking at nine months
-= The Babinski reflex is present at birth and normally fades between about 8 and 12 months as the nervous system matures; a Babinski response in older children or adults is a classic sign of neurological damage.
+= The Babinski reflex is present at birth and fades as the nervous system matures. Sources differ on the exact age: some textbooks give about one year, and the APA Dictionary of Psychology gives up to about 2 years. The same response in older children or adults can be a sign of neurological damage.
 ~ The Moro reflex is a startle response that fades in early infancy; the plantar grasp is curling of the toes and is present at birth; the stepping reflex is a separate response to being held upright.
 
 ::E | Motor skills | Distinguish gross and fine motor skills
 Which is an example of a fine motor skill?
-+ Picking up a small piece of cereal with the thumb and forefinger
++ Picking up a small piece of cereal
 - Crawling across the floor
 - Walking without support
 - Kicking a ball
@@ -60,11 +60,11 @@ Which is an example of a fine motor skill?
 
 ::E | Motor skills | Recall the typical age of walking
 Most infants first walk independently at around:
-+ the first birthday, with a normal range of several months either way
++ the first birthday
 - 3 to 4 months
 - 6 to 7 months
 - 20 to 24 months
-= On average, infants walk alone at about 11 to 13 months, although healthy infants vary widely, from about 9 to about 17 months.
+= On average, infants walk alone at about 11 to 13 months, although healthy infants vary widely, from about 9 to about 17 months. In full: The first birthday, with a normal range of several months either way.
 ~ At 3 to 7 months infants are still mastering head control, sitting and rolling; most infants walk well before 20 months.
 
 ::D | Theories of motor development | Apply dynamic systems theory
@@ -141,7 +141,7 @@ Spelke showed 4-month-olds two films side by side while a soundtrack matched onl
 
 ::D | Perceptual development | Identify perceptual narrowing
 Six-month-olds can tell apart the faces of individual monkeys as well as individual humans, but by nine months most infants discriminate only human faces. This change illustrates:
-+ perceptual narrowing, in which experience tunes perception toward the stimuli an infant commonly encounters
++ perceptual narrowing, as experience tunes perception
 - a loss of visual acuity in the second half of the first year
 - an inborn preference for unfamiliar species
 - the onset of object permanence
@@ -150,7 +150,7 @@ Six-month-olds can tell apart the faces of individual monkeys as well as individ
 
 ::M | Perceptual development | Define affordances
 According to Eleanor and James Gibson, infants perceive "affordances." An affordance is:
-+ an action possibility that an object or surface offers, given the perceiver's capabilities
++ an action possibility that an object or surface offers
 - a reflex that appears at birth and fades within a year
 - a mental image formed through deferred imitation
 - the reward an infant receives for exploring an object

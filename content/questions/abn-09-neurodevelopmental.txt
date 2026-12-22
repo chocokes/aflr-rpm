@@ -7,16 +7,16 @@
 
 ::E | Autism spectrum disorder | Identify the two core domains
 DSM-5-TR defines autism spectrum disorder by deficits in two domains. Which pair names them?
-+ Persistent deficits in social communication and social interaction, and restricted, repetitive patterns of behavior, interests or activities
++ Social communication deficits and restricted, repetitive behavior
 - Inattention and hyperactivity–impulsivity
 - Intellectual functioning and adaptive functioning
 - Motor tics and vocal tics
-= Both domains must be present, with symptoms beginning in the early developmental period and causing significant impairment; intellectual and language impairment are recorded as separate specifiers.
+= Both domains must be present, with symptoms beginning in the early developmental period and causing significant impairment; intellectual and language impairment are recorded as separate specifiers. In full: Persistent deficits in social communication and social interaction, and restricted, repetitive patterns of behavior, interests or activities.
 ~ The other pairs define ADHD, intellectual disability and Tourette's disorder.
 
 ::E | ADHD | Identify the ADHD presentations
 DSM-5-TR describes three current presentations of attention-deficit/hyperactivity disorder. Which set names them?
-+ Combined, predominantly inattentive and predominantly hyperactive/impulsive
++ Combined, inattentive and hyperactive/impulsive
 - Mild, moderate and severe only
 - Childhood-onset, adolescent-onset and adult-onset
 - Restrictive, purging and binge-eating
@@ -30,7 +30,7 @@ DSM-5-TR requires three criteria for intellectual developmental disorder (intell
 - Deficits in social communication, repetitive behaviors and onset in infancy
 - Academic failure in one subject, normal adaptive functioning and onset in adolescence
 = Intellectual deficits are confirmed by clinical assessment and standardized testing, adaptive deficits occur in conceptual, social or practical domains, and both begin during development.
-~ There is no single IQ cutoff of 50 or genetic requirement, and onset must be in the developmental period; the third option describes autism; the fourth resembles a specific learning disorder.
+~ There is no single IQ cutoff of 50 or genetic requirement, and onset must be in the developmental period; social communication deficits with repetitive behaviors describe autism; failure in one subject with normal adaptive functioning suggests a specific learning disorder.
 
 ::E | Specific learning disorder | Identify dyslexia
 A 9-year-old of average intelligence reads slowly and inaccurately and has great difficulty sounding out words, despite good teaching and six months of extra reading help. The most likely diagnosis is:
@@ -61,7 +61,7 @@ A 6-year-old frequently repeats sounds and syllables ("b-b-b-ball"), prolongs so
 
 ::E | Treatment of ADHD | Identify stimulant medication
 The most widely used and best-studied medications for ADHD, such as methylphenidate and amphetamine salts, are:
-+ stimulants, which increase the availability of dopamine and norepinephrine
++ stimulants, which increase dopamine and norepinephrine
 - sedatives, which slow brain activity
 - antipsychotics, which block dopamine receptors
 - SSRIs, which mainly increase serotonin
@@ -79,7 +79,7 @@ Ivar Lovaas reported that intensive, early behavioral intervention, involving ma
 
 ::E | Autism spectrum disorder | Evaluate the vaccine claim
 What does the scientific evidence show about the claim that the MMR vaccine causes autism?
-+ Large epidemiological studies have found no link, and the 1998 paper that started the claim was retracted
++ Large studies found no link, and the 1998 paper was retracted
 - The link has been confirmed by many large studies
 - Vaccines cause autism only in girls
 - The question has never been studied
@@ -106,7 +106,7 @@ A child with ASD has very limited speech, rarely initiates social interaction an
 
 ::M | ADHD | Apply the onset and setting criteria
 A diagnosis of ADHD requires that several inattentive or hyperactive-impulsive symptoms:
-+ were present before age 12 and appear in two or more settings, such as home and school
++ were present before age 12 and appear in two or more settings
 - first appeared after age 18 and only at work
 - appear only at home with one parent
 - are present only during the first month of school
@@ -124,11 +124,11 @@ For people aged 17 and older, DSM-5-TR requires fewer ADHD symptoms than for you
 
 ::M | Intellectual developmental disorder | Determine severity
 In DSM-5-TR, the severity of intellectual developmental disorder (mild, moderate, severe or profound) is determined mainly by:
-+ adaptive functioning in conceptual, social and practical domains
++ adaptive functioning
 - the IQ score alone
 - the cause of the disability
 - the child's age at diagnosis
-= DSM-5 shifted severity from IQ ranges to adaptive functioning, because adaptive functioning determines the level of support required; IQ testing is still part of assessing intellectual deficits.
+= DSM-5 shifted severity from IQ ranges to adaptive functioning, because adaptive functioning determines the level of support required; IQ testing is still part of assessing intellectual deficits. In full: Adaptive functioning in conceptual, social and practical domains.
 ~ IQ alone, etiology and age at diagnosis do not determine the severity level.
 
 ::M | Intellectual developmental disorder | Identify global developmental delay
@@ -160,11 +160,11 @@ Baron-Cohen, Leslie and Frith found that most children with autism failed the Sa
 
 ::M | Specific learning disorder | Apply the diagnostic requirements
 Which requirement must be met for a diagnosis of specific learning disorder in DSM-5-TR?
-+ Learning difficulties persist for at least six months despite interventions targeting them, and academic skills are well below what is expected for age
++ Learning difficulties persist for at least six months despite intervention
 - The child's IQ is at least 30 points higher than an achievement score
 - The child has an intellectual disability
 - The child's difficulties began after age 21
-= DSM-5 removed the IQ–achievement discrepancy requirement and emphasizes persistence despite targeted intervention; the difficulties must begin during the school-age years and must not be better explained by intellectual disability or sensory problems.
+= DSM-5 removed the IQ–achievement discrepancy requirement and emphasizes persistence despite targeted intervention; the difficulties must begin during the school-age years and must not be better explained by intellectual disability or sensory problems. In full: Learning difficulties persist for at least six months despite interventions targeting them, and academic skills are well below what is expected for age.
 ~ A fixed IQ–achievement discrepancy is no longer required, intellectual disability is an exclusion, and onset is during school age.
 
 ::M | Motor disorders | Identify developmental coordination disorder
@@ -178,7 +178,7 @@ An 8-year-old with average intelligence is very clumsy: he drops things, has gre
 
 ::M | Autism spectrum disorder | Evaluate the "refrigerator mother" theory
 In the mid-20th century, Bruno Bettelheim and others blamed autism on cold, rejecting parenting ("refrigerator mothers"). Current research indicates that:
-+ autism is a neurodevelopmental condition with strong genetic contributions, and parenting style does not cause it
++ autism has strong genetic contributions
 - cold parenting is the main cause of autism
 - autism is caused by early television viewing
 - autism results from a lack of discipline
@@ -196,20 +196,20 @@ A 7-year-old has developed frequent eye blinking and nose wrinkling over the pas
 
 ::D | Autism spectrum disorder | Evaluate sex differences in diagnosis
 Which statement about sex differences in autism spectrum disorder is supported by DSM-5-TR and current research?
-+ ASD is diagnosed about three to four times more often in males, and girls without intellectual disability may be underrecognized, partly because they may camouflage social difficulties
++ ASD is diagnosed about three to four times more often in males
 - ASD is diagnosed equally often in males and females
 - ASD is diagnosed more often in females
 - ASD never occurs in females
-= The sex ratio is lower among people with intellectual disability; diagnostic criteria and screening tools may be less sensitive to presentations more common in girls.
+= The sex ratio is lower among people with intellectual disability; diagnostic criteria and screening tools may be less sensitive to presentations more common in girls. In full: ASD is diagnosed about three to four times more often in males, and girls without intellectual disability may be underrecognized, partly because they may camouflage social difficulties.
 ~ Diagnosis is clearly more frequent in males, and ASD does occur in females.
 
 ::D | ADHD | Apply Barkley's model
 Russell Barkley proposed that the central deficit in ADHD is in:
-+ behavioral inhibition, which in turn impairs executive functions such as working memory and self-regulation of emotion and motivation
++ behavioral inhibition
 - language comprehension
 - long-term memory storage
 - visual perception
-= Barkley's model views ADHD as a disorder of self-regulation rooted in poor inhibition, which disrupts executive functions needed to guide behavior over time.
+= Barkley's model views ADHD as a disorder of self-regulation rooted in poor inhibition, which disrupts executive functions needed to guide behavior over time. In full: Behavioral inhibition, which in turn impairs executive functions such as working memory and self-regulation of emotion and motivation.
 ~ Language comprehension, long-term memory and visual perception are not the core deficits in Barkley's theory.
 
 ::D | Autism spectrum disorder | Identify weak central coherence
@@ -250,11 +250,11 @@ A 5-year-old has a large vocabulary and uses complex sentences, but many of her 
 
 ::D | Autism spectrum disorder | Identify early signs and screening
 Which behavior at 18 months is among the most important early warning signs of autism and is targeted by toddler screening tools such as the M-CHAT?
-+ Lack of joint attention, such as not pointing to show interest or not following another person's point
++ Lack of joint attention
 - Walking without support
 - Saying a few single words
 - Showing stranger anxiety
-= Deficits in joint attention, responding to one's name and pretend play are early indicators; screening at 18 and 24 months allows earlier evaluation and intervention.
+= Deficits in joint attention, responding to one's name and pretend play are early indicators; screening at 18 and 24 months allows earlier evaluation and intervention. In full: Lack of joint attention, such as not pointing to show interest or not following another person's point.
 ~ Walking, early words and stranger anxiety are typical developmental milestones rather than warning signs.
 
 ::D | Neurodevelopmental conditions | Identify the prenatal alcohol exposure condition

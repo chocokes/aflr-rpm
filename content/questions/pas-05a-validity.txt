@@ -5,7 +5,7 @@
 
 ::E | Content validity | Identify how content validity is established
 Content validity is primarily established by:
-+ systematic judgments of experts that the items adequately sample the content domain
++ expert judgment that the items adequately sample the domain
 - correlating test scores with a criterion measured later
 - factor analyzing item intercorrelations
 - administering the test twice to the same group
@@ -15,7 +15,7 @@ Content validity is primarily established by:
 
 ::E | Face validity | Define face validity
 Face validity refers to:
-+ whether a test appears, to test takers and other lay observers, to measure what it claims to measure
++ whether a test appears to lay observers to measure what it claims
 - the statistical relationship between test scores and a criterion
 - expert judgment of item coverage using a table of specifications
 - the stability of scores across occasions
@@ -78,7 +78,7 @@ The criterion has a standard deviation of 10, and a test's validity coefficient 
 
 ::M | Criterion contamination | Define criterion contamination
 Criterion contamination occurs when:
-+ the criterion measure is influenced by knowledge of the predictor scores
++ the criterion measure is influenced by the predictor scores
 - the predictor has low reliability
 - the validation sample has a restricted range
 - the test contains too few items
@@ -87,7 +87,7 @@ Criterion contamination occurs when:
 
 ::M | Incremental validity | Define incremental validity
 Incremental validity refers to the degree to which a measure:
-+ improves prediction of a criterion beyond what other available measures already provide
++ improves prediction beyond what other measures provide
 - becomes more valid as more items are added
 - becomes more reliable over repeated administrations
 - remains valid across different age groups
@@ -96,16 +96,16 @@ Incremental validity refers to the degree to which a measure:
 
 ::E | Construct validity | Define construct validity
 Construct validity is best described as:
-+ the extent to which a test measures a theoretical trait, supported by accumulating many kinds of evidence
++ the extent to which a test measures a theoretical trait
 - the extent to which items represent a syllabus
 - a single correlation between a test and an outside criterion
 - the extent to which a test looks appropriate to examinees
-= Constructs are unobservable traits such as intelligence or anxiety, so construct validation integrates convergent, discriminant, developmental, group-difference and internal-structure evidence.
+= Constructs are unobservable traits such as intelligence or anxiety, so construct validation integrates convergent, discriminant, developmental, group-difference and internal-structure evidence. In full: The extent to which a test measures a theoretical trait, supported by accumulating many kinds of evidence.
 ~ Syllabus coverage is content validity; a single criterion correlation is criterion-related evidence; appearance is face validity.
 
 ::M | Convergent and discriminant evidence | Interpret convergent and discriminant correlations
 A new anxiety scale correlates .70 with an established anxiety measure and .10 with a test of verbal ability. These findings support:
-+ convergent and discriminant evidence of construct validity
++ convergent and discriminant validity
 - content validity only
 - test-retest reliability
 - predictive validity
@@ -123,7 +123,7 @@ In Campbell and Fiske's multitrait-multimethod matrix, discriminant validity is 
 
 ::D | Multitrait-multimethod matrix | Name the convergent validity values in an MTMM matrix
 In a multitrait-multimethod matrix, the correlations between measures of the same trait obtained by different methods form the:
-+ validity diagonal, which provides convergent evidence
++ validity diagonal
 - reliability diagonal
 - heterotrait-heteromethod triangles
 - heterotrait-monomethod triangles
@@ -137,11 +137,11 @@ Confirmatory factor analysis differs from exploratory factor analysis in that co
 - can be used only with dichotomous items
 - estimates test-retest reliability
 = Confirmatory factor analysis specifies which items load on which factors and evaluates model fit; exploratory analysis lets the data suggest the structure.
-~ The second option describes exploratory analysis; CFA works with many item types and does not estimate test-retest reliability.
+~ Identifying factors without any prior hypothesis describes exploratory analysis; CFA works with many item types and does not estimate test-retest reliability.
 
 ::M | Factor analysis | Define a factor loading
 In factor analysis, a factor loading is:
-+ the correlation or weight linking a test or item with an underlying factor
++ the weight linking an item with a factor
 - the number of factors extracted
 - the eigenvalue of the first factor
 - the total variance of a test
@@ -150,7 +150,7 @@ In factor analysis, a factor loading is:
 
 ::D | Construct validity | Identify developmental change as construct evidence
 Evidence that scores on a test of reasoning increase with age in the pattern theory predicts is an example of:
-+ construct validity evidence based on developmental changes
++ construct validity evidence
 - content validity evidence
 - inter-rater reliability
 - face validity
@@ -168,7 +168,7 @@ Showing that patients hospitalized for depression score much higher than a noncl
 
 ::E | Validity concept | State the definition of validity in the Standards
 According to the Standards for Educational and Psychological Testing (2014), validity refers to:
-+ the degree to which evidence and theory support the interpretations of test scores for proposed uses
++ the degree to which evidence and theory support score interpretations
 - the consistency of scores across occasions and forms
 - the professional appearance of the test materials
 - a fixed property that a test either has or lacks
@@ -186,7 +186,7 @@ Samuel Messick's unified view of validity is notable for including:
 
 ::M | Validity generalization | Describe the conclusion of validity generalization research
 Validity generalization research, which uses meta-analysis of many validation studies, has shown that:
-+ much of the variation in validity coefficients across studies is due to statistical artifacts such as small samples and range restriction
++ much of the variation in coefficients across studies is due to statistical artifacts
 - validity must be established anew in every organization and job
 - validity coefficients are identical across all jobs
 - reliability has no effect on observed validity coefficients
@@ -195,7 +195,7 @@ Validity generalization research, which uses meta-analysis of many validation st
 
 ::M | Range restriction | Predict the effect of range restriction on validity
 Validating a selection test only on employees who were hired because they scored high on that test will most likely:
-+ underestimate the test's validity because of restriction of range
++ underestimate the test's validity
 - overestimate the test's validity
 - have no effect on the validity coefficient
 - make the validity coefficient negative

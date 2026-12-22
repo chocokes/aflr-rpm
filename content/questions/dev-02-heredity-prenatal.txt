@@ -132,7 +132,7 @@ During which prenatal period are the major organs and body structures formed, ma
 
 ::M | Prenatal health | Prevent neural tube defects
 Adequate folic acid intake before conception and early in pregnancy is recommended mainly because it lowers the risk of:
-+ neural tube defects such as spina bifida and anencephaly
++ neural tube defects
 - Rh incompatibility
 - Down syndrome
 - fetal alcohol spectrum disorder
@@ -168,7 +168,7 @@ In the early 1960s, mothers who took the sedative thalidomide during the period 
 
 ::M | Teratogens | Identify the effects of rubella
 A woman contracts rubella (German measles) in the first trimester of pregnancy. Which outcomes are her baby at greatest risk for?
-+ Deafness, eye cataracts, heart defects and intellectual disability
++ Deafness, cataracts and heart defects
 - Limb deformities and missing fingers
 - An extra chromosome 21
 - Excessive birth weight and early puberty
@@ -177,7 +177,7 @@ A woman contracts rubella (German measles) in the first trimester of pregnancy. 
 
 ::D | Prenatal health | Explain Rh incompatibility
 Rh incompatibility is most likely to endanger the fetus when:
-+ an Rh-negative mother carries an Rh-positive fetus in a later pregnancy, after her body has produced antibodies
++ an Rh-negative mother carries an Rh-positive fetus in a later pregnancy
 - an Rh-positive mother carries an Rh-negative fetus in her first pregnancy
 - both parents are Rh-negative
 - the mother is Rh-positive and the father is Rh-negative
@@ -186,10 +186,10 @@ Rh incompatibility is most likely to endanger the fetus when:
 
 ::E | Prenatal periods | Identify the age of viability
 The "age of viability," the point at which a baby born early has a chance of surviving with intensive care, is reached at about:
-+ 22 to 26 weeks after conception
-- 8 weeks after conception
-- 14 weeks after conception
-- 36 weeks after conception
++ 22 to 26 weeks of pregnancy
+- 8 weeks of pregnancy
+- 14 weeks of pregnancy
+- 36 weeks of pregnancy
 = Survival outside the womb becomes possible at about 22 to 26 weeks, when the lungs and brain are mature enough; babies born at the low end of this range often face serious health problems.
 ~ At 8 and 14 weeks the fetus cannot survive outside the womb; 36 weeks is close to full term, well past the threshold.
 
@@ -204,11 +204,11 @@ Immediately after birth, a nurse rates the newborn's heart rate, respiratory eff
 
 ::M | Newborn assessment | Distinguish the NBAS from the Apgar
 How does the Brazelton Neonatal Behavioral Assessment Scale (NBAS) differ from the Apgar scale?
-+ The NBAS assesses reflexes, neurological development and responses to people and objects, typically within the first days after birth
++ The NBAS assesses reflexes and responses to people and objects
 - The NBAS is a one-minute check of heart rate and breathing done in the delivery room
 - The NBAS measures intelligence and predicts later IQ precisely
 - The NBAS is used only for babies born preterm
-= The Apgar is a quick check of physical condition at birth, whereas the NBAS is a more detailed evaluation, usually done within 24 to 36 hours, of the newborn's neurological status, reflexes, state changes and social responsiveness.
+= The Apgar is a quick check of physical condition at birth, whereas the NBAS is a more detailed evaluation, usually done within 24 to 36 hours, of the newborn's neurological status, reflexes, state changes and social responsiveness. In full: The NBAS assesses reflexes, neurological development and responses to people and objects, typically within the first days after birth.
 ~ The quick delivery-room check is the Apgar; neither scale measures intelligence; the NBAS is used with full-term babies too, and a related scale (NNNS) is used for at-risk infants.
 
 ::D | Birth complications | Distinguish preterm and small-for-date infants
@@ -249,11 +249,11 @@ The first stage of labor, usually the longest, is characterized by:
 
 ::D | Prenatal diagnosis | Compare CVS and amniocentesis
 A couple at high risk for a genetic disorder wants prenatal results as early as possible. Compared with amniocentesis, chorionic villus sampling (CVS):
-+ can be done earlier in pregnancy, usually around 10 to 12 weeks, but carries a slightly higher risk of miscarriage
++ can be done earlier in pregnancy, at about 10 to 13 weeks
 - can be done only in the third trimester
-- examines amniotic fluid rather than placental tissue
+- examines amniotic fluid rather than placental cells
 - is completely free of risk to the pregnancy
-= CVS samples tissue from the chorion (part of the placenta) at about 10 to 12 weeks; amniocentesis samples amniotic fluid, usually at about 15 to 18 weeks. CVS gives earlier results but slightly higher risk.
+= CVS samples tissue from the chorion (part of the placenta), usually at about 10 to 13 weeks; amniocentesis samples amniotic fluid, usually from about 15 weeks. Both carry a small risk of miscarriage. Older textbooks describe a slightly higher risk with CVS, but recent reviews find the risks similar.
 ~ CVS is a first-trimester procedure, it uses placental tissue rather than fluid, and no invasive prenatal test is risk-free.
 
 ::E | Conception | Define the zygote
@@ -267,9 +267,9 @@ The single cell formed when a sperm fertilizes an ovum is called a:
 
 ::E | Teratogens | Identify effects of maternal smoking
 Which outcome is most consistently linked to cigarette smoking during pregnancy?
-+ Low birth weight, along with higher risks of preterm birth and sudden infant death syndrome
++ Low birth weight
 - Down syndrome
 - Missing or shortened limbs
 - Higher-than-average birth weight
-= Nicotine constricts blood vessels and reduces oxygen and nutrients reaching the fetus; maternal smoking is associated with low birth weight, prematurity, miscarriage and SIDS.
+= Nicotine constricts blood vessels and reduces oxygen and nutrients reaching the fetus; maternal smoking is associated with low birth weight, prematurity, miscarriage and SIDS. In full: Low birth weight, along with higher risks of preterm birth and sudden infant death syndrome.
 ~ Down syndrome is a chromosomal error; limb defects are associated with thalidomide; smoking lowers rather than raises birth weight.

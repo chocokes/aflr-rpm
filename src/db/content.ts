@@ -174,6 +174,16 @@ export function isExamEligible(q: Question, includeUnreviewedImports: boolean): 
   return includeUnreviewedImports && q.status === 'REVIEW_REQUIRED' && q.source !== 'bank';
 }
 
+/**
+ * Questions for the board-style mock: only built-in items whose answer was checked against a
+ * reference (or recomputed), or that a person verified. Everything else stays in practice modes,
+ * where its status is shown.
+ */
+export function isMockEligible(q: Question): boolean {
+  if (q.source !== 'bank' || !isExamEligible(q, false)) return false;
+  return q.status === 'VERIFIED' || q.validation?.audit?.status === 'verified';
+}
+
 export async function getQuestionsByIds(ids: string[]): Promise<Question[]> {
   const all = await getAllQuestions();
   const map = new Map(all.map((q) => [q.id, q]));

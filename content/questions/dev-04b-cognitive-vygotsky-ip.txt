@@ -35,7 +35,7 @@ Compared with Piaget, Vygotsky placed much greater emphasis on:
 
 ::M | Vygotsky's sociocultural theory | Interpret private speech
 A 5-year-old working on a hard puzzle mutters, "This piece goes here... no, turn it... there." According to Vygotsky, this private speech:
-+ helps the child guide and regulate her own behavior, and it later becomes silent inner speech
++ helps the child guide her own behavior and later becomes inner speech
 - shows egocentrism and disappears because it has no function
 - signals a language delay that needs intervention
 - is intended mainly to communicate with nearby adults
@@ -53,7 +53,7 @@ Barbara Rogoff observed young Guatemalan Mayan children learning to weave by wat
 
 ::M | Vygotsky's sociocultural theory | Explain make-believe play
 Vygotsky believed that make-believe play is especially important in early childhood because:
-+ children must act against impulse and follow the social rules of their pretend roles, creating a zone of proximal development
++ children must act against impulse and follow the rules of their pretend roles
 - it allows children to practice reflexes they will need in adulthood
 - it is a way of discharging excess energy
 - it is the only setting in which children can assimilate new information
@@ -80,7 +80,7 @@ A third-grader focuses on the teacher's instructions while ignoring the noise of
 
 ::M | Information processing | Explain gains in processing speed
 Robert Kail found that the speed with which children perform many very different tasks increases with age at a similar rate across those tasks. This pattern suggests that faster processing is due largely to:
-+ a general, biologically based change such as myelination and synaptic pruning
++ a general, biologically based change in the brain
 - specific practice with each separate task
 - reinforcement from teachers
 - the attainment of formal operations
@@ -89,11 +89,11 @@ Robert Kail found that the speed with which children perform many very different
 
 ::M | Information processing | Define inhibition in executive function
 A preschooler is shown a sun card and must say "night," and a moon card and must say "day." Success on this task depends mainly on:
-+ inhibitory control, the ability to suppress a strong but inappropriate response
++ inhibitory control
 - long-term semantic memory
 - object permanence
 - conservation of number
-= Inhibition is a core component of executive function, along with working memory and cognitive flexibility; it improves markedly between ages 3 and 6 and continues to develop into adolescence.
+= Inhibition is a core component of executive function, along with working memory and cognitive flexibility; it improves markedly between ages 3 and 6 and continues to develop into adolescence. In full: Inhibitory control, the ability to suppress a strong but inappropriate response.
 ~ The task demands suppressing the prepotent label, not retrieving stored knowledge, tracking hidden objects or judging quantities.
 
 ::D | Memory development | Order memory strategies
@@ -116,25 +116,25 @@ A 5-year-old can use rehearsal to remember a list when an adult tells him to, bu
 
 ::D | Memory development | Apply fuzzy-trace theory
 According to Brainerd and Reyna's fuzzy-trace theory, older children's memory advantage over younger children is largely due to their greater tendency to:
-+ encode and rely on the gist, or general meaning, of information rather than only verbatim details
++ encode and rely on the gist of information
 - remember every word and detail exactly as presented
 - use rehearsal for every item
 - store information only in sensory memory
-= Fuzzy-trace theory proposes two memory traces, verbatim and gist. Gist traces are more durable, and older children increasingly extract and use gist, which improves their memory and reasoning.
+= Fuzzy-trace theory proposes two memory traces, verbatim and gist. Gist traces are more durable, and older children increasingly extract and use gist, which improves their memory and reasoning. In full: Encode and rely on the gist, or general meaning, of information rather than only verbatim details.
 ~ Verbatim traces fade quickly; rehearsal alone does not define the theory; sensory memory holds information for only a moment.
 
 ::M | Memory development | Explain infantile amnesia
 Most adults recall few or no personal events from before about age 3. Explanations for this infantile (childhood) amnesia include:
-+ immaturity of brain regions such as the prefrontal cortex and hippocampus, and the lack of a well-developed self-concept and language
++ immaturity of brain regions such as the hippocampus
 - deliberate repression of traumatic early experiences in all children
 - the absence of any learning or memory in infancy
 - the fact that infants have no senses during the first years
-= Infants clearly learn and remember, but autobiographical memories from the earliest years are rarely retained, probably because of brain immaturity and because a sense of self and language for organizing experience are still developing.
+= Infants clearly learn and remember, but autobiographical memories from the earliest years are rarely retained, probably because of brain immaturity and because a sense of self and language for organizing experience are still developing. In full: Immaturity of brain regions such as the prefrontal cortex and hippocampus, and the lack of a well-developed self-concept and language.
 ~ Freud's repression account is not supported as a general explanation; infants learn and perceive from birth.
 
 ::M | Memory development | Evaluate children's suggestibility
 Research by Ceci and Bruck on children as eyewitnesses shows that:
-+ preschoolers are more susceptible than older children to suggestive questioning, especially when it is repeated by authoritative adults
++ preschoolers are more susceptible than older children to suggestive questioning
 - children of all ages are equally resistant to leading questions
 - young children never report events that did not occur
 - suggestibility cannot be influenced by interviewing techniques
@@ -179,7 +179,7 @@ When solving addition problems, a 6-year-old sometimes counts from one, sometime
 
 ::D | Neo-Piagetian theory | Identify Case's theory
 Robbie Case reinterpreted Piaget's stages in information-processing terms. According to Case, children move to higher levels of thinking mainly because:
-+ more efficient processing frees working-memory capacity, allowing schemes to be combined into central conceptual structures
++ more efficient processing frees working-memory capacity
 - adults directly teach them the next stage's logic
 - their vocabulary doubles at each stage
 - reinforcement of correct answers changes their stage

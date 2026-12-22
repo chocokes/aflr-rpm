@@ -4,7 +4,7 @@
 
 ::E | Base rate | Define the base rate in selection
 In personnel selection, the base rate refers to:
-+ the proportion of people who would succeed on the criterion if they were selected without using the test
++ the proportion of people who would succeed without using the test
 - the proportion of applicants who are hired
 - the test's validity coefficient
 - the number of items on the selection test
@@ -22,7 +22,7 @@ The selection ratio is:
 
 ::M | Taylor-Russell tables | Describe what Taylor-Russell tables estimate
 Taylor-Russell tables estimate:
-+ the expected proportion of selected people who will be successful, given the test's validity, the selection ratio and the base rate
++ the expected proportion of selected people who will be successful
 - the dollar value gained by using a test
 - the increase in average criterion performance of those selected
 - the reliability of selection decisions
@@ -31,7 +31,7 @@ Taylor-Russell tables estimate:
 
 ::M | Naylor-Shine tables | Distinguish Naylor-Shine from Taylor-Russell tables
 Taylor-Russell tables require a success/failure cutoff on the criterion. Naylor-Shine tables need no such cutoff and instead estimate:
-+ the increase in the average criterion performance (mean standard score) of those selected
++ the increase in average criterion performance of those selected
 - the proportion of selected people classified as successful
 - the monetary utility of a selection program
 - the extent of adverse impact against a protected group
@@ -40,7 +40,7 @@ Taylor-Russell tables require a success/failure cutoff on the criterion. Naylor-
 
 ::D | Utility analysis | Identify the Brogden-Cronbach-Gleser formula
 The Brogden-Cronbach-Gleser formula is used to estimate:
-+ the monetary gain from using a test for selection, considering validity, the dollar value of performance differences and testing costs
++ the monetary gain from using a test for selection
 - the minimum number of items needed for adequate reliability
 - the proportion of variance explained by a test
 - the point where two score distributions intersect
@@ -67,12 +67,12 @@ Other things being equal, a valid selection test adds the most to the overall ac
 
 ::E | Decision outcomes | Define a false positive in selection
 In a selection decision, a false positive occurs when a person:
-+ is selected because the test predicts success but then fails on the criterion
++ is selected by the test but then fails on the criterion
 - is rejected by the test but would have succeeded
 - is selected and succeeds as predicted
 - is rejected and would have failed as predicted
 = A false positive is a positive prediction that turns out wrong: the test says "will succeed," but the person does not.
-~ The second option is a false negative; the last two are correct decisions (true positive and true negative).
+~ Being rejected by the test although one would have succeeded is a false negative; being selected and succeeding, or being rejected and failing as predicted, are correct decisions (true positive and true negative).
 
 ::E | Decision outcomes | Define a false negative in selection
 Rejecting an applicant who would actually have performed well on the job is a:
@@ -90,7 +90,7 @@ In diagnostic testing, sensitivity refers to the:
 - proportion of positive test results that are correct
 - overall proportion of correct classifications
 = Sensitivity is the true-positive rate among people who actually have the condition.
-~ The second option is specificity; the third is positive predictive value; the fourth is the hit rate.
+~ Identifying people without the condition is specificity; the proportion of positive results that are correct is positive predictive value; the overall proportion of correct classifications is the hit rate.
 
 ::M | Diagnostic accuracy | Compute specificity
 A screening test correctly classifies 180 of 200 people who do NOT have a disorder as negative. Its specificity is:
@@ -112,7 +112,7 @@ A test classifies 100 applicants as follows: 40 true positives, 35 true negative
 
 ::D | Diagnostic accuracy | Explain the effect of a low base rate on predictive value
 When a disorder is rare in a population, even a test with high sensitivity and specificity will tend to have:
-+ a low positive predictive value, so many people who test positive do not have the disorder
++ a low positive predictive value
 - a very high positive predictive value
 - no false negatives at all
 - a sensitivity of exactly 1.00
@@ -126,11 +126,11 @@ Raising the cutoff score on a selection test will generally:
 - eliminate classification errors
 - have no effect on classification errors
 = A stricter cutoff admits fewer people who would fail but also rejects more people who would have succeeded.
-~ The second option describes lowering the cutoff; no cut score eliminates errors when validity is imperfect.
+~ Increasing false positives and reducing false negatives describes lowering the cutoff; no cut score eliminates errors when validity is imperfect.
 
 ::M | Cut scores | Describe the Angoff method
 In the Angoff method of setting cut scores, expert judges:
-+ estimate, for each item, the probability that a minimally competent examinee would answer it correctly
++ estimate how likely a minimally competent examinee is to pass each item
 - rank examinees from best to worst
 - place a bookmark in a booklet of items ordered by difficulty
 - compare the score distributions of known masters and nonmasters
@@ -139,16 +139,16 @@ In the Angoff method of setting cut scores, expert judges:
 
 ::M | Cut scores | Describe the bookmark method
 The bookmark method of setting cut scores asks judges to:
-+ review items ordered by difficulty from an IRT analysis and mark the point where a minimally competent examinee would no longer be likely to answer correctly
++ mark a point in a booklet of items ordered by difficulty
 - estimate an answer probability for every item independently
 - compare two groups of examinees known to differ in competence
 - choose a fixed percentage of examinees to pass
-= Judges work through an ordered item booklet; the bookmark location is translated into a cut score on the ability scale.
+= Judges work through an ordered item booklet; the bookmark location is translated into a cut score on the ability scale. In full: Review items ordered by difficulty from an IRT analysis and mark the point where a minimally competent examinee would no longer be likely to answer correctly.
 ~ Independent item probabilities describe Angoff; group comparison describes contrasting groups; a fixed pass percentage is a norm-referenced approach.
 
 ::M | Cut scores | Identify the known-groups method
 Setting a cut score where the score distributions of a group known to have mastered a skill and a group known not to have mastered it intersect is the:
-+ known-groups (contrasting groups) method
++ contrasting groups method
 - Angoff method
 - bookmark method
 - fixed-quota method
@@ -157,7 +157,7 @@ Setting a cut score where the score distributions of a group known to have maste
 
 ::E | Utility | Define test utility
 Test utility refers to:
-+ the practical value of using a test, including its costs and benefits in aiding decisions
++ the practical value of using a test in making decisions
 - the consistency of test scores
 - whether the test looks relevant to test takers
 - the average difficulty of the test items
@@ -166,7 +166,7 @@ Test utility refers to:
 
 ::D | Test bias | Define slope bias
 Test bias in the form of differential validity, or slope bias, exists when:
-+ the test's validity coefficient or regression slope for predicting the criterion differs between groups
++ the test's regression slope differs between groups
 - the groups have different mean test scores
 - the test is too difficult for most examinees
 - the test items are long and wordy
@@ -193,20 +193,20 @@ Which statement best reflects the psychometric view of test bias?
 
 ::M | Test bias | Describe differential item functioning
 Differential item functioning (DIF) analysis examines whether:
-+ examinees from different groups with the same level of the measured ability have different probabilities of answering an item correctly
++ examinees of equal ability from different groups differ in passing an item
 - groups differ in their average total test scores
 - items are too easy for the whole sample
 - the test's reliability differs between administrations
-= DIF compares groups matched on ability; an item showing DIF may be measuring something other than the intended construct for one group.
+= DIF compares groups matched on ability; an item showing DIF may be measuring something other than the intended construct for one group. In full: Examinees from different groups with the same level of the measured ability have different probabilities of answering an item correctly.
 ~ Mean total-score differences, overall item ease and reliability across administrations are different questions.
 
 ::M | Expectancy data | Describe an expectancy table
 An expectancy table shows:
-+ the likelihood that people scoring within particular score ranges will reach various levels of criterion performance
++ the likelihood of criterion success for each test score range
 - the difficulty index of each test item
 - age norms for converting raw scores
 - reliability coefficients for different samples
-= Expectancy tables present criterion outcomes, such as the percentage earning high grades, for each band of test scores.
+= Expectancy tables present criterion outcomes, such as the percentage earning high grades, for each band of test scores. In full: The likelihood that people scoring within particular score ranges will reach various levels of criterion performance.
 ~ Item difficulty, age norms and reliability tables are different kinds of reports.
 
 ::D | Validity coefficient | Recall typical magnitudes of validity coefficients
@@ -238,7 +238,7 @@ A new short depression screener is validated by correlating it with clinicians' 
 
 ::D | Internal structure | Identify homogeneity evidence for construct validity
 Correlating each item with the total test score and keeping only items that correlate substantially provides construct validity evidence of:
-+ homogeneity of the test's internal structure
++ homogeneity of the test
 - predictive validity
 - discriminant validity
 - test utility

@@ -16,7 +16,7 @@ The Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text R
 
 ::E | Classification systems | Identify the ICD
 The classification system used worldwide for health statistics, whose 11th revision took effect in 2022 and includes a chapter on mental, behavioural or neurodevelopmental disorders, is the:
-+ International Classification of Diseases (ICD), published by the World Health Organization
++ International Classification of Diseases (ICD), published by WHO
 - DSM-5-TR, published by the American Psychiatric Association
 - Research Domain Criteria (RDoC), published by NIMH
 - Minnesota Multiphasic Personality Inventory
@@ -88,7 +88,7 @@ To receive a diagnosis of major depressive disorder, a person needs at least fiv
 
 ::M | DSM-5-TR structure | Identify conditions for further study
 Internet gaming disorder appears in Section III of DSM-5-TR rather than among the official diagnoses in Section II. This placement means that:
-+ it is a proposed condition needing more research before it can be considered for official diagnosis
++ it needs more research before it can be an official diagnosis
 - it has been rejected as a mental disorder
 - it is the most common disorder in the manual
 - it can be diagnosed only by psychiatrists
@@ -106,7 +106,7 @@ A diagnosis of bipolar disorder helps clinicians anticipate that a client is lik
 
 ::M | Evaluating diagnosis | Interpret Rosenhan's study
 In Rosenhan's 1973 study "On Being Sane in Insane Places," pseudopatients who reported hearing voices were admitted to psychiatric hospitals and then behaved normally. Most were discharged with a diagnosis of schizophrenia "in remission." The study is usually cited to illustrate:
-+ the power of diagnostic labels to shape how staff interpret normal behavior
++ how diagnostic labels shape the way staff interpret behavior
 - the perfect reliability of psychiatric diagnosis
 - the effectiveness of antipsychotic medication
 - that schizophrenia is rare
@@ -115,7 +115,7 @@ In Rosenhan's 1973 study "On Being Sane in Insane Places," pseudopatients who re
 
 ::M | Behavioral assessment | Identify functional analysis
 A psychologist records what happens immediately before a child's tantrums (being told to stop playing), the tantrums themselves and what follows (the parent lets the child keep playing). This assessment approach is called:
-+ functional analysis (ABC analysis) of behavior
++ functional (ABC) analysis of behavior
 - projective assessment
 - neuropsychological testing
 - the mental status examination
@@ -160,11 +160,11 @@ A classification model built from statistical analyses of how symptoms co-occur 
 
 ::D | ICD-11 | Describe the ICD-11 approach to personality disorder
 ICD-11 replaced the separate categorical personality disorder types with:
-+ a single personality disorder diagnosis rated by severity (mild, moderate, severe), with optional trait domain qualifiers and a borderline pattern qualifier
++ a single personality disorder diagnosis rated by severity
 - a list of twenty new categorical personality types
 - the removal of personality disorders from the classification
 - a requirement that personality disorders be diagnosed only in children
-= ICD-11 rates the severity of personality dysfunction and allows qualifiers for negative affectivity, detachment, dissociality, disinhibition and anankastia; this dimensional approach resembles the DSM-5-TR Alternative Model in Section III.
+= ICD-11 rates the severity of personality dysfunction and allows qualifiers for negative affectivity, detachment, dissociality, disinhibition and anankastia; this dimensional approach resembles the DSM-5-TR Alternative Model in Section III. In full: A single personality disorder diagnosis rated by severity (mild, moderate, severe), with optional trait domain qualifiers and a borderline pattern qualifier.
 ~ ICD-11 reduced rather than multiplied categories, retained personality disorder and does not restrict it to children.
 
 ::D | DSM-5-TR structure | Distinguish "other specified" and "unspecified" diagnoses
@@ -178,9 +178,9 @@ In an emergency room, a clinician sees a patient with clear psychotic symptoms b
 
 ::D | Defining disorder | Apply the clinical significance criterion
 A woman checks twice that her door is locked before leaving home, takes less than a minute to do so, and reports no distress. She does not receive a diagnosis of obsessive-compulsive disorder mainly because:
-+ most DSM-5-TR diagnoses require that symptoms cause clinically significant distress or impairment, or be time-consuming
++ the checking is not distressing, impairing or time-consuming
 - checking behavior is never a symptom of any disorder
 - OCD is diagnosed only in children
 - she has not been given a projective test
-= The clinical significance threshold helps distinguish normal habits and variations from disorders; OCD requires obsessions or compulsions that are time-consuming (for example, more than an hour a day) or cause distress or impairment.
+= The clinical significance threshold helps distinguish normal habits and variations from disorders; OCD requires obsessions or compulsions that are time-consuming (for example, more than an hour a day) or cause distress or impairment. In full: Most DSM-5-TR diagnoses require that symptoms cause clinically significant distress or impairment, or be time-consuming.
 ~ Checking can be a compulsion when excessive; OCD is diagnosed at any age; projective tests are not required for diagnosis.

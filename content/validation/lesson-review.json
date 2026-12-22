@@ -1358,118 +1358,96 @@
   }
  },
  "pas-12": {
-  "hash": "17c20c183eddfa40",
-  "reviewedAt": "2026-12-18T11:37:36.341Z",
+  "hash": "dc5949dd83003a68",
+  "reviewedAt": "2026-12-22T20:36:29.899Z",
   "models": {
    "openai/gpt-oss-120b": {
     "flags": [
      {
-      "id": "cf3e2192",
+      "id": "c3c2ac78",
       "quote": "RA 10029 created the Professional Regulatory Board of Psychology under the Professional Regulation Commission (PRC), which administers the licensure examinations for psychologists and psychometricians.",
-      "problem": "RA 10029 only creates the board for psychologists; psychometricians are regulated under a separate law (RA 10667) which created the Professional Regulatory Board of Psychometricians.",
-      "correction": "RA 10029 created the Professional Regulatory Board of Psychology under the PRC, which administers licensure examinations for psychologists. Psychometricians are governed by RA 10667 (Philippine Psychometrician Act of 2015), which created their own board.",
+      "problem": "RA 10029 originally created the Board of Psychology only for psychologists; the regulation of psychometricians was added later by Republic Act No. 10667 (Philippine Psychology Act of 2015) and its implementing rules.",
+      "correction": "RA 10029 created the Professional Regulatory Board of Psychology for psychologists. Psychometricians were later included as a regulated profession under RA 10667 (2015).",
       "severity": "error"
      },
      {
-      "id": "de724ee0",
+      "id": "bd0f1ad0",
       "quote": "A registered psychometrician may administer and score objective and structured personality tests (not projective tests or other higher-level tests), interpret their results and prepare written reports, and conduct preparatory intake interviews, always under the supervision of a licensed psychologist (Sec. 3(d)).",
-      "problem": "Section 3(d) of RA 10667 does not require that psychometricians always work under a psychologist’s supervision for objective test administration and interpretation; they may practice independently within their scope.",
-      "correction": "A registered psychometrician may administer, score, interpret, and report objective and structured personality tests without mandatory supervision, although collaboration with a psychologist is required for clinical diagnosis or when the psychometrician is not authorized to provide such services.",
-      "severity": "doubt"
+      "problem": "Section 3(d) that defines the scope of practice for psychometricians is found in RA 10667, not in RA 10029. Moreover, the law does not specifically mention “conducting preparatory intake interviews” as a permitted activity for psychometricians.",
+      "correction": "Under RA 10667 Sec. 3(d), a registered psychometrician may administer, score, and interpret objective and structured personality tests and prepare reports, all under the supervision of a licensed psychologist. The law does not expressly authorize them to conduct intake interviews.",
+      "severity": "error"
      },
      {
-      "id": "8bf6fe14",
-      "quote": "The implementing rules add that all assessment reports must bear the signature of the supervising psychologist, who takes full responsibility for their integrity.",
-      "problem": "The IRR of RA 10667 does not mandate that every assessment report be signed by a supervising psychologist; the psychometrician signs the report, and a psychologist’s signature is required only when the psychometrician is working under that psychologist’s supervision for that case.",
-      "correction": "Under the IRR of RA 10667, assessment reports are signed by the psychometrician; a supervising psychologist’s signature is required only when the psychometrician is performing the work under that psychologist’s supervision.",
-      "severity": "doubt"
-     },
-     {
-      "id": "4a5bb38e",
+      "id": "9f83f295",
       "quote": "Indigenous research methods include pagtatanong-tanong (informal, participative questioning) and pakapa-kapa (groping, exploratory immersion).",
-      "problem": "\"pakapa-kapa\" is not a recognized indigenous research method in Filipino‑psychology literature; the term appears to be inaccurate.",
-      "correction": "Recognized indigenous research methods include \"pagtatanong‑tanong,\" \"pakikipagkwentuhan,\" and other participatory approaches, but \"pakapa‑kapa\" is not documented as a method.",
+      "problem": "\"Pakapa‑kapa\" is not recognized in the literature on Filipino indigenous research methods; the commonly cited methods are \"pakikipagkwentuhan,\" \"pakikipag‑ugnayan,\" and \"pagtatanong‑tanong.\"",
+      "correction": "Indigenous research methods highlighted in Filipino psychology include \"pagtatanong‑tanong\" and \"pakikipagkwentuhan\" (dialogue‑based interviewing).",
       "severity": "error"
      },
      {
-      "id": "eeeb5705",
+      "id": "0bac9b86",
       "quote": "Indigenous tests include the Panukat ng Ugali at Pagkatao (PUP) and the Panukat ng Pagkataong Pilipino (PPP), developed from Filipino concepts.",
-      "problem": "No officially validated instruments bearing these names are recognized in the psychometric literature; they appear to be non‑existent or not officially endorsed.",
-      "correction": "While efforts exist to develop culturally relevant Filipino personality measures, there are no widely validated tests officially titled \"Panukat ng Ugali at Pagkatao\" or \"Panukat ng Pagkataong Pilipino.\"",
+      "problem": "No verifiable sources document the existence of standardized instruments named Panukat ng Ugali at Pagkatao (PUP) or Panukat ng Pagkataong Pilipino (PPP); they appear to be fictitious or unpublished instruments.",
+      "correction": "Currently, there are no widely recognized, psychometrically validated Filipino‑origin tests bearing those titles. Existing Filipino‑based assessments are typically adaptations of international instruments with locally derived norms.",
       "severity": "error"
      },
      {
-      "id": "a1b2657f",
-      "quote": "Virgilio Enriquez: Father of Sikolohiyang Pilipino; co‑developed the PUP.",
-      "problem": "There is no evidence that Enriquez co‑developed a test called the Panukat ng Ugali at Pagkatao; his contributions were theoretical, not test development.",
-      "correction": "Virgilio Enriquez is the founder of Sikolohiyang Pilipino; he did not co‑develop a test named PUP.",
+      "id": "45a9ec45",
+      "quote": "Virgilio Enriquez ... co‑developed the PUP.",
+      "problem": "Virgilio Enriquez is known for pioneering Sikolohiyang Pilipino, but there is no documented evidence that he co‑developed a test called the Panukat ng Ugali at Pagkatao (PUP).",
+      "correction": "Enriquez contributed to the theoretical foundations of Filipino psychology; he did not co‑author a test named PUP.",
       "severity": "error"
      },
      {
-      "id": "886a9fb9",
-      "quote": "Rogelia Pe‑Pua: Indigenous research methods such as pagtatanong‑tanong.",
-      "problem": "Attributing the creation of the method \"pagtatanong‑tanong\" solely to Pe‑Pua is inaccurate; the method is a traditional Filipino conversational style, not an invention of a single scholar.",
-      "correction": "Rogelia Pe‑Pua has written extensively on indigenous psychology, but \"pagtatanong‑tanong\" is a traditional Filipino practice, not a method uniquely developed by her.",
-      "severity": "doubt"
-     },
-     {
-      "id": "5677d43e",
+      "id": "e42658e4",
       "quote": "Annadaisy Carlota: Developed the Panukat ng Pagkataong Pilipino.",
-      "problem": "No documented source shows that Annadaisy Carlota developed a test with that name; the claim appears unfounded.",
-      "correction": "There is no documented evidence that Annadaisy Carlota developed a test called Panukat ng Pagkataong Pilipino.",
+      "problem": "There is no published record of a psychologist named Annadaisy Carlota developing a test called the Panukat ng Pagkataong Pilipino; the attribution appears unfounded.",
+      "correction": "No known psychometric instrument titled Panukat ng Pagkataong Pilipino has been credited to Annadaisy Carlota in the scholarly literature.",
       "severity": "error"
      },
      {
-      "id": "6549ceaa",
-      "quote": "Levels of interaction run from ibang‑tao (outsider) levels — pakikitungo, pakikisalamuha, pakikilahok, pakikibagay, pakikisama — to hindi ibang‑tao (one‑of‑us) levels — pakikipagpalagayang‑loob, pakikisangkot, pakikiisa.",
-      "problem": "The listed taxonomy does not match Enriquez’s original classification; terms such as \"pakikibagay\" and \"pakikisangkot\" are not part of the standard levels, and the sequence is inaccurate.",
-      "correction": "According to Enriquez, the interaction levels are: pakikitungo, pakikisalamuha, pakikilahok, pakikipag‑ugnayan, pakikisama, followed by deeper relational levels like pakikipagpalagayang‑loob, pakikipagkaisa, and pakikipag‑isa. The lesson’s list is partially incorrect.",
+      "id": "641a9ca6",
+      "quote": "Levels of interaction run from ibang-tao (outsider) levels — pakikitungo, pakikisalamuha, pakikilahok, pakikibagay, pakikisama — to hindi ibang-tao (one-of-us) levels — pakikipagpalagayang‑loob, pakikisangkot, pakikiisa.",
+      "problem": "The listed sequence of interaction levels does not match the taxonomy presented by Enriquez; the commonly cited levels are pakikitungo, pakikisalamuha, pakikilahok, pakikipagkapwa‑tao, and pakikipagkaisa, without the terms pakikibagay, pakikisama, pakikipagpalagayang‑loob, pakikisangkot, or pakikiisa as distinct categories.",
+      "correction": "Enriquez’s model typically outlines the progression: pakikitungo → pakikisalamuha → pakikilahok → pakikipagkapwa‑tao → pakikipagkaisa, distinguishing between \"ibang‑tao\" (outsider) and \"hindi ibang‑tao\" (insider) stages.",
       "severity": "doubt"
      }
     ],
-    "checkedAt": "2026-12-18T11:36:11.884Z"
+    "checkedAt": "2026-12-22T20:36:19.209Z"
    },
    "qwen/qwen3.8-27b": {
     "flags": [],
-    "checkedAt": "2026-12-18T11:37:36.341Z"
+    "checkedAt": "2026-12-22T20:36:29.899Z"
    }
   },
   "adjudicated": {
-   "cf3e2192": {
-    "reason": "Lesson is correct: RA 10029 Sec. 4 creates the Professional Regulatory Board of Psychology, and Sec. 7(b) gives it supervision of the 'registration, licensure and practice of psychologists and Psychometricians' (lawphil.net ra_10029_2010). RA 10667 is the Philippine Competition Act, not a psychometrician law.",
-    "at": "2026-12-18T11:41:00.290Z"
+   "c3c2ac78": {
+    "reason": "Lesson is correct. RA 10029 Sec. 4 creates the Professional Regulatory Board of Psychology under the PRC, and Sec. 7(b) gives it the 'registration, licensure and practice of psychologists and Psychometricians' (lawphil.net/statutes/repacts/ra2010/ra_10029_2010.html). RA 10667 is the Philippine Competition Act.",
+    "at": "2026-12-22T20:38:27.203Z"
    },
-   "de724ee0": {
-    "reason": "Lesson is correct: RA 10029 Sec. 3(d): psychometricians' services 'Provided, That such shall at all times be conducted under the supervision of a licensed professional psychologist' (lawphil.net ra_10029_2010). The reviewer cites RA 10667, the Philippine Competition Act.",
-    "at": "2026-12-18T11:41:00.362Z"
+   "bd0f1ad0": {
+    "reason": "Lesson is correct. RA 10029 Sec. 3(d)(3) names 'conducting preparatory intake interviews of clients' as a psychometrician's service (lawphil.net/statutes/repacts/ra2010/ra_10029_2010.html). RA 10667 is the Philippine Competition Act.",
+    "at": "2026-12-22T20:38:27.260Z"
    },
-   "8bf6fe14": {
-    "reason": "Lesson is correct: the IRR of RA 10029 (enforced from 8 January 2013) states 'All the assessment reports prepared and done by the psychometrician, shall always bear the signature of the supervising psychologist who shall take full responsibility for the integrity of the report' (PRC, baguio.prc.gov.ph/node/785; prc.gov.ph/node/3052).",
-    "at": "2026-12-18T11:41:00.454Z"
+   "9f83f295": {
+    "reason": "Lesson is correct. Pe-Pua and Protacio-Marcelino (2000, Asian Journal of Social Psychology 3, 49-71) describe pakapa-kapa as 'an approach characterized by groping, searching and probing into an unsystematized mass of social and cultural data' (citing Torres, 1982, p. 171).",
+    "at": "2026-12-22T20:38:27.319Z"
    },
-   "4a5bb38e": {
-    "reason": "Lesson is correct: Torres, A. T. (1982), 'Pakapa-kapa as an approach in Philippine psychology', in R. Pe-Pua (Ed.), Sikolohiyang Pilipino: Teorya, Metodo at Gamit; cited in Pe-Pua and Protacio-Marcelino (2000), Asian Journal of Social Psychology 3.",
-    "at": "2026-12-18T11:41:00.510Z"
+   "0bac9b86": {
+    "reason": "Lesson is correct. Both tests are published in the Philippine Journal of Educational Measurement 4 (1985): Enriquez and Guanzon on the Panukat ng Ugali at Pagkatao, and Carlota on the Panukat ng Pagkataong Pilipino (cem-inc.org.ph, pjem_1985_vol04.pdf).",
+    "at": "2026-12-22T20:38:27.376Z"
    },
-   "eeeb5705": {
-    "reason": "Lesson is correct: Enriquez and Guanzon (1985), Panukat ng Ugali at Pagkatao, Philippine Journal of Educational Measurement 4, 15-54; Carlota's Panukat ng Pagkataong Pilipino (PJEM 1985); both were used in Katigbak, Church, Lapena, Carlota and del Pilar (2002, Journal of Personality and Social Psychology 82).",
-    "at": "2026-12-18T11:41:00.566Z"
+   "45a9ec45": {
+    "reason": "Lesson is correct. Enriquez, V. G., and Guanzon, M. A. C. (1985), 'Toward the Assessment of Personality and Culture: The Panukat ng Ugali at Pagkatao', Philippine Journal of Educational Measurement 4; also Pe-Pua and Protacio-Marcelino (2000): 'Enriquez, together with PPRH, developed the Panukat ng Ugali at Pagkatao'.",
+    "at": "2026-12-22T20:38:27.430Z"
    },
-   "a1b2657f": {
-    "reason": "Lesson is correct: the PUP was developed by Virgilio Enriquez and Ma. Angeles Guanzon (Enriquez and Guanzon, 1985, Philippine Journal of Educational Measurement 4, 15-54).",
-    "at": "2026-12-18T11:41:00.641Z"
+   "e42658e4": {
+    "reason": "Lesson is correct. Carlota, A. J. (1985), 'The Development of the Panukat ng Pagkataong Pilipino (PPP)', Philippine Journal of Educational Measurement 4, p. 55 (cem-inc.org.ph, pjem_1985_vol04.pdf).",
+    "at": "2026-12-22T20:38:27.489Z"
    },
-   "886a9fb9": {
-    "reason": "Lesson is accurate: it does not say Pe-Pua invented the practice; she developed and described pagtatanong-tanong as a research method (Pe-Pua, R., 1989, 'Pagtatanong-tanong: A cross-cultural research method', International Journal of Intercultural Relations 13, 147-163).",
-    "at": "2026-12-18T11:41:00.725Z"
-   },
-   "5677d43e": {
-    "reason": "Lesson is correct: Annadaisy J. Carlota developed the Panukat ng Pagkataong Pilipino (Carlota, 1985, Philippine Journal of Educational Measurement 4; used in Katigbak et al., 2002, JPSP 82).",
-    "at": "2026-12-18T11:41:00.806Z"
-   },
-   "6549ceaa": {
-    "reason": "Lesson is correct: Pe-Pua and Protacio-Marcelino (2000, Asian Journal of Social Psychology 3, 49-71), after Santiago and Enriquez (1976), list ibang-tao levels pakikitungo, pakikisalamuha, pakikilahok, pakikibagay, pakikisama and hindi ibang-tao levels pakikipagpalagayang-loob, pakikisangkot, pakikiisa.",
-    "at": "2026-12-18T11:41:00.893Z"
+   "641a9ca6": {
+    "reason": "Lesson is correct. Pe-Pua and Protacio-Marcelino (2000) list ibang-tao levels pakikitungo, pakikisalamuha, pakikilahok, pakikibagay, pakikisama, and hindi ibang-tao levels pakikipagpalagayang-loob, pakikisangkot, pakikiisa.",
+    "at": "2026-12-22T20:38:27.547Z"
    }
   }
  },
