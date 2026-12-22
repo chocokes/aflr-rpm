@@ -6,6 +6,8 @@
   // The launch screen's minimum time (10 s first launch, 5 s after) would slow every test down; tests that check the launch
   // screen itself keep the real minimum with REAL_LAUNCH (helpers.ts), which this never overrides.
   if (!('__aflrLaunchMinMs' in window)) window.__aflrLaunchMinMs = 0;
+  // No welcome greeting unless the test asks for it with GREETING (helpers.ts).
+  if (!('__aflrNoGreeting' in window)) window.__aflrNoGreeting = true;
   class U { constructor(text) { this.text = text; this.rate = 1; this.pitch = 1; this.volume = 1; this.lang = 'en-US'; this.voice = null; } }
   const synth = {
     speaking: false, pending: false, paused: false, _cur: null, _timers: [], log: [], utterances: [],

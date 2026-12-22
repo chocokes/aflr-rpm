@@ -20,7 +20,7 @@ const SIZES = [
   { name: 'Windows desktop', width: 1920, height: 1080, mobile: false },
 ];
 
-const PAGES = ['/', '/subjects', '/subjects/assessment', '/lessons/pas-02', '/exams', '/flashcards', '/himmel', '/weakness', '/analytics', '/planner', '/notes', '/import', '/reports', '/review', '/settings', '/help'];
+const PAGES = ['/', '/subjects', '/subjects/assessment', '/lessons/pas-02', '/exams', '/flashcards', '/himmel', '/weakness', '/analytics', '/achievements', '/planner', '/notes', '/import', '/reports', '/review', '/settings', '/help'];
 
 test.describe('responsive layout', () => {
   test.skip(({ isMobile }) => isMobile, 'sizes are emulated explicitly below');

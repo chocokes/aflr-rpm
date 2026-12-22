@@ -6,7 +6,7 @@ import { PERSONA } from '../../src/ai/persona';
  * The AI tutor is HIMMEL everywhere a user can see or hear it. The only "Kyle" allowed on screen
  * is the creator: "Kyle Pontipedra", and the official name-origin story, which speaks of him.
  */
-const PAGES = ['/', '/subjects', '/subjects/assessment', '/lessons/pas-02', '/exams', '/flashcards', '/himmel', '/weakness', '/analytics', '/planner', '/notes', '/import', '/reports', '/review', '/settings', '/help'];
+const PAGES = ['/', '/subjects', '/subjects/assessment', '/lessons/pas-02', '/exams', '/flashcards', '/himmel', '/weakness', '/analytics', '/achievements', '/planner', '/notes', '/import', '/reports', '/review', '/settings', '/help'];
 
 /** On-screen text with the creator's name removed: what is left must not mention KYLE/Kyle. */
 const leftoverKyle = (text: string) =>

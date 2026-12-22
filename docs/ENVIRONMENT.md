@@ -17,6 +17,8 @@ Netlify: **Site configuration → Environment variables → Add a variable**. Gi
 
 For local development, copy `.env.example` to `.env` (git-ignored). `npm run dev` serves the app only; to run the functions locally use the Netlify CLI (`netlify dev`), which reads `.env`.
 
+The learning features (Readiness Score, Smart Flashcards, planner, XP, Weakness Analysis, greeting) need **no new variables**: HIMMEL's explanations use the same `/api/ai` gateway.
+
 After changing a variable, redeploy (Deploys → Trigger deploy) so the functions pick it up.
 
 ## AI gateway (`/api/ai`)

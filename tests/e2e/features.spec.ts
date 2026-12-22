@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { rows, takeExam, type Attempt, type Item } from './db';
 import { expect, test } from './fixtures';
@@ -414,4 +415,79 @@ test('no challenges anywhere, and reset clears the learning records but keeps ca
   for (const t of ['xpEvents', 'badges', 'readiness', 'flashcardReviews', 'analyses']) expect(await rows(page, t), t).toEqual([]);
   expect((await mistakes(page)).length).toBe(n);
   await expect(page.getByTestId('xp-total')).toHaveText('0');
+});
+
+/* ---------------- Offline, backup ---------------- */
+
+test('offline after the first visit: greeting, score, plan, cards, achievements and explanation all work', async ({ page, context }) => {
+  await withHistory(page);
+  await page.waitForFunction(async () => !!(await navigator.serviceWorker.ready).active, null, { timeout: 60_000 });
+  await page.reload();
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30_000 });
+  await page.addInitScript(GREETING);
+  await context.setOffline(true);
+  await page.goto('/');
+  await expect(page.getByTestId('greeting-text')).toContainText('Anne');
+  await page.getByRole('button', { name: 'Close the welcome' }).click();
+  await expect(page.getByTestId('readiness-score')).toBeVisible();
+
+  await page.goto('/planner');
+  await page.getByRole('button', { name: 'Make my plan' }).first().click();
+  await page.getByRole('dialog').getByRole('button', { name: /plan/i }).last().click();
+  await expect.poll(async () => (await rows<Plan>(page, 'planner')).length).toBeGreaterThan(5);
+
+  await page.goto('/flashcards');
+  await page.getByTestId('cards-earlier').getByRole('button', { name: /^Make/ }).click();
+  await expect.poll(async () => (await mistakes(page)).length).toBeGreaterThan(5);
+  await page.goto('/flashcards?source=mistake');
+  await page.getByRole('button', { name: 'Show answer' }).click();
+  await page.getByRole('button', { name: /^Good/ }).click();
+  await expect.poll(async () => (await rows(page, 'flashcardReviews')).length).toBe(1);
+
+  await page.goto('/achievements');
+  await expect(page.locator('[data-badge="first-exam"]')).toHaveAttribute('data-earned', 'yes');
+  await page.goto('/weakness');
+  await page.getByRole('button', { name: 'Ask Himmel to Explain My Weaknesses' }).click();
+  await expect(page.getByTestId('weakness-explanation').locator('section')).toHaveCount(6);
+});
+
+test('a backup carries the new records: after losing everything, a restore brings them all back', async ({ page }) => {
+  await withHistory(page);
+  await page.goto('/flashcards');
+  await page.getByTestId('cards-earlier').getByRole('button', { name: /^Make/ }).click();
+  await expect.poll(async () => (await mistakes(page)).length).toBeGreaterThan(5);
+  await page.goto('/flashcards?source=mistake');
+  await page.getByRole('button', { name: 'Show answer' }).click();
+  await page.getByRole('button', { name: /^Good/ }).click();
+  await expect.poll(async () => (await rows(page, 'flashcardReviews')).length).toBe(1);
+  await page.goto('/weakness');
+  await page.getByRole('button', { name: 'Ask Himmel to Explain My Weaknesses' }).click();
+  await expect.poll(async () => (await rows(page, 'analyses')).length).toBe(1);
+  await page.waitForTimeout(1500); // XP for the review
+
+  const TABLES = ['attempts', 'flashcards', 'flashcardReviews', 'readiness', 'xpEvents', 'badges', 'analyses', 'questionStats', 'studyLog'];
+  const all = async () => { const out: Record<string, unknown[]> = {}; for (const t of TABLES) out[t] = await rows(page, t); return out; };
+  const before = await all();
+  for (const t of TABLES) expect(before[t].length, t).toBeGreaterThan(0);
+
+  await page.goto('/settings#backup');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download backup' }).click()]);
+  const file = readFileSync((await download.path())!);
+  await page.getByRole('button', { name: 'Reset study progress' }).click();
+  await page.getByRole('dialog', { name: 'Reset study progress?' }).getByRole('button', { name: 'Reset progress' }).click();
+  await expect(page.getByText('Progress reset.')).toBeVisible();
+  await expect.poll(async () => (await rows(page, 'xpEvents')).length).toBe(0);
+  expect(await rows(page, 'flashcardReviews')).toHaveLength(0);
+
+  await page.getByLabel('Choose backup file').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: file });
+  const restore = page.getByRole('dialog', { name: 'Restore backup' });
+  await expect(restore.getByText('Integrity check passed.')).toBeVisible();
+  await restore.getByRole('button', { name: /Merge into my/ }).click();
+  await expect(page.getByText('Backup restored.')).toBeVisible();
+  await page.waitForTimeout(1500);
+  const after = await all();
+  const key = (r: unknown) => { const x = r as Record<string, string>; return (x.kind && x.minutes != null ? `${x.date} ${x.kind} ${x.minutes}` : undefined) ?? x.id ?? x.key ?? x.questionId ?? x.date; };
+  for (const t of TABLES) expect(after[t].map(key).sort(), t).toEqual(before[t].map(key).sort());
+  const xp = (r: unknown[]) => (r as { amount: number }[]).reduce((n, e) => n + e.amount, 0);
+  expect(xp(after.xpEvents), 'XP is not paid twice').toBe(xp(before.xpEvents));
 });

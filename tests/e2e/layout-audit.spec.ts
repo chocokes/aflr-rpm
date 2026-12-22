@@ -1,7 +1,8 @@
 import type { Browser, Page } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from './fixtures';
-import { MOCK_SPEECH, skipOnboarding } from './helpers';
+import { GREETING, MOCK_SPEECH, skipOnboarding } from './helpers';
+import { seedHistory, TYPICAL } from './seed';
 
 /**
  * Looks at every screen at the sizes of real phones, foldables, tablets, laptops and monitors and
@@ -98,11 +99,54 @@ for (const [group, { touch, sizes }] of Object.entries(DEVICES)) {
       await a.look('walkthrough', { hitTest: false });
       await page.getByTestId('tour-skip').click();
       await page.getByTestId('walkthrough').waitFor({ state: 'detached' });
-      for (const path of ['/', '/subjects', '/subjects/assessment', '/lessons/pas-02', '/exams', '/flashcards', '/weakness', '/analytics', '/planner', '/notes', '/import', '/reports', '/review', '/settings', '/help', '/no-such-page']) {
+      for (const path of ['/', '/subjects', '/subjects/assessment', '/lessons/pas-02', '/exams', '/flashcards', '/weakness', '/analytics', '/achievements', '/planner', '/notes', '/import', '/reports', '/review', '/settings', '/help', '/no-such-page']) {
         await page.goto(path);
         await ready(page);
         await a.look(path);
       }
+      await page.context().close();
+      a.done();
+    });
+
+    test('with a study history: greeting, readiness, plan, cards, statistics, explanation', async ({ browser }) => {
+      const page = await start(browser, touch, sizes[0]);
+      const a = auditor(page);
+      await page.goto('/');
+      await skipOnboarding(page);
+      await seedHistory(page, TYPICAL);
+      await page.goto('/');
+      await expect(page.getByTestId('toast')).toBeVisible(); // the badges earned by the history, said once
+      await page.addInitScript(GREETING);
+      await page.goto('/');
+      await expect(page.getByTestId('welcome-greeting')).toBeVisible();
+      await expect(page.getByTestId('readiness-score')).toBeVisible();
+      await a.look('dashboard with greeting');
+      await page.getByRole('button', { name: 'Close the welcome' }).click();
+      await a.look('dashboard');
+      await page.getByRole('button', { name: 'How it works' }).click();
+      await a.look('how readiness works', { hitTest: false });
+      await page.keyboard.press('Escape');
+      const go = async (path: string) => { await page.goto(path); await ready(page); const close = page.getByRole('button', { name: 'Close the welcome' }); if (await close.isVisible()) await close.click(); };
+      await go('/planner');
+      await page.getByRole('button', { name: 'Make my plan' }).first().click();
+      await a.look('plan preferences', { hitTest: false });
+      await page.getByRole('dialog').getByRole('button', { name: /plan/i }).last().click();
+      await expect(page.getByRole('dialog')).toBeHidden();
+      await page.getByRole('button', { name: 'Next week' }).click();
+      await a.look('planner with a plan');
+      await go('/flashcards');
+      await page.getByTestId('cards-earlier').getByRole('button', { name: /^Make/ }).click();
+      await expect(page.getByTestId('cards-earlier')).toBeHidden();
+      await go('/flashcards?source=mistake');
+      await page.getByRole('button', { name: 'Show answer' }).click();
+      await a.look('flashcard, answer');
+      await page.getByRole('tab', { name: /^Browse/ }).click();
+      await a.look('flashcards, browse');
+      await go('/weakness');
+      await page.getByRole('button', { name: 'Ask Himmel to Explain My Weaknesses' }).click();
+      await expect(page.getByTestId('weakness-explanation').locator('section')).toHaveCount(6);
+      await a.look('weakness, explained');
+      for (const path of ['/achievements', '/analytics']) { await go(path); await a.look(`${path} with history`); }
       await page.context().close();
       a.done();
     });

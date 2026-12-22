@@ -82,7 +82,7 @@ test('Local AI Only: nothing is sent to any server, and it does not pretend to h
   await expect(last(page)).toContainText('Local AI Only is on, but no offline model is installed yet.');
   await page.goto('/flashcards');
   await page.getByRole('tab', { name: 'Create' }).click();
-  await page.getByLabel('Topic').fill('Types of reliability');
+  await page.getByRole('textbox', { name: 'Topic' }).fill('Types of reliability');
   await page.getByRole('button', { name: 'Generate cards' }).click();
   await expect(page.getByTestId('toast')).toContainText('Local AI Only is on');
   expect(api.filter((u) => !u.endsWith('/status')), 'no prompt left the device').toEqual([]);

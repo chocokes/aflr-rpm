@@ -24,13 +24,13 @@ export function analysisFacts(a: WeaknessAnalysis, next: Recommendation[]): stri
     `Answers counted: ${a.answered} (blank answers are not counted). Scored exams: ${a.exams}. Overall: ${a.percent}% correct.`,
     a.subjects.length ? `Subjects, weakest first: ${a.subjects.map((s) => `${s.name} ${s.percent}% (${s.correct} of ${s.total})`).join('; ')}.` : 'No subject has enough answers to be judged yet.',
     a.untested.length ? `Not enough answers to judge: ${a.untested.map((s) => SUBJECT_MAP[s].name).join(', ')}.` : '',
-    a.weakTopics.length ? `Weakest topics: ${a.weakTopics.slice(0, 5).map((t) => `${t.topic} ${t.percent}% (${t.correct} of ${t.total})`).join('; ')}.` : 'No topic with enough answers is below 75%.',
+    a.weakTopics.length ? `Weakest topics: ${a.weakTopics.slice(0, 5).map((t) => `${t.topic} ${t.percent}% (${t.correct} of ${t.total}, ${SUBJECT_MAP[t.subject].name})`).join('; ')}.` : 'No topic with enough answers is below 75%.',
     a.concepts.length ? `Concepts missed most often: ${a.concepts.slice(0, 5).map((c) => `${c.concept} (${c.wrong} wrong of ${c.total})`).join('; ')}.` : '',
     a.repeated.length ? `Questions missed two or more times: ${a.repeated.length}.` : '',
     a.openMistakes ? `Questions still wrong at the last try: ${a.openMistakes}.` : '',
-    a.strongSubjects.length || a.strongTopics.length ? `Strengths: ${[...a.strongSubjects.map((s) => `${s.name} ${s.percent}%`), ...a.strongTopics.slice(0, 4).map((t) => `${t.topic} ${t.percent}%`)].join('; ')}.` : 'No subject or topic is at 75% yet.',
-    a.trend ? `Trend: earlier half of the answers ${a.trend.earlier}% correct, later half ${a.trend.later}% (${a.trend.direction === 'steady' ? 'about the same' : `${Math.abs(a.trend.change)} points ${a.trend.direction}`}).` : 'Trend: not enough answers yet to tell.',
-    ...Object.entries(a.subjectTrends).filter(([, t]) => t!.direction !== 'steady').map(([s, t]) => `${SUBJECT_MAP[s as SubjectId].name} trend: ${t!.earlier}% to ${t!.later}%.`),
+    a.strongSubjects.length || a.strongTopics.length ? `Strengths: ${[...a.strongSubjects.map((s) => `${s.name} ${s.percent}%`), ...a.strongTopics.slice(0, 4).map((t) => `${t.topic} ${t.percent}% (a topic in ${SUBJECT_MAP[t.subject].name})`)].join('; ')}.` : 'No subject or topic is at 75% yet.',
+    a.trend ? `Trend over time, across exam sessions: older answers ${a.trend.earlier}% correct, most recent answers ${a.trend.later}% (${a.trend.direction === 'steady' ? 'about the same' : `${Math.abs(a.trend.change)} points ${a.trend.direction}`}).` : 'Trend: not enough answers yet to tell.',
+    ...Object.entries(a.subjectTrends).filter(([, t]) => t!.direction !== 'steady').map(([s, t]) => `${SUBJECT_MAP[s as SubjectId].name} over time: ${t!.earlier}% in older answers, ${t!.later}% in recent ones.`),
     `Next steps the app offers: ${next.map((r) => r.title).join('; ')}.`,
   ];
   return lines.filter(Boolean).join('\n');
@@ -39,7 +39,7 @@ export function analysisFacts(a: WeaknessAnalysis, next: Recommendation[]): stri
 const LANGUAGE: Record<TutorLanguage, string> = {
   en: 'Write in simple, warm English.',
   fil: 'Write in natural Filipino, keeping psychology terms and topic names in English.',
-  taglish: 'Write in natural Taglish (a friendly mix of English and Filipino), keeping psychology terms and topic names in English.',
+  taglish: 'Write in natural Taglish: Filipino sentences with English terms mixed in, the way Filipino students talk (for example: "Kailangan mo pa ng practice sa Reliability, 45% pa lang ito."). Do not write full sentences in plain English. Keep psychology terms and topic names in English.',
 };
 
 export function explainMessages(facts: string, opts: { name: string; language: TutorLanguage; firstLook: boolean; local: boolean; identity: string }) {
@@ -53,7 +53,7 @@ ${facts}
 
 Write to ${opts.name || 'the student'} as "you". Return exactly this JSON, each value ${opts.local ? '1 to 2 short sentences' : '2 to 4 sentences'} of plain text:
 {"weaknesses":"the subjects and topics that need work, with their percentages","why":"possible reasons, clearly as possibilities (may, might), never as a judgement of the student","strengths":"what is going well","trend":"whether results are rising, falling or steady","next":"what to study next, using the app's next steps","encouragement":"a short, kind closing line"}
-${opts.firstLook ? 'There are still few answers, so call this a first look.' : ''} Do not promise a passing result and do not describe the student's ability or personality.`,
+${opts.firstLook ? 'There are still few answers, so call this a first look.' : ''} Write every value in the language asked for above. ${LANGUAGE[opts.language]} Do not promise a passing result and do not describe the student's ability or personality.`,
     },
   ];
 }

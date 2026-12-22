@@ -11,7 +11,8 @@ import { analyzeWeakness, answerTrend, hasNewData } from './weakness';
 import { badgeProgress, levelFor, xpForLevel, xpFrom } from './xp';
 import { cardFromQuestion, cardsFromExam, relatedCards, withQuestion } from './cards';
 import { recommend } from './recommend';
-import { buildPlan, planBasis, planStatus } from './plan';
+import { adaptPlan, buildPlan, PLAN_META_KEY, planBasis, planStatus } from './plan';
+import { db } from '@/db/db';
 import { composeGreeting, greetingFacts, partOfDay } from './greeting';
 import { acceptSection, analysisFacts, localSections, mergeSections } from './explain';
 import { activeDatesFrom, longestStreak } from '@/lib/analytics';
@@ -326,6 +327,37 @@ describe('recommendations and plan', () => {
     const it0 = (over: Partial<PlannerItem>): PlannerItem => ({ id: 'x', date: '2026-06-14', title: '', kind: 'study', done: false, createdAt: '', ...over });
     const s = (o: Partial<PlannerItem>) => planStatus(it0(o), '2026-06-15');
     expect([s({}), s({ done: true }), s({ skipped: true }), s({ date: '2026-06-15' }), s({ kind: 'rest' })]).toEqual(['overdue', 'done', 'skipped', 'pending', 'rest']);
+  });
+});
+
+describe('adapting a saved plan', () => {
+  const o = { minutesPerDay: 60, restWeekday: 0, sessionMinutes: 25 };
+  const weakIn = (s: SubjectId) => learning([exam(1, mixed(0, 20), (_i, q) => q.subject !== s)]);
+  const saved = async () => (await db.planner.toArray()).sort((a, b) => a.id.localeCompare(b.id));
+  beforeEach(async () => { await db.planner.clear(); await db.meta.clear(); });
+
+  it('keeps a plan from before the update, then changes only untouched future items when results change', async () => {
+    const before = weakIn('abnormal');
+    await db.planner.bulkPut(buildPlan(before, { ...o, days: 7, startDate: NOW }));
+    const [mine, done, moved] = [
+      { id: 'mine', date: localDate(addDays(NOW, 2)), title: 'My own task', kind: 'custom', done: false, minutes: 30, origin: 'user' },
+      { id: 'done', date: localDate(addDays(NOW, 1)), title: 'Finished', kind: 'review', done: true, minutes: 20, origin: 'auto' },
+      { id: 'moved', date: localDate(addDays(NOW, 3)), title: 'Moved', kind: 'review', done: false, minutes: 20, origin: 'auto', movedFrom: localDate(NOW) },
+    ] as unknown as PlannerItem[];
+    await db.planner.bulkPut([mine, done, moved]);
+    const first = await saved();
+    expect(await adaptPlan({ ...before, planner: first }, o)).toBeNull();
+    expect(await saved()).toEqual(first);
+    expect(await db.meta.get(PLAN_META_KEY)).toBeTruthy();
+    // Same results again: nothing to do.
+    expect(await adaptPlan({ ...before, planner: first }, o)).toBeNull();
+    expect(await saved()).toEqual(first);
+
+    const meta = await adaptPlan({ ...weakIn('industrial'), planner: first }, o);
+    expect(meta?.why).toBeTruthy();
+    const after = await saved();
+    expect(after).toEqual(expect.arrayContaining([mine, done, moved, ...first.filter((it) => it.date <= localDate(NOW))]));
+    expect(after).not.toEqual(first);
   });
 });
 

@@ -7,7 +7,7 @@ Honest status as of this release. Each item says what is missing, why, and what 
 | Blocker | Effect | What closes it |
 |---|---|---|
 | **No real-device testing.** No iPhone, iPad, Android phone or Windows PC was available to the build environment. The owner's screenshot from one Android phone (Chrome) shows the live chat, Groq and the 3D HIMMEL working; the rest of the checklist has not been run on it. | iOS, iPadOS, Android and Windows are **not** marked as passed. Layout was checked at 12 screen sizes in desktop Chromium emulation only. | Run [the device checklist](TESTING_REPORT.md#real-devices) on each device and record the results. |
-| **Gemini not tested live.** The build environment's Gemini credential is sent as an OAuth `Authorization` header, which Google rejects for API keys (HTTP 401). | The Gemini code path is covered by unit tests with recorded responses, not by a live call. | The live site reports a Gemini key is set; ask HIMMEL a question there with Groq disabled, or fix the build environment's credential (header `x-goog-api-key`). |
+| **Gemini does not answer.** On the live site Google rejects the configured key: `/api/ai` with Gemini returns 502 `AUTH_ERROR` (checked 2026-12-22). The build environment's own Gemini key is refused too (`API_KEY_SERVICE_BLOCKED`). | When Groq is unavailable, HIMMEL skips Gemini and goes to the next provider or the offline model. The Gemini code is covered by unit tests only. | The owner enables the Generative Language API for that key, or creates a new Gemini key, sets it as `GEMINI_API_KEY` on Netlify and redeploys. |
 | **"Other provider" not tested live.** None was configured. | Same: unit tests only. | Configure `OTHER_AI_*` and test. |
 | **Cloud voice not heard or measured live.** Groq's text-to-speech model (`canopylabs/orpheus-v1-english`) still answers `model_terms_required` until the account admin accepts its terms. Which of its voices are male comes from the provider's documentation, not from a measurement. | HIMMEL uses the device's built-in voice (works offline). | Accept the model terms in the Groq console, run `node scripts/voice-check.mjs --groq austin daniel troy`, pick the voice you like among those measured in the male range, set `GROQ_TTS_VOICE` on Netlify, and listen to the preview in Settings. |
 | **Device voices can't be measured.** Browsers play device speech outside the page, so the app cannot check its pitch. Voices are described by what their makers list (Microsoft, Apple, Google), and a voice nobody lists is shown as "gender not listed". | Voices listed as male are chosen first; voices listed as female, child or novelty voices are never chosen automatically; every voice has a Preview. | Listen to the preview on each device. |
@@ -49,6 +49,14 @@ Honest status as of this release. Each item says what is missing, why, and what 
 - **Lessons:** 47 lessons. All 47 have been fact-checked by two independent reviewer models from other vendors, and every flag they raised was either fixed in the lesson (and the lesson re-checked) or answered with a cited source (status AI_GENERATED; details in the Lessons section of the [QC report](QC_REPORT.md)). The reviewers were often wrong, so each flag was checked by hand against textbooks, the DSM-5-TR and Philippine law, but no named human expert has reviewed the lessons as a whole: none is VERIFIED.
 - **Exam coverage** follows the publicly available PRC subject weights (20/20/20/40) and the RA 10029 passing rule. The PRC can change the coverage; check the latest Table of Specifications.
 - No official PRC questions or answer keys are included, by design.
+
+## Learning features
+
+- **The Readiness Score is not validated.** Its weights and levels are this app's design choices ([formula](LEARNING_FEATURES.md#rpm-readiness-score)); they were never compared with real board exam results.
+- **Reminders appear only while the app is open.** There is no server that knows the plan, so a closed app cannot notify.
+- **The greeting's voice may need a tap.** Browsers block sound before the first tap, most often on phones; **Enable sound** is then shown. The text always appears.
+- **HIMMEL's explanations** can still be worded poorly. Every number in them is checked against the calculated results, but the possible reasons he gives are only suggestions.
+- **Smart Flashcards from imported reviewers** are as correct as the reviewer's own answer key.
 
 ## Architecture
 

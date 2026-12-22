@@ -279,12 +279,17 @@ export async function adaptPlan(data: LearningData, opts: Omit<PlanOptions, 'day
     if (!auto.length) return null;
     const prev = (await db.meta.get(PLAN_META_KEY))?.value as PlanMeta | undefined;
     if (prev?.basis === basis) return null;
+    if (!prev) {
+      // A plan from before the planner adapted: keep it as it is, and adjust it when results next change.
+      await db.meta.put({ key: PLAN_META_KEY, value: { basis, updatedAt: data.now.toISOString(), why: 'Made from your results so far.' } satisfies PlanMeta });
+      return null;
+    }
     const last = auto.reduce((m, it) => (it.date > m ? it.date : m), today);
     const start = addDays(parseLocalDate(today), 1);
     const taken = new Map<string, number>();
     for (const it of planner) if (!isAdjustable(it, today) && it.date > today && !it.skipped) taken.set(it.date, (taken.get(it.date) ?? 0) + (it.minutes ?? 0));
     const fresh = buildPlan(data, { ...opts, days: daysBetween(start, parseLocalDate(last)) + 1, startDate: start, taken });
-    const meta: PlanMeta = { basis, updatedAt: data.now.toISOString(), why: prev ? whyChanged(prev.basis, basis, data) : 'Matched to your latest results.' };
+    const meta: PlanMeta = { basis, updatedAt: data.now.toISOString(), why: whyChanged(prev.basis, basis, data) };
     await db.planner.bulkDelete(auto.map((it) => it.id));
     await db.planner.bulkPut(fresh);
     await db.meta.put({ key: PLAN_META_KEY, value: meta });

@@ -169,7 +169,7 @@ test('flashcards: create, edit, bookmark, move, filter by deck, keyboard, delete
   await expect(page.getByText('Card added')).toBeVisible();
 
   await tab(/Browse/).click();
-  await page.getByPlaceholder('Search cards…').fill('Cronbach alpha');
+  await page.getByPlaceholder(/^Search questions, answers/).fill('Cronbach alpha');
   const mine = page.locator('.glass').filter({ has: page.getByRole('button', { name: 'Edit card' }) }).last();
   await mine.getByRole('button', { name: 'Edit card' }).click();
   const dialog = page.getByRole('dialog', { name: 'Edit card' });
@@ -185,10 +185,11 @@ test('flashcards: create, edit, bookmark, move, filter by deck, keyboard, delete
   await expect(page.getByText('Cronbach alpha')).toBeVisible();
   await page.goto('/flashcards');
   await tab(/Browse/).click();
-  await page.getByRole('checkbox', { name: /Bookmarked only \(1\)/ }).check();
+  await page.getByLabel('Status').selectOption('bookmarked');
   await expect(page.getByRole('button', { name: 'Edit card' })).toHaveCount(1);
 
   // Previous/next look at cards without rating them.
+  await page.getByRole('button', { name: 'Clear filters' }).click();
   await tab(/Review/).click();
   const front = page.locator('.flip-face').first();
   const one = await front.innerText();
@@ -198,8 +199,9 @@ test('flashcards: create, edit, bookmark, move, filter by deck, keyboard, delete
   await expect(front).toHaveText(one, { useInnerText: true });
   await expect(page.getByText('0 reviewed')).toBeVisible();
 
-  // The deck picker changes the cards under review.
-  await page.getByLabel('Deck').selectOption('abnormal');
+  // The subject filter changes the cards under review.
+  const filters = page.locator('[aria-label="Filter cards"]');
+  await filters.getByLabel(/^Subject/).selectOption('abnormal');
   const due = (await rows<{ subject?: string; due: string }>(page, 'flashcards')).filter((c) => c.subject === 'abnormal').length;
   await expect(page.getByText(`${due} left in this session`)).toBeVisible();
   await expect(front).toContainText('Abnormal');
@@ -213,9 +215,9 @@ test('flashcards: create, edit, bookmark, move, filter by deck, keyboard, delete
   await expect(page.getByText('1 reviewed')).toBeVisible();
   await expect.poll(async () => (await rows<{ kind: string; questions?: number }>(page, 'studyLog')).find((l) => l.kind === 'flashcards')?.questions).toBe(1);
 
-  await page.getByLabel('Deck').selectOption('all');
+  await filters.getByLabel(/^Subject/).selectOption('all');
   await tab(/Browse/).click();
-  await page.getByPlaceholder('Search cards…').fill('Cronbach alpha');
+  await page.getByPlaceholder(/^Search questions, answers/).fill('Cronbach alpha');
   await mine.getByRole('button', { name: 'Delete card' }).click();
   await page.getByRole('dialog', { name: 'Delete this card?' }).getByRole('button', { name: 'Delete' }).click();
   await expect(page.getByRole('button', { name: 'Edit card' })).toHaveCount(0);
@@ -298,7 +300,7 @@ test('profile, exam date, language and goals are kept; numbers can be retyped', 
   await page.keyboard.press('Backspace'); await page.keyboard.press('Backspace');
   await page.keyboard.type('30');
   await expect(goal).toHaveValue('30');
-  await page.locator('select').filter({ has: page.locator('option[value="taglish"]') }).selectOption('fil');
+  await page.getByLabel(/^HIMMEL's language/).selectOption('fil');
   await expect.poll(async () => (await rows<{ dailyGoalQuestions: number; language: string }>(page, 'settings'))[0]).toMatchObject({ dailyGoalQuestions: 30, language: 'fil' });
   await page.goto('/');
   await expect(page.getByText(/Good (morning|afternoon|evening), Tess/)).toBeVisible();

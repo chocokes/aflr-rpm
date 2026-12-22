@@ -14,10 +14,14 @@ It is a progressive web app (PWA). One codebase runs in the browser on iPhone, i
 | **Lessons** | 47 lessons across the four subjects, each showing its review status. |
 | **Examinations** | 9 modes: Random, Sequential, Subject, Topic, Reviewer Import, Weakness-Based, Difficult Questions, Custom, and Full Mock Board (PRC subject weights). Timer, autosave and resume, practice feedback, results with explanations. |
 | **Reviewer Import Examination** | Exams built only from the questions you saved from your own reviewers (one or several), exactly as saved: same wording, choices in their original order, answer key and explanation. Scored exams use only answer keys you verified; questions with unverified keys are available only as unscored practice, clearly marked and never counted. Works offline, no AI. |
-| **Flashcards** | Spaced repetition (SM-2), glossary decks, your own cards, and AI-drafted cards (labelled). |
+| **Smart Flashcards** | Wrong exam answers become cards automatically (question, right answer, your answer, explanation), without duplicates. Spaced repetition (SM-2) with Again/Hard/Good/Easy, filters, search, notes, bookmarks and review history. Also glossary decks, your own cards and AI-drafted cards (labelled). |
+| **RPm Readiness Score** | 0–100% with a level, change since last week and month, strongest and weakest subject, and the next step. Calculated on the device by a [published formula](docs/LEARNING_FEATURES.md#rpm-readiness-score); not a prediction of passing. |
 | **HIMMEL** | AI tutor in English, Filipino or Taglish. It searches the app's lessons and questions first and lists its sources. Optional voice with subtitles and a 3D avatar. |
 | **Reviewer import** | PDF, DOCX, PPTX, TXT and images, with on-device OCR (Tesseract). Finds questions, summarizes, and makes flashcards. Imported text is treated as untrusted data. |
-| **Planner, analytics, weakness analysis** | Study plan to exam day, progress by subject and topic, and the weakest areas. |
+| **My Study Planner** | Daily and weekly plan to exam day that adapts to results. Complete, skip, reschedule, edit; overdue tasks are offered again. |
+| **Statistics and Weakness Analysis** | Progress by subject and topic, weak concepts, repeated mistakes and trends, with HIMMEL's explanation of the calculated results. |
+| **Achievements** | XP, levels, eight badges, streaks and a study calendar, all from real study records. No challenges. |
+| **HIMMEL's welcome** | One greeting each time the app is opened, by name and based on real progress; can be muted or turned off. |
 | **Notes and bookmarks, PDF reports** | Notes on any lesson or question; printable progress and exam reports. |
 | **Backup and restore** | Export or import everything as a file (optionally encrypted), with backup reminders. |
 

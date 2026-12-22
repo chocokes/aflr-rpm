@@ -21,7 +21,7 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Suite | Result |
 |---|---|
 | Type-check (`tsc -b`) | Pass |
-| Unit and integration (`npm test`, Vitest) | **39 files, 340 tests passing** (1 file of opt-in live tests skipped) |
+| Unit and integration (`npm test`, Vitest) | **42 files, 414 tests passing** (1 file of opt-in live tests skipped) |
 | End-to-end (`npm run test:e2e`, Playwright) | All 266 tests run on 2026-12-22 with HIMMEL's new 3D model: the launch-screen group alone (its timing is measured), then three groups at the same time. **142 passed, 4 failed, 120 skipped** (skipped tests are the phone-only or desktop-only variants of a test, and the opt-in live tests). The 4 failures were one race in `responsive.spec` itself (see the bug table); with the test corrected, all 12 of its size checks pass. An earlier run on the same day, stopped part-way, had 2 failures: the chat pull-down bug, now fixed (see the bug table), and one launch-screen timing check that was running beside other tests and passed when run alone. |
 | Offline AI end-to-end (opt-in, real 363 MB model download) | **1 passed** in an earlier release. Not rerun for the full-screen chat: its last check now reads HIMMEL's status from the chat header (the top bar is hidden there). |
 | Production build (`npm run build`) | Pass. Content: 1,500 valid questions, 1,491 exam-ready, 0 structural errors. |
@@ -31,6 +31,19 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Live AI gateway → Gemini | **Blocked** (see AI testing) |
 | Real devices (iPhone, iPad, Android, Windows) | **Not tested** by checklist. One screenshot from the owner's Android phone found a layout bug (see the bug table). |
 | Deployed site | <https://aflr.netlify.app>: checked from outside, see [The live site](#the-live-site). Installing it as an app was **not tested**. |
+
+## Learning features (Readiness, Smart Flashcards, planner, XP, Weakness Analysis, greeting)
+
+| What | How | Result |
+|---|---|---|
+| Formulas and rules | `src/lib/learning/learning.test.ts`, `src/ai/progress.test.ts`, `db.test` | Pass |
+| All features in the browser, desktop and phone | `features.spec`: 15 tests on each | Pass (30 of 30) |
+| Offline (network off after the first visit) | `features.spec`: greeting, score, new plan, cards, a review, achievements, explanation | Pass |
+| Backup → reset → restore of the new tables | `features.spec`: same records, XP not paid twice | Pass |
+| Upgrade from the previous release in the same browser profile | The previous production build with 6 exams, a note, a plan and flashcards; then this build through the app's own **Update** button; every table compared row by row | Pass, database 2 → 3. The first run replaced the old untouched plan items; fixed so an existing plan is kept (unit test added). |
+| Explanation by the real AI | The gateway code with a real Groq key (`gpt-oss-120b`) in English, Filipino and Taglish | Pass: 18 of 18 parts passed the number check. Found and fixed: Taglish came back in English; "later half" was read as one exam. |
+| Layout | `layout-audit.spec`: every screen with and without a study history, 46 sizes | Pass, 0 defects |
+| Contrast | Rendered pixels behind every text, dark and light at 390 px, dark at 1366 px, 8 screens | Pass. The samples the tool listed were checked by eye: text sliding under the header, and chart tick marks, not text. |
 
 ## Functional testing
 

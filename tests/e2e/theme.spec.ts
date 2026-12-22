@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { openApp, skipOnboarding } from './helpers';
 
-const PAGES = ['/', '/subjects', '/subjects/assessment', '/lessons/pas-02', '/exams', '/flashcards', '/weakness', '/analytics', '/planner', '/notes', '/import', '/reports', '/review', '/himmel', '/settings', '/help'];
+const PAGES = ['/', '/subjects', '/subjects/assessment', '/lessons/pas-02', '/exams', '/flashcards', '/weakness', '/analytics', '/achievements', '/planner', '/notes', '/import', '/reports', '/review', '/himmel', '/settings', '/help'];
 const isDark = () => document.documentElement.classList.contains('dark');
 
 for (const [choice, os] of [['Light', 'dark'], ['Dark', 'light']] as const) {
