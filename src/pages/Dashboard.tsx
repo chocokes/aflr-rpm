@@ -7,7 +7,7 @@ import { db } from '@/db/db';
 import { useApp } from '@/state/AppState';
 import { APP, dashboardHeadline } from '@/db/defaults';
 import { SUBJECTS } from '@/data/subjects';
-import { Card, IconOrb, KyleAvatar, ProgressBar, Stat, useToast, type Tone } from '@/components/ui';
+import { Card, IconOrb, ProgressBar, Stat, useToast, type Tone } from '@/components/ui';
 import { ReadinessCard } from '@/components/ReadinessCard';
 import { useGreetingVisible } from '@/components/WelcomeGreeting';
 import { HimmelAvatar3D } from '@/kyle/avatar/HimmelAvatar3D';
@@ -39,12 +39,13 @@ function greeting() {
 
 export default function Dashboard() {
   const { profile, settings } = useApp();
-  const showHeroAvatar = useMediaQuery('(min-width: 640px)');
+  const greetingShown = useGreetingVisible();
+  // While HIMMEL welcomes the examinee above, he is not shown (and does not greet) twice.
+  const showHeroAvatar = useMediaQuery('(min-width: 640px)') && !greetingShown;
   const navigate = useNavigate();
   const toast = useToast();
   const today = localDate();
 
-  const greetingShown = useGreetingVisible();
   const data = useLearning();
   if (!data) return null;
   const { log, lessons, stats, scored } = data;
@@ -79,11 +80,11 @@ export default function Dashboard() {
           {showHeroAvatar && (
             <div className="relative shrink-0 self-start md:self-center">
               <div className="absolute -inset-3 rounded-full bg-[radial-gradient(circle,rgba(120,110,255,0.55),transparent_70%)] blur-md" aria-hidden />
-              <div className="relative">{greetingShown ? <KyleAvatar size={92} /> : <HimmelAvatar3D size={92} expression="friendly" debugId="dashboard" />}</div>
+              <div className="relative"><HimmelAvatar3D size={92} expression="friendly" debugId="dashboard" /></div>
             </div>
           )}
           <div className="min-w-0 flex-1">
-            <div className="text-sm font-medium text-muted">{greeting()}, {profile.nickname || 'there'} 👋</div>
+            {!greetingShown && <div className="text-sm font-medium text-muted">{greeting()}, {profile.nickname || 'there'} 👋</div>}
             <h1 className="mt-1 font-display text-[clamp(1.25rem,0.9rem+2vw,2.35rem)] font-extrabold leading-tight tracking-tight text-gradient break-words">
               {dashboardHeadline(profile.fullName)}
             </h1>
@@ -246,7 +247,7 @@ function LevelLine({ streak }: { streak: number }) {
         <Link to="/achievements" className="link-tap text-sm font-semibold text-accent hover:underline">Achievements</Link>
       </div>
       <ProgressBar value={level.percent} label={`Progress to level ${level.level + 1}`} />
-      <p className="mt-2 flex items-center gap-1.5 text-sm text-muted"><Sparkles size={15} className="shrink-0 text-accent" aria-hidden /> {level.title} · {level.toNext} XP to level {level.level + 1}{streak > 1 ? ` · ${streak}-day streak` : ''}</p>
+      <p className="mt-2 flex items-center gap-1.5 text-sm text-muted"><Sparkles size={15} className="shrink-0 text-accent" aria-hidden /> {level.title} · {level.toNext} XP to level {level.level + 1}{streak > 1 ? ` · ${streak}\u2011day streak` : ''}</p>
     </Card>
   );
 }

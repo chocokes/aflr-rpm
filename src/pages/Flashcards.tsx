@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, CircleAlert, Clock, History, Layers, ListChecks, Pencil, Plus, RotateCcw, Search, Sparkles, Trash2 } from 'lucide-react';
+import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, CircleAlert, Clock, History, Layers, ListChecks, Pencil, Plus, RotateCcw, Search, SlidersHorizontal, Sparkles, Trash2 } from 'lucide-react';
 import { db } from '@/db/db';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
 import { Card, Dialog, EmptyState, KyleAvatar, PageHeader, Spinner, Stat, Tabs, useConfirm, useToast } from '@/components/ui';
@@ -47,6 +47,7 @@ export default function Flashcards() {
   const [params] = useSearchParams();
   const toast = useToast();
   const [tab, setTab] = useState<Tab>('review');
+  const [showFilters, setShowFilters] = useState(false); // phones only; larger screens always show them
   const [filters, setFilters] = useState<Filters>(() => ({
     subject: SUBJECTS.some((s) => s.id === params.get('subject')) ? (params.get('subject') as SubjectId) : 'all', topic: params.get('topic') ?? '', difficulty: 'all',
     source: (['mistake', 'glossary', 'custom', 'ai'] as const).find((x) => x === params.get('source')) ?? 'all', show: 'all',
@@ -92,7 +93,8 @@ export default function Flashcards() {
         <Stat label="Learned" value={scoped.filter((c) => c.reps >= 2).length} hint="Reviewed well 2+ times" icon={<Sparkles size={18} />} tone="success" />
       </div>
       <Card className="mb-4" aria-label="Filter cards">
-        <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-5">
+        <button className="btn btn-sm w-full sm:hidden" aria-expanded={showFilters} aria-controls="card-filters" onClick={() => setShowFilters((v) => !v)}><SlidersHorizontal size={15} /> {filtered ? 'Filters (on)' : 'Filters'}</button>
+        <div id="card-filters" className={cx('grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid lg:grid-cols-5', showFilters ? 'mt-3 grid sm:mt-0' : 'hidden')}>
           <label><span className="label">Subject</span><select className="select" value={filters.subject} onChange={(e) => set({ subject: e.target.value as Filters['subject'], topic: '' })}><option value="all">All subjects</option>{SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
           <label><span className="label">Topic</span><select className="select" value={filters.topic} disabled={filters.subject === 'all'} onChange={(e) => set({ topic: e.target.value })}><option value="">{filters.subject === 'all' ? 'Choose a subject first' : 'All topics'}</option>{topics.map((t) => <option key={t} value={t}>{t}</option>)}</select></label>
           <label><span className="label">Difficulty</span><select className="select" value={filters.difficulty} onChange={(e) => set({ difficulty: e.target.value as Filters['difficulty'] })}><option value="all">Any difficulty</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="difficult">Difficult</option></select></label>

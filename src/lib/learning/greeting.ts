@@ -75,7 +75,9 @@ export function greetingFacts(data: LearningData, profile: Pick<Profile, 'examDa
     else {
       const weak = Object.entries(exam.result!.bySubject).sort((a, b) => a[1]!.percent - b[1]!.percent)[0]?.[0] as keyof typeof SUBJECT_MAP | undefined;
       const name = weak ? SUBJECT_MAP[weak].name : 'the hard parts';
-      if (headlineScore(exam) < exam.config.passingPercent) out.push({ topic: 'hard-exam', line: { en: `Your last exam was a tough one, and that is how we learn what to review. Let's look at ${name} together.`, taglish: `Medyo mahirap ang last exam mo, pero okay lang. Doon natin nalalaman ang dapat i-review. Balikan natin ang ${name}.`, fil: `Mahirap ang huli mong pagsusulit, pero ayos lang. Doon natin nalalaman ang dapat balikan. Magsimula tayo sa ${name}.` } });
+      const short = exam.config.passingPercent - headlineScore(exam);
+      if (short > 0 && short <= 10) out.push({ topic: 'hard-exam', line: { en: `You scored ${score} on your last practice exam, and ${exam.config.passingPercent}% is close. A little more ${name} will help.`, taglish: `${score} ang score mo sa last practice exam, malapit na sa ${exam.config.passingPercent}%. Konting ${name} pa.`, fil: `${score} ang nakuha mo sa huli mong pagsusulit, malapit na sa ${exam.config.passingPercent}%. Kaunting ${name} pa.` } });
+      else if (short > 10) out.push({ topic: 'hard-exam', line: { en: `Your last exam was a tough one, and that is how we learn what to review. Let's look at ${name} together.`, taglish: `Medyo mahirap ang last exam mo, pero okay lang. Doon natin nalalaman ang dapat i-review. Balikan natin ang ${name}.`, fil: `Mahirap ang huli mong pagsusulit, pero ayos lang. Doon natin nalalaman ang dapat balikan. Magsimula tayo sa ${name}.` } });
     }
   }
 

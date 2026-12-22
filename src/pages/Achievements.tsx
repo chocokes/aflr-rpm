@@ -64,7 +64,7 @@ export default function Achievements() {
                   </div>
                   <p className="text-xs text-muted">{b.how}</p>
                   {got ? <p className="mt-auto text-xs font-semibold text-success">Earned {formatDate(got.earnedAt)}{got.detail ? ` · ${got.detail}` : ''}</p>
-                    : <div className="mt-auto"><ProgressBar value={pct(b.value, b.target)} label={b.name} /><div className="mt-1 text-xs text-muted">{b.value} of {b.target} {b.unit}</div></div>}
+                    : <div className="mt-auto"><ProgressBar value={pct(b.value, b.target)} label={b.name} /><div className="mt-1 text-xs text-muted">{b.unit.startsWith('%') ? `${b.value}% of ${b.target}${b.unit}` : `${b.value} of ${b.target} ${b.unit}`}</div></div>}
                 </li>
               );
             })}
@@ -112,11 +112,11 @@ function StudyCalendar({ active, minutes, today }: { active: Set<string>; minute
   const strength = (d: string) => (!active.has(d) ? 0 : (minutes.get(d) ?? 0) >= 60 ? 40 : (minutes.get(d) ?? 0) >= 20 ? 26 : 14);
   return (
     <Card className="lg:col-span-2" data-testid="study-calendar">
-      <div className="mb-3 flex items-center justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-2">
         <h2 className="section-title">Study calendar</h2>
-        <div className="flex items-center gap-1">
+        <div className="-mr-2 flex items-center">
           <button className="btn btn-sm btn-ghost btn-icon" aria-label="Previous month" onClick={() => step(-1)}><ChevronLeft size={18} /></button>
-          <span className="min-w-24 text-center text-sm font-semibold" aria-live="polite">{formatDate(first.toISOString(), { month: 'long', year: 'numeric' })}</span>
+          <span className="min-w-28 whitespace-nowrap text-center text-sm font-semibold" aria-live="polite">{formatDate(first.toISOString(), { month: 'long', year: 'numeric' })}</span>
           <button className="btn btn-sm btn-ghost btn-icon" aria-label="Next month" disabled={month >= today.slice(0, 7)} onClick={() => step(1)}><ChevronRight size={18} /></button>
         </div>
       </div>

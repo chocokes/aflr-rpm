@@ -3,17 +3,20 @@ import { Link, useLocation } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { HardDriveDownload, X } from 'lucide-react';
 import { db } from '@/db/db';
+import { useGreetingVisible } from '@/components/WelcomeGreeting';
 import { useApp } from '@/state/AppState';
 
 /** Browser storage can be evicted; nudge the user to export a backup regularly. */
 export function BackupReminder() {
+  // One notice at a time: this one waits until HIMMEL's welcome is closed.
+  const greetingShown = useGreetingVisible();
   const { settings } = useApp();
   const [hidden, setHidden] = useState(() => sessionStorage.getItem('aflr-backup-nag') === '1');
   const { pathname } = useLocation();
   // Only nag once there is real progress worth saving, never in the middle of an exam, and not over
   // HIMMEL's full-screen chat, where it would push the message box off a phone's screen.
   const activity = useLiveQuery(async () => (await db.attempts.where('status').equals('submitted').count()) + (await db.notes.count()), [], 0);
-  if (hidden || !activity || pathname.startsWith('/exams/take') || pathname.startsWith('/himmel')) return null;
+  if (greetingShown || hidden || !activity || pathname.startsWith('/exams/take') || pathname.startsWith('/himmel')) return null;
   const last = settings.lastBackupAt ? new Date(settings.lastBackupAt).getTime() : 0;
   const due = Date.now() - last > settings.backupReminderDays * 86_400_000;
   if (!due) return null;

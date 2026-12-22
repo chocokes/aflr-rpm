@@ -41,7 +41,7 @@ export default function Weakness() {
 
   return (
     <>
-      <PageHeader eyebrow="Based on your real results" title="Weakness Analysis" subtitle={`From ${answered} answers in ${scored.length} scored ${scored.length === 1 ? 'exam' : 'exams'} on this device. Questions left blank are not counted as wrong.`}
+      <PageHeader eyebrow="Based on your real results" title="Weakness Analysis" subtitle={`From ${answered} answers in ${scored.length} scored ${scored.length === 1 ? 'exam' : 'exams'}. Blank answers are not counted as wrong.`}
         actions={<>
           <button className="btn" disabled={starting} onClick={() => start({ type: 'mistakes', count: 20 })}><RotateCcw size={16} /> Missed questions</button>
           <button className="btn btn-primary" disabled={starting} onClick={() => start({ type: 'exam', mode: 'weakness', count: 30 })}><Target size={16} /> Weakness-based exam</button>
@@ -49,6 +49,7 @@ export default function Weakness() {
       <StatsNav />
       <WeaknessExplanation data={data} analysis={analysis} answered={answered} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-4">
         <Card>
           <h2 className="section-title mb-3">Subjects, weakest first</h2>
           <ul className="flex flex-col gap-3">
@@ -70,6 +71,22 @@ export default function Weakness() {
                   : <><Minus className="shrink-0 text-muted" size={18} /><span>Steady: <b>{trend.earlier}%</b> earlier and <b>{trend.later}%</b> lately.</span></>}
           </div>
         </Card>
+        {analysis && (analysis.strongSubjects.length > 0 || analysis.strongTopics.length > 0) && (
+          <Card>
+            <h2 className="section-title mb-2">Strengths</h2>
+            <div className="flex flex-wrap gap-2">
+              {analysis.strongSubjects.map((s) => <span key={s.subject} className="chip chip-wrap chip-success">{s.name} · {s.percent}%</span>)}
+              {analysis.strongTopics.map((t) => <span key={t.subject + t.topic} className="chip chip-wrap chip-success">{t.topic} · {t.percent}%</span>)}
+            </div>
+          </Card>
+        )}
+        {analysis && analysis.concepts.length > 0 && (
+          <Card>
+            <h2 className="section-title mb-2">Concepts you miss most</h2>
+            <div className="flex flex-wrap gap-2">{analysis.concepts.map((c) => <span key={c.topic + c.concept} className="chip chip-wrap chip-warning">{c.concept} · {c.wrong} wrong of {c.total}</span>)}</div>
+          </Card>
+        )}
+        </div>
         <Card>
           <h2 className="section-title mb-3">Weak topics</h2>
           {weak.length === 0 ? <p className="text-sm text-muted">No topic with {MIN_TOPIC_ANSWERS} or more answers is below 75%. Keep going!</p> : (
@@ -103,12 +120,6 @@ export default function Weakness() {
             ))}
           </ul>
         </Card>
-        {analysis && analysis.concepts.length > 0 && (
-          <Card className="lg:col-span-2">
-            <h2 className="section-title mb-2">Concepts you miss most</h2>
-            <div className="flex flex-wrap gap-2">{analysis.concepts.map((c) => <span key={c.topic + c.concept} className="chip chip-wrap chip-warning">{c.concept} · {c.wrong} wrong of {c.total}</span>)}</div>
-          </Card>
-        )}
         <Card className="lg:col-span-2">
           <h2 className="section-title mb-3 flex items-center gap-2"><AlertTriangle size={18} className="text-warning" /> Repeated mistakes</h2>
           {mistakes.length === 0 ? <p className="text-sm text-muted">No question has been missed twice yet.</p> : (
@@ -127,15 +138,6 @@ export default function Weakness() {
             </ul>
           )}
         </Card>
-        {analysis && (analysis.strongSubjects.length > 0 || analysis.strongTopics.length > 0) && (
-          <Card className="lg:col-span-2">
-            <h2 className="section-title mb-2">Strengths</h2>
-            <div className="flex flex-wrap gap-2">
-              {analysis.strongSubjects.map((s) => <span key={s.subject} className="chip chip-wrap chip-success">{s.name} · {s.percent}%</span>)}
-              {analysis.strongTopics.map((t) => <span key={t.subject + t.topic} className="chip chip-wrap chip-success">{t.topic} · {t.percent}%</span>)}
-            </div>
-          </Card>
-        )}
       </div>
     </>
   );

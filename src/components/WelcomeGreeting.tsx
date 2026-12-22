@@ -118,19 +118,19 @@ function GreetingCard({ greeting, onClose }: { greeting: Greeting & { step?: Rec
   const play = () => { setBlocked(false); heard.current = true; speakGreeting(greeting.text, volume, true); };
   return (
     <section className="glass mb-4 p-4" aria-label="Welcome from HIMMEL" data-testid="welcome-greeting" data-topic={greeting.topic}>
-      <div className="flex items-start gap-3 sm:gap-4">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-3 sm:gap-x-4">
         <HimmelAvatar3D size={76} bindSpeech expression="friendly" debugId="greeting" />
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0">
           <p className="text-[0.95rem] font-medium leading-relaxed sm:text-base" data-testid="greeting-text" lang={greeting.language === 'fil' ? 'fil' : undefined}>{greeting.text}</p>
           {blocked && <p className="mt-1 text-xs text-muted" role="status">Your browser waits for a tap before HIMMEL can speak.</p>}
-          <div className="mt-3 flex flex-wrap gap-2">
+        </div>
+        <button className="btn btn-sm btn-ghost btn-icon -mr-2 -mt-2 shrink-0" aria-label="Close the welcome" onClick={onClose}><X size={18} /></button>
+        <div className="col-span-full flex flex-wrap gap-2 sm:col-span-2 sm:col-start-2">
             {canSpeak && (active
               ? <button className="btn btn-sm" onClick={() => kyleSpeech.stop()}><Square size={14} /> Stop</button>
               : <button className={blocked ? 'btn btn-sm btn-primary' : 'btn btn-sm'} onClick={play}>{blocked ? <><Volume2 size={15} /> Enable sound</> : <><RotateCcw size={14} /> Replay</>}</button>)}
             {greeting.step && <button className="btn btn-sm btn-wrap" disabled={starting} onClick={() => start(greeting.step!.task)}><PlayCircle size={15} className="shrink-0" /> {greeting.step.title}</button>}
-          </div>
         </div>
-        <button className="btn btn-sm btn-ghost btn-icon -mr-2 -mt-2 shrink-0" aria-label="Close the welcome" onClick={onClose}><X size={18} /></button>
       </div>
     </section>
   );
