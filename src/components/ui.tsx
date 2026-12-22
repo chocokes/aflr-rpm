@@ -64,14 +64,14 @@ export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; ti
 }
 
 export function KyleAvatar({ size = 40, className, ring = true }: { size?: number; className?: string; ring?: boolean }) {
-  const src = size > 160 ? '/kyle/kyle-640.webp' : size > 64 ? '/kyle/kyle-256.webp' : '/kyle/kyle-128.webp';
+  const src = size > 160 ? '/himmel/himmel-640.webp' : size > 64 ? '/himmel/himmel-256.webp' : '/himmel/himmel-128.webp';
   return (
     <img
       src={src}
       width={size}
       height={size}
       alt="HIMMEL, your AI study companion"
-      className={cx('shrink-0 rounded-full object-cover', ring && 'ring-2 ring-accent/50 shadow-[var(--shadow-glow)]', className)}
+      className={cx('himmel-disc shrink-0 rounded-full object-cover', ring && 'ring-2 ring-accent/50 shadow-[var(--shadow-glow)]', className)}
       style={{ width: size, height: size, aspectRatio: '1 / 1' }}
       decoding="async"
     />

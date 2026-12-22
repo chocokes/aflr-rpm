@@ -7,31 +7,61 @@ been verified, and what is still limited or blocked.
 
 | | |
 |---|---|
-| Source (owner-supplied) | `assets/original/Kyle_rig.blend`, `assets/original/Kyle_rig.glb` (the FBX export was also supplied; it is redundant and not stored) |
-| Web copy | `public/kyle/model/kyle.glb` (meshopt-compressed, ≈1.5 MB) + `manifest.json` |
-| Rig | Humanoid skeleton, 78 joints (incl. hair and cape bones) |
-| Face | 33 blendshapes: blink (both / left / right), eyeHappy, eyeWide, eyeSquint, look L/R/U/D, brows (up, inner up, down, left, right), visemes `aa ih ou ee oh`, mouthSmile/Grin/Frown/O/Smirk, blush, and composite happy/surprised/concerned/thinking/encouraging/angry/relaxed |
-| Body clips | Idle, Talk, Wave, Present, Think, ThumbsUp, Surprised, Concerned (all seamless loops) |
-| Approval | `manifest.json` records the owner's approval: the owner supplied these files with the instruction “Use these”. The app shows the 3D model only when the manifest says it is approved. |
+| Source (uploaded by the owner, never modified) | `assets/original/rg141uu1.glb` · 5,907,264 bytes · SHA-256 `929f1fc12ab6c6fb12e4b0e4534e352b6f779e409e045fcd8a7f448ac595e555` |
+| Web copy | `public/assets/models/himmel.glb` (≈0.85 MB) + `public/himmel/avatar.json` (manifest) |
+| Loading and fallback pictures | `public/himmel/himmel-{128,256,640}.webp`, rendered from the same model |
+| Approval | The manifest records it: the owner uploaded the file with the instruction to replace the previous model everywhere. The app shows a 3D model only when the manifest says it is approved. |
 
-The earlier `KYLE_HalfBody_3D_Prototype.glb` is kept in `assets/original/` for reference only and is not used.
+The previous model (`Kyle_rig`) is no longer built, served or shown. Its source files stay in
+`assets/original/` for the record. When the app first looks for the new model it deletes the old
+model's cached copy from the device.
 
-### Rebuilding the web copy
+### What the uploaded file contains, and what is added
+
+The upload is a **still figure**: one fused mesh (23,642 vertices, 38,845 triangles), one material
+and one 2048 × 2048 texture. Inspection found:
+
+| Capability | In the upload | Added by this project |
+|---|---|---|
+| Skeleton | None (0 bones, no skin) | A simple spine of 6 joints (Root, Hips, Spine, Chest, Neck, Head) with weights computed from distances along the surface |
+| Animation clips | None | 9 body motions written in code: Idle, Talk, Listen, Think, Explain, Greet, Celebrate, Surprised, Concerned |
+| Facial morph targets | None | 8 small surface shifts (look left/right/up/down, eyebrows up / inner up / down, chin) |
+| Mouth, jaw, eyelids | None: painted on the texture | Eyelids and mouth shapes **drawn over the paint** by the app's shader |
+| Arms, hands, legs | Fused; both hands are in the pockets | Nothing. **He cannot wave, point or give a thumbs-up** |
+
+So his movement is procedural and added; it is not a native rig, native animation or native facial
+animation. The greeting is a bow, a nod and a small lift instead of a wave.
+
+The web copy keeps every triangle, the UV layout, the material values and the texture picture. It
+is scaled ×10 (0.18 → 1.8 units), positions are stored with 14-bit precision, and the texture is
+re-encoded from PNG to WebP (quality 90). `rig.test.ts` compares the shipped file with the upload.
+
+### Rebuilding
 
 ```bash
-npm run kyle:model     # assets/original/Kyle_rig.glb → public/kyle/model/kyle.glb + manifest.json
+npm run himmel:model       # assets/original/rg141uu1.glb → himmel.glb + avatar.json
+npm run himmel:portraits   # the 2D pictures, drawn with the app's own rig and camera code
 ```
 
-The script zeroes the face's default blendshape weights (the source export stores every one at 1,
-which shows all expressions at once in other viewers), removes unused data and applies meshopt
-compression. Geometry, skeleton, blendshapes, animations and textures are preserved; this was
-checked by rendering the original and the compressed file side by side and by the rig unit tests,
-which load the shipped file.
+* `scripts/himmel/geometry.mjs`: distances along the surface, a small rasteriser, least squares.
+* `scripts/himmel/face.mjs`: separates the face from the hair strands in front of it, holds the
+  measured outlines of the painted eyes, mouth and eyebrows, and makes the *face map* (the bare skin
+  under the eyes and mouth).
+* `scripts/himmel/skeleton.mjs`: joints, weights and body motions.
 
-To replace the model, export a new GLB from Blender to `assets/original/Kyle_rig.glb` with the same
-blendshape, bone and clip names, and run the script. Missing names are reported by the rig's
-capability check (`window.__kyleAvatar.<id>.capabilities()` with the debug flag on) and are simply
-skipped at runtime.
+The face outlines were measured on this one model, so the script refuses any other source file. To
+use a properly rigged model later, give its shapes, bones and clips the names in
+`src/kyle/avatar/rigMap.ts`: a real shape in the file is used instead of the drawn one of the same
+name, and missing names are skipped (`window.__kyleAvatar.<id>.capabilities()` with the debug flag
+on lists them).
+
+### How the face moves
+
+`src/kyle/avatar/faceShape.ts` turns shape weights into numbers (eyelid height; mouth width, curve,
+opening, teeth) and `faceLayer.ts` adds a few lines to the model's own material that draw them.
+With every weight at zero nothing is drawn, and the model's own painted face (a slight frown) shows
+untouched. In the app his resting face is the friendly one, a gentle smile. Eye movement slides the
+painted irises a little inside their outlines; larger looks are head turns.
 
 ## Architecture
 
@@ -41,8 +71,8 @@ skipped at runtime.
             │ frame(): viseme weights — neutral unless audio is actually playing          │
             └───────────────┬─────────────────────────────────────┬─────────────────────┘
                             │ snapshot (state, sentence, word)    │ per-frame mouth shapes
-                 subtitles, status, controls                KyleCanvas → KyleRig
-                 (KylePanel, intro, results…)              (blendshapes, clips, head motion)
+                 subtitles, status, controls                HimmelCanvas → HimmelRig
+                 (KylePanel, intro, results…)              (face, body and head motion)
 ```
 
 * **One controller** (`kyleSpeech`) drives every subtitle, voice control and avatar, so the mouth
@@ -67,8 +97,8 @@ skipped at runtime.
 | Text-estimated | Device voice without word events | The sentence is scheduled from its start event using estimated word lengths. |
 | Amplitude | Cloud voice | The mouth follows the audio's loudness and a rough spectral balance (WebAudio analyser). |
 
-Visemes produced: A, E, I, O, U, M/B/P (closed), F/V, L, S, neutral, mapped onto the model's
-`aa ih ou ee oh` shapes. **None of these modes is phoneme-accurate lip sync**: the browser speech API
+Visemes produced: A, E, I, O, U, M/B/P (closed), F/V, L, S, neutral, mapped onto five drawn mouth
+shapes (`aa ih ou ee oh`) plus the chin. The model has no mouth of its own to move. **None of these modes is phoneme-accurate lip sync**: the browser speech API
 exposes no phoneme timing, and the cloud TTS providers used return audio only. The UI labels the
 active mode honestly ("estimated from words, timed to the voice", "follows the audio volume").
 Phoneme-accurate sync would need a TTS that returns phoneme/viseme timestamps (for example a
@@ -76,13 +106,26 @@ service with viseme events) — the controller's timeline already accepts timed 
 
 ### Expressions and gestures
 
-Expressions (happy, excited, friendly, thinking, explaining, curious, surprised, encouraging,
-concerned, neutral) are chosen from the intent of each sentence (`src/kyle/expressions.ts`) —
-greeting → friendly, correct → happy, incorrect → encouraging, explanation → explaining, waiting for
-an answer → thinking, distress language → concerned — never at random. Body gestures follow the same
-intent: Wave (greeting), ThumbsUp (correct/celebration), Present (explanation), Surprised, Think,
-Concerned. Natural motion layered on top: blinking (with occasional double blinks), eye saccades,
-breathing, slow head drift and nods driven by rises in the actual lip-sync signal.
+Expressions (happy, excited, friendly, thinking, listening, explaining, curious, surprised,
+encouraging, concerned, neutral) are chosen from the intent of each sentence
+(`src/kyle/expressions.ts`) — greeting → friendly, correct → happy, incorrect → encouraging,
+explanation → explaining, waiting for an answer → thinking, distress language → concerned — never at
+random. In the chat he listens (head tilted, small nods) while a message is being written and thinks
+while an answer is being prepared.
+
+| State | Motion |
+|---|---|
+| Idle | Breathing, slow sway, blinking, small eye movements |
+| Speaking | Talk motion, mouth shapes, nods on stressed syllables |
+| Listening | Leans in, tilts his head, nods now and then |
+| Thinking | Looks up and to the side |
+| Explaining | Leans forward and turns between points |
+| Greeting | Bow, then a small lift and a head tilt (no wave: his hands are in his pockets) |
+| Correct answer, celebration | Two small hops |
+| Surprised, concerned | A quick rise; a lowered, tilted head |
+
+Motions crossfade in 0.4 s and return to idle. Blinking, eye movement, breathing, head drift and
+nods driven by the actual lip-sync signal are layered on top.
 
 ### Where HIMMEL appears
 
@@ -101,16 +144,19 @@ breathing, slow head drift and nods driven by rises in the actual lip-sync signa
 * three.js / React Three Fiber are in a separate chunk, loaded only when an avatar is shown.
 * The model is **not** precached. It downloads automatically only on desktop/Wi-Fi; with Save-Data,
   on mobile data, or on a phone/tablet whose browser cannot report the connection type (iPhone/iPad),
-  HIMMEL shows his 2D portrait with a “Load 3D HIMMEL (1.5 MB)” button. “Allow downloading on mobile
-  data” in Settings removes the prompt. Once downloaded, the model is cached for offline use.
+  HIMMEL shows his 2D portrait with a “Load 3D HIMMEL (0.8 MB)” button. “Allow downloading on mobile
+  data” in Settings removes the prompt. Once downloaded, the model is kept for offline use (also on the very first
+  visit, before the service worker runs), so it is neither downloaded nor asked about again until it changes.
+* One GLB and one texture are shared by all views; each view has its own bones and face.
 * Rendering is on demand at a capped rate (Battery saver: 30 fps talking / 24 idle, DPR ≤ 1.5;
-  High: 60 / 30, DPR ≤ 2). “Automatic” steps down if frames are slow. Nothing is drawn while the
+  High: 60 / 30, DPR ≤ 2, plus real shadows from the hair and head). A soft ground shadow costs almost
+  nothing and is used on every tier when his feet are visible. “Automatic” steps down if frames are slow. Nothing is drawn while the
   avatar is off-screen or the app is in the background.
 * Reduced motion (app setting or OS): no gestures or talking body motion, minimal head motion;
   lip sync and blinking stay because they carry meaning.
 * HIMMEL is not on the launch screen (it shows the magical Psychology book instead), so starting
   the app never downloads or draws the avatar model.
-* Fallback to the 2D portrait, with the reason shown, when: 3D is off, WebGL is unavailable, the model
+* Fallback to the 2D portrait (a still of the same model), with the reason shown, when: 3D is off, WebGL is unavailable, the model
   is missing or unapproved, the download fails, the GPU context is lost, or rendering throws.
 
 ## Cloud voice configuration (optional)
@@ -128,12 +174,17 @@ Set in Netlify → Site configuration → Environment variables (Functions scope
 * Unit tests (`npm test`): viseme engine, intent → expression rules, procedural motion, download-consent
   rules, Markdown-to-speech, speech controller state machine with a speech-engine double (play, word
   timing, pause/resume/stop/replay, muted, no-boundary fallback, cloud failure → device fallback,
-  cloud never used when not allowed), the rig adapter **against the shipped `kyle.glb`** (all shapes,
-  clips and bones present; neutral start; mouth opens for visemes and closes after; no mouth movement
-  without speech; expressions; Wave/ThumbsUp gestures; reduced motion; blinking), and the TTS gateway.
+  cloud never used when not allowed), the rig adapter **against the shipped `himmel.glb`**
+  (the file is built from the exact upload and keeps its triangles, proportions and material; the
+  upload's missing rig, clips and morphs are recorded; every added shape, motion and bone is present;
+  the painted face at rest; mouth opens for visemes and closes after; no mouth movement without speech;
+  expressions; greeting, celebration, listening and thinking motions and the return to idle; the head
+  stays steady in long poses; reduced motion; blinking), the mouth and eyelid shapes, camera framing, and the TTS gateway.
 * Browser tests (`npm run build && npm run test:e2e`, headless Chromium with SwiftShader WebGL, desktop
   and Pixel 7 profiles): the intro's 3D avatar moves its mouth while speaking, returns to neutral on
-  pause and stop and resumes on resume; the greeting wave plays; muted mode keeps the mouth closed;
+  pause and stop and resumes on resume; the greeting plays; only the
+  new model file is requested and it is kept for the next visit; he listens while a chat message is
+  written; losing the graphics context falls back to the portrait while speech goes on; muted mode keeps the mouth closed;
   no avatar or speech during an exam; the 2D fallback appears with a reason when WebGL is disabled;
   the phone profile asks before downloading the model.
 * Also checked by script: cloud-voice amplitude lip sync with real WAV audio through the WebAudio
@@ -142,14 +193,20 @@ Set in Netlify → Site configuration → Environment variables (Functions scope
 
 ## Known limitations and blockers
 
-1. **Not yet tested on physical devices.** All rendering tests ran in headless Chromium with software
+1. **The uploaded model has no rig.** Without arm, hand or finger geometry he cannot wave or gesture
+   with his hands, and he does not walk. The face is drawn over the texture, so it is good at normal
+   size but is not sculpted facial animation. A model with a skeleton and mouth, eyelid and eyebrow
+   morph targets would lift these limits.
+2. **Texture marks come from the file.** Some colour patches around the hair, eyebrows and badge are in
+   the uploaded texture and were left as they are.
+3. **Not yet tested on physical devices.** All rendering tests ran in headless Chromium with software
    WebGL. Real iPhone/iPad (Safari), Android and Windows hardware testing is still required —
    especially frame rate on older phones and Safari's speech-synthesis behaviour.
-2. **Cloud voice is not active.** The Groq TTS model `canopylabs/orpheus-v1-english` currently answers
+4. **Cloud voice is not active.** The Groq TTS model `canopylabs/orpheus-v1-english` currently answers
    `model_terms_required`: the Groq organisation admin must accept the model's terms in the Groq
    console, and a voice name must be set in `GROQ_TTS_VOICE`. Until then HIMMEL uses the device voice.
-3. **Lip sync is approximate** (see above). Device voices that report no word boundaries fall back to
+5. **Lip sync is approximate** (see above). Device voices that report no word boundaries fall back to
    estimated timing; some browsers (notably iOS Safari) report boundaries inconsistently.
-4. **Voices differ by device.** The device voice is whatever the operating system provides.
-5. **Autoplay rules.** Browsers may block speech that is not started by a tap (for example auto-read
+6. **Voices differ by device.** The device voice is whatever the operating system provides.
+7. **Autoplay rules.** Browsers may block speech that is not started by a tap (for example auto-read
    replies on iOS). HIMMEL then shows a voice error and the subtitles remain.

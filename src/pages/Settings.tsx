@@ -14,7 +14,7 @@ import { eraseEverything } from '@/lib/backup';
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/lib/storage';
 import { VoiceSection } from '@/components/settings/VoiceSettings';
 import { Section } from '@/components/settings/Section';
-import { KyleAvatar3D, type AvatarStatus } from '@/kyle/avatar/KyleAvatar3D';
+import { HimmelAvatar3D, type AvatarStatus } from '@/kyle/avatar/HimmelAvatar3D';
 import { fetchAvatarManifest, isApproved, type AvatarManifest } from '@/kyle/avatar/manifest';
 import { formatMB } from '@/kyle/avatar/capabilities';
 import { cx, formatBytes, formatDate } from '@/lib/utils';
@@ -117,7 +117,7 @@ function AvatarSection() {
     <Section id="avatar" icon={<Box size={18} />} title="HIMMEL in 3D" description="HIMMEL's animated 3D avatar moves his mouth only while he is actually speaking. Turn it off to save battery; the 2D portrait is used instead.">
       <div className="flex flex-col gap-4 sm:flex-row">
         <div className="flex shrink-0 flex-col items-center gap-2">
-          <KyleAvatar3D size={132} bindSpeech allowConsentPrompt onStatus={setStatus} debugId="settings" />
+          <HimmelAvatar3D size={132} bindSpeech allowConsentPrompt onStatus={setStatus} debugId="settings" />
           <span className="text-xs text-muted" data-testid="avatar-mode">
             {status?.mode === '3d' ? `3D · ${status.tier === 'high' ? 'high' : 'battery-saver'} quality` : status?.mode === 'loading' ? 'Loading 3D…' : status?.mode === 'consent' ? 'Waiting for your OK to download' : status?.mode === '2d' ? '2D portrait' : ''}
           </span>
@@ -140,7 +140,8 @@ function AvatarSection() {
             <details className="text-xs text-muted">
               <summary className="cursor-pointer font-semibold text-accent">About the model</summary>
               <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                <li>{manifest.name} · {manifest.rig} rig · {manifest.triangles.toLocaleString()} triangles · {manifest.morphTargets.length} face shapes · {manifest.clips.length} body animations</li>
+                <li>{manifest.name} · made from {manifest.source.uploadedAs} · {manifest.triangles.toLocaleString()} triangles</li>
+                <li>The uploaded file is a still figure: {manifest.native.bones} bones, {manifest.native.clips.length} animations, {manifest.native.morphTargets} face controls. The app adds a simple spine, {manifest.added.clips.length} body movements, and draws his eyelids and mouth. His hands stay in his pockets, so he does not wave.</li>
                 <li>Status: {approved ? `approved by ${manifest.approval?.by} (${manifest.approval?.date}) — ${manifest.approval?.how}` : 'waiting for the project owner’s approval'}</li>
               </ul>
             </details>

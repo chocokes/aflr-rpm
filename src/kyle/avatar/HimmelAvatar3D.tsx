@@ -1,5 +1,6 @@
 /**
- * HIMMEL's avatar: the rigged 3D model when it can be shown, otherwise the official 2D portrait.
+ * HIMMEL's avatar, used everywhere he appears: his 3D model when it can be shown, otherwise a 2D
+ * portrait (a still picture of the same model).
  *
  * Order of checks: 3D enabled in Settings → WebGL available → an approved model is installed →
  * download allowed (never automatically on Save-Data / mobile data) → model loads. Any failure
@@ -13,9 +14,9 @@ import type { Expression } from '@/kyle/expressions';
 import { fetchAvatarManifest, isApproved, modelUrl, type AvatarManifest } from './manifest';
 import { detectWebGL, downloadConsent, formatMB, isCached, isHandheld, needsDownloadConsent, networkCost, pickQuality, prefersReducedMotion, type QualityTier } from './capabilities';
 import type { LoadedModel } from './loadModel';
-import type { Framing } from './KyleCanvas';
+import type { Framing } from './framing';
 
-const KyleCanvas = lazy(() => import('./KyleCanvas'));
+const HimmelCanvas = lazy(() => import('./HimmelCanvas'));
 
 export type AvatarStatus =
   | { mode: '3d'; tier: QualityTier }
@@ -23,7 +24,7 @@ export type AvatarStatus =
   | { mode: 'consent'; bytes: number }
   | { mode: '2d'; reason: string; code: 'off' | 'no-webgl' | 'no-model' | 'unapproved' | 'load-failed' | 'context-lost' | 'render-error' };
 
-export interface KyleAvatar3DProps {
+export interface HimmelAvatar3DProps {
   /** Pixel size (square), or "fill" to fill the parent. */
   size?: number | 'fill';
   framing?: Framing;
@@ -49,7 +50,7 @@ const REASONS: Record<Exclude<AvatarStatus, { mode: '3d' | 'loading' | 'consent'
   'render-error': 'The 3D view stopped because of an error.',
 };
 
-export function KyleAvatar3D({ size = 96, framing = 'portrait', bindSpeech = false, expression, round = true, className, allowConsentPrompt = false, debugId, onStatus }: KyleAvatar3DProps) {
+export function HimmelAvatar3D({ size = 96, framing = 'portrait', bindSpeech = false, expression, round = true, className, allowConsentPrompt = false, debugId, onStatus }: HimmelAvatar3DProps) {
   const { settings } = useApp();
   const [status, setStatusState] = useState<AvatarStatus>({ mode: 'loading', progress: 0 });
   const [manifest, setManifest] = useState<AvatarManifest | null>(null);
@@ -73,7 +74,7 @@ export function KyleAvatar3D({ size = 96, framing = 'portrait', bindSpeech = fal
     setStatus({ mode: 'loading', progress: 0 });
     // three.js and the loaders are fetched only now, never in the main bundle.
     import('./loadModel')
-      .then(({ loadKyleModel }) => loadKyleModel(modelUrl(m), (p) => setStatus({ mode: 'loading', progress: p })))
+      .then(({ loadHimmelModel }) => loadHimmelModel(modelUrl(m), (p) => setStatus({ mode: 'loading', progress: p })))
       .then((loaded) => { setModel(loaded); })
       .catch(() => fallback('load-failed'));
   }, [fallback, setStatus]);
@@ -121,7 +122,7 @@ export function KyleAvatar3D({ size = 96, framing = 'portrait', bindSpeech = fal
 
   const reducedMotion = prefersReducedMotion(settings.reduceMotion);
   const px = size === 'fill' ? undefined : size;
-  const portrait = (px ?? 400) > 160 || size === 'fill' ? '/kyle/kyle-640.webp' : (px ?? 0) > 64 ? '/kyle/kyle-256.webp' : '/kyle/kyle-128.webp';
+  const portrait = (px ?? 400) > 160 || size === 'fill' ? '/himmel/himmel-640.webp' : (px ?? 0) > 64 ? '/himmel/himmel-256.webp' : '/himmel/himmel-128.webp';
   const label = status.mode === '3d' ? 'HIMMEL, your AI study companion (3D avatar)' : 'HIMMEL, your AI study companion';
 
   return (
@@ -130,7 +131,7 @@ export function KyleAvatar3D({ size = 96, framing = 'portrait', bindSpeech = fal
       role="img"
       aria-label={label}
       data-avatar-mode={status.mode}
-      className={cx('relative shrink-0 overflow-hidden', round && 'rounded-full ring-2 ring-accent/50 shadow-[var(--shadow-glow)]', size === 'fill' && 'h-full w-full', className)}
+      className={cx('relative shrink-0 overflow-hidden', round && 'himmel-disc rounded-full ring-2 ring-accent/50 shadow-[var(--shadow-glow)]', size === 'fill' && 'h-full w-full', className)}
       style={px ? { width: px, height: px } : undefined}
     >
       <img
@@ -144,7 +145,7 @@ export function KyleAvatar3D({ size = 96, framing = 'portrait', bindSpeech = fal
         <div className={cx('absolute inset-0 transition-opacity duration-500', drawn ? 'opacity-100' : 'opacity-0')}>
           <RenderBoundary onError={() => fallback('render-error')}>
             <Suspense fallback={null}>
-              <KyleCanvas
+              <HimmelCanvas
                 model={model}
                 framing={framing}
                 quality={tier}

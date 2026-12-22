@@ -12,7 +12,7 @@ import { speechSupported } from '@/lib/voice';
 import { kyleSpeech, type Segment, type SpeechSnapshot } from '@/kyle/speech/controller';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { KyleSpeechStatus, KyleVoiceControls, splitByWord } from '@/kyle/KylePanel';
-import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
+import { HimmelAvatar3D } from '@/kyle/avatar/HimmelAvatar3D';
 import { INTRO_VERSION, introCue, introMessages, introParagraphs, introText, isVerseParagraph } from './introText';
 
 /** Saved on this device only (IndexedDB "meta" table, key "onboarding"). */
@@ -269,7 +269,7 @@ function IntroOverlay({ onDone, autoplay }: { onDone: (skipped: boolean) => void
           {/* B. Avatar: compact by default, larger on request */}
           <div className="intro-avatar relative shrink-0" data-expanded={expanded || undefined} data-testid="intro-avatar">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,var(--accent-soft),transparent_70%)]" aria-hidden />
-            <KyleAvatar3D size="fill" round={false} framing="upper" bindSpeech expression="friendly" allowConsentPrompt debugId="intro" />
+            <HimmelAvatar3D size="fill" round={false} framing="upper" bindSpeech expression="friendly" allowConsentPrompt debugId="intro" />
             <button className="glass-soft absolute right-1.5 top-1.5 z-10 grid h-9 w-9 place-items-center rounded-full text-muted hover:text-ink" onClick={() => setExpanded((e) => !e)}
               aria-pressed={expanded} aria-label={expanded ? 'Make HIMMEL smaller' : 'Show HIMMEL larger'} title={expanded ? 'Smaller' : 'Larger'} data-testid="intro-avatar-expand">
               {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}

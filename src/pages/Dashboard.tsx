@@ -8,7 +8,7 @@ import { useApp } from '@/state/AppState';
 import { APP, dashboardHeadline } from '@/db/defaults';
 import { SUBJECTS } from '@/data/subjects';
 import { Card, IconOrb, ProgressBar, Stat, useToast, type Tone } from '@/components/ui';
-import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
+import { HimmelAvatar3D } from '@/kyle/avatar/HimmelAvatar3D';
 import { activeDatesFrom, studyStreak, subjectPerformance, weakTopics } from '@/lib/analytics';
 import { daysBetween, formatDate, localDate, parseLocalDate, pct, useMediaQuery } from '@/lib/utils';
 import { createAttempt } from '@/lib/exam/service';
@@ -84,7 +84,7 @@ export default function Dashboard() {
           {showHeroAvatar && (
             <div className="relative shrink-0 self-start md:self-center">
               <div className="absolute -inset-3 rounded-full bg-[radial-gradient(circle,rgba(120,110,255,0.55),transparent_70%)] blur-md" aria-hidden />
-              <div className="relative"><KyleAvatar3D size={92} expression="friendly" debugId="dashboard" /></div>
+              <div className="relative"><HimmelAvatar3D size={92} expression="friendly" debugId="dashboard" /></div>
             </div>
           )}
           <div className="min-w-0 flex-1">

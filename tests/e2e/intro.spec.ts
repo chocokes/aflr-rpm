@@ -116,7 +116,7 @@ test.describe('HIMMEL’s official introduction', () => {
     await page.waitForTimeout(400);
     const { gestures, faces, mouth } = await page.evaluate(() => (globalThis as unknown as { __samples: { gestures: string[]; faces: string[]; mouth: number } }).__samples);
     expect(mouth).toBeGreaterThan(0.3);
-    expect(gestures).toEqual(expect.arrayContaining(['Wave', 'Present', 'ThumbsUp']));
+    expect(gestures).toEqual(expect.arrayContaining(['Greet', 'Explain', 'Celebrate']));
     expect(faces).toEqual(expect.arrayContaining(['friendly', 'happy', 'encouraging', 'curious', 'excited']));
     expect(faces).not.toContain('concerned');
     // When he has finished, his mouth is closed.

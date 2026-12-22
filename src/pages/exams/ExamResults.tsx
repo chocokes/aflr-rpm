@@ -15,7 +15,7 @@ import { kyleSpeech } from '@/kyle/speech/controller';
 import { citation, displayText, passageText, spokenReference, verseFor } from '@/ai/faith';
 import { useApp } from '@/state/AppState';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
-import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
+import { HimmelAvatar3D } from '@/kyle/avatar/HimmelAvatar3D';
 import { KyleSpeechStatus, KyleVoiceControls } from '@/kyle/KylePanel';
 
 /**
@@ -39,7 +39,7 @@ function KyleEncouragement({ passed, attemptId }: { passed: boolean; attemptId: 
   const mine = snap.sourceId === sourceId;
   return (
     <div className="flex items-start gap-3 md:w-72" data-testid="kyle-encouragement">
-      <KyleAvatar3D size={76} bindSpeech expression={passed ? 'happy' : 'encouraging'} debugId="results" />
+      <HimmelAvatar3D size={76} bindSpeech expression={passed ? 'happy' : 'encouraging'} debugId="results" />
       <div className="glass-soft min-w-0 flex-1 p-3 text-sm">
         <p>{message}</p>
         {verse && (

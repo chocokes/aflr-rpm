@@ -44,6 +44,8 @@ test.describe('responsive layout', () => {
         await page.goto(path);
         // Measure the real page, not its loading placeholder.
         await expect(page.locator('main')).not.toHaveText(/^\s*Loading(…|\.\.\.)?\s*$/, { timeout: 15_000 });
+        // Some pages stay blank while they read the database; a page that never gets a heading is reported below.
+        await page.locator('main h1').first().waitFor({ timeout: 10_000 }).catch(() => {});
         await page.waitForTimeout(300);
         // Every screen has one top-level heading (screen-reader users navigate by headings).
         if ((await page.locator('main h1').count()) !== 1) noH1.push(path);

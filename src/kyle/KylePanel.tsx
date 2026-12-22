@@ -11,7 +11,7 @@ import { EXPRESSION_LABEL, type Expression } from '@/kyle/expressions';
 import { LIP_SYNC_LABEL } from '@/kyle/visemes';
 import { kyleSpeech, SPEECH_STATE_LABEL, type SpeechSnapshot } from '@/kyle/speech/controller';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
-import { KyleAvatar3D, type AvatarStatus } from '@/kyle/avatar/KyleAvatar3D';
+import { HimmelAvatar3D, type AvatarStatus } from '@/kyle/avatar/HimmelAvatar3D';
 
 const RATES = [0.75, 0.9, 1, 1.15, 1.3, 1.5];
 const SUBS_KEY = 'aflr-kyle-subtitles';
@@ -189,7 +189,7 @@ export function KylePanel({ variant = 'compact', expression, title, minimizable 
     const talking = isActive(snap.state) || snap.state === 'paused';
     return (
       <section className={cx('glass-soft flex items-center gap-2.5 px-2.5 py-1.5', className)} aria-label="HIMMEL" data-testid="kyle-panel" data-variant="dense">
-        <KyleAvatar3D size={minimized ? 34 : 44} framing="portrait" bindSpeech expression={expression} onStatus={setAvatar} debugId={debugId} />
+        <HimmelAvatar3D size={minimized ? 34 : 44} framing="portrait" bindSpeech expression={expression} onStatus={setAvatar} debugId={debugId} />
         <div className="min-w-0 flex-1">
           {/* Idle: just a short hint. Speaking: state and the current subtitle line. */}
           {talking || snap.state === 'error' ? <KyleSpeechStatus snap={snap} avatar={avatar} className="min-w-0 flex-nowrap overflow-hidden" compact /> : (
@@ -207,7 +207,7 @@ export function KylePanel({ variant = 'compact', expression, title, minimizable 
     return (
       <section className={cx('chat-stage', className)} aria-label="HIMMEL" data-testid="kyle-panel" data-variant="stage">
         <div className="chat-stage__avatar">
-          <KyleAvatar3D size="fill" round={false} framing="upper" bindSpeech expression={expression} allowConsentPrompt onStatus={setAvatar} debugId={debugId} />
+          <HimmelAvatar3D size="fill" round={false} framing="upper" bindSpeech expression={expression} allowConsentPrompt onStatus={setAvatar} debugId={debugId} />
         </div>
         <div className="chat-stage__side">
           <div className="flex items-start justify-between gap-2">
@@ -225,7 +225,7 @@ export function KylePanel({ variant = 'compact', expression, title, minimizable 
   if (minimized || variant === 'compact') {
     return (
       <section className={cx('glass-soft flex items-center gap-3 p-2.5', className)} aria-label="HIMMEL" data-testid="kyle-panel" data-variant="compact">
-        <KyleAvatar3D size={minimized ? 44 : 72} framing="portrait" bindSpeech expression={expression} onStatus={setAvatar} debugId={debugId} />
+        <HimmelAvatar3D size={minimized ? 44 : 72} framing="portrait" bindSpeech expression={expression} onStatus={setAvatar} debugId={debugId} />
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
             {title && <div className="truncate text-sm font-semibold">{title}</div>}
@@ -247,7 +247,7 @@ export function KylePanel({ variant = 'compact', expression, title, minimizable 
         {toggleMin}
       </div>
       <div className="relative mx-auto aspect-[4/5] w-full max-w-[18rem] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_35%,var(--accent-soft),transparent_70%)]">
-        <KyleAvatar3D size="fill" round={false} framing="upper" bindSpeech expression={expression} allowConsentPrompt onStatus={setAvatar} debugId={debugId} />
+        <HimmelAvatar3D size="fill" round={false} framing="upper" bindSpeech expression={expression} allowConsentPrompt onStatus={setAvatar} debugId={debugId} />
       </div>
       <KyleSpeechStatus snap={snap} avatar={avatar} />
       {subs && <KyleSubtitles snap={snap} lines={3} className="min-h-[4.5em]" />}

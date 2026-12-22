@@ -1,7 +1,8 @@
 /**
- * Drives the rigged HIMMEL model: face blendshapes (visemes, expressions, blinks, gaze), body
- * clips (idle / talking / gestures, crossfaded) and procedural head and breathing motion
- * layered on top of the clips.
+ * Drives HIMMEL's model: the face (drawn eyelids and mouth shapes, gaze and eyebrow shifts), body
+ * motions (idle / talking / listening / gestures, crossfaded) and procedural head and breathing
+ * motion layered on top of them. None of these come from the uploaded file, which is a static
+ * mesh; see rigMap.ts for what adds each one.
  *
  * Inputs come from the shared speech controller each frame. The mouth channel only ever
  * receives the lip-sync weights the controller produces, so when speech stops or pauses the
@@ -10,9 +11,11 @@
 import * as THREE from 'three';
 import { jawOpen, VISEMES, type VisemeWeights } from '@/kyle/visemes';
 import type { Expression, Intent } from '@/kyle/expressions';
+import { FaceLayer } from './faceLayer';
+import { DRAWN_SHAPES } from './faceShape';
 import { ProceduralMotion } from './motion';
 import {
-  BLINK, BONES, CLIPS, EXPRESSION_ACCENT, EXPRESSION_MORPHS, EYES_CLOSED, GAZE, gestureForCue, MOUTH_AFFECTING,
+  BLINK, BONES, CLIPS, EXPRESSION_ACCENT, EXPRESSION_MORPHS, EYES_CLOSED, GAZE, gestureForCue, JAW_SHAPE, MOUTH_AFFECTING,
   restingGesture, VISEME_CHANNEL, VISEME_MORPHS, type ClipKey, type Gesture,
 } from './rigMap';
 
@@ -30,7 +33,10 @@ export interface RigInput {
 }
 
 export interface RigCapabilities {
+  /** Shapes stored in the model file (surface shifts added by the build). */
   morphs: string[];
+  /** Shapes drawn by the app (eyelids and mouth). */
+  drawn: string[];
   clips: string[];
   bones: string[];
   missing: { morphs: string[]; clips: string[]; bones: string[] };
@@ -39,7 +45,8 @@ export interface RigCapabilities {
 type Binding = { arr: number[]; index: number };
 
 const FADE = 0.4;
-const VISEME_SET = new Set<string>(VISEME_CHANNEL);
+const SPEECH_SHAPES = new Set<string>([...VISEME_CHANNEL, JAW_SHAPE]);
+const unit = (v: number) => Math.max(0, Math.min(1, v));
 const approach = (cur: number, target: number, rate: number, dt: number) => cur + (target - cur) * (1 - Math.exp(-rate * dt));
 
 const _q = new THREE.Quaternion();
@@ -49,13 +56,17 @@ const _parent = new THREE.Quaternion();
 const _p = new THREE.Quaternion();
 const _pInv = new THREE.Quaternion();
 
-export class KyleRig {
+export class HimmelRig {
   readonly root: THREE.Object3D;
   readonly mixer: THREE.AnimationMixer;
   private bindings = new Map<string, Binding[]>();
+  private stored: string[];
+  private face: FaceLayer | null;
   private current = new Map<string, number>();
   private actions = new Map<ClipKey, { action: THREE.AnimationAction; w: number }>();
   private bones: Partial<Record<keyof typeof BONES, THREE.Object3D>> = {};
+  /** Each bone as the motions left it, before procedural movement is added on top. */
+  private posed = new Map<THREE.Object3D, THREE.Quaternion>();
   private motion: ProceduralMotion;
   private t = 0;
   private talkBlend = 0;
@@ -68,7 +79,7 @@ export class KyleRig {
   constructor(root: THREE.Object3D, clips: THREE.AnimationClip[], opts: { rand?: () => number } = {}) {
     this.root = root;
     this.motion = new ProceduralMotion(opts.rand);
-    // Face blendshapes. The source file stores every default weight at 1, so start from rest.
+    // Shapes stored in the file, starting from rest.
     root.traverse((o) => {
       const m = o as THREE.Mesh;
       if (!m.isMesh || !m.morphTargetDictionary || !m.morphTargetInfluences) return;
@@ -79,6 +90,13 @@ export class KyleRig {
         this.bindings.set(name, list);
       }
     });
+    this.stored = [...this.bindings.keys()];
+    // Shapes drawn over the painted face, unless the model has a real one of the same name.
+    this.face = FaceLayer.attach(root);
+    if (this.face) {
+      const { weights } = this.face;
+      DRAWN_SHAPES.forEach((name, index) => { if (!this.bindings.has(name)) this.bindings.set(name, [{ arr: weights, index }]); });
+    }
     for (const [key, name] of Object.entries(BONES) as [keyof typeof BONES, string][]) {
       const b = root.getObjectByName(name);
       if (b) this.bones[key] = b;
@@ -94,15 +112,17 @@ export class KyleRig {
       action.play();
       this.actions.set(key, { action, w: key === 'idle' ? 1 : 0 });
     }
-    // Settle into the first idle frame so nothing renders in the bind (T) pose.
+    // Settle into the first idle frame so nothing renders in the bind pose.
     this.mixer.update(0);
+    for (const b of Object.values(this.bones)) this.posed.set(b!, b!.quaternion.clone());
   }
 
   capabilities(): RigCapabilities {
-    const wantMorphs = new Set<string>([...VISEME_CHANNEL, BLINK, ...Object.values(GAZE)]);
+    const wantMorphs = new Set<string>([...VISEME_CHANNEL, JAW_SHAPE, BLINK, ...Object.values(GAZE)]);
     Object.values(EXPRESSION_MORPHS).forEach((m) => Object.keys(m).forEach((k) => wantMorphs.add(k)));
     return {
-      morphs: [...this.bindings.keys()],
+      morphs: this.stored,
+      drawn: [...this.bindings.keys()].filter((k) => !this.stored.includes(k)),
       clips: [...this.actions.keys()].map((k) => CLIPS[k]),
       bones: Object.values(this.bones).map((b) => b!.name),
       missing: {
@@ -125,22 +145,23 @@ export class KyleRig {
       if (!w) continue;
       for (const [m, k] of Object.entries(VISEME_MORPHS[v])) targets[m] = Math.min(1, (targets[m] ?? 0) + w * (k ?? 0));
     }
+    targets[JAW_SHAPE] = jawOpen(input.visemes);
     if (input.expression !== this.lastExpression) {
       const accent = EXPRESSION_ACCENT[input.expression];
       this.accent = accent && !input.reducedMotion && this.lastExpression !== null ? { ...accent, start: this.t } : null;
       this.lastExpression = input.expression;
     }
-    const soften = 1 - 0.45 * this.talkBlend;
+    const soften = 1 - 0.25 * this.talkBlend;
     for (const [k, v] of Object.entries(EXPRESSION_MORPHS[input.expression] ?? {})) {
       targets[k] = Math.min(1, (targets[k] ?? 0) + (v ?? 0) * (MOUTH_AFFECTING.has(k) ? soften : 1));
     }
     const m = this.motion.update({ dt, talking: input.talking, speechEnergy: jawOpen(input.visemes), expression: input.expression, reducedMotion: input.reducedMotion });
     const eyesClosed = Math.max(0, ...EYES_CLOSED.map((k) => targets[k] ?? 0));
     targets[BLINK] = Math.max(targets[BLINK] ?? 0, m.blink * (1 - eyesClosed));
-    targets[GAZE.right] = Math.max(0, m.gazeX) * 0.8;
-    targets[GAZE.left] = Math.max(0, -m.gazeX) * 0.8;
-    targets[GAZE.up] = Math.max(0, m.gazeY) * 0.8;
-    targets[GAZE.down] = Math.max(0, -m.gazeY) * 0.6;
+    targets[GAZE.right] = unit(m.gazeX * 2.2);
+    targets[GAZE.left] = unit(-m.gazeX * 2.2);
+    targets[GAZE.up] = unit(m.gazeY * 2.2);
+    targets[GAZE.down] = unit(-m.gazeY * 2.2);
     if (this.accent) {
       const p = (this.t - this.accent.start) / this.accent.duration;
       if (p >= 1) this.accent = null;
@@ -154,11 +175,13 @@ export class KyleRig {
       // Mouth shapes follow speech closely; blinks are already shaped; expressions ease in.
       const next = name === BLINK || (this.accent && name === this.accent.morph)
         ? target
-        : approach(prev, target, VISEME_SET.has(name) ? 30 : 7, dt);
+        : approach(prev, target, SPEECH_SHAPES.has(name) ? 30 : 7, dt);
       const v = next < 1e-4 ? 0 : next;
       this.current.set(name, v);
       for (const b of list) b.arr[b.index] = v;
     }
+
+    this.face?.update();
 
     // ---------------- body ----------------
     if (input.reducedMotion) {
@@ -191,7 +214,11 @@ export class KyleRig {
       const eff = sum > 1e-3 ? a.w / sum : key === 'idle' ? 1 : 0;
       a.action.setEffectiveWeight(eff);
     }
+    // The mixer skips bones whose value did not change, so take last frame's procedural movement off
+    // first; otherwise it would pile up while a pose is held.
+    for (const [bone, q] of this.posed) bone.quaternion.copy(q);
     this.mixer.update(dt);
+    for (const [bone, q] of this.posed) q.copy(bone.quaternion);
 
     // ---------------- procedural head, neck and breathing (after the clips) ----------------
     const { head, neck, chest } = this.bones;
@@ -231,10 +258,11 @@ export class KyleRig {
     const actions: Record<string, number> = {};
     for (const [k, a] of this.actions) actions[CLIPS[k]] = Math.round(a.action.getEffectiveWeight() * 1000) / 1000;
     const mouth = VISEME_CHANNEL.reduce((s, k) => Math.max(s, morphs[k] ?? 0), 0);
-    return { morphs, actions, mouth, gesture: this.gesture ? CLIPS[this.gesture.clip] : null, targets: { ...this.lastTargets } };
+    return { morphs, actions, mouth, gesture: this.gesture ? CLIPS[this.gesture.clip] : null, face: this.face?.drawing ?? null, targets: { ...this.lastTargets } };
   }
 
   dispose() {
+    this.face?.dispose();
     this.mixer.stopAllAction();
     this.mixer.uncacheRoot(this.root);
   }

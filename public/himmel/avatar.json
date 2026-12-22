@@ -1,0 +1,64 @@
+{
+  "name": "HIMMEL",
+  "file": "/assets/models/himmel.glb",
+  "format": "glb",
+  "bytes": 854528,
+  "sha256": "263b6075f86d744b80d90331dba2ea364dd6df9802f1aa528b8cdf3239cfba7b",
+  "triangles": 38845,
+  "compression": "EXT_meshopt_compression",
+  "source": {
+    "file": "assets/original/rg141uu1.glb",
+    "uploadedAs": "rg141uu1.glb",
+    "bytes": 5907264,
+    "sha256": "929f1fc12ab6c6fb12e4b0e4534e352b6f779e409e045fcd8a7f448ac595e555"
+  },
+  "native": {
+    "vertices": 23642,
+    "triangles": 38845,
+    "bones": 0,
+    "clips": [],
+    "morphTargets": 0
+  },
+  "added": {
+    "bones": [
+      "Root",
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head"
+    ],
+    "clips": [
+      "Idle",
+      "Talk",
+      "Greet",
+      "Explain",
+      "Listen",
+      "Think",
+      "Celebrate",
+      "Surprised",
+      "Concerned"
+    ],
+    "surfaceShifts": [
+      "lookRight",
+      "lookLeft",
+      "lookUp",
+      "lookDown",
+      "browUp",
+      "browInnerUp",
+      "browDown",
+      "jaw"
+    ],
+    "drawnFace": [
+      "eyelids",
+      "mouth"
+    ]
+  },
+  "status": "approved",
+  "approval": {
+    "approved": true,
+    "by": "Project owner",
+    "how": "Owner uploaded rg141uu1.glb with the instruction to replace HIMMEL's previous 3D model with it throughout the app.",
+    "date": "2026-12-22"
+  }
+}

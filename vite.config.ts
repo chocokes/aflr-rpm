@@ -135,7 +135,7 @@ export default defineConfig({
       },
       workbox: {
         // App shell + study content are precached so the core app works offline.
-        globPatterns: ['**/*.{js,mjs,css,html,svg,png,webp,ico,woff2}', 'data/*.json'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,webp,ico,woff2}', 'data/*.json', 'himmel/avatar.json'],
         globIgnores: [
           // The 2 MB master artwork, and icons only the OS reads when installing (not needed offline).
           'assets/aflr-app-icon-master.png', 'icons/icon-maskable-*.png', 'icons/icon-{72,128,152,167,180}.png', 'apple-touch-icon.png',
@@ -152,14 +152,9 @@ export default defineConfig({
           {
             // HIMMEL's 3D model is not precached (it is downloaded only when allowed, never
             // automatically on mobile data); once downloaded it is kept for offline use.
-            urlPattern: ({ url }) => url.pathname.startsWith('/kyle/model/') && url.pathname.endsWith('.glb'),
+            urlPattern: ({ url }) => url.pathname.startsWith('/assets/models/') && url.pathname.endsWith('.glb'),
             handler: 'CacheFirst',
-            options: { cacheName: 'aflr-kyle-model', expiration: { maxEntries: 4 }, cacheableResponse: { statuses: [200] } },
-          },
-          {
-            urlPattern: ({ url }) => url.pathname === '/kyle/model/manifest.json',
-            handler: 'NetworkFirst',
-            options: { cacheName: 'aflr-kyle-model-manifest', networkTimeoutSeconds: 4, cacheableResponse: { statuses: [200] } },
+            options: { cacheName: 'aflr-himmel-model', expiration: { maxEntries: 2 }, cacheableResponse: { statuses: [200] } },
           },
           {
             // Large on-demand engines (local AI runtime, OCR, PDF support data) cached on first use.

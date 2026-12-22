@@ -160,6 +160,30 @@ test.describe('HIMMEL full-screen chat', () => {
         await expect(last).toBeInViewport();
       });
 
+      test('focusing the message box never pulls a reader who has scrolled up back down', async ({ page }) => {
+        await openChat(page);
+        for (let i = 0; i < 2; i++) await ask(page, `Question ${i + 1}: what is reliability?`);
+        await expect(page.getByText('Paragraph 6:').nth(1)).toBeAttached();
+        await page.waitForTimeout(600);
+        // Shortly after focus (when the keyboard is up) the chat returns to the newest message, unless
+        // the reader has moved. Here they move just before that, and the browser has not reported it
+        // yet, as happens on a slow device: the delayed step is held and run by hand.
+        const top = await page.evaluate(() => {
+          const list = document.querySelector<HTMLElement>('[data-testid="chat-messages"]')!;
+          const held: (() => void)[] = [];
+          const real = window.setTimeout;
+          window.setTimeout = ((fn: () => void, ms?: number) => (ms === 350 ? held.push(fn) : real(fn, ms))) as typeof window.setTimeout;
+          (document.activeElement as HTMLElement | null)?.blur();
+          document.getElementById('kyle-input')!.focus();
+          window.setTimeout = real;
+          if (held.length !== 1) throw new Error(`expected one delayed step, got ${held.length}`);
+          list.scrollTop = 0;
+          held[0]();
+          return list.scrollTop;
+        });
+        expect(top).toBe(0);
+      });
+
       test('multiline input grows without clipping and is sent as written', async ({ page }) => {
         await openChat(page);
         const box = page.getByRole('textbox', { name: 'Message HIMMEL' });

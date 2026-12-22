@@ -56,7 +56,8 @@ To use the online AI gateway locally, copy `.env.example` to `.env`, add a key, 
 | `npm run typecheck` | TypeScript only |
 | `npm run qc` | Rebuild the question bank and write the QC report |
 | `npm run crosscheck` | Independent answer-key check of the question bank with other AI models (needs `GROQ_API_KEY`) |
-| `npm run kyle:model` | Rebuild HIMMEL's web 3D model from the original asset |
+| `npm run himmel:model` | Rebuild HIMMEL's web 3D model from the uploaded `rg141uu1.glb` |
+| `npm run himmel:portraits` | Redraw his 2D portraits from the 3D model |
 | `npm run verses:check -- <engwebp_vpl.txt>` | Re-check HIMMEL's verse library against the World English Bible file from eBible.org |
 | `npm run faith:live` | Check HIMMEL's faith guidance with a real model (needs `GROQ_API_KEY`; about 8 minutes) |
 

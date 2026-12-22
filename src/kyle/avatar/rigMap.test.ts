@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import type { Intent } from '@/kyle/expressions';
-import { cueIndex, gestureForCue, intentGesture } from './rigMap';
+import { cueIndex, gestureForCue, intentGesture, restingGesture } from './rigMap';
 
 const segs = (...intents: (Intent | undefined)[]) => intents.map((intent) => ({ intent }));
 
 describe('gesture cues', () => {
   it('maps intents to gestures, and the thinking/concerned expressions to held poses', () => {
-    expect(intentGesture('greeting')?.clip).toBe('wave');
-    expect(intentGesture('explanation')?.clip).toBe('present');
+    expect(intentGesture('greeting')?.clip).toBe('greet');
+    expect(intentGesture('explanation')?.clip).toBe('explain');
+    expect(intentGesture('celebration')?.clip).toBe('celebrate');
     expect(intentGesture(undefined)).toBeNull();
     expect(gestureForCue(undefined, 'thinking')).toEqual({ clip: 'think', hold: 0 });
-    expect(gestureForCue('greeting', 'thinking')?.clip).toBe('wave');
+    expect(gestureForCue('greeting', 'thinking')?.clip).toBe('greet');
+    expect(restingGesture('listening')).toEqual({ clip: 'listen', hold: 0 });
+    expect(restingGesture('friendly')).toBeNull();
     expect(gestureForCue(undefined, 'friendly')).toBeNull();
   });
 

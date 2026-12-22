@@ -2,7 +2,7 @@
 
 What was actually tested, how, and the results. Anything not listed as tested here should be treated as **untested**. Open blockers are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
-**Date:** 2026-12-18 · **Commit:** see `git log` (this report is updated with each release).
+**Date:** 2026-12-22 · **Commit:** see `git log` (this report is updated with each release).
 
 ## Test environment
 
@@ -21,8 +21,8 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Suite | Result |
 |---|---|
 | Type-check (`tsc -b`) | Pass |
-| Unit and integration (`npm test`, Vitest) | **37 files, 329 tests passing** (1 file of opt-in live tests skipped) |
-| End-to-end (`npm run test:e2e`, Playwright) | Full run after the chat-scroll and avatar-gesture fixes: **134 passed, 0 failed, 110 skipped** (19.4 min; skipped tests are the phone-only or desktop-only variants of a test, and the opt-in live tests). The two intermittent failures of the previous full run are fixed (see the bug table): the chat scroll-back check passed 32 of 32 times on repeat (1–2 of 12 failed before), and the introduction's avatar-gesture check 6 of 6 (2 of 6 failed before). After the lesson corrections the app was rebuilt and `lessons.spec` and `offline.spec` passed again (4 passed). Previous full run, with the Reviewer Import Examination: 131 passed, 3 failed (those two intermittent checks), 110 skipped. |
+| Unit and integration (`npm test`, Vitest) | **39 files, 340 tests passing** (1 file of opt-in live tests skipped) |
+| End-to-end (`npm run test:e2e`, Playwright) | All 266 tests run on 2026-12-22 with HIMMEL's new 3D model: the launch-screen group alone (its timing is measured), then three groups at the same time. **142 passed, 4 failed, 120 skipped** (skipped tests are the phone-only or desktop-only variants of a test, and the opt-in live tests). The 4 failures were one race in `responsive.spec` itself (see the bug table); with the test corrected, all 12 of its size checks pass. An earlier run on the same day, stopped part-way, had 2 failures: the chat pull-down bug, now fixed (see the bug table), and one launch-screen timing check that was running beside other tests and passed when run alone. |
 | Offline AI end-to-end (opt-in, real 363 MB model download) | **1 passed** in an earlier release. Not rerun for the full-screen chat: its last check now reads HIMMEL's status from the chat header (the top bar is hidden there). |
 | Production build (`npm run build`) | Pass. Content: 1,500 valid questions, 1,491 exam-ready, 0 structural errors. |
 | Lesson fact-check (`scripts/review-lessons.mjs`, two reviewer models) | **47 of 47 lessons AI-checked, 0 open flags**: 14 statements corrected and re-checked, the other flags answered with cited sources (see the bug table and the QC report). **0 VERIFIED**: no named human expert has reviewed them. |
@@ -53,7 +53,7 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Backup and restore | Plain and encrypted backups restore a deleted note; a wrong passphrase is refused (`study-tools.spec`); merge rules, tamper detection (`backup.test`) | Pass |
 | Planner | Rest days, subject weighting, exam-day stop, valid iCalendar export (`planner.test`) | Pass (logic; page loads in the sweeps) |
 | HIMMEL identity | Official introduction (see below), no tutor "KYLE" on any page, name origin, old `/kyle` links (`himmel.spec`, `intro.spec`, `persona.test`) | Pass |
-| 3D avatar | Lip sync follows speech, pause and resume, mute, greeting, never during exams, 2D fallback without WebGL (`kyle-avatar*.spec`) | Pass (software WebGL) |
+| 3D avatar (new model, `rg141uu1.glb`) | Lip sync follows speech, pause and resume, mute, greeting, listening, never during exams, 2D fallback without WebGL and after losing the graphics context, only the new model file requested (`kyle-avatar*.spec`; see [HIMMEL's new 3D model](#himmels-new-3d-model)) | Pass (software WebGL) |
 | App icon and launch screen | Manifest, icon sizes and alpha, favicons; the magical 3D book launch screen: real progress, 10-second first launch and 5-second later launches (refresh, reopen, offline), slow start, errors, the HIMMEL introduction afterwards, clearing data, the 3D opening sequence, the CSS and still books, reduced motion, 11 sizes (`app-icon.spec`, `launchTiming.test`, `firstLaunch.test`, `bookMode.test`, `bookTimeline.test`) | Pass |
 
 ## AI testing
@@ -98,7 +98,7 @@ Gateway checks run live: foreign origin refused (403); unconfigured provider rep
 | Name | "Anne" is the default; another nickname replaces only the name. | Pass (unit) |
 | Read aloud in full | Browser: every sentence is spoken in order with the male voice, from "Hi, Anne!" to "Himmel". Unit: "AFLR RPm" is read as letters, "Philippians 4:13" as "Philippians chapter 4, verse 13", and emojis are not read. | Pass |
 | Live subtitles | Browser: the sentence being read is highlighted and scrolled into view in the transcript, and the word being said is marked when the voice reports word timing. A label says which timing is used: "Word timing from the voice", or, with the voice off, "Voice off · timed to reading speed", marked as estimated. | Pass for the device voice and with the voice off. Not covered by a browser test: the cloud voice's "Sentence timing from the audio" label, and the 4-second pause of the auto-scroll after scrolling by hand. |
-| 3D avatar in sync | Browser, sampled on every animation frame: the mouth opens while speaking and closes at the end; HIMMEL waves at "Hi, Anne!", presents at "I'm Himmel", gives a thumbs up at the celebration lines; his faces are friendly, happy, encouraging, curious and excited, never concerned. | Pass (software WebGL) |
+| 3D avatar in sync | Browser, sampled on every animation frame: the mouth opens while speaking and closes at the end; HIMMEL bows at "Hi, Anne!", plays his explaining motion at "I'm Himmel", hops at the celebration lines; his faces are friendly, happy, encouraging, curious and excited, never concerned. | Pass (software WebGL) |
 | Shown once | Browser: finishing saves the completion on the device (IndexedDB, introduction version 1); after a reload it is not shown on the dashboard or in the chat. Someone who used the app before this introduction existed sees it once, the first time they open HIMMEL's chat. | Pass |
 | Replay | Browser: Settings → HIMMEL AI → **Replay Introduction** plays it again straight away (keeping the first date shown, without the walkthrough). Typing "Introduce yourself" in the chat shows the exact text, labelled "fixed text, not AI-generated", without calling any AI provider; it can be read aloud and stays in the chat history after a reload. | Pass |
 | Voice off | Browser: the whole text is readable with no audio; closing early is saved as skipped. | Pass |
@@ -169,6 +169,25 @@ Also checked:
 | Rejected, draft and incomplete records (no stem, fewer than two choices, a key pointing at no choice, an unknown subject) are never used (unit) | Pass |
 | A reviewer saved on the Import page offers "Create an exam from this reviewer", which opens the setup with that reviewer chosen | Pass (phone) |
 | Phone (Pixel 7 emulation): the setup panel fits the screen with no sideways scrolling; screenshots checked on phone (light and dark) and desktop | Pass (emulated; not a real phone) |
+
+## HIMMEL's new 3D model
+
+The owner's `rg141uu1.glb` replaced the previous model everywhere on 2026-12-22. What the file
+contains and what was added to it is in [HIMMEL_AVATAR.md](HIMMEL_AVATAR.md).
+
+| What | How | Result |
+|---|---|---|
+| The exact upload is used | Unit: the stored source has the upload's SHA-256, and the shipped file records it as its source. Same 23,642 vertices and 38,845 triangles, the same proportions (bounds within 1 cm on a 1.8 m figure, surface area within 0.5 %) and the same material values | Pass |
+| The old model is gone | Unit: `public/kyle/` no longer exists. Browser: the only model file requested is `/assets/models/himmel.glb`, and nothing is requested from `/kyle/` | Pass |
+| Limits of the upload are recorded | Unit: 0 bones, 0 clips, 0 morph targets in the upload; the manifest lists the added parts separately | Pass |
+| Added motions | Unit, against the shipped file: idle, talk, greeting, explaining, celebration, listening, thinking and concerned play when they should and return to idle; no pose drifts when held for 20 s. Every motion was also looked at in rendered pictures at four moments | Pass |
+| Eyelids and mouth | Unit: the painted face shows untouched at rest; the frown turns into a smile; each vowel has its own opening. Pictures of 20 combinations (5 vowels, smiles, blink, wink, happy eyes, eye movement, eyebrows) were checked | Pass |
+| Voice sync | Browser (simulated voice): the mouth moves while speaking, closes on pause, on stop and with the voice off, moves again on resume, and is closed at the end of the introduction | Pass |
+| Listening and thinking in the chat | Browser: he listens while a message is being written and relaxes when it is cleared. Thinking while a reply is prepared: unit (motion) and the existing chat tests (state) | Pass |
+| Downloading | Browser: phones ask first; the file is kept on the device and the next visit does not ask or download again | Pass |
+| Failure handling | Browser: without WebGL, and when the graphics context is lost, his 2D portrait (a still of the same model) appears and speech goes on | Pass |
+| Framing | Unit: his head, hair and shoes stay inside the view for six shapes from very wide to very tall. Screenshots checked: introduction (small and large) at 390×844, 360×640, 844×390, 820×1180, 1180×820, 1440×900 and in dark mode; chat header, chat 3D view and dashboard | Pass (Chromium emulation) |
+| Speed on real phones, tablets and PCs; Safari and Firefox | Needs real devices | **Not tested** |
 
 ## Launch screen (the magical 3D Psychology book)
 
@@ -270,6 +289,10 @@ None were available, so none are marked as passed. Fill in this table when testi
 
 | Found by | Bug | Fix |
 |---|---|---|
+| `chat-layout.spec` (one failure on a busy machine) | **Scrolling up in the HIMMEL chat right after tapping the message box could jump back to the newest message.** About a third of a second after the box is focused (when a keyboard is up) the chat returned to the end if the reader *had been* there, without looking at where they were now. | That step now uses the same check as new messages: it follows only if the reader is still near the end. A new test at 8 screen sizes holds the delayed step and runs it right after a scroll; against the old code it fails, with the fix it passes. |
+| `responsive.spec` (4 of 12 sizes, only while other tests ran) | The test itself: the Weakness page is blank for a moment while it reads the database, and the test could measure it before it had any content. | The test waits for the page's heading first, and still reports a page that never gets one. |
+| Pictures of the new model's held poses | **HIMMEL's head slowly turned over when a pose was held.** Procedural head movement was added on top of the bone each frame, but the animation mixer does not rewrite a bone whose value has not changed, so the offsets piled up. The previous model's motions never held still, which hid it. | The pure motion pose is put back before each update. A unit test holds each pose for 20 s; it fails without the fix. |
+| Review of the download code | On the very first visit the service worker is not running yet, so the downloaded model was not kept, and phones asked to download it again on the next visit. A cached copy of any version also counted as "already downloaded". | The page stores the model itself on the first visit, and only the current version counts. Browser test on both projects. |
 | Lesson fact-check (two reviewer models; every flag checked against sources) | **14 lesson statements were wrong or loose.** RA 10029: psychometricians score "objective and structured *personality*" tests (the lessons said "structured attitudinal"), always under a psychologist's supervision (missing), and the report-signature rule comes from the implementing rules, not the Act; heritability of intelligence given as .50 "in adulthood"; a true negative labelled a "hit" without explanation; standard deviation defined as the "average distance" from the mean; social loafing credited only to Ringelmann; the "risky shift" equated with group polarization; an ambiguous brainstorming sentence; China's 2200 BCE testing date without the documented Sui-dynasty start; alpha vs KR-20; CBCL vs its Teacher's Report Form; assessment-center origins; interests vs performance; Kübler-Ross's "stages" as a fixed sequence. One of my own earlier adjudications had cited the Act for the IRR's signature rule. | Corrected with sources and re-checked by both reviewer models; the wrong citation was dropped with that lesson's re-review. 47 of 47 lessons now pass (0 open flags). Most flags were reviewer errors (e.g. "RA 10667" for psychometricians, a nonexistent WAIS-5, "no such test" for the PUP and PPP) and were adjudicated with cited sources instead. |
 | `chat-layout.spec` (intermittent at iPad sizes) | **Scrolling back in the HIMMEL chat could be pulled down to the newest message again.** The chat follows new text only while the reader is near the end, but a layout change (a message rendering, the list resizing) could land after the reader had scrolled up and before the scroll event recorded it, so the chat still followed. | The chat follows only if the reader was near the newest message both at the last known position and now; sending a message or opening a chat still always jumps to the newest message. Before: the check failed 1–2 of 12 times on repeat. After: 32 of 32, and `chat-layout`, `himmel` and `faith` specs all passed on both projects. |
 | `intro.spec` (intermittent under software WebGL) | **HIMMEL's wave could be skipped.** A gesture started only if a rendered frame fell inside its sentence, so a sentence shorter than the time between two frames (a slow device, the frame-rate cap, the sped-up test voice) never got its gesture. Measured: under SwiftShader about 5 frames a second were drawn, and the greeting lasted 170–220 ms at the test's voice speed. | Each frame now also looks at the sentences spoken since the previous frame and cues the latest one with a gesture of its own, unless the current sentence has one (`cueIndex`, with unit tests). Before: the check failed 2 of 6 times on repeat. After: 6 of 6, and the full `intro` and `kyle-avatar` specs passed on both projects. |

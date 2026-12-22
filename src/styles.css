@@ -506,6 +506,9 @@ main[data-chat] { display: flow-root; }
 /* The keyboard covers the home-indicator area: no need to keep clear of it. */
 html[data-keyboard='open'] .chat-composer { padding-bottom: 0.5rem; }
 
+/* Backdrop of HIMMEL's round avatars: his 3D view and portraits are transparent. */
+.himmel-disc { background: radial-gradient(circle at 50% 30%, #e3ecff, #b9adf2 78%, #9d92e6); }
+
 /* HIMMEL's 3D presentation view: above the conversation (phones, portrait tablets) or beside it. */
 .chat-stage-wrap { height: min(34dvh, 17rem); padding: 0.5rem max(0.5rem, env(safe-area-inset-right)) 0 max(0.5rem, env(safe-area-inset-left)); }
 .chat-stage-side { width: clamp(14rem, 26vw, 20rem); flex-shrink: 0; overflow-y: auto; border-left: 1px solid var(--glass-border-soft); padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) 0.75rem 0.75rem; }

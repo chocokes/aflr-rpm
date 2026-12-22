@@ -102,10 +102,10 @@ describe('official introduction: speech', () => {
   it('the cues follow what HIMMEL is saying', () => {
     const cue = (start: string) => introCue(segs.find((s) => s.text.startsWith(start))!.text)!;
     expect(cue('Hi, Anne!')).toEqual({ intent: 'greeting', expression: 'friendly' });
-    expect(gestureForCue(cue('Hi, Anne!').intent, cue('Hi, Anne!').expression)?.clip).toBe('wave');
-    expect(gestureForCue(cue("I'll be cheering").intent, cue("I'll be cheering").expression)?.clip).toBe('thumbsUp');
-    expect(gestureForCue(cue("Let's make that RPm dream").intent, cue("Let's make that RPm dream").expression)?.clip).toBe('thumbsUp');
-    expect(gestureForCue(cue('Whether you').intent, cue('Whether you').expression)?.clip).toBe('present');
+    expect(gestureForCue(cue('Hi, Anne!').intent, cue('Hi, Anne!').expression)?.clip).toBe('greet');
+    expect(gestureForCue(cue("I'll be cheering").intent, cue("I'll be cheering").expression)?.clip).toBe('celebrate');
+    expect(gestureForCue(cue("Let's make that RPm dream").intent, cue("Let's make that RPm dream").expression)?.clip).toBe('celebrate');
+    expect(gestureForCue(cue('Whether you').intent, cue('Whether you').expression)?.clip).toBe('explain');
     expect(cue('So, what do you say?').expression).toBe('curious');
     expect(cue('"I can do all things').expression).toBe('encouraging');
     expect(cue('— Himmel').intent).toBe('greeting');
@@ -117,7 +117,7 @@ describe('official introduction: speech', () => {
     expect(expressionForIntent(inferIntent('Finally, we meet! 😊💙'))).toBe('neutral');
     expect(introCue('Finally, we meet! 😊💙')!.expression).toBe('happy');
     expect(expressionForIntent(inferIntent('— Himmel 💙'))).toBe('neutral');
-    expect(gestureForCue(introCue('— Himmel 💙')!.intent, 'happy')?.clip).toBe('wave');
+    expect(gestureForCue(introCue('— Himmel 💙')!.intent, 'happy')?.clip).toBe('greet');
   });
 });
 

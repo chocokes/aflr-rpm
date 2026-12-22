@@ -92,7 +92,7 @@ export const isVerseParagraph = (para: string) => /^".*"$/.test(para.trim());
  * Matched on the sentence's wording, so a different nickname does not change the cues.
  */
 const CUES: [RegExp, Intent, Expression][] = [
-  [/^Hi, /, 'greeting', 'friendly'], // wave
+  [/^Hi, /, 'greeting', 'friendly'], // a bow
   [/^Finally, we meet!/, 'neutral', 'happy'],
   [/^I'm Himmel, /, 'explanation', 'friendly'], // open-hand "present" gesture
   [/^I was created by /, 'guidance', 'friendly'],
@@ -111,11 +111,11 @@ const CUES: [RegExp, Intent, Expression][] = [
   [/^"I can do all things/, 'guidance', 'encouraging'],
   [/^So, what do you say\?/, 'question', 'curious'],
   [/^Shall we start/, 'question', 'happy'],
-  [/^I'll be cheering/, 'celebration', 'excited'], // thumbs up
+  [/^I'll be cheering/, 'celebration', 'excited'], // a happy hop
   [/^And remember, /, 'guidance', 'friendly'],
   [/^The journey may not always be easy/, 'encouragement', 'encouraging'],
-  [/^Let's make that RPm dream/, 'celebration', 'excited'], // thumbs up
-  [/^— Himmel/, 'greeting', 'happy'], // a wave as he signs off
+  [/^Let's make that RPm dream/, 'celebration', 'excited'], // a happy hop
+  [/^— Himmel/, 'greeting', 'happy'], // a bow as he signs off
 ];
 
 export function introCue(sentence: string): { intent: Intent; expression: Expression } | undefined {

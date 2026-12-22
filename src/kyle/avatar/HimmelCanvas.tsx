@@ -11,23 +11,16 @@ import * as THREE from 'three';
 import { kyleSpeech } from '@/kyle/speech/controller';
 import { emptyWeights } from '@/kyle/visemes';
 import type { Expression } from '@/kyle/expressions';
-import { KyleRig } from './rig';
+import { HimmelRig } from './rig';
 import { cueIndex } from './rigMap';
 import { QUALITY, type QualityTier } from './capabilities';
 import type { LoadedModel } from './loadModel';
+import { cameraFor, FOV, type Framing } from './framing';
+import { GroundShadow } from './GroundShadow';
 
-export type Framing = 'portrait' | 'upper';
-
-const FRAMES: Record<Framing, { cy: number; h: number; w: number }> = {
-  // Head and shoulders, for compact views.
-  portrait: { cy: 1.62, h: 0.46, w: 0.46 },
-  // Upper body with room for gestures, for the large intro / chat panel.
-  upper: { cy: 1.38, h: 1.04, w: 0.9 },
-};
-const FOV = 30;
 const NEUTRAL = emptyWeights();
 
-export interface KyleCanvasProps {
+export interface HimmelCanvasProps {
   model: LoadedModel;
   framing: Framing;
   quality: QualityTier;
@@ -46,11 +39,13 @@ export interface KyleCanvasProps {
   onDowngrade?: (tier: QualityTier) => void;
 }
 
-export default function KyleCanvas(props: KyleCanvasProps) {
+export default function HimmelCanvas(props: HimmelCanvasProps) {
   const q = QUALITY[props.quality];
   return (
     <Canvas
       flat
+      // Real shadows (hair and head onto the shirt) cost a second pass over the model, so only on "high".
+      shadows={props.quality === 'high' ? 'percentage' : false}
       frameloop="demand"
       dpr={q.dpr}
       camera={{ fov: FOV, near: 0.05, far: 20, position: [0, 1.5, 2.2] }}
@@ -62,20 +57,23 @@ export default function KyleCanvas(props: KyleCanvasProps) {
         gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); props.onContextLost?.(); });
       }}
     >
-      <hemisphereLight args={[0xffffff, 0x7d86c4, 1.9]} />
-      <directionalLight position={[1.2, 2.2, 2.5]} intensity={1.8} />
+      <hemisphereLight args={[0xffffff, 0xa79fd0, 2.3]} />
+      <directionalLight position={[1.2, 3, 2.8]} intensity={1.6} castShadow={props.quality === 'high'} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0006} shadow-normalBias={0.02} shadow-radius={5}>
+        <orthographicCamera attach="shadow-camera" args={[-1.1, 1.1, 1.3, -1.9, 0.5, 8]} />
+      </directionalLight>
       <directionalLight position={[-1.6, 1.9, -1.4]} intensity={1.2} color={0x9db8ff} />
       <Kyle {...props} />
     </Canvas>
   );
 }
 
-function Kyle({ model, framing, quality, adaptive, bindSpeech, expression, reducedMotion, active, debugId, onFirstFrame, onDowngrade }: KyleCanvasProps) {
+function Kyle({ model, framing, quality, adaptive, bindSpeech, expression, reducedMotion, active, debugId, onFirstFrame, onDowngrade }: HimmelCanvasProps) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const size = useThree((s) => s.size);
   const invalidate = useThree((s) => s.invalidate);
   const setDpr = useThree((s) => s.setDpr);
-  const rig = useMemo(() => new KyleRig(model.scene, model.animations), [model]);
+  const rig = useMemo(() => new HimmelRig(model.scene, model.animations), [model]);
+  useMemo(() => model.scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = o.receiveShadow = quality === 'high'; } }), [model, quality]);
   const talking = useRef(false);
   const frames = useRef(0);
   // The utterance and first sentence not yet seen by a rendered frame.
@@ -88,16 +86,13 @@ function Kyle({ model, framing, quality, adaptive, bindSpeech, expression, reduc
   useEffect(() => () => rig.dispose(), [rig]);
 
   // Camera framing that fits both the height and the width of the view.
+  const view = useMemo(() => cameraFor(framing, size.width, size.height), [framing, size.width, size.height]);
   useLayoutEffect(() => {
-    const f = FRAMES[framing];
-    const aspect = size.width / Math.max(1, size.height);
-    const t = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-    const dist = Math.max(f.h / 2 / t, f.w / 2 / (t * aspect));
-    camera.position.set(0, f.cy, dist + 0.02);
-    camera.lookAt(0, f.cy, 0);
+    camera.position.set(...view.position);
+    camera.lookAt(...view.target);
     camera.updateProjectionMatrix();
     invalidate();
-  }, [framing, size.width, size.height, camera, invalidate]);
+  }, [view, camera, invalidate]);
 
   // Frame driver: capped frame rate, none while inactive.
   useEffect(() => {
@@ -172,5 +167,10 @@ function Kyle({ model, framing, quality, adaptive, bindSpeech, expression, reduc
     }
   });
 
-  return <primitive object={model.scene} />;
+  return (
+    <>
+      <primitive object={model.scene} />
+      {view.feet && <GroundShadow root={model.scene} />}
+    </>
+  );
 }

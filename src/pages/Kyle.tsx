@@ -15,7 +15,7 @@ import { kyleSpeech } from '@/kyle/speech/controller';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
 import { markdownToSpeech } from '@/kyle/speech/plainText';
 import { KylePanel, KyleSpeechStatus, KyleSubtitles, KyleVoiceControls, useSubtitlesPref } from '@/kyle/KylePanel';
-import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
+import { HimmelAvatar3D } from '@/kyle/avatar/HimmelAvatar3D';
 import { VerseNotes } from '@/components/chat/VerseNotes';
 import { introCue, introParagraphs, introText, isIntroReplayRequest, isVerseParagraph } from '@/components/onboarding/introText';
 import type { ChatMessage, TutorLanguage } from '@/types';
@@ -81,8 +81,9 @@ export default function Kyle() {
   const forceFollowRef = useRef(false);
   const [atEnd, setAtEnd] = useState(true);
 
-  // HIMMEL thinks (pose and face) while a reply is being prepared.
-  useEffect(() => { kyleSpeech.setIdleExpression(busy ? 'thinking' : 'friendly'); }, [busy]);
+  // HIMMEL listens while a message is being written, and thinks while a reply is being prepared.
+  const writing = !busy && input.trim() !== '';
+  useEffect(() => { kyleSpeech.setIdleExpression(busy ? 'thinking' : writing ? 'listening' : 'friendly'); }, [busy, writing]);
   useEffect(() => () => kyleSpeech.setIdleExpression('friendly'), []);
 
   function setStage(open: boolean) {
@@ -322,7 +323,7 @@ export default function Kyle() {
           {/* The small avatar opens HIMMEL's 3D presentation view. */}
           <button className="chat-head__avatar" onClick={() => setStage(!stageOpen)} aria-pressed={stageOpen}
             aria-label={stageOpen ? 'Close HIMMEL’s 3D view' : 'Show HIMMEL in 3D'} title={stageOpen ? 'Close the 3D view' : 'Show HIMMEL in 3D'} data-testid="chat-stage-toggle">
-            {stageOpen ? <KyleAvatar size={40} ring={false} /> : <KyleAvatar3D size={40} framing="portrait" bindSpeech debugId="chat-compact" />}
+            {stageOpen ? <KyleAvatar size={40} ring={false} /> : <HimmelAvatar3D size={40} framing="portrait" bindSpeech debugId="chat-compact" />}
             <span className="chat-head__badge" aria-hidden>{stageOpen ? <Minimize2 size={9} /> : <Maximize2 size={9} />}</span>
           </button>
           <div className="min-w-0 flex-1">
@@ -474,7 +475,7 @@ export default function Kyle() {
                 <label className="sr-only" htmlFor="kyle-input">Message HIMMEL</label>
                 <textarea id="kyle-input" ref={inputRef} className="textarea !min-h-11 min-w-0 flex-1 resize-none !py-2.5 leading-snug" rows={1} value={input} maxLength={4000}
                   placeholder="Ask HIMMEL anything about psychology…" onChange={(e) => setInput(e.target.value)}
-                  onFocus={() => setTimeout(() => { if (followRef.current) toEnd(); }, 350)}
+                  onFocus={() => setTimeout(follow, 350)}
                   onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !isTouch) { e.preventDefault(); void send(); } }} />
                 {busy
                   ? <button type="button" className="btn btn-danger btn-icon shrink-0" onClick={() => abortRef.current?.abort()} aria-label="Stop generating"><Square size={18} /></button>

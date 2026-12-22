@@ -166,9 +166,9 @@ the two character for character, and compare what is on screen with it.
   transcript; desktops and phones held sideways get two columns.
 - **Voice and avatar.** It is read in full through the shared speech controller, so it uses
   HIMMEL's configured male voice, and the avatar's mouth follows the speech. Each sentence has a
-  hand-set cue (`introCue`) for his face and gesture: a wave on "Hi, Anne!" and on the signature,
+  hand-set cue (`introCue`) for his face and gesture: a bow on "Hi, Anne!" and on the signature,
   an open-hand gesture while he introduces himself and lists the subjects, encouraging faces for
-  the reassurance and the verse, a curious face for "So, what do you say?", and a thumbs up for
+  the reassurance and the verse, a curious face for "So, what do you say?", and a small hop for
   "I'll be cheering for you" and "Let's make that RPm dream a reality!". "AFLR" is spelled out and
   "Philippians 4:13" is read as "Philippians chapter 4, verse 13"; emoji are not read aloud.
 
@@ -184,9 +184,8 @@ break stored data, caches or the 3D model pipeline:
 
 - the settings fields `kyleAutoSpeak` and `kylePanelMinimized` (saved on the device);
 - the study-log activity key `'kyle'` (saved history; reports label it "Ask HIMMEL");
-- the `public/kyle/` asset folder, the model file and its preparation script;
 - the cloud-voice endpoint `/api/kyle-tts`;
-- source module, component and test-id names (`src/kyle/`, `KyleAvatar3D`, `kyle-intro`, …).
+- source module, component and test-id names (`src/kyle/`, `HimmelAvatar3D`, `kyle-intro`, …).
 
 No database migration was needed: chat records store only `role: 'assistant'`, not a tutor name,
 so existing conversations and study records carry over unchanged.

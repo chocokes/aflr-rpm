@@ -2,10 +2,10 @@
  * HIMMEL's expression system. Expressions are chosen from conversational intent (what HIMMEL is
  * doing in that moment), never at random. Each expression is described with abstract facial
  * controls; the avatar rig adapter (src/kyle/avatar/rigMap.ts) maps them onto the model's
- * blendshapes, gaze and head motion.
+ * face shapes, gaze and head motion.
  */
 
-export const EXPRESSIONS = ['happy', 'excited', 'friendly', 'thinking', 'explaining', 'curious', 'surprised', 'encouraging', 'concerned', 'neutral'] as const;
+export const EXPRESSIONS = ['happy', 'excited', 'friendly', 'thinking', 'listening', 'explaining', 'curious', 'surprised', 'encouraging', 'concerned', 'neutral'] as const;
 export type Expression = (typeof EXPRESSIONS)[number];
 
 export const INTENTS = ['greeting', 'explanation', 'thinking', 'correct', 'incorrect', 'encouragement', 'question', 'concern', 'surprise', 'celebration', 'guidance', 'neutral'] as const;
@@ -37,6 +37,7 @@ export const EXPRESSION_PRESETS: Record<Expression, FaceControls> = {
   happy: { ...base, smile: 0.85, eyeSquint: 0.35, browRaise: 0.15, energy: 0.65 },
   excited: { ...base, smile: 1, eyeWide: 0.25, browRaise: 0.45, energy: 0.9 },
   thinking: { ...base, smile: 0.05, browDown: 0.25, browInnerUp: 0.1, headTilt: -0.08, headPitch: -0.03, gazeUp: 0.6, energy: 0.25 },
+  listening: { ...base, smile: 0.35, browRaise: 0.3, headPitch: 0.02, energy: 0.3 },
   explaining: { ...base, smile: 0.25, browRaise: 0.25, energy: 0.7 },
   curious: { ...base, smile: 0.2, browRaise: 0.5, headTilt: 0.12, energy: 0.5 },
   surprised: { ...base, eyeWide: 0.7, browRaise: 0.85, energy: 0.6 },
@@ -45,7 +46,7 @@ export const EXPRESSION_PRESETS: Record<Expression, FaceControls> = {
 };
 
 export const EXPRESSION_LABEL: Record<Expression, string> = {
-  happy: 'Happy', excited: 'Excited', friendly: 'Friendly', thinking: 'Thinking', explaining: 'Explaining',
+  happy: 'Happy', excited: 'Excited', friendly: 'Friendly', thinking: 'Thinking', listening: 'Listening', explaining: 'Explaining',
   curious: 'Curious', surprised: 'Surprised', encouraging: 'Encouraging', concerned: 'Concerned', neutral: 'Neutral',
 };
 

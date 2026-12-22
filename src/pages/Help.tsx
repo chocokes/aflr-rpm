@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Apple, Bot, Database, Download, HardDrive, Heart, Monitor, PlayCircle, Route as RouteIcon, ShieldCheck, Smartphone, WifiOff } from 'lucide-react';
 import { Card, PageHeader } from '@/components/ui';
-import { KyleAvatar3D } from '@/kyle/avatar/KyleAvatar3D';
+import { HimmelAvatar3D } from '@/kyle/avatar/HimmelAvatar3D';
 import { KyleSpeechStatus, KyleVoiceControls } from '@/kyle/KylePanel';
 import { kyleSpeech } from '@/kyle/speech/controller';
 import { useKyleSpeech } from '@/kyle/speech/useKyleSpeech';
@@ -32,7 +32,7 @@ export default function Help() {
     <>
       <PageHeader eyebrow={APP.tagline} title="Help & Install" />
       <Card className="mb-4 flex flex-wrap items-center gap-4">
-        <KyleAvatar3D size={76} bindSpeech expression="friendly" debugId="help" />
+        <HimmelAvatar3D size={76} bindSpeech expression="friendly" debugId="help" />
         <div className="min-w-0 flex-1">
           <div className="font-display text-lg font-bold">{APP.tutor} — {APP.tutorDescription}</div>
           <p className="text-sm text-muted">HIMMEL is an AI tutor created by {APP.creator}. HIMMEL is not a person, can make mistakes, and is not a substitute for a licensed professional.</p>

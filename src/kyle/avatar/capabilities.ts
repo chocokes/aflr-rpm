@@ -54,7 +54,8 @@ export function isHandheld(): boolean {
 export async function isCached(url: string): Promise<boolean> {
   try {
     if (!('caches' in window)) return false;
-    return !!(await caches.match(url, { ignoreSearch: true }));
+    // Exact address, version included: another version's file would still have to be downloaded.
+    return !!(await caches.match(url));
   } catch {
     return false;
   }
