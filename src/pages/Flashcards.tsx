@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Layers, Plus, RotateCcw, Search, Sparkles, Trash2 } from 'lucide-react';
+import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Layers, Pencil, Plus, RotateCcw, Search, Sparkles, Trash2 } from 'lucide-react';
 import { db } from '@/db/db';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
-import { Card, EmptyState, PageHeader, Spinner, Stat, Tabs, useConfirm, useToast } from '@/components/ui';
+import { Card, Dialog, EmptyState, PageHeader, Spinner, Stat, Tabs, useConfirm, useToast } from '@/components/ui';
 import { confidenceScore, isDue, newCard, RATING_LABEL, review, type Rating } from '@/lib/srs';
 import { logStudy } from '@/lib/studyTimer';
+import { toggleBookmark } from '@/lib/userdata';
 import { cx, uid } from '@/lib/utils';
 import type { Flashcard, SubjectId } from '@/types';
 
@@ -23,6 +24,7 @@ export default function Flashcards() {
   const [tab, setTab] = useState<Tab>('review');
   const [subject, setSubject] = useState<SubjectId | 'all'>('all');
   const cards = useLiveQuery(() => db.flashcards.toArray(), [], undefined);
+  const marked = useLiveQuery(async () => new Set((await db.bookmarks.where('type').equals('flashcard').toArray()).map((b) => b.refId)), [], new Set<string>());
   if (!cards) return null;
   const scoped = cards.filter((c) => subject === 'all' || c.subject === subject);
   const due = scoped.filter((c) => isDue(c));
@@ -44,18 +46,30 @@ export default function Flashcards() {
         </div>
       </div>
       <Tabs label="Flashcard sections" value={tab} onChange={setTab} tabs={[{ id: 'review', label: `Review (${due.length})` }, { id: 'browse', label: 'Browse' }, { id: 'create', label: 'Create' }]} />
-      {tab === 'review' && <ReviewSession due={due} />}
-      {tab === 'browse' && <Browse cards={scoped} />}
+      {tab === 'review' && <ReviewSession key={subject} due={due} marked={marked} />}
+      {tab === 'browse' && <Browse cards={scoped} marked={marked} />}
       {tab === 'create' && <Create />}
     </>
   );
 }
 
-function ReviewSession({ due }: { due: Flashcard[] }) {
+function BookmarkButton({ id, on, className }: { id: string; on: boolean; className?: string }) {
+  return (
+    <button className={cx('btn btn-ghost btn-sm btn-icon', className)} aria-pressed={on} aria-label={on ? 'Remove bookmark' : 'Bookmark this card'} onClick={() => void toggleBookmark('flashcard', id)}>
+      {on ? <BookmarkCheck size={16} className="text-accent" /> : <Bookmark size={16} />}
+    </button>
+  );
+}
+
+function ReviewSession({ due, marked }: { due: Flashcard[]; marked: Set<string> }) {
   const [queue, setQueue] = useState<Flashcard[]>(() => due.slice().sort((a, b) => a.due.localeCompare(b.due)));
   const [flipped, setFlipped] = useState(false);
   const [done, setDone] = useState(0);
-  const card = queue[0];
+  const [at, setAt] = useState(0);
+  const pos = Math.min(at, Math.max(0, queue.length - 1));
+  const card = queue[pos];
+  /** Look at another card of this session without rating this one. */
+  const move = (step: number) => { setAt(Math.max(0, Math.min(queue.length - 1, pos + step))); setFlipped(false); };
 
   useEffect(() => {
     // Pick up newly-due cards only when the session is empty (avoids reshuffling mid-review).
@@ -69,16 +83,20 @@ function ReviewSession({ due }: { due: Flashcard[] }) {
     setDone((n) => n + 1);
     setFlipped(false);
     setQueue((q) => {
-      const rest = q.slice(1);
+      const rest = q.filter((_, i) => i !== pos);
       return r === 0 ? [...rest, updated] : rest; // "Again" cards come back in this session
     });
-    if ((done + 1) % 10 === 0) void logStudy('flashcards', 0, 10);
+    void logStudy('flashcards', 0, 1);
   }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('input, textarea, select')) return;
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFlipped((f) => !f); }
+      const t = e.target as HTMLElement;
+      if (e.ctrlKey || e.metaKey || e.altKey || t.closest('input, textarea, select, [role=dialog]')) return;
+      // Space and Enter belong to the focused button or link (the card itself is one).
+      if ((e.key === ' ' || e.key === 'Enter') && !t.closest('button, a')) { e.preventDefault(); setFlipped((f) => !f); }
+      if (e.key === 'ArrowRight') move(1);
+      if (e.key === 'ArrowLeft') move(-1);
       if (flipped && ['1', '2', '3', '4'].includes(e.key)) void rate((Number(e.key) - 1) as Rating);
     };
     window.addEventListener('keydown', onKey);
@@ -91,7 +109,10 @@ function ReviewSession({ due }: { due: Flashcard[] }) {
   const conf = confidenceScore(card);
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
-      <div className="flex justify-between text-sm text-muted"><span>{queue.length} left in this session</span><span>{done} reviewed</span></div>
+      <div className="flex items-center justify-between gap-2 text-sm text-muted">
+        <span>{queue.length} left in this session</span>
+        <span className="flex items-center gap-2">{done} reviewed <BookmarkButton id={card.id} on={marked.has(card.id)} /></span>
+      </div>
       <div className="flip-scene">
         <button className={cx('flip-card block h-72 w-full sm:h-80', flipped && 'is-flipped')} onClick={() => setFlipped((f) => !f)} aria-label={flipped ? 'Show question side' : 'Reveal answer'} aria-live="polite">
           <div className="flip-face glass flex flex-col items-center justify-center gap-3 p-6 text-center">
@@ -116,15 +137,22 @@ function ReviewSession({ due }: { due: Flashcard[] }) {
       ) : (
         <button className="btn btn-primary" onClick={() => setFlipped(true)}>Show answer</button>
       )}
-      <p className="text-center text-xs text-faint">Confidence on this card: {conf == null ? 'new' : `${conf}%`} · Keys 1–4 rate after flipping</p>
+      <div className="flex items-center justify-between gap-2">
+        <button className="btn btn-sm" onClick={() => move(-1)} disabled={pos === 0}><ChevronLeft size={15} /> Previous</button>
+        <p className="text-center text-xs text-faint">Card {pos + 1} of {queue.length} · Confidence: {conf == null ? 'new' : `${conf}%`}<span className="hidden sm:inline"> · Keys 1–4 rate after flipping, ← → move</span></p>
+        <button className="btn btn-sm" onClick={() => move(1)} disabled={pos >= queue.length - 1}>Next <ChevronRight size={15} /></button>
+      </div>
     </div>
   );
 }
 
-function Browse({ cards }: { cards: Flashcard[] }) {
+function Browse({ cards, marked }: { cards: Flashcard[]; marked: Set<string> }) {
   const [q, setQ] = useState('');
+  const [onlyMarked, setOnlyMarked] = useState(false);
+  const [editing, setEditing] = useState<Flashcard | null>(null);
   const { confirm, confirmNode } = useConfirm();
-  const filtered = useMemo(() => cards.filter((c) => !q || (c.front + c.back).toLowerCase().includes(q.toLowerCase())).slice(0, 300), [cards, q]);
+  const matches = useMemo(() => cards.filter((c) => (!onlyMarked || marked.has(c.id)) && (!q || (c.front + c.back).toLowerCase().includes(q.toLowerCase()))), [cards, q, onlyMarked, marked]);
+  const filtered = matches.slice(0, 300);
   return (
     <>
       <label className="relative mb-3 block">
@@ -132,16 +160,22 @@ function Browse({ cards }: { cards: Flashcard[] }) {
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-faint" aria-hidden />
         <input className="input pl-9" placeholder="Search cards…" value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
+      <label className="mb-3 flex min-h-9 items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-[var(--accent)]" checked={onlyMarked} onChange={(e) => setOnlyMarked(e.target.checked)} /> Bookmarked only ({cards.filter((c) => marked.has(c.id)).length})</label>
+      {matches.length === 0 && <p className="text-sm text-muted">{onlyMarked ? 'No bookmarked cards here yet. Tap the bookmark on a card to keep it.' : 'No cards match.'}</p>}
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
         {filtered.map((c) => {
           const conf = confidenceScore(c);
           return (
             <Card key={c.id} as="div" className="flex flex-col gap-1 p-4">
               <div className="flex items-start justify-between gap-2">
-                <div className="font-semibold">{c.front}</div>
-                {c.source !== 'glossary' && (
-                  <button className="btn btn-ghost btn-sm btn-icon -mr-2 -mt-1" aria-label="Delete card" onClick={async () => { if (await confirm({ title: 'Delete this card?', body: c.front, confirmLabel: 'Delete', danger: true })) await db.flashcards.delete(c.id); }}><Trash2 size={15} /></button>
-                )}
+                <div className="min-w-0 font-semibold">{c.front}</div>
+                <div className="-mr-2 -mt-1 flex shrink-0">
+                  <BookmarkButton id={c.id} on={marked.has(c.id)} />
+                  {c.source !== 'glossary' && (<>
+                    <button className="btn btn-ghost btn-sm btn-icon" aria-label="Edit card" onClick={() => setEditing(c)}><Pencil size={15} /></button>
+                    <button className="btn btn-ghost btn-sm btn-icon" aria-label="Delete card" onClick={async () => { if (await confirm({ title: 'Delete this card?', body: c.front, confirmLabel: 'Delete', danger: true })) { await db.flashcards.delete(c.id); await db.bookmarks.delete(`flashcard:${c.id}`); } }}><Trash2 size={15} /></button>
+                  </>)}
+                </div>
               </div>
               <div className="line-clamp-3 whitespace-pre-wrap text-sm text-muted">{c.back}</div>
               <div className="mt-1 flex flex-wrap gap-1.5 text-xs">
@@ -153,9 +187,34 @@ function Browse({ cards }: { cards: Flashcard[] }) {
           );
         })}
       </div>
-      {cards.length > 300 && <p className="mt-3 text-center text-xs text-muted">Showing the first 300 matches — search to narrow down.</p>}
+      {matches.length > 300 && <p className="mt-3 text-center text-xs text-muted">Showing the first 300 of {matches.length} — search to narrow down.</p>}
+      <EditCard card={editing} onClose={() => setEditing(null)} />
       {confirmNode}
     </>
+  );
+}
+
+/** Edits the text of a card the student made; its review schedule stays as it is. */
+function EditCard({ card, onClose }: { card: Flashcard | null; onClose: () => void }) {
+  const toast = useToast();
+  const [draft, setDraft] = useState<Pick<Flashcard, 'front' | 'back' | 'subject'>>({ front: '', back: '' });
+  useEffect(() => { if (card) setDraft({ front: card.front, back: card.back, subject: card.subject }); }, [card]);
+  return (
+    <Dialog open={!!card} onClose={onClose} title="Edit card"
+      footer={<>
+        <button className="btn" onClick={onClose}>Cancel</button>
+        <button className="btn btn-primary" disabled={!draft.front.trim() || !draft.back.trim()} onClick={async () => {
+          await db.flashcards.update(card!.id, { front: draft.front.trim(), back: draft.back.trim(), subject: draft.subject });
+          toast('Card updated', 'success');
+          onClose();
+        }}>Save</button>
+      </>}>
+      <div className="flex flex-col gap-3">
+        <label><span className="label">Front (question / term)</span><textarea className="textarea" rows={3} maxLength={600} value={draft.front} onChange={(e) => setDraft({ ...draft, front: e.target.value })} data-autofocus /></label>
+        <label><span className="label">Back (answer / definition)</span><textarea className="textarea" rows={5} maxLength={1500} value={draft.back} onChange={(e) => setDraft({ ...draft, back: e.target.value })} /></label>
+        <label><span className="label">Subject</span><select className="select" value={draft.subject ?? ''} onChange={(e) => setDraft({ ...draft, subject: (e.target.value || undefined) as SubjectId | undefined })}><option value="">General</option>{SUBJECTS.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+      </div>
+    </Dialog>
   );
 }
 

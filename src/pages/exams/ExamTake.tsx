@@ -24,6 +24,7 @@ export default function ExamTake() {
   const elapsedRef = useRef(0);
   const [elapsed, setElapsed] = useState(0);
   const submittedRef = useRef(false);
+  const saveFailed = useRef(false);
   const stemRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -53,7 +54,8 @@ export default function ExamTake() {
     submittedRef.current = true;
     setSubmitting(true);
     try {
-      await saveProgress(attempt.id, { elapsedMs: elapsedRef.current });
+      // Everything on screen, in case an earlier autosave could not be written.
+      await saveProgress(attempt.id, { answers: attempt.answers, marked: attempt.marked, currentIndex: attempt.currentIndex, elapsedMs: elapsedRef.current });
       await submitAttempt(attempt.id);
       if (auto) toast("Time's up! Your exam was submitted automatically.");
       navigate(`/exams/results/${attempt.id}`, { replace: true });
@@ -92,10 +94,14 @@ export default function ExamTake() {
     setAttempt((a) => {
       if (!a) return a;
       const next = { ...a, ...patch };
-      void saveProgress(a.id, { ...patch, elapsedMs: elapsedRef.current });
+      saveProgress(a.id, { ...patch, elapsedMs: elapsedRef.current }).then(() => { saveFailed.current = false; }, (e) => {
+        console.error('Exam autosave failed', e);
+        if (!saveFailed.current) toast('Your last answer could not be saved: this device may be out of storage. Keep this page open, free some space, then submit.', 'error');
+        saveFailed.current = true;
+      });
       return next;
     });
-  }, []);
+  }, [toast]);
 
   const idx = attempt?.currentIndex ?? 0;
   const qid = attempt?.questionIds[idx];
@@ -152,7 +158,9 @@ export default function ExamTake() {
 
   if (loading) return <div className="flex items-center gap-2 p-6 text-muted"><Spinner /> Loading exam…</div>;
   if (!attempt) return <Card><p>This exam could not be found on this device.</p></Card>;
-  if (!q) return <Card><p>This question is no longer available in the question bank. <button className="btn btn-sm" onClick={() => go(idx + 1)}>Skip</button></p></Card>;
+  if (!q) return <Card><p>This question is no longer available in the question bank. {idx < attempt.questionIds.length - 1
+    ? <button className="btn btn-sm" onClick={() => go(idx + 1)}>Skip</button>
+    : <button className="btn btn-sm btn-primary" disabled={submitting} onClick={() => doSubmit(false)}>Submit exam</button>}</p></Card>;
 
   const total = attempt.questionIds.length;
   const reviewerMode = attempt.config.mode === 'reviewer-import';

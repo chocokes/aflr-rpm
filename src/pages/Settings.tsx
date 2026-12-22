@@ -6,7 +6,7 @@ import { db } from '@/db/db';
 import { dashboardHeadline } from '@/db/defaults';
 import { getRouter } from '@/ai/router';
 import { TUTOR_MODE_LABEL, useKyleStatus } from '@/ai/status';
-import { Dialog, PageHeader, ProgressBar, Toggle, useConfirm, useToast } from '@/components/ui';
+import { Dialog, NumberField, PageHeader, ProgressBar, Toggle, useConfirm, useToast } from '@/components/ui';
 import { ModelManager } from '@/components/settings/ModelManager';
 import { BackupPanel } from '@/components/settings/BackupPanel';
 import { ONBOARDING_META_KEY, replayIntro, replayTour, type OnboardingState } from '@/components/onboarding/Onboarding';
@@ -98,10 +98,11 @@ function StudySection() {
       <Toggle checked={settings.shuffleChoices} onChange={(v) => updateSettings({ shuffleChoices: v })} label="Shuffle answer choices" description="Prevents memorising answer positions." />
       <Toggle checked={settings.includeUnreviewedImports} onChange={(v) => updateSettings({ includeUnreviewedImports: v })} label="Use my unreviewed imported questions in exams" description="Imported questions whose answers you haven't checked are labelled “Review required”. Off by default because their keys may contain errors." />
       <div className="mt-2 grid grid-cols-3 gap-2">
-        <label><span className="label">Daily minutes</span><input className="input" type="number" min={5} max={720} value={settings.dailyGoalMinutes} onChange={(e) => updateSettings({ dailyGoalMinutes: Math.max(5, Number(e.target.value) || 5) })} /></label>
-        <label><span className="label">Daily questions</span><input className="input" type="number" min={5} max={500} value={settings.dailyGoalQuestions} onChange={(e) => updateSettings({ dailyGoalQuestions: Math.max(5, Number(e.target.value) || 5) })} /></label>
-        <label><span className="label">Backup reminder (days)</span><input className="input" type="number" min={1} max={60} value={settings.backupReminderDays} onChange={(e) => updateSettings({ backupReminderDays: Math.min(60, Math.max(1, Number(e.target.value) || 7)) })} /></label>
+        <label><span className="label">Daily minutes</span><NumberField min={5} max={720} value={settings.dailyGoalMinutes} onChange={(v) => updateSettings({ dailyGoalMinutes: v })} /></label>
+        <label><span className="label">Daily questions</span><NumberField min={5} max={500} value={settings.dailyGoalQuestions} onChange={(v) => updateSettings({ dailyGoalQuestions: v })} /></label>
+        <label><span className="label">Backup reminder (days)</span><NumberField min={1} max={60} value={settings.backupReminderDays} onChange={(v) => updateSettings({ backupReminderDays: v })} /></label>
       </div>
+      <p className="mt-2 text-xs text-muted">Exam questions and reviewed flashcards both count toward the daily questions.</p>
     </Section>
   );
 }

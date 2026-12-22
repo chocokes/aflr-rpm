@@ -6,6 +6,7 @@ import { db } from '@/db/db';
 import { SUBJECT_MAP } from '@/data/subjects';
 import { Card, PageHeader, ProgressBar, StatusBadge, Tabs, useToast } from '@/components/ui';
 import { attemptQuestions, createAttemptFromIds, isScored } from '@/lib/exam/service';
+import { scoreText } from '@/lib/exam/scoring';
 import { newCard } from '@/lib/srs';
 import { cx, formatDate, formatDuration, LETTERS } from '@/lib/utils';
 import type { Question, SubjectId } from '@/types';
@@ -91,7 +92,7 @@ export default function ExamResults() {
   const r = attempt.result;
   const shown = rows.filter((x) => filter === 'all' || (filter === 'incorrect' && x.a != null && !x.ok) || (filter === 'correct' && x.ok) || (filter === 'marked' && x.marked) || (filter === 'unanswered' && x.a == null));
   const missedIds = rows.filter((x) => !x.ok).map((x) => x.q!.id);
-  const headline = r.weightedAverage ?? r.percent;
+  const mock = attempt.config.mode === 'mock-board';
   const reviewerMode = attempt.config.mode === 'reviewer-import';
   const scored = isScored(attempt);
   const incorrect = rows.filter((x) => x.a != null && !x.ok).length;
@@ -108,12 +109,22 @@ export default function ExamResults() {
     if (a) navigate(`/exams/take/${a.id}`);
   }
 
+  /** The whole exam again: same questions and settings, with the choices reshuffled if they were shuffled. */
+  async function retakeAll() {
+    const title = attempt!.config.title.startsWith('Retake: ') ? attempt!.config.title : `Retake: ${attempt!.config.title}`;
+    const a = await createAttemptFromIds(attempt!.questionIds, { ...attempt!.config, title }, attempt!);
+    if (a) navigate(`/exams/take/${a.id}`);
+  }
+
   async function addMissedToFlashcards() {
     const cards = rows.filter((x) => !x.ok).map((x) => newCard({
       id: `q-${x.q!.id}`, front: x.q!.stem, back: `${x.q!.choices[x.q!.answer]}\n\n${x.q!.explanation}`, source: 'custom', subject: x.q!.subject, topic: x.q!.topic,
     }));
-    await db.flashcards.bulkPut(cards);
-    toast(`${cards.length} flashcards added from your mistakes`, 'success');
+    // Cards made earlier keep their review schedule.
+    const existing = new Set((await db.flashcards.bulkGet(cards.map((c) => c.id))).filter(Boolean).map((c) => c!.id));
+    const fresh = cards.filter((c) => !existing.has(c.id));
+    await db.flashcards.bulkPut(fresh);
+    toast(`${fresh.length} flashcards added from your mistakes${existing.size ? ` (${existing.size} already existed)` : ''}`, 'success');
   }
 
   async function downloadPdf() {
@@ -133,7 +144,7 @@ export default function ExamResults() {
         <div className="relative flex flex-col gap-5 xl:flex-row xl:items-center">
           <div className="flex min-w-0 flex-1 flex-col gap-5 sm:flex-row sm:items-center">
           <div className={cx('grid h-28 w-28 shrink-0 place-items-center rounded-full border-4 text-center', !scored ? 'border-accent' : r.passed ? 'border-success' : 'border-danger')} data-testid="result-percent">
-            <div><div className="text-3xl font-extrabold">{Math.round(headline)}%</div><div className="text-[0.65rem] font-semibold uppercase text-muted">{r.weightedAverage != null ? 'weighted avg' : scored ? 'score' : 'practice'}</div></div>
+            <div><div className="text-3xl font-extrabold">{scoreText(attempt)}</div><div className="text-[0.65rem] font-semibold uppercase text-muted">{mock ? 'weighted avg' : scored ? 'score' : 'practice'}</div></div>
           </div>
           <div className="min-w-0 flex-1">
             {scored ? (
@@ -143,7 +154,7 @@ export default function ExamResults() {
             ) : (
               <div className="flex items-center gap-2 text-lg font-bold" data-testid="result-outcome">Unscored practice</div>
             )}
-            <div className="text-sm text-muted">{r.correct} of {r.total} correct · {r.answered} answered{scored ? ` · Rule: ${r.passRule}` : ''}</div>
+            <div className="text-sm text-muted">{r.correct} of {r.total} correct · {r.answered} answered{scored ? ` · Rule: ${r.passRule}` : ''}{scored && !mock && r.weightedAverage != null ? ` · With PRC subject weights: ${Math.round(r.weightedAverage)}%` : ''}</div>
             {!scored && (
               <p className="mt-2 flex gap-2 text-sm text-warning" data-testid="practice-note"><AlertTriangle size={15} className="mt-0.5 shrink-0" aria-hidden />
                 {unverified} of {r.total} answer {unverified === 1 ? 'key was' : 'keys were'} not verified, so this practice has no pass or fail and is not counted in your scores, analytics or weak topics.</p>
@@ -179,6 +190,7 @@ export default function ExamResults() {
           {scored && <KyleEncouragement passed={r.passed} attemptId={attempt.id} />}
         </div>
         <div className="relative mt-4 flex flex-wrap gap-2">
+          <button className="btn btn-sm" onClick={retakeAll}><RotateCcw size={15} /> Retake exam</button>
           {missedIds.length > 0 && <button className="btn btn-sm" onClick={retakeMissed}><RotateCcw size={15} /> Retake {missedIds.length} missed</button>}
           {missedIds.length > 0 && <button className="btn btn-sm" onClick={addMissedToFlashcards}><Layers size={15} /> Mistakes → flashcards</button>}
           <Link className="btn btn-sm" to="/weakness">See weak topics</Link>

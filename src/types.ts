@@ -266,7 +266,7 @@ export interface Note {
 
 export interface Bookmark {
   id: string; // `${type}:${refId}`
-  type: 'lesson' | 'question';
+  type: 'lesson' | 'question' | 'flashcard';
   refId: string;
   createdAt: string;
 }

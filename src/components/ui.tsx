@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle, CheckCircle2, Info, X } from 'lucide-react';
@@ -98,16 +98,21 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md', di
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<Element | null>(null);
+  // Callers pass a new onClose on every render (each letter typed in a form). Only opening and
+  // closing may move the focus, so the effect below reads it from here instead of depending on it.
+  const close = useRef(onClose);
+  useEffect(() => { close.current = onClose; }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
     lastFocus.current = document.activeElement;
     const t = setTimeout(() => {
-      const el = panelRef.current?.querySelector<HTMLElement>('[data-autofocus], button, [href], input, select, textarea');
-      el?.focus();
+      const p = panelRef.current;
+      if (p?.contains(document.activeElement)) return;
+      (p?.querySelector<HTMLElement>('[data-autofocus]') ?? p?.querySelector<HTMLElement>('button, [href], input, select, textarea'))?.focus();
     }, 30);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && dismissible) onClose();
+      if (e.key === 'Escape' && dismissible) close.current();
       if (e.key === 'Tab' && panelRef.current) {
         const f = panelRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])');
         if (!f.length) return;
@@ -125,7 +130,7 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md', di
       document.body.style.overflow = prevOverflow;
       (lastFocus.current as HTMLElement | null)?.focus?.();
     };
-  }, [open, dismissible, onClose]);
+  }, [open, dismissible]);
 
   const width = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-3xl' }[size];
   return createPortal(
@@ -219,6 +224,26 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
         </button>
       ))}
     </div>
+  );
+}
+
+/**
+ * A whole-number box that lets the number be cleared and retyped. What is typed is kept as typed
+ * until it is a valid number; an empty box goes back to the last value when it is left.
+ */
+export function NumberField({ value, onChange, min, max, className = 'input', ...rest }: { value: number; onChange: (n: number) => void; min: number; max: number } &
+  Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'min' | 'max' | 'type'>) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <input {...rest} type="number" inputMode="numeric" min={min} max={max} className={className} value={draft ?? value}
+      onChange={(e) => {
+        const n = Math.floor(Number(e.target.value));
+        if (e.target.value === '' || !Number.isFinite(n) || n < min) { setDraft(e.target.value); return; }
+        const v = Math.min(max, n);
+        setDraft(String(v));
+        onChange(v);
+      }}
+      onBlur={() => { if (draft) { const n = Math.floor(Number(draft)); if (Number.isFinite(n) && n < min) onChange(min); } setDraft(null); }} />
   );
 }
 

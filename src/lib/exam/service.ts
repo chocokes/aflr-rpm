@@ -109,9 +109,12 @@ export async function submitAttempt(id: string): Promise<ExamAttempt> {
   const now = nowIso();
   const done: ExamAttempt = { ...attempt, status: 'submitted', submittedAt: now, updatedAt: now, result };
 
-  await db.transaction('rw', db.attempts, db.questionStats, async () => {
+  // The same exam can be open in two tabs: the first submission counts, the second only reads it.
+  const already = await db.transaction('rw', db.attempts, db.questionStats, async () => {
+    const cur = await db.attempts.get(id);
+    if (cur?.status === 'submitted' && cur.result) return cur;
     await db.attempts.put(done);
-    if (!isScored(attempt)) return; // unverified answer keys: practice only
+    if (!isScored(attempt)) return null; // unverified answer keys: practice only
     const existing = await db.questionStats.bulkGet(attempt.questionIds);
     const updates: QuestionStat[] = [];
     attempt.questionIds.forEach((qid, i) => {
@@ -132,7 +135,9 @@ export async function submitAttempt(id: string): Promise<ExamAttempt> {
       });
     });
     await db.questionStats.bulkPut(updates);
+    return null;
   });
+  if (already) return already;
   await logStudy('exam', 0, result.answered);
   return done;
 }

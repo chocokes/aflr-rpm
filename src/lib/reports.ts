@@ -4,6 +4,7 @@ import { db } from '@/db/db';
 import { APP } from '@/db/defaults';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
 import { activeDatesFrom, lastNDays, minutesByDate, studyStreak, subjectPerformance, topicPerformance } from '@/lib/analytics';
+import { headlineScore } from '@/lib/exam/scoring';
 import { isDue } from '@/lib/srs';
 import { formatDate, formatDateTime, formatDuration, LETTERS } from '@/lib/utils';
 import type { ExamAttempt, Question } from '@/types';
@@ -107,7 +108,7 @@ export async function downloadExamReport(attempt: ExamAttempt, questions: Questi
   let y = heading(doc, y0 + 6, 'Summary');
   y = table(doc, y + 4, ['Measure', 'Result'], [
     ['Score', `${r.correct} / ${r.total} (${r.percent.toFixed(1)}%)`],
-    ...(r.weightedAverage != null ? [['Weighted general average', `${r.weightedAverage.toFixed(2)}%`]] : []),
+    ...(r.weightedAverage != null ? [[attempt.config.mode === 'mock-board' ? 'Weighted general average' : 'With PRC subject weights', `${r.weightedAverage.toFixed(2)}%`]] : []),
     ['Answered', `${r.answered} of ${r.total}`],
     ['Time used', formatDuration(r.durationMs)],
     ...(attempt.config.scored === false
@@ -179,7 +180,7 @@ export async function downloadProgressReport(examinee: string) {
   if (attempts.length) {
     y = heading(doc, y, 'Examination history');
     y = table(doc, y + 4, ['Date', 'Exam', 'Score', 'Outcome'], attempts.map((a) => [
-      formatDate(a.submittedAt), a.config.title, `${(a.result!.weightedAverage ?? a.result!.percent).toFixed(1)}%`, a.config.scored === false ? 'Unscored practice' : a.result!.passed ? 'Passed' : 'Not yet',
+      formatDate(a.submittedAt), a.config.title, `${headlineScore(a).toFixed(1)}%`, a.config.scored === false ? 'Unscored practice' : a.result!.passed ? 'Passed' : 'Not yet',
     ]));
   }
   y = heading(doc, y, 'Subjects');

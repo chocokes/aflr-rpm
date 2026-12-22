@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { AlertTriangle, Bot, Check, CheckCheck, ClipboardCheck, FileText, FileUp, Layers, Trash2, Upload, X } from 'lucide-react';
@@ -12,6 +12,7 @@ import { Card, EmptyState, PageHeader, ProgressBar, Spinner, Tabs, Toggle, useCo
 import { Markdown } from '@/components/Markdown';
 import { ACCEPT, extractFile, ImportError, LIMITS } from '@/lib/import/extract';
 import { defaultTopicHints, extractCandidates, jaccard, shingles } from '@/lib/import/parse';
+import { candidateToQuestion, isSavable } from '@/lib/import/save';
 import type { OcrLang } from '@/lib/import/ocr';
 import { newCard } from '@/lib/srs';
 import { logStudy } from '@/lib/studyTimer';
@@ -29,7 +30,7 @@ export default function ImportPage() {
       <PageHeader eyebrow="Smart Reviewer Import" title={record ? record.fileName : 'Import your reviewers'}
         subtitle={record ? `${record.pages} pages · ${formatBytes(record.size)} · imported ${formatDate(record.createdAt)}` : 'PDF, Word (DOCX), PowerPoint (PPTX), text and photos (JPG/PNG). Everything is processed on this device.'}
         actions={record && <button className="btn" onClick={() => setParams({})}><FileUp size={16} /> Import another</button>} />
-      {id && record ? <ImportReview record={record} /> : (
+      {id && record ? <ImportReview key={record.id} record={record} onDeleted={() => setParams({})} /> : (
         <>
           <Uploader onDone={(newId) => setParams({ id: newId })} />
           {!!history?.length && (
@@ -146,7 +147,7 @@ function Uploader({ onDone }: { onDone: (id: string) => void }) {
 
 const PAGE_SIZE = 15;
 
-function ImportReview({ record }: { record: ImportRecord }) {
+function ImportReview({ record, onDeleted }: { record: ImportRecord; onDeleted: () => void }) {
   const toast = useToast();
   const { settings } = useApp();
   const { confirm, confirmNode } = useConfirm();
@@ -161,12 +162,23 @@ function ImportReview({ record }: { record: ImportRecord }) {
   useEffect(() => { setList(record.candidateList ?? []); }, [record.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { getAllQuestions().then(setBank); }, []);
 
+  // Edits are written shortly after the last change, and at once when leaving the page.
+  const unsaved = useRef<ImportCandidate[] | null>(null);
+  const flush = useCallback(() => {
+    clearTimeout(saveTimer.current);
+    if (unsaved.current) void db.imports.update(record.id, { candidateList: unsaved.current });
+    unsaved.current = null;
+  }, [record.id]);
   const persist = (next: ImportCandidate[]) => {
     setList(next);
+    unsaved.current = next;
     clearTimeout(saveTimer.current);
-    saveTimer.current = setTimeout(() => void db.imports.update(record.id, { candidateList: next }), 400);
+    saveTimer.current = setTimeout(flush, 400);
   };
-  useEffect(() => () => clearTimeout(saveTimer.current), []);
+  useEffect(() => {
+    window.addEventListener('pagehide', flush);
+    return () => { window.removeEventListener('pagehide', flush); flush(); };
+  }, [flush]);
   const update = (key: string, patch: Partial<ImportCandidate>) => persist(list.map((c) => (c.key === key ? { ...c, ...patch } : c)));
 
   // Duplicate detection against the question bank and within this import.
@@ -187,21 +199,17 @@ function ImportReview({ record }: { record: ImportRecord }) {
   const shown = filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
   const counts = { approved: list.filter((c) => c.decision === 'approved').length, pending: list.filter((c) => c.decision === 'pending').length, saved: list.filter((c) => c.questionId).length };
 
-  const valid = (c: ImportCandidate) => c.stem.trim().length >= 5 && c.choices.filter((x) => x.trim()).length >= 2 && c.answer != null && c.answer < c.choices.length && !!c.subject;
+  const valid = isSavable;
 
   async function saveApproved() {
     const toSave = list.filter((c) => c.decision === 'approved' && !c.questionId);
     const invalid = toSave.filter((c) => !valid(c));
     if (invalid.length) return toast(`${invalid.length} approved item(s) still need a question, two or more choices, an answer and a subject.`, 'error');
     if (!toSave.length) return toast('Approve some questions first.');
+    clearTimeout(saveTimer.current); // an older copy of the list must not be written over the one saved here
+    unsaved.current = null;
     const now = nowIso();
-    const qs: Question[] = toSave.map((c) => ({
-      id: uid('IMP'), subject: c.subject!, topic: c.topic ?? 'Imported', subtopic: c.topic ?? 'Imported', objective: 'Imported from your reviewer',
-      difficulty: c.difficulty, stem: c.stem.trim(), choices: c.choices.map((x) => x.trim()).filter(Boolean), answer: c.answer!, explanation: c.explanation.trim() || 'No explanation in the source.',
-      references: [`${record.fileName}, page ${c.page}`], status: c.answerChecked ? 'VERIFIED' : 'REVIEW_REQUIRED', source: 'import',
-      validation: { structural: true, humanReviewed: c.answerChecked, flags: c.answerChecked ? [] : ['Imported: answer key not yet checked'] },
-      createdAt: now, reviewedAt: c.answerChecked ? now : undefined, importId: record.id, sourceFile: record.fileName, page: c.page, extractionConfidence: c.confidence,
-    }));
+    const qs = toSave.map((c) => candidateToQuestion(c, record, now));
     const ids = new Map(toSave.map((c, i) => [c.key, qs[i].id]));
     const next = list.map((c) => (ids.has(c.key) ? { ...c, questionId: ids.get(c.key) } : c));
     await db.transaction('rw', db.questions, db.imports, async () => {
@@ -223,7 +231,8 @@ function ImportReview({ record }: { record: ImportRecord }) {
       if (alsoQs) await db.questions.where('importId').equals(record.id).delete();
     });
     invalidateQuestionCache(); invalidateKnowledge();
-    location.assign('/import');
+    toast('Import deleted.', 'success');
+    onDeleted();
   }
 
   async function summarize() {

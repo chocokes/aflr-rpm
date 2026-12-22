@@ -5,7 +5,7 @@ import { AlertTriangle, FileText, Info, Upload } from 'lucide-react';
 import { db } from '@/db/db';
 import { applyOverride } from '@/db/content';
 import { SUBJECT_MAP } from '@/data/subjects';
-import { Toggle } from '@/components/ui';
+import { NumberField, Toggle } from '@/components/ui';
 import { eligiblePool, listReviewerSources, type ReviewerSource, type SourceList } from '@/lib/exam/reviewer';
 import { cx, formatDate } from '@/lib/utils';
 import type { ExamConfig, Question, SubjectId } from '@/types';
@@ -217,9 +217,9 @@ export function ReviewerExamSetup({ config, set, pool }: { config: ExamConfig; s
             <div className="flex items-end gap-3">
               <div className="flex-1">
                 <label className="label" htmlFor="reviewer-count">Questions</label>
-                <input id="reviewer-count" type="number" inputMode="numeric" min={1} max={Math.max(1, available)} className="input" value={available ? Math.min(config.count, available) : 0}
+                <NumberField id="reviewer-count" min={1} max={Math.max(1, available)} value={available ? Math.min(config.count, available) : 0}
                   disabled={useAll || available === 0}
-                  onChange={(e) => set({ count: Math.max(1, Math.min(available, Math.floor(Number(e.target.value)) || 1)) })} />
+                  onChange={(v) => set({ count: v })} />
               </div>
               <label className="flex shrink-0 cursor-pointer items-center gap-2 pb-2.5 text-sm">
                 <input type="checkbox" checked={useAll} disabled={available === 0} onChange={(e) => { setUseAll(e.target.checked); if (e.target.checked) set({ count: available }); }} />
@@ -239,8 +239,8 @@ export function ReviewerExamSetup({ config, set, pool }: { config: ExamConfig; s
             {config.timeLimitMinutes != null && (
               <div className="mt-1">
                 <label className="label" htmlFor="reviewer-time">Time limit (minutes)</label>
-                <input id="reviewer-time" type="number" inputMode="numeric" min={1} max={600} className="input" value={config.timeLimitMinutes}
-                  onChange={(e) => set({ timeLimitMinutes: Math.max(1, Math.min(600, Math.floor(Number(e.target.value)) || 1)) })} />
+                <NumberField id="reviewer-time" min={1} max={600} value={config.timeLimitMinutes}
+                  onChange={(v) => set({ timeLimitMinutes: v })} />
               </div>
             )}
           </div>

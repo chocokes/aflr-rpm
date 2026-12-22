@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Bell, CalendarDays, CalendarPlus, Check, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { db } from '@/db/db';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
-import { Card, Dialog, PageHeader, ProgressBar, useConfirm, useToast } from '@/components/ui';
+import { Card, Dialog, NumberField, PageHeader, ProgressBar, useConfirm, useToast } from '@/components/ui';
 import { buildIcs, generatePlan } from '@/lib/planner';
 import { weekStart } from '@/lib/analytics';
 import { addDays, cx, daysBetween, downloadBlob, formatDate, localDate, parseLocalDate, uid } from '@/lib/utils';
@@ -108,13 +108,14 @@ export default function Planner() {
           <ProgressBar value={(todayQ / Math.max(1, settings.dailyGoalQuestions)) * 100} label="Questions today" className="mb-3" />
           <div className="mb-1 flex justify-between text-sm"><span>This week's questions</span><span className="text-muted">{weekQ} / {settings.weeklyGoalQuestions}</span></div>
           <ProgressBar value={(weekQ / Math.max(1, settings.weeklyGoalQuestions)) * 100} label="Questions this week" />
+          <p className="mt-2 text-xs text-muted">Exam questions and reviewed flashcards both count.</p>
         </Card>
         <Card>
           <h2 className="section-title mb-3">Goals & reminders</h2>
           <div className="grid grid-cols-3 gap-2">
-            <label className="text-xs"><span className="label">Min/day</span><input className="input" type="number" min={5} max={720} value={settings.dailyGoalMinutes} onChange={(e) => updateSettings({ dailyGoalMinutes: Math.max(5, Number(e.target.value) || 5) })} /></label>
-            <label className="text-xs"><span className="label">Qs/day</span><input className="input" type="number" min={5} max={500} value={settings.dailyGoalQuestions} onChange={(e) => updateSettings({ dailyGoalQuestions: Math.max(5, Number(e.target.value) || 5) })} /></label>
-            <label className="text-xs"><span className="label">Qs/week</span><input className="input" type="number" min={10} max={3000} value={settings.weeklyGoalQuestions} onChange={(e) => updateSettings({ weeklyGoalQuestions: Math.max(10, Number(e.target.value) || 10) })} /></label>
+            <label className="text-xs"><span className="label">Min/day</span><NumberField min={5} max={720} value={settings.dailyGoalMinutes} onChange={(v) => updateSettings({ dailyGoalMinutes: v })} /></label>
+            <label className="text-xs"><span className="label">Qs/day</span><NumberField min={5} max={500} value={settings.dailyGoalQuestions} onChange={(v) => updateSettings({ dailyGoalQuestions: v })} /></label>
+            <label className="text-xs"><span className="label">Qs/week</span><NumberField min={10} max={3000} value={settings.weeklyGoalQuestions} onChange={(v) => updateSettings({ weeklyGoalQuestions: v })} /></label>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {settings.notifications
@@ -170,7 +171,7 @@ export default function Planner() {
         <p className="mb-3 text-sm text-muted">Subjects rotate by their PRC weight (Assessment 40%, the others 20% each), with extra time for subjects where your accuracy is lower. One rest day per week.</p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <label><span className="label">Days</span><select className="select" value={gen.days} onChange={(e) => setGen({ ...gen, days: Number(e.target.value) })}>{[7, 14, 21, 28].map((d) => <option key={d} value={d}>{d} days</option>)}</select></label>
-          <label><span className="label">Minutes per day</span><input className="input" type="number" min={20} max={600} value={gen.minutesPerDay} onChange={(e) => setGen({ ...gen, minutesPerDay: Math.max(20, Number(e.target.value) || 20) })} /></label>
+          <label><span className="label">Minutes per day</span><NumberField min={20} max={600} value={gen.minutesPerDay} onChange={(v) => setGen({ ...gen, minutesPerDay: v })} /></label>
           <label><span className="label">Rest day</span><select className="select" value={gen.restWeekday} onChange={(e) => setGen({ ...gen, restWeekday: Number(e.target.value) })}>{WEEKDAYS.map((w, i) => <option key={w} value={i}>{w}</option>)}</select></label>
         </div>
       </Dialog>

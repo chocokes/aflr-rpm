@@ -9,6 +9,7 @@ import { Card, EmptyState, PageHeader, ProgressBar, useToast } from '@/component
 import { improvementTrend, repeatedMistakes, subjectPerformance, topicPerformance, weakTopics } from '@/lib/analytics';
 import { createAttempt } from '@/lib/exam/service';
 import { defaultConfig } from '@/lib/exam/generator';
+import { headlineScore } from '@/lib/exam/scoring';
 import { useApp } from '@/state/AppState';
 
 export default function Weakness() {
@@ -39,7 +40,7 @@ export default function Weakness() {
 
   const weak = weakTopics(stats, 4, 10);
   const subjects = subjectPerformance(stats).filter((s) => s.total > 0).sort((a, b) => a.lower - b.lower);
-  const trend = improvementTrend(attempts.map((a) => a.result!.weightedAverage ?? a.result!.percent));
+  const trend = improvementTrend(attempts.map(headlineScore));
   const strong = topicPerformance(stats).filter((t) => t.total >= 4 && t.accuracy >= 0.85).sort((a, b) => b.lower - a.lower).slice(0, 5);
 
   async function drill(subject: string, topic: string) {

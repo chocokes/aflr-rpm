@@ -13,6 +13,7 @@ import { activeDatesFrom, studyStreak, subjectPerformance, weakTopics } from '@/
 import { daysBetween, formatDate, localDate, parseLocalDate, pct, useMediaQuery } from '@/lib/utils';
 import { createAttempt } from '@/lib/exam/service';
 import { defaultConfig } from '@/lib/exam/generator';
+import { headlineScore, scoreText } from '@/lib/exam/scoring';
 import { isDue } from '@/lib/srs';
 
 // Restrained entrance: sections rise in one after another (skipped under reduced motion).
@@ -55,7 +56,7 @@ export default function Dashboard() {
   const streak = studyStreak(activeDatesFrom(log, attempts));
   // Unscored practice (unverified answer keys) is listed but never averaged.
   const scored = submitted.filter((a) => a.config.scored !== false);
-  const avgScore = scored.length ? Math.round(scored.slice(0, 10).reduce((n, a) => n + a.result!.percent, 0) / Math.min(10, scored.length)) : null;
+  const avgScore = scored.length ? Math.round(scored.slice(0, 10).reduce((n, a) => n + headlineScore(a), 0) / Math.min(10, scored.length)) : null;
   const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonId));
   const perf = subjectPerformance(stats);
   const weak = weakTopics(stats, 4, 3);
@@ -204,7 +205,7 @@ export default function Dashboard() {
                   </div>
                   {a.config.scored === false
                     ? <span className="chip chip-muted">{Math.round(a.result!.percent)}% · Practice</span>
-                    : <span className={a.result!.passed ? 'chip chip-success' : 'chip chip-danger'}>{Math.round(a.result!.weightedAverage ?? a.result!.percent)}%</span>}
+                    : <span className={a.result!.passed ? 'chip chip-success' : 'chip chip-danger'}>{scoreText(a)}</span>}
                 </Link>
               </li>
             ))}

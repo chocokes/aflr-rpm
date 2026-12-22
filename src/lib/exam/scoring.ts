@@ -54,4 +54,20 @@ export function scoreAttempt(attempt: Pick<ExamAttempt, 'questionIds' | 'answers
   return { correct, total, answered, percent, bySubject, byTopic, weightedAverage, passed, passRule, failedSubjects, durationMs: attempt.elapsedMs };
 }
 
+/**
+ * The one score shown for an exam everywhere (results, history, dashboard, analytics, reports):
+ * the figure its pass rule uses. Mock boards pass on the PRC weighted average, all others on the
+ * share of correct answers.
+ */
+export function headlineScore(a: Pick<ExamAttempt, 'config' | 'result'>): number {
+  if (!a.result) return 0;
+  return a.config.mode === 'mock-board' ? a.result.weightedAverage ?? a.result.percent : a.result.percent;
+}
+
+/** headlineScore as shown: a whole percent, except that a score just under its passing mark is never rounded up to it (74.7%, not 75%). */
+export function scoreText(a: Pick<ExamAttempt, 'config' | 'result'>): string {
+  const s = headlineScore(a);
+  return `${!a.result?.passed && Math.round(s) > s ? Math.floor(s * 10) / 10 : Math.round(s)}%`;
+}
+
 const round2 = (n: number) => Math.round(n * 100) / 100;

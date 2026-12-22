@@ -3,6 +3,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { BarChart3, ClipboardCheck, FileDown, FileText, LineChart } from 'lucide-react';
 import { db } from '@/db/db';
 import { Card, PageHeader, Spinner, useToast } from '@/components/ui';
+import { headlineScore } from '@/lib/exam/scoring';
+import { attemptQuestions } from '@/lib/exam/service';
 import { formatDate } from '@/lib/utils';
 import { useApp } from '@/state/AppState';
 
@@ -43,11 +45,11 @@ export default function Reports() {
           <ul className="flex flex-col gap-2">
             {attempts.slice(0, 50).map((a) => (
               <li key={a.id} className="glass-soft flex flex-wrap items-center gap-3 p-3 text-sm">
-                <div className="min-w-0 flex-1"><div className="font-semibold">{a.config.title}</div><div className="text-xs text-muted">{formatDate(a.submittedAt)} · {(a.result!.weightedAverage ?? a.result!.percent).toFixed(1)}% · {a.result!.total} items</div></div>
+                <div className="min-w-0 flex-1"><div className="font-semibold">{a.config.title}</div><div className="text-xs text-muted">{formatDate(a.submittedAt)} · {headlineScore(a).toFixed(1)}% · {a.result!.total} items</div></div>
                 <button className="btn btn-sm" disabled={!!busy} onClick={() => run(a.id, async () => {
                   const { downloadExamReport } = await import('@/lib/reports');
-                  const { getQuestionsByIds } = await import('@/db/content');
-                  await downloadExamReport(a, await getQuestionsByIds(a.questionIds), profile.fullName);
+                  // The exam's own copy where it has one, so the report is whole even after its reviewer is deleted.
+                  await downloadExamReport(a, await attemptQuestions(a), profile.fullName);
                 })}>{busy === a.id ? <Spinner size={14} /> : <FileDown size={14} />} PDF</button>
               </li>
             ))}

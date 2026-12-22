@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { scoreAttempt } from './scoring';
+import { headlineScore, scoreAttempt, scoreText } from './scoring';
 import { defaultConfig } from './generator';
 import type { ExamConfig, Question, SubjectId } from '@/types';
 
@@ -69,5 +69,23 @@ describe('scoreAttempt', () => {
     const q = mk('assessment', 1);
     const r = scoreAttempt({ questionIds: [q.id, 'gone'], answers: [1, 1], config: defaultConfig('random'), elapsedMs: 0 }, new Map([[q.id, q]]));
     expect(r).toMatchObject({ total: 1, correct: 1, percent: 100 });
+  });
+});
+
+describe('the score shown', () => {
+  const shown = (mode: 'random' | 'mock-board', spec: Parameters<typeof attempt>[0]) => {
+    const config = defaultConfig(mode);
+    const { result } = attempt(spec, config);
+    return { score: headlineScore({ config, result }), text: scoreText({ config, result }), result };
+  };
+  it('is the figure the pass rule uses: percent, or the weighted average on a mock board', () => {
+    const spec = { assessment: { n: 10, right: 10 }, developmental: { n: 10, right: 5 } } as Parameters<typeof attempt>[0];
+    expect(shown('random', spec).score).toBe(75);
+    expect(shown('mock-board', spec).score).toBeCloseTo(83.33, 1);
+  });
+  it('never rounds a failing score up to the passing mark', () => {
+    const near = shown('random', { assessment: { n: 75, right: 56 } });
+    expect([near.result.passed, near.text]).toEqual([false, '74.6%']);
+    expect(shown('random', { assessment: { n: 8, right: 7 } }).text).toBe('88%');
   });
 });

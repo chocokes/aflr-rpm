@@ -60,6 +60,15 @@ describe('exam service (IndexedDB)', () => {
     expect(log.reduce((n, l) => n + (l.questions ?? 0), 0)).toBe(3);
   });
 
+  it('counts an exam once when two tabs submit it at the same moment', async () => {
+    const { attempt } = await createAttempt({ ...defaultConfig('random'), count: 3 }, 9);
+    await saveProgress(attempt!.id, { answers: [0, 0, 0] });
+    const both = await Promise.all([submitAttempt(attempt!.id), submitAttempt(attempt!.id)]);
+    expect(both.map((a) => a.status)).toEqual(['submitted', 'submitted']);
+    expect((await db.questionStats.toArray()).map((s) => s.seen)).toEqual([1, 1, 1]);
+    expect((await db.studyLog.toArray()).reduce((n, l) => n + (l.questions ?? 0), 0)).toBe(3);
+  });
+
   it('retakes explicit ids in the given order and abandons cleanly', async () => {
     const a = await createAttemptFromIds(['Q3', 'missing', 'Q1'], defaultConfig('random'));
     expect(a!.questionIds).toEqual(['Q3', 'Q1']);

@@ -5,6 +5,7 @@ import { db } from '@/db/db';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
 import { Card, EmptyState, PageHeader, Stat } from '@/components/ui';
 import { activeDatesFrom, lastNDays, minutesByDate, studyStreak, subjectPerformance, topicPerformance } from '@/lib/analytics';
+import { headlineScore } from '@/lib/exam/scoring';
 import { formatDate } from '@/lib/utils';
 
 const tooltipStyle = { background: 'var(--surface-strong)', border: '1px solid var(--border-strong)', borderRadius: 12, color: 'var(--text)', fontSize: 12 };
@@ -23,9 +24,9 @@ export default function Analytics() {
   const totalMinutes = Math.round(log.reduce((n, l) => n + l.minutes, 0));
   const answered = stats.reduce((n, s) => n + s.seen, 0);
   const streak = studyStreak(activeDatesFrom(log, all));
-  const best = attempts.reduce((m, a) => Math.max(m, a.result!.weightedAverage ?? a.result!.percent), 0);
+  const best = attempts.reduce((m, a) => Math.max(m, headlineScore(a)), 0);
 
-  const scoreSeries = attempts.map((a, i) => ({ n: i + 1, label: formatDate(a.submittedAt, { month: 'short', day: 'numeric' }), score: Math.round(a.result!.weightedAverage ?? a.result!.percent), title: a.config.title }));
+  const scoreSeries = attempts.map((a, i) => ({ n: i + 1, label: formatDate(a.submittedAt, { month: 'short', day: 'numeric' }), score: Math.round(headlineScore(a)), title: a.config.title }));
   const mins = minutesByDate(log);
   const days = lastNDays(30).map((d) => ({ d: formatDate(d, { month: 'short', day: 'numeric' }), minutes: Math.round(mins.get(d) ?? 0) }));
   const perf = subjectPerformance(stats).map((s) => ({ subject: s.name, accuracy: Math.round(s.accuracy * 100), coverage: Math.round(s.coverage * 100) }));

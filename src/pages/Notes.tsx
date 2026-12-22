@@ -36,7 +36,10 @@ function NotesTab() {
   const lessons = useLiveQuery(() => db.lessons.toArray(), []);
   const [q, setQ] = useState('');
   const [tag, setTag] = useState<string | null>(null);
-  const [editing, setEditing] = useState<Partial<Note> | null>(null);
+  const [editing, setEditingNote] = useState<Partial<Note> | null>(null);
+  /** The tags as typed: splitting them while typing would swallow each comma. */
+  const [tagText, setTagText] = useState('');
+  const setEditing = (n: Partial<Note> | null) => { setEditingNote(n); if (n?.id !== editing?.id || !n || !editing) setTagText((n?.tags ?? []).join(', ')); };
   const { confirm, confirmNode } = useConfirm();
   const lessonTitle = useMemo(() => new Map((lessons ?? []).map((l) => [l.id, l.title])), [lessons]);
   const tags = useMemo(() => [...new Set((notes ?? []).flatMap((n) => n.tags))].sort(), [notes]);
@@ -81,13 +84,13 @@ function NotesTab() {
             if (await confirm({ title: 'Delete note?', body: 'This cannot be undone.', danger: true, confirmLabel: 'Delete' })) { await db.notes.delete(editing.id!); setEditing(null); }
           }}><Trash2 size={16} /> Delete</button>}
           <button className="btn" onClick={() => setEditing(null)}>Cancel</button>
-          <button className="btn btn-primary" disabled={!editing?.title?.trim() && !editing?.body?.trim()} onClick={async () => { await saveNote({ ...editing!, title: editing!.title ?? '', body: editing!.body ?? '' }); setEditing(null); }}>Save</button>
+          <button className="btn btn-primary" disabled={!editing?.title?.trim() && !editing?.body?.trim()} onClick={async () => { await saveNote({ ...editing!, title: editing!.title ?? '', body: editing!.body ?? '', tags: [...new Set(tagText.split(',').map((t) => t.trim()).filter(Boolean))] }); setEditing(null); }}>Save</button>
         </>}>
         {editing && (
           <div className="flex flex-col gap-3">
             <label><span className="label">Title</span><input className="input" value={editing.title ?? ''} onChange={(e) => setEditing({ ...editing, title: e.target.value })} data-autofocus /></label>
             <label><span className="label">Note</span><textarea className="textarea min-h-56" value={editing.body ?? ''} onChange={(e) => setEditing({ ...editing, body: e.target.value })} /></label>
-            <label><span className="label">Tags (comma-separated)</span><input className="input" value={(editing.tags ?? []).join(', ')} onChange={(e) => setEditing({ ...editing, tags: e.target.value.split(',').map((t) => t.trim()).filter(Boolean) })} placeholder="e.g. erikson, mnemonic" /></label>
+            <label><span className="label">Tags (comma-separated)</span><input className="input" value={tagText} onChange={(e) => setTagText(e.target.value)} placeholder="e.g. erikson, mnemonic" /></label>
           </div>
         )}
       </Dialog>
@@ -101,21 +104,28 @@ function BookmarksTab() {
     const bms = await db.bookmarks.orderBy('createdAt').reverse().toArray();
     const lessons = await db.lessons.bulkGet(bms.filter((b) => b.type === 'lesson').map((b) => b.refId));
     const questions = await getQuestionsByIds(bms.filter((b) => b.type === 'question').map((b) => b.refId));
-    return { bms, lessons: new Map(lessons.filter(Boolean).map((l) => [l!.id, l!])), questions: new Map(questions.map((q) => [q.id, q])) };
+    const cards = await db.flashcards.bulkGet(bms.filter((b) => b.type === 'flashcard').map((b) => b.refId));
+    return { bms, cards: new Map(cards.filter(Boolean).map((c) => [c!.id, c!])), lessons: new Map(lessons.filter(Boolean).map((l) => [l!.id, l!])), questions: new Map(questions.map((q) => [q.id, q])) };
   }, []);
   if (!data) return null;
-  if (!data.bms.length) return <EmptyState icon={<BookmarkIcon size={30} />} title="No bookmarks yet" body="Bookmark lessons and exam questions to find them quickly here." />;
+  if (!data.bms.length) return <EmptyState icon={<BookmarkIcon size={30} />} title="No bookmarks yet" body="Bookmark lessons, exam questions and flashcards to find them quickly here." />;
   return (
     <ul className="flex flex-col gap-2">
       {data.bms.map((b) => {
         const lesson = b.type === 'lesson' ? data.lessons.get(b.refId) : undefined;
         const q = b.type === 'question' ? data.questions.get(b.refId) : undefined;
-        if (!lesson && !q) return null;
+        const card = b.type === 'flashcard' ? data.cards.get(b.refId) : undefined;
+        if (!lesson && !q && !card) return null;
         return (
           <li key={b.id} className="glass-soft flex items-start gap-3 p-3">
             <div className="min-w-0 flex-1 text-sm">
               {lesson ? (
                 <Link to={`/lessons/${lesson.id}`} className="font-semibold hover:text-accent">{lesson.title}<div className="text-xs font-normal text-muted">Lesson · {SUBJECT_MAP[lesson.subject].name}</div></Link>
+              ) : card ? (
+                <details>
+                  <summary className="cursor-pointer font-medium">{card.front}<span className="block text-xs font-normal text-muted">Flashcard{card.subject ? ` · ${SUBJECT_MAP[card.subject].name}` : ''}</span></summary>
+                  <p className="mt-1 whitespace-pre-wrap text-xs text-muted">{card.back}</p>
+                </details>
               ) : q && (
                 <details>
                   <summary className="cursor-pointer font-medium">{q.stem}</summary>

@@ -4,9 +4,10 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { ClipboardCheck, FileStack, History, PlayCircle, Sparkles, Trash2 } from 'lucide-react';
 import { db } from '@/db/db';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
-import { Card, PageHeader, Toggle, useConfirm, useToast } from '@/components/ui';
+import { Card, NumberField, PageHeader, Toggle, useConfirm, useToast } from '@/components/ui';
 import { MODE_INFO, defaultConfig, mockBoardDistribution } from '@/lib/exam/generator';
 import { abandonAttempt, createAttempt, isScored } from '@/lib/exam/service';
+import { scoreText } from '@/lib/exam/scoring';
 import { checkReviewerConfig } from '@/lib/exam/reviewer';
 import { ReviewerExamSetup, useReviewerPool } from './ReviewerExamSetup';
 import { useApp } from '@/state/AppState';
@@ -133,8 +134,8 @@ export default function ExamHome() {
           {!isReviewer && <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="label" htmlFor="exam-count">Questions</label>
-              <input id="exam-count" type="number" inputMode="numeric" min={1} max={500} className="input" value={config.mode === 'custom' && distTotal ? distTotal : config.count}
-                disabled={config.mode === 'custom' && distTotal > 0} onChange={(e) => set({ count: Math.max(1, Math.min(500, Number(e.target.value) || 1)) })} />
+              <NumberField id="exam-count" min={1} max={500} value={config.mode === 'custom' && distTotal ? distTotal : config.count}
+                disabled={config.mode === 'custom' && distTotal > 0} onChange={(v) => set({ count: v })} />
             </div>
             <div>
               <label className="label" htmlFor="exam-time">Time limit (min)</label>
@@ -249,7 +250,7 @@ export default function ExamHome() {
                     <td className="pr-3">{a.result?.total}</td>
                     <td className="pr-3 text-muted">{formatDuration(a.elapsedMs)}</td>
                     <td className="pr-3">{isScored(a)
-                      ? <span className={a.result?.passed ? 'chip chip-success' : 'chip chip-danger'}>{Math.round(a.result?.weightedAverage ?? a.result?.percent ?? 0)}%</span>
+                      ? <span className={a.result?.passed ? 'chip chip-success' : 'chip chip-danger'}>{scoreText(a)}</span>
                       : <span className="chip chip-muted" title="Unscored practice: not counted">{Math.round(a.result?.percent ?? 0)}% · Practice</span>}</td>
                     <td><Link className="link-tap text-sm font-semibold text-accent" to={`/exams/results/${a.id}`}>Review</Link></td>
                   </tr>

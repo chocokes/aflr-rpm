@@ -22,6 +22,7 @@ async function getWorker(lang: OcrLang): Promise<TesseractWorker> {
     workerBlobURL: false,
     cacheMethod: 'none', // the service worker already caches /tesseract/
     logger: (m) => { if (m.status === 'recognizing text') progressCb?.(m.progress); },
+    errorHandler: () => {}, // the failed call rejects too; without this the library also throws an uncaught error
   });
   workerLang = lang;
   return worker;

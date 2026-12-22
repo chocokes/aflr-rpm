@@ -1,5 +1,5 @@
 import type JSZipType from 'jszip';
-import { ocrImage, type OcrLang } from './ocr';
+import { ocrImage, terminateOcr, type OcrLang, type OcrResult } from './ocr';
 
 /**
  * Text extraction for reviewer files. All processing happens on this device.
@@ -29,6 +29,7 @@ export class ImportError extends Error {
 const startsWith = (b: Uint8Array, sig: number[]) => sig.every((x, i) => b[i] === x);
 
 export async function detectKind(file: File): Promise<FileKind> {
+  if (file.size === 0) throw new ImportError(`“${file.name}” is empty.`);
   const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
   const ext = file.name.toLowerCase().split('.').pop() ?? '';
   let kind: FileKind | null = null;
@@ -42,7 +43,6 @@ export async function detectKind(file: File): Promise<FileKind> {
   }
   if (!kind) throw new ImportError(`“${file.name}” is not a supported file. Use PDF, DOCX, PPTX, TXT, JPG or PNG. (Old .doc/.ppt files must be re-saved as .docx/.pptx.)`);
   if (file.size > LIMITS.maxBytes[kind]) throw new ImportError(`“${file.name}” is too large (limit ${Math.round(LIMITS.maxBytes[kind] / 1024 / 1024)} MB for this type).`);
-  if (file.size === 0) throw new ImportError(`“${file.name}” is empty.`);
   return kind;
 }
 
@@ -56,9 +56,32 @@ export async function extractFile(file: File, opts: { ocrLang: OcrLang; ocr: boo
     case 'image': {
       if (!opts.ocr) throw new ImportError('Images need OCR. Turn on “Read scanned pages and images (OCR)”.');
       opts.onProgress?.({ stage: 'Reading text from image (OCR)…', page: 1, pages: 1 });
-      const r = await ocrImage(file, opts.ocrLang, (f) => opts.onProgress?.({ stage: 'Reading text from image (OCR)…', page: 1, pages: 1, fraction: f }));
+      await assertReadableImage(file);
+      const r = await ocrOrCancel(file, opts, (f) => opts.onProgress?.({ stage: 'Reading text from image (OCR)…', page: 1, pages: 1, fraction: f }));
       return { kind, pages: [{ page: 1, text: r.text, ocr: true, ocrConfidence: r.confidence }], usedOcr: true, warnings: r.confidence < 0.7 ? ['OCR confidence is low; check the extracted text carefully.'] : [] };
     }
+  }
+}
+
+async function assertReadableImage(file: File) {
+  try {
+    (await createImageBitmap(file)).close();
+  } catch {
+    throw new ImportError(`“${file.name}” could not be opened. The image may be damaged; try taking or saving it again.`);
+  }
+}
+
+/** OCR that stops at once when the user cancels, instead of finishing the page first. */
+async function ocrOrCancel(image: Blob | HTMLCanvasElement, opts: { ocrLang: OcrLang; signal?: AbortSignal }, onProgress: (f: number) => void): Promise<OcrResult> {
+  const { signal } = opts;
+  if (signal?.aborted) throw new ImportError('Import cancelled.');
+  let stop = () => {};
+  const cancelled = new Promise<never>((_, reject) => { stop = () => { void terminateOcr(); reject(new ImportError('Import cancelled.')); }; });
+  signal?.addEventListener('abort', stop);
+  try {
+    return await Promise.race([ocrImage(image, opts.ocrLang, onProgress), cancelled]);
+  } finally {
+    signal?.removeEventListener('abort', stop);
   }
 }
 
@@ -124,7 +147,7 @@ async function extractPdf(file: File, opts: { ocrLang: OcrLang; ocr: boolean; on
       canvas.width = Math.ceil(viewport.width);
       canvas.height = Math.ceil(viewport.height);
       await page.render({ canvas, viewport }).promise;
-      const r = await ocrImage(canvas, opts.ocrLang, (f) => opts.onProgress?.({ stage: 'Reading scanned page (OCR)…', page: p, pages: n, fraction: f }));
+      const r = await ocrOrCancel(canvas, opts, (f) => opts.onProgress?.({ stage: 'Reading scanned page (OCR)…', page: p, pages: n, fraction: f }));
       canvas.width = canvas.height = 0;
       pages.push({ page: p, text: r.text, ocr: true, ocrConfidence: r.confidence });
     } else {
