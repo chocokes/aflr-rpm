@@ -14,6 +14,8 @@ export interface RouterRequest {
   json?: boolean;
   signal?: AbortSignal;
   onToken?: (t: string) => void;
+  /** The student asked to try again: check the providers afresh instead of waiting out a pause after earlier failures. */
+  retry?: boolean;
   /** Stable key for duplicate-request protection (defaults to the serialized messages). */
   dedupeKey?: string;
 }
@@ -52,7 +54,7 @@ export interface RouterDeps {
   onStatus: (mode: KyleMode, detail?: string, provider?: ProviderId, model?: string) => void;
 }
 
-const RETRIABLE = new Set(['TIMEOUT', 'PROVIDER_DOWN', 'NETWORK_ERROR', 'UPSTREAM_ERROR']);
+const RETRIABLE = new Set(['TIMEOUT', 'PROVIDER_DOWN', 'NETWORK_ERROR', 'UPSTREAM_ERROR', 'GATEWAY_UNREACHABLE']);
 const LONG_OPEN = new Set(['AUTH_ERROR', 'NOT_CONFIGURED', 'MODEL_UNSUPPORTED']);
 const COOLDOWN = new Set(['RATE_LIMITED', 'QUOTA_EXHAUSTED', 'GATEWAY_LIMIT']);
 const MAX_RETRIES = 2; // 3 attempts per provider at most
@@ -117,11 +119,12 @@ export class AiRouter {
     const check = () => { if (req.signal?.aborted) throw new AiError('ABORTED', 'Request cancelled', attempts); };
 
     if (mode !== 'local-only' && this.deps.isOnline()) {
-      const providers = await this.configuredProviders();
+      const providers = await this.configuredProviders(req.retry);
       let first = true;
-      for (const p of providers) {
+      online: for (const p of providers) {
         check();
         const b = this.breaker(p);
+        if (req.retry && !LONG_OPEN.has(b.lastCode ?? '')) b.openUntil = 0;
         const now = this.deps.now();
         if (b.openUntil > now || b.cooldownUntil > now) { attempts.push({ provider: p, ok: false, code: b.cooldownUntil > now ? 'COOLDOWN' : 'CIRCUIT_OPEN' }); continue; }
         if (!first) onStatus('switching', `Switching to ${p}…`, p);
@@ -129,7 +132,8 @@ export class AiRouter {
         const messages = await req.build('online');
         for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
           check();
-          if (this.deps.now() - started > OVERALL_DEADLINE) break;
+          // Late in the wait, stop retrying, but still give every provider one try.
+          if (attempt > 0 && this.deps.now() - started > OVERALL_DEADLINE) break;
           const r = await this.callOnline(p, messages, req);
           if (r.ok) {
             b.failures = 0; b.trips = 0; b.openUntil = 0; b.lastCode = undefined;
@@ -143,6 +147,11 @@ export class AiRouter {
           if (r.code === 'BAD_REQUEST' || r.code === 'CONTENT_BLOCKED') break; // try next provider without penalty
           if (COOLDOWN.has(r.code!)) { b.cooldownUntil = this.deps.now() + Math.min(r.retryAfterMs ?? 60_000, 6 * 3_600_000); break; }
           if (LONG_OPEN.has(r.code!)) { b.openUntil = this.deps.now() + 15 * 60_000; break; }
+          if (r.code === 'GATEWAY_UNREACHABLE') {
+            // The connection to the app's own server failed: no provider's fault, and the same for all of them.
+            if (attempt < MAX_RETRIES) { await this.pause(attempt, req, attempts); continue; }
+            break online;
+          }
           b.failures++;
           if (b.failures >= BREAKER_THRESHOLD) {
             b.trips++;
@@ -151,8 +160,9 @@ export class AiRouter {
             break;
           }
           if (!RETRIABLE.has(r.code!) || attempt === MAX_RETRIES) break;
-          const backoff = BASE_BACKOFF * 2 ** attempt + this.deps.random() * 300; // exponential backoff + jitter
-          await this.deps.sleep(backoff, req.signal).catch(() => { throw new AiError('ABORTED', 'Request cancelled', attempts); });
+          // The student has already waited out one timeout: ask the next provider rather than the same one again.
+          if (r.code === 'TIMEOUT' && p !== providers[providers.length - 1]) break;
+          await this.pause(attempt, req, attempts);
         }
       }
     }
@@ -183,6 +193,11 @@ export class AiRouter {
     }
   }
 
+  /** Exponential backoff with jitter. */
+  private async pause(attempt: number, req: RouterRequest, attempts: RouterResult['attempts']) {
+    await this.deps.sleep(BASE_BACKOFF * 2 ** attempt + this.deps.random() * 300, req.signal).catch(() => { throw new AiError('ABORTED', 'Request cancelled', attempts); });
+  }
+
   private async callOnline(provider: OnlineProvider, messages: ChatMsg[], req: RouterRequest): Promise<{ ok: boolean; content?: string; model?: string; code?: string; retryAfterMs?: number }> {
     try {
       const signal = req.signal ? AbortSignal.any([req.signal, AbortSignal.timeout(20_000)]) : AbortSignal.timeout(20_000);
@@ -193,12 +208,12 @@ export class AiRouter {
         signal,
       });
       let data: { ok?: boolean; content?: string; model?: string; code?: string; retryAfterMs?: number } = {};
-      try { data = await res.json(); } catch { data = { ok: false, code: res.status === 404 ? 'NOT_CONFIGURED' : 'UPSTREAM_ERROR' }; }
+      try { data = await res.json(); } catch { data = { ok: false, code: res.status === 404 ? 'NOT_CONFIGURED' : res.ok ? 'UPSTREAM_ERROR' : undefined }; } // not JSON, e.g. the host's own error page
       if (res.ok && data.ok && data.content) return { ok: true, content: data.content, model: data.model };
       return { ok: false, code: data.code ?? (res.status === 429 ? 'RATE_LIMITED' : res.status >= 500 ? 'PROVIDER_DOWN' : 'UPSTREAM_ERROR'), retryAfterMs: data.retryAfterMs };
     } catch (e) {
       if (req.signal?.aborted) return { ok: false, code: 'ABORTED' };
-      return { ok: false, code: (e as Error)?.name === 'TimeoutError' ? 'TIMEOUT' : 'NETWORK_ERROR' };
+      return { ok: false, code: (e as Error)?.name === 'TimeoutError' ? 'TIMEOUT' : 'GATEWAY_UNREACHABLE' };
     }
   }
 }

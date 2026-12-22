@@ -17,7 +17,7 @@ async function nickname(): Promise<string> {
 
 export interface KyleAnswer extends RouterResult { sources: Hit[] }
 
-export async function askKyle(opts: { history: ChatMsg[]; userText: string; signal?: AbortSignal; onToken?: (t: string) => void; extraContext?: Hit[] }): Promise<KyleAnswer> {
+export async function askKyle(opts: { history: ChatMsg[]; userText: string; signal?: AbortSignal; onToken?: (t: string) => void; extraContext?: Hit[]; retry?: boolean }): Promise<KyleAnswer> {
   const s = await settings();
   const name = await nickname();
   const retrieved = await retrieve(opts.userText, 5);
@@ -29,6 +29,7 @@ export async function askKyle(opts: { history: ChatMsg[]; userText: string; sign
     temperature: 0.5,
     signal: opts.signal,
     onToken: opts.onToken,
+    retry: opts.retry,
     dedupeKey: `chat:${hashString(JSON.stringify([opts.history.slice(-4), opts.userText]))}`,
   }, s.aiMode);
   return { ...res, sources };

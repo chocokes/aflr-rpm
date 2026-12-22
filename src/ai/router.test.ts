@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { AiError, AiRouter, type OnlineProvider, type RouterDeps } from './router';
 
-type Reply = { status: number; body: Record<string, unknown> } | 'network';
+type Reply = { status: number; body: Record<string, unknown> } | 'network' | 'html429' | 'hang';
 
 /** A fake gateway: `/api/ai/status` lists configured providers; `/api/ai` answers from a per-provider script. */
 function setup(opts: { configured?: OnlineProvider[]; script?: Partial<Record<OnlineProvider, Reply[]>>; online?: boolean; local?: boolean } = {}) {
@@ -17,6 +17,8 @@ function setup(opts: { configured?: OnlineProvider[]; script?: Partial<Record<On
     calls.push(provider);
     const next = script[provider]?.shift() ?? { status: 200, body: { ok: true, content: `answer from ${provider}`, model: `${provider}-model` } };
     if (next === 'network') throw new TypeError('Failed to fetch');
+    if (next === 'html429') return new Response('<html>Too many requests</html>', { status: 429 });
+    if (next === 'hang') { clock += 20_000; throw new DOMException('The operation timed out.', 'TimeoutError'); }
     return new Response(JSON.stringify(next.body), { status: next.status });
   });
   const statuses: string[] = [];
@@ -61,7 +63,7 @@ describe('HIMMEL hybrid router', () => {
   });
 
   it('retries transient errors with backoff before moving on', async () => {
-    const { router, calls, deps } = setup({ script: { groq: [fail(504, 'TIMEOUT'), 'network'] } });
+    const { router, calls, deps } = setup({ script: { groq: [fail(503, 'PROVIDER_DOWN'), 'network'] } });
     const r = await router.chat(req, 'auto');
     expect(r.provider).toBe('groq');
     expect(calls).toEqual(['groq', 'groq', 'groq']);
@@ -77,6 +79,52 @@ describe('HIMMEL hybrid router', () => {
     expect(calls).toEqual(['groq', 'gemini', 'gemini']);
     advance(31_000);
     expect((await router.chat(req, 'auto')).provider).toBe('groq');
+  });
+
+  it('a provider that hangs is left after one try, so the next one answers', async () => {
+    const { router, calls } = setup({ script: { groq: ['hang'] } });
+    const r = await router.chat(req, 'auto');
+    expect(calls).toEqual(['groq', 'gemini']);
+    expect(r).toMatchObject({ provider: 'gemini', latencyMs: 20_000 });
+  });
+
+  it('every provider gets a try even when the earlier ones used up the time', async () => {
+    const { router, calls } = setup({ script: { groq: ['hang'], gemini: ['hang'] } });
+    expect((await router.chat(req, 'auto')).provider).toBe('other');
+    expect(calls).toEqual(['groq', 'gemini', 'other']);
+    // With nobody left to ask, the last provider is tried again, within the overall limit.
+    const alone = setup({ configured: ['groq'], script: { groq: ['hang', 'hang', 'hang'] } });
+    await expect(alone.router.chat(req, 'auto')).rejects.toMatchObject({ code: 'LOCAL_MODEL_REQUIRED' });
+    expect(alone.calls).toHaveLength(3);
+  });
+
+  it("the host's own rate-limit page (not JSON) counts as rate limited, without retries", async () => {
+    const { router, calls } = setup({ script: { groq: ['html429'] } });
+    expect((await router.chat(req, 'auto')).attempts[0].code).toBe('RATE_LIMITED');
+    expect(calls).toEqual(['groq', 'gemini']);
+  });
+
+  it('an empty or malformed answer is never shown: the next provider is asked', async () => {
+    const empty: Reply = { status: 200, body: { ok: true, content: '' } };
+    const { router } = setup({ script: { groq: [empty, empty, empty] } });
+    expect((await router.chat(req, 'auto'))).toMatchObject({ provider: 'gemini', content: 'answer from gemini' });
+  });
+
+  it('a lost connection is no provider\'s fault: nobody is blocked, and HIMMEL answers as soon as it is back', async () => {
+    const { router, calls } = setup({ script: { groq: ['network', 'network', 'network'] } });
+    await expect(router.chat(req, 'auto')).rejects.toMatchObject({ code: 'LOCAL_MODEL_REQUIRED' });
+    expect(calls, 'the other providers sit behind the same server').toEqual(['groq', 'groq', 'groq']);
+    expect((await router.chat(req, 'auto')).provider).toBe('groq');
+  });
+
+  it('"Try again" checks a failed provider afresh, but still respects its rate limit', async () => {
+    const down = fail(503, 'PROVIDER_DOWN');
+    const { router, calls } = setup({ configured: ['groq', 'gemini'], script: { groq: [down, down, down], gemini: [fail(429, 'RATE_LIMITED', 60_000)] } });
+    await expect(router.chat(req, 'auto')).rejects.toMatchObject({ code: 'LOCAL_MODEL_REQUIRED' });
+    await expect(router.chat(req, 'auto')).rejects.toMatchObject({ code: 'LOCAL_MODEL_REQUIRED' });
+    expect(calls).toHaveLength(4);
+    expect((await router.chat({ ...req, retry: true }, 'auto')).provider).toBe('groq');
+    expect(calls.filter((c) => c === 'gemini')).toHaveLength(1);
   });
 
   it('opens the circuit after repeated failures', async () => {
@@ -97,6 +145,7 @@ describe('HIMMEL hybrid router', () => {
     const r = await localOnly.router.chat(req, 'local-only');
     expect(r).toMatchObject({ provider: 'local', content: 'local answer' });
     expect(localOnly.calls).toEqual([]);
+    expect(localOnly.deps.fetchImpl, 'not even the status check').not.toHaveBeenCalled();
   });
 
   it('says honestly when no provider and no offline model can answer', async () => {

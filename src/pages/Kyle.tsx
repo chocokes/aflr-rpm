@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowDown, ArrowLeft, BookMarked, Cpu, Download, History, Maximize2, MessageSquarePlus, Minimize2, Pause, Play, Send, Settings2, ShieldCheck, SlidersHorizontal, Square, Trash2, Volume2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, BookMarked, Cpu, Download, History, Maximize2, MessageSquarePlus, Minimize2, Pause, Play, RotateCcw, Send, Settings2, ShieldCheck, SlidersHorizontal, Square, Trash2, Volume2 } from 'lucide-react';
 import { db } from '@/db/db';
 import { useApp } from '@/state/AppState';
-import { Dialog, KyleAvatar, Spinner, Toggle, useConfirm } from '@/components/ui';
+import { Dialog, KyleAvatar, Spinner, Toggle, useConfirm, useToast } from '@/components/ui';
 import { Markdown } from '@/components/Markdown';
 import { KyleStatusChip } from '@/components/layout/AppShell';
 import { isLessonVetted, KIND_LABEL, type Hit } from '@/ai/rag';
@@ -50,6 +50,8 @@ export default function Kyle() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const { confirm, confirmNode } = useConfirm();
+  const toast = useToast();
+  const saveFailed = useRef(false);
   const [threadId, setThreadId] = useState<string | null>(null);
   const [messages, setMessages] = useState<UiMessage[]>([]);
   const [input, setInput] = useState('');
@@ -209,7 +211,13 @@ export default function Kyle() {
     else navigate('/');
   }
 
-  async function persist(msg: ChatMessage, title: string) {
+  /** Saves a message. If the device refuses (storage full), the conversation goes on and the student is told once. */
+  const persist = (msg: ChatMessage, title: string) => save(msg, title).catch((e) => {
+    console.error('Chat message not saved', e);
+    if (!saveFailed.current) toast('This chat could not be saved: the device may be out of storage. You can keep chatting.', 'error');
+    saveFailed.current = true;
+  });
+  async function save(msg: ChatMessage, title: string) {
     if (!settings.saveChatHistory) return;
     const now = nowIso();
     const tid = msg.threadId;
@@ -220,7 +228,13 @@ export default function Kyle() {
     });
   }
 
-  async function send(textArg?: string) {
+  /** Asks again after a failed answer: the same question, once in the chat. */
+  function retry(failed: UiMessage) {
+    const asked = messages[messages.findIndex((m) => m.id === failed.id) - 1];
+    if (asked?.role === 'user') void send(asked.content, { asked, failed });
+  }
+
+  async function send(textArg?: string, again?: { asked: UiMessage; failed: UiMessage }) {
     const text = (textArg ?? input).trim();
     if (!text || busy) return;
     const tid = threadId ?? uid('chat');
@@ -229,7 +243,7 @@ export default function Kyle() {
     followRef.current = true;
     forceFollowRef.current = true;
     setAtEnd(true);
-    const userMsg: UiMessage = { id: uid('m'), threadId: tid, role: 'user', content: text, createdAt: nowIso() };
+    const userMsg: UiMessage = again?.asked ?? { id: uid('m'), threadId: tid, role: 'user', content: text, createdAt: nowIso() };
     // "Introduce yourself": answered with the official introduction itself, the same with every
     // provider and offline, never with a version written by a model.
     if (isIntroReplayRequest(text)) {
@@ -241,9 +255,10 @@ export default function Kyle() {
       return;
     }
     const pendingId = uid('m');
-    const history = messages.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.content }));
-    setMessages((m) => [...m, userMsg, { id: pendingId, threadId: tid, role: 'assistant', content: '', createdAt: nowIso(), streaming: true }]);
-    setInput('');
+    const before = again ? messages.filter((m) => m.id !== again.asked.id && m.id !== again.failed.id) : messages;
+    const history = before.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.content }));
+    setMessages([...before, userMsg, { id: pendingId, threadId: tid, role: 'assistant', content: '', createdAt: nowIso(), streaming: true }]);
+    if (!again) setInput('');
     setBusy(true);
     void persist(userMsg, text);
     const ac = new AbortController();
@@ -251,7 +266,7 @@ export default function Kyle() {
     try {
       const { askKyle } = await import('@/ai/tasks');
       const res = await askKyle({
-        history, userText: text, signal: ac.signal, extraContext: extra,
+        history, userText: text, signal: ac.signal, extraContext: extra, retry: !!again,
         onToken: (t) => setMessages((m) => m.map((x) => (x.id === pendingId ? { ...x, content: x.content + t } : x))),
       });
       setExtra(undefined);
@@ -425,7 +440,8 @@ export default function Kyle() {
                             </div>
                           ) : <Markdown text={m.content} />}
                           {!m.error && !m.streaming && !m.official && <VerseNotes text={m.content} />}
-                          {m.errorCode === 'LOCAL_MODEL_REQUIRED' && <Link className="btn btn-sm mt-2" to="/settings#kyle-ai"><Download size={14} /> Get the offline model</Link>}
+                          {m.errorCode === 'LOCAL_MODEL_REQUIRED' && <Link className="btn btn-sm mt-2 mr-2" to="/settings#kyle-ai"><Download size={14} /> Get the offline model</Link>}
+                          {m.error && m.id === messages[messages.length - 1].id && !busy && <button className="btn btn-sm mt-2" onClick={() => retry(m)}><RotateCcw size={14} /> Try again</button>}
                           {!m.error && !m.streaming && (m.provider || m.official) && (
                             <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2 text-[0.7rem] text-muted">
                               <ListenButton m={m} speechSource={speech.sourceId} speechState={speech.state} onListen={() => listen(m)} />
