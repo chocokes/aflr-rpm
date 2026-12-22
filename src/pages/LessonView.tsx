@@ -67,7 +67,7 @@ export default function LessonView() {
   return (
     <article className="mx-auto flex max-w-4xl flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Link to={`/subjects/${lesson.subject}`} className="link-tap gap-1 font-semibold text-accent"><ChevronLeft size={16} /> {subject.name}</Link>
+        <Link to={`/subjects/${lesson.subject}`} className="link-tap gap-1 font-semibold text-accent-on-bg"><ChevronLeft size={16} /> {subject.name}</Link>
         <span className="text-faint">· Lesson {lesson.order} of {siblings.length} · {lesson.readingMinutes} min read</span>
       </div>
       <header className="glass p-5 sm:p-7">

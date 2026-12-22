@@ -13,7 +13,7 @@ export function PageHeader({ title, subtitle, actions, eyebrow }: { title: React
   return (
     <header className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        {eyebrow && <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-accent">{eyebrow}</div>}
+        {eyebrow && <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-accent-on-bg">{eyebrow}</div>}
         <h1 className="page-title">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>

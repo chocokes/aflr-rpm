@@ -63,7 +63,7 @@ export default function SubjectDetail() {
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {data.lessons.map((l) => (
             <Link key={l.id} to={`/lessons/${l.id}`} className="glass flex items-start gap-3 p-4 hover:shadow-[var(--shadow-glow)]">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft font-bold text-accent">{l.order}</div>
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft font-bold text-accent-on-bg">{l.order}</div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
                   <div className="font-semibold">{l.title}</div>

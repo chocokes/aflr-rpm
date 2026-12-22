@@ -239,6 +239,20 @@ test.describe('HIMMEL full-screen chat', () => {
     });
   }
 
+  test('with saved progress and no backup yet: the reminder stays out of the chat, and the message box is on the screen', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 651 });
+    await openChat(page);
+    await page.goto('/notes');
+    await page.getByRole('button', { name: /New note/ }).first().click();
+    await page.getByLabel('Title').fill('Reliability');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(page.getByRole('note').filter({ hasText: 'backed up' }), 'the reminder shows elsewhere').toBeVisible();
+    await page.goto('/himmel');
+    const box = (await page.getByRole('textbox', { name: 'Message HIMMEL' }).boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(651);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), 'the page itself does not scroll').toBeLessThanOrEqual(0);
+  });
+
   test.describe('Android keyboard (page resizes)', () => {
     test.use({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
     test('composer stays above the keyboard and the conversation keeps room; layout restores when it closes', async ({ page }) => {

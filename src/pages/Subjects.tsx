@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight } from 'lucide-react';
@@ -25,7 +26,7 @@ export default function Subjects() {
             <Link key={s.id} to={`/subjects/${s.id}`} className="glass group flex flex-col gap-3 p-5 hover:shadow-[var(--shadow-glow)]">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider" style={{ color: s.color }}>Subject {idx + 1} · {s.prcWeight}% of the exam</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-subject" style={{ '--subject': s.color } as CSSProperties}>Subject {idx + 1} · {s.prcWeight}% of the exam</div>
                   <h2 className="mt-1 font-display text-xl font-bold">{s.name}</h2>
                 </div>
                 <ArrowRight className="mt-1 shrink-0 text-muted transition-transform group-hover:translate-x-1" aria-hidden />

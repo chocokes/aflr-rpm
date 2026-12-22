@@ -45,7 +45,7 @@ export default function Analytics() {
         <Stat label="Exams taken" value={attempts.length} hint={best ? `Best: ${Math.round(best)}%` : undefined} icon={<BarChart3 size={18} />} />
         <Stat label="Questions answered" value={answered} hint={`${stats.length} unique`} icon={<ListChecks size={18} />} tone="success" />
         <Stat label="Measured study time" value={`${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`} hint="Active time on study screens" icon={<Clock size={18} />} tone="warning" />
-        <Stat label="Current streak" value={`${streak} days`} icon={<Flame size={18} />} tone="danger" />
+        <Stat label="Current streak" value={`${streak} ${streak === 1 ? 'day' : 'days'}`} icon={<Flame size={18} />} tone="danger" />
       </div>
 
       {attempts.length === 0 && answered === 0 ? (

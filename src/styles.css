@@ -15,11 +15,11 @@
   /* Ambient background (light: pale lavender, periwinkle, icy blue) */
   --bg: #dfe6ff;
   --bg-2: #e8ddff;
-  --orb-1: rgba(125, 149, 255, 0.75);
-  --orb-2: rgba(168, 120, 255, 0.70);
-  --orb-3: rgba(92, 200, 255, 0.60);
-  --orb-4: rgba(224, 124, 255, 0.50);
-  --orb-5: rgba(79, 134, 255, 0.70);
+  --orb-1: rgba(146, 166, 255, 0.72);
+  --orb-2: rgba(188, 154, 255, 0.70);
+  --orb-3: rgba(110, 206, 255, 0.60);
+  --orb-4: rgba(228, 146, 255, 0.50);
+  --orb-5: rgba(122, 164, 255, 0.68);
 
   /* Glass materials */
   --glass-fill: rgba(255, 255, 255, 0.52);
@@ -28,6 +28,7 @@
   --glass-strong-fill: rgba(255, 255, 255, 0.80);
   --glass-soft-fill: rgba(255, 255, 255, 0.35);
   --glass-soft-hover: rgba(255, 255, 255, 0.6);
+  --soft-base: rgba(255, 255, 255, 0.3);
   --glass-border: rgba(255, 255, 255, 0.78);
   --glass-border-soft: rgba(255, 255, 255, 0.62);
   --glass-border-hover: rgba(255, 255, 255, 0.95);
@@ -45,17 +46,18 @@
   --border-strong: rgba(70, 80, 170, 0.26);
   --hover: rgba(255, 255, 255, 0.55);
   --text: #131838;
-  --text-muted: #414977;
-  --text-faint: #474e7e;
-  --accent: #2e47c9;
+  --text-muted: #363e6a;
+  --text-faint: #3b4270;
+  --accent: #263cb4;
+  --accent-on-bg: #1d2f94; /* small accent text straight on the ambient background */
   --accent-2: #7a3be6;
   --accent-ink: #ffffff;
   --accent-soft: rgba(69, 97, 245, 0.13);
-  --tg-1: #2e47c9;
+  --tg-1: #263cb4;
   --tg-2: #7a3be6;
-  --success: #03603a;
+  --success: #03512f;
   --success-soft: rgba(15, 157, 99, 0.14);
-  --danger: #a01a3e;
+  --danger: #8c1335;
   --danger-soft: rgba(214, 52, 90, 0.13);
   --warning: #7a4500;
   --warning-soft: rgba(230, 150, 20, 0.17);
@@ -72,18 +74,19 @@
   /* Ambient background (dark: midnight navy, royal blue, violet, cyan) */
   --bg: #0a1440;
   --bg-2: #150c48;
-  --orb-1: rgba(60, 120, 255, 0.75);
-  --orb-2: rgba(154, 90, 255, 0.75);
-  --orb-3: rgba(20, 190, 255, 0.50);
-  --orb-4: rgba(230, 90, 255, 0.55);
-  --orb-5: rgba(60, 120, 255, 0.70);
+  --orb-1: rgba(46, 100, 232, 0.72);
+  --orb-2: rgba(122, 66, 224, 0.70);
+  --orb-3: rgba(16, 158, 224, 0.48);
+  --orb-4: rgba(194, 70, 226, 0.50);
+  --orb-5: rgba(46, 100, 232, 0.66);
 
   --glass-fill: rgba(255, 255, 255, 0.08);
   --glass-fill-2: rgba(255, 255, 255, 0.035);
-  --glass-tint: rgba(8, 14, 44, 0.56);
+  --glass-tint: rgba(8, 14, 44, 0.68);
   --glass-strong-fill: rgba(14, 21, 60, 0.82);
   --glass-soft-fill: rgba(255, 255, 255, 0.05);
   --glass-soft-hover: rgba(255, 255, 255, 0.10);
+  --soft-base: rgba(8, 14, 44, 0.6);
   --glass-border: rgba(255, 255, 255, 0.15);
   --glass-border-soft: rgba(255, 255, 255, 0.10);
   --glass-border-hover: rgba(170, 185, 255, 0.40);
@@ -97,18 +100,19 @@
   --border-strong: rgba(255, 255, 255, 0.20);
   --hover: rgba(255, 255, 255, 0.08);
   --text: #eef1ff;
-  --text-muted: #c0c7ee;
-  --text-faint: #bcc4ec;
-  --accent: #b4c5ff;
+  --text-muted: #ccd2f4;
+  --text-faint: #c6cdf1;
+  --accent: #c0ceff;
+  --accent-on-bg: #cdd8ff;
   --accent-2: #c3a6ff;
   --accent-ink: #050816;
-  --accent-soft: rgba(130, 155, 255, 0.17);
+  --accent-soft: rgba(130, 155, 255, 0.14);
   --tg-1: #9db4ff;
   --tg-2: #cdb0ff;
   --success: #6ee9b0;
   --success-soft: rgba(61, 220, 151, 0.15);
   --danger: #ffb3c3;
-  --danger-soft: rgba(255, 107, 139, 0.16);
+  --danger-soft: rgba(255, 107, 139, 0.13);
   --warning: #ffd08a;
   --warning-soft: rgba(255, 194, 102, 0.15);
   --shadow-glow: 0 10px 40px -10px rgba(110, 120, 255, 0.65);
@@ -185,6 +189,7 @@ body::after {
     radial-gradient(circle 8rem at 55% 96%, var(--orb-4), transparent 72%);
   animation: ambient-drift 40s ease-in-out infinite alternate;
   will-change: transform;
+  opacity: 0.82; /* two lights can overlap: together they must not wash out text on the glass */
 }
 @keyframes ambient-drift {
   0% { transform: translate3d(0, 0, 0) scale(1); }
@@ -225,11 +230,13 @@ body::after {
     -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(170%);
     backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(170%);
   }
-  /* Nested glass inside a panel: lighter layer, thin luminous edge, no second blur. */
+  /* Nested glass inside a panel: lighter layer, thin luminous edge, no second blur. Straight on the
+     ambient background there is no panel to darken or lighten it, so it brings its own base. */
+  .glass, .glass-strong { --soft-base: transparent; }
   .glass-soft {
     border-radius: 1.05rem;
     border: 1px solid var(--glass-border-soft);
-    background: var(--glass-soft-fill);
+    background: linear-gradient(var(--glass-soft-fill), var(--glass-soft-fill)), var(--soft-base);
     box-shadow: inset 0 1px 0 0 var(--glass-highlight);
   }
   /* Prominent hero glass with a blue-violet glow. */
@@ -320,7 +327,7 @@ body::after {
 
   .chip {
     display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px;
-    font-size: 0.75rem; font-weight: 600; background: var(--accent-soft); color: var(--accent);
+    font-size: 0.75rem; font-weight: 600; background: var(--accent-soft); color: var(--accent-on-bg);
     border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
     white-space: nowrap;
   }
@@ -396,6 +403,10 @@ html[data-keyboard='open'] .mobile-bottom-nav,
 html[data-keyboard='open'] .hide-with-keyboard { display: none; }
 /* Very short screens (landscape phones): keep the conversation visible. */
 @media (max-height: 520px) { .hide-when-short { display: none; } }
+.text-accent-on-bg { color: var(--accent-on-bg); }
+/* A subject's own colour as text: mixed with the text colour until it reads in both themes. */
+.text-subject { color: color-mix(in srgb, var(--subject, var(--accent)) 30%, var(--text)); }
+.dark .text-subject { color: color-mix(in srgb, var(--subject, var(--accent)) 45%, var(--text)); }
 /* Small text links and "show more" lines get enough height for a fingertip, without moving their surroundings. */
 .link-tap { display: inline-flex; min-height: 2.25rem; align-items: center; margin-block: -0.5rem; }
 summary { padding-block: 0.4rem; }

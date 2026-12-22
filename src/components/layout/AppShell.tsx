@@ -113,6 +113,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const chat = location.pathname.startsWith('/himmel');
   useAppViewport();
   useKyleSpeechSettings();
+  // On short laptop screens the sidebar scrolls: keep the current page's link in view.
+  useEffect(() => { document.querySelector('aside nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest' }); }, [location.pathname]);
   // HIMMEL never talks over an exam, and speech does not follow the user to another page.
   useEffect(() => { kyleSpeech.stop(); }, [location.pathname]);
 

@@ -10,9 +10,10 @@ export function BackupReminder() {
   const { settings } = useApp();
   const [hidden, setHidden] = useState(() => sessionStorage.getItem('aflr-backup-nag') === '1');
   const { pathname } = useLocation();
-  // Only nag once there is real progress worth saving, and never in the middle of an exam.
+  // Only nag once there is real progress worth saving, never in the middle of an exam, and not over
+  // HIMMEL's full-screen chat, where it would push the message box off a phone's screen.
   const activity = useLiveQuery(async () => (await db.attempts.where('status').equals('submitted').count()) + (await db.notes.count()), [], 0);
-  if (hidden || !activity || pathname.startsWith('/exams/take')) return null;
+  if (hidden || !activity || pathname.startsWith('/exams/take') || pathname.startsWith('/himmel')) return null;
   const last = settings.lastBackupAt ? new Date(settings.lastBackupAt).getTime() : 0;
   const due = Date.now() - last > settings.backupReminderDays * 86_400_000;
   if (!due) return null;
@@ -23,8 +24,10 @@ export function BackupReminder() {
         {settings.lastBackupAt ? `Your last backup was over ${settings.backupReminderDays} days ago.` : "You haven't backed up your progress yet."}{' '}
         Your data lives only on this device and browsers can clear it.
       </div>
+      <div className="flex items-center gap-2">
       <Link className="btn btn-sm btn-primary" to="/settings#backup">Back up</Link>
       <button className="btn btn-sm btn-ghost btn-icon" aria-label="Dismiss for now" onClick={() => { sessionStorage.setItem('aflr-backup-nag', '1'); setHidden(true); }}><X size={16} /></button>
+      </div>
     </div>
   );
 }
