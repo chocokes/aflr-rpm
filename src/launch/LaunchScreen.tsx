@@ -17,7 +17,7 @@ import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState
 import { createPortal } from 'react-dom';
 import { useApp } from '@/state/AppState';
 import { detectWebGL, isHandheld, networkCost, prefersReducedMotion } from '@/kyle/avatar/capabilities';
-import { launchMinMs, launchStartedAt, progressPercent, remainingMs } from './launchTiming';
+import { launchMinMs, launchStartedAt, progressPercent, remainingMs, STUCK_AFTER_MS } from './launchTiming';
 import { markFirstLaunchComplete } from './firstLaunch';
 import { chooseBookRenderer, cssSequenceVars, sceneDeadline, sceneTier, type BookRenderer, type SceneTier } from './bookMode';
 import { fitSequence, FULL_SEQUENCE, SHORT_SEQUENCE } from './book/bookTimeline';
@@ -71,6 +71,15 @@ export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
       setBook({ mode: '3d', tier: sceneTier({ deviceMemory: memory, cores: navigator.hardwareConcurrency, saveData: networkCost().saveData, handheld: isHandheld() }) });
     } else setBook({ mode: renderer });
   }, [book.mode, el, known, bootError, settings.reduceMotion, firstLaunch]);
+
+  // Start-up that stops moving (a download or a database that never answers) must not wait for ever.
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    setStuck(false);
+    if (ready || bootError) return;
+    const t = window.setTimeout(() => setStuck(true), STUCK_AFTER_MS);
+    return () => window.clearTimeout(t);
+  }, [bootProgress.label, bootProgress.value, ready, bootError]);
 
   const launchEnd = launchStartedAt() + launchMinMs(first);
 
@@ -149,6 +158,14 @@ export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
           <p className="launch__error" role="alert">We couldn't finish setting up: {bootError}</p>
           <p className="launch__note">The first launch needs an internet connection to download the study materials. After that, AFLR RPm works offline.</p>
           <button type="button" className="launch__retry" onClick={retryBoot}>Try again</button>
+        </>,
+        errorSlot,
+      )}
+      {stuck && !ready && !bootError && errorSlot && createPortal(
+        <>
+          <p className="launch__error" role="alert">This is taking longer than usual.</p>
+          <p className="launch__note">Check your internet connection and close other tabs of AFLR RPm, then try again. Your saved records are safe.</p>
+          <button type="button" className="launch__retry" onClick={() => location.reload()}>Try again</button>
         </>,
         errorSlot,
       )}

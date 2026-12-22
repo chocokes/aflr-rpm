@@ -10,6 +10,7 @@ import { BackupReminder } from '@/components/BackupReminder';
 import { useStudyTimer } from '@/lib/studyTimer';
 import { useReminders } from '@/lib/planner';
 import { useLearningSync } from '@/lib/learning/sync';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { WelcomeGreeting } from '@/components/WelcomeGreeting';
 import { LaunchScreen } from '@/launch/LaunchScreen';
 
@@ -57,7 +58,7 @@ function Shell() {
     <MotionConfig reducedMotion={settings.reduceMotion ? 'always' : 'user'}>
       {/* The app renders under the launch screen as soon as it is ready, so the launch screen can
           fade straight into it. */}
-      {ready && <ReadyApp opened={opened} />}
+      {ready && <ErrorBoundary><ReadyApp opened={opened} /></ErrorBoundary>}
       <LaunchScreen onOpen={onOpen} />
     </MotionConfig>
   );
@@ -65,11 +66,13 @@ function Shell() {
 
 /** opened: the launch screen has started to fade; only then may the introduction and prompts appear (and speak). */
 function ReadyApp({ opened }: { opened: boolean }) {
+  const { pathname } = useLocation();
   return (
     <>
       <AppShell>
         {opened && <WelcomeGreeting />}
         {opened && <BackupReminder />}
+        <ErrorBoundary resetKey={pathname}>
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
@@ -95,6 +98,7 @@ function ReadyApp({ opened }: { opened: boolean }) {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        </ErrorBoundary>
       </AppShell>
       {opened && <Onboarding />}
       {/* Not delayed: it also registers the service worker for offline use. */}

@@ -9,6 +9,9 @@
  * than on every launch after it.
  */
 
+/** No start-up progress for this long: say so and offer a retry. */
+export const STUCK_AFTER_MS = 15_000;
+
 /** Minimum time on screen on the first launch on this device, in milliseconds. */
 export const FIRST_LAUNCH_MIN_MS = 10_000;
 

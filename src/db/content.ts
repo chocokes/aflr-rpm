@@ -43,8 +43,17 @@ const ALLOWED_POOL_STATUSES = new Set(['VERIFIED', 'AI_GENERATED']);
 
 let manifestCache: ContentManifest | null = null;
 
-export async function fetchManifest(): Promise<ContentManifest> {
-  const res = await fetch('/data/manifest.json', { cache: 'no-cache' });
+/** `timeoutMs`: give up on a connection that never answers. */
+export async function fetchManifest(timeoutMs?: number): Promise<ContentManifest> {
+  const stop = new AbortController();
+  const timer = timeoutMs ? setTimeout(() => stop.abort(new Error('The connection did not answer in time')), timeoutMs) : undefined;
+  try {
+    return await readManifest(stop.signal);
+  } finally { clearTimeout(timer); }
+}
+
+async function readManifest(signal: AbortSignal): Promise<ContentManifest> {
+  const res = await fetch('/data/manifest.json', { cache: 'no-cache', signal });
   if (!res.ok) throw new Error(`Content manifest unavailable (${res.status})`);
   manifestCache = (await res.json()) as ContentManifest;
   return manifestCache;
@@ -60,7 +69,8 @@ export async function ensureContent(onProgress?: ContentProgress): Promise<{ ver
   const current = await getMeta<string>('contentVersion');
   let manifest: ContentManifest;
   try {
-    manifest = await fetchManifest();
+    // With the study materials already installed, a dead connection must not hold up the app.
+    manifest = await fetchManifest(current ? 6000 : 30_000);
   } catch (err) {
     if (current) return { version: current, updated: false }; // offline but already seeded
     throw err;
