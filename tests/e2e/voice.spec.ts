@@ -89,8 +89,8 @@ test.describe('HIMMEL’s male voice (device voices)', () => {
 
     // Choose Andrew and half volume; both survive a reload and apply everywhere HIMMEL speaks.
     // The radio follows the saved setting, which updates a moment after the click.
-    await list.locator('li', { hasText: 'Andrew' }).getByRole('radio').click();
-    await expect(list.locator('li', { hasText: 'Andrew' }).getByRole('radio')).toBeChecked();
+    await list.locator('div.rounded-xl', { hasText: 'Andrew' }).getByRole('radio').click();
+    await expect(list.locator('div.rounded-xl', { hasText: 'Andrew' }).getByRole('radio')).toBeChecked();
     await page.getByTestId('voice-volume').fill('0.5');
     // The setting is saved to IndexedDB a moment after the change (a person cannot reload faster).
     await expect.poll(() => page.evaluate(() => new Promise<unknown>((resolve) => {
@@ -101,7 +101,7 @@ test.describe('HIMMEL’s male voice (device voices)', () => {
       };
     }))).toBe(0.5);
     await page.reload();
-    await expect(list.locator('li', { hasText: 'Andrew' }).getByRole('radio')).toBeChecked();
+    await expect(list.locator('div.rounded-xl', { hasText: 'Andrew' }).getByRole('radio')).toBeChecked();
     await expect(page.getByTestId('voice-volume')).toHaveValue('0.5');
     await page.goto('/help');
     n = (await utterances(page)).length;

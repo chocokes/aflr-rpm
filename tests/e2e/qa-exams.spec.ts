@@ -132,7 +132,7 @@ test('previous, next, marking and a whole-exam retake', async ({ page }) => {
   await page.getByRole('button', { name: 'Previous' }).click();
   await expect(page.getByText(/^Question 1 of 4/)).toBeVisible();
   await expect(choices.nth(2)).toHaveAttribute('aria-checked', 'true');
-  await expect(page.getByRole('button', { name: 'Marked' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Marked', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Submit', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Submit examination?' });
   await expect(dialog).toContainText('3 unanswered');

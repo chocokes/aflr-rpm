@@ -41,7 +41,7 @@ test.describe('examinations', () => {
     }))).toBe('1|2|1');
     await page.reload();
     await expect(page.getByText(/Question 2 of 5 · 2 answered · 1 marked/)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Marked' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Marked', exact: true })).toBeVisible();
 
     for (let i = 2; i < 5; i++) {
       await page.getByRole('button', { name: /Next/ }).click();
