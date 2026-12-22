@@ -1,4 +1,4 @@
-import { db, isDeviceMetaKey, USER_QUESTION_SOURCES, USER_TABLES, type UserTable } from '@/db/db';
+import { db, isDeviceMetaKey, newRecordsEpoch, USER_QUESTION_SOURCES, USER_TABLES, type UserTable } from '@/db/db';
 import { invalidateQuestionCache } from '@/db/content';
 import { invalidateKnowledge } from '@/ai/rag';
 import type { Question, ReviewLogEntry, StudyLogEntry } from '@/types';
@@ -166,6 +166,7 @@ export async function restorePayload(p: BackupPayload, mode: 'replace' | 'merge'
         else await db.table(t).clear();
       }
       await db.questions.where('source').anyOf([...USER_QUESTION_SOURCES]).delete();
+      await newRecordsEpoch();
     }
     for (const [name, rows] of Object.entries(p.tables)) {
       let list = rows as Record<string, unknown>[];
@@ -220,7 +221,16 @@ async function mergeStudyLog(rows: StudyLogEntry[]): Promise<void> {
   }
 }
 
-/* ---------- erase ---------- */
+/* ---------- reset and erase ---------- */
+/** Clears results and history. Cards, planner, notes, bookmarks, imports and the profile stay. */
+export async function resetStudyProgress(): Promise<void> {
+  await db.transaction('rw', [db.meta, db.attempts, db.questionStats, db.studyLog, db.flashcards, db.lessonProgress, db.flashcardReviews, db.readiness, db.xpEvents, db.badges, db.analyses], async () => {
+    await newRecordsEpoch();
+    await Promise.all([db.attempts, db.questionStats, db.studyLog, db.lessonProgress, db.flashcardReviews, db.readiness, db.xpEvents, db.badges, db.analyses].map((t) => t.clear()));
+    await db.flashcards.toCollection().modify((c) => { c.ease = 2.5; c.interval = 0; c.reps = 0; c.lapses = 0; c.due = new Date().toISOString(); c.confidence = []; c.lastReviewedAt = undefined; });
+  });
+}
+
 /** Deletes every byte AFLR RPm stores on this device (database, caches, offline AI models). */
 export async function eraseEverything(): Promise<void> {
   db.close();

@@ -97,6 +97,8 @@ test('a corrected import saves the marked answer, once, and stays saved', async 
   // Empty the choice before the correct one: the key must still point at "Test-retest reliability".
   const first = candidate(page, 1);
   const edit = first.getByRole('button', { name: 'Edit' });
+  // Wait for the card itself: "Found 2" can appear a moment before the list.
+  await expect(edit.or(first.getByRole('textbox', { name: 'Choice A' })).first()).toBeVisible({ timeout: 30_000 });
   if (await edit.count()) await edit.click();
   await first.getByRole('textbox', { name: 'Choice A' }).fill('');
   await first.getByLabel('Subject').selectOption('assessment');
@@ -315,6 +317,7 @@ test('reset progress keeps notes; deleting everything needs the typed word and c
   await page.getByRole('button', { name: 'New note' }).click();
   await page.getByRole('dialog', { name: 'New note' }).getByLabel('Title').fill('Keep me');
   await page.getByRole('dialog', { name: 'New note' }).getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('dialog', { name: 'New note' })).toBeHidden(); // stored
   await expect(page.getByText('Keep me')).toBeVisible();
   await page.goto('/settings');
   await page.getByRole('button', { name: 'Reset study progress' }).click();

@@ -5,7 +5,7 @@
  */
 import { useEffect, useRef } from 'react';
 import { liveQuery } from 'dexie';
-import { db } from '@/db/db';
+import { db, getMeta, RECORDS_EPOCH_KEY } from '@/db/db';
 import { getQuestionsByIds } from '@/db/content';
 import { useToast } from '@/components/ui';
 import { isMistakeCard } from '@/lib/srs';
@@ -37,6 +37,7 @@ export function syncLearning(): Promise<SyncResult> {
 
 async function run(): Promise<SyncResult> {
   await adoptOldCards();
+  const epoch = await getMeta(RECORDS_EPOCH_KEY);
   const data = await loadLearning();
   const today = localDate(data.now);
   const at = data.now.toISOString();
@@ -47,6 +48,8 @@ async function run(): Promise<SyncResult> {
   const progress = badgeProgress(data);
 
   const result = await db.transaction('rw', db.xpEvents, db.badges, db.readiness, db.meta, async () => {
+    // The records were reset or replaced since they were read: writing now would bring the old XP back.
+    if ((await db.meta.get(RECORDS_EPOCH_KEY))?.value !== epoch) return null;
     const first = !(await db.meta.get(SINCE_KEY));
     if (first) await db.meta.put({ key: SINCE_KEY, value: at });
     const have = new Map((await db.xpEvents.toArray()).map((e) => [e.key, e.amount]));
@@ -60,6 +63,7 @@ async function run(): Promise<SyncResult> {
     }
     return { badges, first };
   });
+  if (!result) { again = true; return { badges: [], first: false }; }
 
   const [settings, profile] = await Promise.all([db.settings.get('app'), db.profile.get('me')]);
   if (settings && settings.planAuto !== false) {
@@ -73,7 +77,8 @@ async function adoptOldCards(): Promise<void> {
   const old = await db.flashcards.filter((c) => isMistakeCard(c) && !c.questionId).toArray();
   if (!old.length) return;
   const byId = new Map((await getQuestionsByIds(old.map((c) => c.id.slice(2)))).map((q) => [q.id, q]));
-  await db.flashcards.bulkPut(old.filter((c) => byId.has(c.id.slice(2))).map((c) => withQuestion(c, byId.get(c.id.slice(2))!)));
+  // Changes the card as it is now, not the copy read above: it may have been reviewed in between.
+  await db.flashcards.where('id').anyOf(old.filter((c) => byId.has(c.id.slice(2))).map((c) => c.id)).modify((c, ref) => { ref.value = withQuestion(c, byId.get(c.id.slice(2))!); });
 }
 
 /** Keeps the learning records in step while the app is open, and says so (once) when a badge is earned. */

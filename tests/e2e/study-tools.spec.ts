@@ -97,6 +97,7 @@ test('backup and restore: plain and encrypted files bring deleted notes back', a
   await page.getByRole('button', { name: 'New note' }).click();
   await page.getByRole('dialog', { name: 'New note' }).getByLabel('Title').fill('Keep me');
   await page.getByRole('dialog', { name: 'New note' }).getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('dialog', { name: 'New note' })).toBeHidden(); // stored
   await expect(page.getByText('Keep me')).toBeVisible();
 
   for (const passphrase of [null, 'correct horse battery']) {

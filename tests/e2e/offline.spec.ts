@@ -48,6 +48,8 @@ test.describe('offline', () => {
     await page.getByRole('button', { name: 'New note' }).click();
     await page.getByRole('dialog', { name: 'New note' }).getByLabel('Title').fill('Written offline');
     await page.getByRole('dialog', { name: 'New note' }).getByRole('button', { name: 'Save' }).click();
+    // The dialog closes when the note is stored; the list shows it a moment earlier.
+    await expect(page.getByRole('dialog', { name: 'New note' })).toBeHidden();
     await expect(page.getByText('Written offline')).toBeVisible();
 
     // HIMMEL says honestly why it cannot answer, instead of pretending.

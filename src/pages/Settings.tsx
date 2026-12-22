@@ -10,7 +10,7 @@ import { Dialog, NumberField, PageHeader, ProgressBar, Toggle, useConfirm, useTo
 import { ModelManager } from '@/components/settings/ModelManager';
 import { BackupPanel } from '@/components/settings/BackupPanel';
 import { ONBOARDING_META_KEY, replayIntro, replayTour, type OnboardingState } from '@/components/onboarding/Onboarding';
-import { eraseEverything } from '@/lib/backup';
+import { eraseEverything, resetStudyProgress } from '@/lib/backup';
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/lib/storage';
 import { HimmelPreferences } from '@/components/settings/GreetingSettings';
 import { VoiceSection } from '@/components/settings/VoiceSettings';
@@ -284,11 +284,7 @@ function DangerSection() {
   const [typed, setTyped] = useState('');
   async function resetProgress() {
     if (!(await confirm({ title: 'Reset study progress?', body: 'Deletes exam history, answer statistics, study log, flashcard schedules and review history, the Readiness Score history, XP, badges and HIMMEL’s saved analyses. Your flashcards, planner, notes, bookmarks, imports and profile are kept.', danger: true, confirmLabel: 'Reset progress' }))) return;
-    await db.transaction('rw', [db.attempts, db.questionStats, db.studyLog, db.flashcards, db.lessonProgress, db.flashcardReviews, db.readiness, db.xpEvents, db.badges, db.analyses], async () => {
-      await db.attempts.clear(); await db.questionStats.clear(); await db.studyLog.clear(); await db.lessonProgress.clear();
-      await Promise.all([db.flashcardReviews, db.readiness, db.xpEvents, db.badges, db.analyses].map((t) => t.clear()));
-      await db.flashcards.toCollection().modify((c) => { c.ease = 2.5; c.interval = 0; c.reps = 0; c.lapses = 0; c.due = new Date().toISOString(); c.confidence = []; c.lastReviewedAt = undefined; });
-    });
+    await resetStudyProgress();
     toast('Progress reset.', 'success');
   }
   return (
