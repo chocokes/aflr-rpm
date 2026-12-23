@@ -22,7 +22,7 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 |---|---|
 | Type-check (`tsc -b`) | Pass |
 | Unit and integration (`npm test`, Vitest) | **44 files, 425 tests passing** (1 file of opt-in live tests skipped) |
-| End-to-end (`npm run test:e2e`, Playwright) | **Final regression still running.** Finished groups: 64 passed, 0 failed (45 desktop, 19 phone; tests written for the other screen type are skipped). See [the complete QA report](../AFLR_RPM_COMPLETE_QA_REPORT.md#16-actual-test-evidence). |
+| End-to-end (`npm run test:e2e`, Playwright) | Full run on 2026-12-22: **246 passed (210 desktop, 36 phone), 0 failed**, 189 skipped (tests written for the other screen type, and the opt-in model download). The suites that use the question data were run again on the last build: 53 passed, 0 failed. Details: [complete QA report, section 16](../AFLR_RPM_COMPLETE_QA_REPORT.md#16-actual-test-evidence). |
 | Offline AI end-to-end (opt-in, real 363 MB model download) | **1 passed** in an earlier release. Not rerun for the full-screen chat: its last check now reads HIMMEL's status from the chat header (the top bar is hidden there). |
 | Production build (`npm run build`) | Pass. Content: 1,500 valid questions, 1,488 exam-ready, 0 structural errors. |
 | Lesson fact-check (`scripts/review-lessons.mjs`, two reviewer models) | **47 of 47 lessons AI-checked, 0 open flags**: 14 statements corrected and re-checked, the other flags answered with cited sources (see the bug table and the QC report). **0 VERIFIED**: no named human expert has reviewed them. |

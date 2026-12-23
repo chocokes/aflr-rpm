@@ -8,14 +8,19 @@ This report answers the 16 points that were asked for. Details are in the linked
 
 ## 1. Overall system test results
 
-**The final browser regression is still running at the time of this version of the report.** Finished so far: 64 tests passed, 0 failed (45 desktop, 19 phone): exams, exam statuses, reviewer exam, study tools, lessons, flashcards, offline and platform failures. Still to come: HIMMEL, voice, avatar, themes, layout at 46 sizes, learning features and the whole-app health check. Those passed in the run before it, except one learning-feature test; that failure was a real defect (old XP came back after a reset) and it is fixed.
-
 | Check | Result |
 |---|---|
+| Browser tests, desktop | **210 passed, 0 failed**, 4 skipped |
+| Browser tests, phone (emulated Pixel 7) | **36 passed, 0 failed**, 185 skipped |
+| Repeated on the last build: exams, statuses, reviewer exam, offline, learning features, health check | **53 passed, 0 failed** |
 | Type-check (`tsc -b`) | PASS |
-| Unit and integration tests (Vitest) | PASS: 425 tests in 44 files; 1 opt-in live test skipped |
-| Production build | PASS: 3,636 modules, 103 files stored for offline use |
+| Unit and integration tests (Vitest) | **425 passed, 0 failed** in 44 files; 1 opt-in live test skipped |
+| Production build, also from a fresh clone of the repository | PASS: 3,636 modules, 103 files stored for offline use |
 | Search of the built files for API keys | PASS: none found |
+
+- **Skipped tests:** most suites run once, at desktop size, and set phone and tablet sizes themselves; the phone run adds only the tests written for touch. The download of the on-device model is opt-in and was not repeated.
+- **The repeat:** after the full run only quotes in the question data changed. The two builds were compared file by file: the question data and the list of offline files differ, the code does not.
+- **An earlier full run** the same day had 3 failures: one real defect (old XP came back after a reset) and two mistakes in the tests. All were fixed before the run above.
 
 All of this ran in headless Chromium at phone, tablet and desktop sizes. No physical device was used.
 
@@ -157,11 +162,14 @@ PASS: no new database version was needed; upgrades from versions 1 and 2, backup
 
 PASS: `npm run build` finishes without errors (3,636 modules; 103 files, 9.2 MB, stored for offline use). The content step accepts all 1,500 questions and 47 lessons with 0 errors and 0 warnings. No API key was found in the built files.
 
+**Deployment:** the live site did not have this version at the last check (23 December 2026, 00:05 UTC). The code was pushed to GitHub on 22 December 2026, 23:25 UTC. Forty minutes later the live site still served the release built at 18:57 UTC. That release had started building within seconds of its push. The build works from a fresh clone, so the cause is most likely in the Netlify account; the owner can see it under **Deploys**.
+
 ## 16. Remaining issues and recommendations
 
-1. **Expert review of the bank.** Start with the 12 disputed items, then the Unverified ones.
-2. **New questions for the gaps** in section 6. The bank was kept at 1,500 items.
-3. **Longest-option pattern:** the right answer is the longest option in 46 % of the items (57 % before; 25 % would be chance).
-4. **A working Gemini key** on Netlify.
-5. **Tests on real devices**, Safari and screen readers.
-6. **Difficulty levels** need answers from real examinees to be confirmed.
+1. **Deploy this version:** check why Netlify did not build the last push.
+2. **Expert review of the bank.** Start with the 12 disputed items, then the Unverified ones.
+3. **New questions for the gaps** in section 6. The bank was kept at 1,500 items.
+4. **Longest-option pattern:** the right answer is the longest option in 46 % of the items (57 % before; 25 % would be chance).
+5. **A working Gemini key** on Netlify.
+6. **Tests on real devices**, Safari and screen readers.
+7. **Difficulty levels** need answers from real examinees to be confirmed.

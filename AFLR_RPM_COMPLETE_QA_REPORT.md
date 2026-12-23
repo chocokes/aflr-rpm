@@ -230,26 +230,35 @@ All 18 are fixed and were tested again. Number 15 is only reduced: the right ans
 5. The right answer is still the longest option more often than chance.
 6. Text enlarged to 150–200 % makes some pages scroll sideways on a phone.
 7. Reminders appear only while the app is open.
+8. The live site still had the previous release at the last check (see section 16).
 
 The full list: [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## 16. Actual test evidence
 
-**The final browser regression is still running at the time of this version of the report.** Finished so far: 64 tests passed, 0 failed (45 desktop, 19 phone): exams, exam statuses, reviewer exam, study tools, lessons, flashcards, offline and platform failures. Still to come: HIMMEL, voice, avatar, themes, layout at 46 sizes, learning features and the whole-app health check. Those passed in the run before it, except one learning-feature test; that failure was a real defect (old XP came back after a reset) and it is fixed.
-
 | Check | Result |
 |---|---|
+| Browser tests, desktop | **210 passed, 0 failed**, 4 skipped |
+| Browser tests, phone (emulated Pixel 7) | **36 passed, 0 failed**, 185 skipped |
+| Repeated on the last build: exams, statuses, reviewer exam, offline, learning features, health check | **53 passed, 0 failed** |
 | Type-check (`tsc -b`) | PASS |
-| Unit and integration tests (Vitest) | PASS: 425 tests in 44 files; 1 opt-in live test skipped |
-| Production build | PASS: 3,636 modules, 103 files stored for offline use |
+| Unit and integration tests (Vitest) | **425 passed, 0 failed** in 44 files; 1 opt-in live test skipped |
+| Production build, also from a fresh clone of the repository | PASS: 3,636 modules, 103 files stored for offline use |
 | Search of the built files for API keys | PASS: none found |
+
+- **Skipped tests:** most suites run once, at desktop size, and set phone and tablet sizes themselves; the phone run adds only the tests written for touch. The download of the on-device model is opt-in and was not repeated.
+- **The repeat:** after the full run only quotes in the question data changed. The two builds were compared file by file: the question data and the list of offline files differ, the code does not.
+- **An earlier full run** the same day had 3 failures: one real defect (old XP came back after a reset) and two mistakes in the tests. All were fixed before the run above.
+
+**The live site did not have this version at the last check (23 December 2026, 00:05 UTC).** The code was pushed to GitHub on 22 December 2026, 23:25 UTC. Forty minutes later the live site still served the release built at 18:57 UTC. That release had started building within seconds of its push. The build works from a fresh clone, so the cause is most likely in the Netlify account; the owner can see it under **Deploys**.
 
 ## 17. Recommended next improvements
 
-1. Set a working `GEMINI_API_KEY` in Netlify, then **Deploys → Trigger deploy**.
-2. Try the app on one iPhone, one Android phone and one Windows PC with the checklist in [TESTING_REPORT.md](docs/TESTING_REPORT.md#real-devices).
-3. Ask a licensed psychometrician or psychologist to check [QUESTIONS_FOR_REVIEW.md](docs/QUESTIONS_FOR_REVIEW.md), starting with the 12 items that an AI checker disputes.
-4. Write questions for the missing competencies, such as organizational structures, team development, Mahler, sleep and sexual disorders, RA 11036 and COVID-19.
-5. Make the longest-option pattern smaller in the remaining items.
-6. Let pages wrap better at 200 % text.
-7. Accept the terms of Groq's voice model if a cloud male voice is wanted.
+1. Open **Deploys** in Netlify and see why the last push was not built.
+2. Set a working `GEMINI_API_KEY` in Netlify, then **Deploys → Trigger deploy**.
+3. Try the app on one iPhone, one Android phone and one Windows PC with the checklist in [TESTING_REPORT.md](docs/TESTING_REPORT.md#real-devices).
+4. Ask a licensed psychometrician or psychologist to check [QUESTIONS_FOR_REVIEW.md](docs/QUESTIONS_FOR_REVIEW.md), starting with the 12 items that an AI checker disputes.
+5. Write questions for the missing competencies, such as organizational structures, team development, Mahler, sleep and sexual disorders, RA 11036 and COVID-19.
+6. Make the longest-option pattern smaller in the remaining items.
+7. Let pages wrap better at 200 % text.
+8. Accept the terms of Groq's voice model if a cloud male voice is wanted.
