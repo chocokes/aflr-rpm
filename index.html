@@ -23,6 +23,7 @@
     <noscript><style>#aflr-launch{display:none}</style></noscript>
     <!-- Applies the saved theme before first paint (external file keeps the CSP free of inline scripts). -->
     <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/src/launch.css" />
   </head>
   <body>
     <!-- Launch screen (outside #root, so React never re-creates it). Pure HTML and CSS
@@ -121,6 +122,8 @@
         <p class="launch__tagline">Your journey to becoming a Registered Psychometrician.</p>
       </div>
     </div>
+    <!-- A refresh: no launch screen. This stays invisible unless the app takes unusually long to come back. -->
+    <div id="aflr-restore" class="restore" data-testid="restore" data-state="loading"></div>
     <div id="root" inert></div>
     <noscript>AFLR RPm needs JavaScript enabled to run.</noscript>
     <script type="module" src="/src/main.tsx"></script>

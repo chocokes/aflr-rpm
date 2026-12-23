@@ -3,7 +3,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/db';
 import { defaultProfile, defaultSettings, mergeSettings } from '@/db/defaults';
 import { ensureContent, type ContentStep } from '@/db/content';
-import { readFirstLaunch } from '@/launch/firstLaunch';
+import { readLaunchState } from '@/launch/firstLaunch';
+import { settleStart, type StartKind } from '@/launch/startKind';
 import type { Profile, Settings, ThemePref } from '@/types';
 
 /** Progress of the real start-up work (no timers): `value` runs from 0 to 1. */
@@ -25,8 +26,8 @@ function stepProgress(step: keyof typeof STEP_RANGE, fraction = 0): BootProgress
 interface AppState {
   ready: boolean;
   bootError: string | null;
-  /** True on the first launch on this device, false afterwards; null until the database has been read. */
-  firstLaunch: boolean | null;
+  /** First launch, a later opening, or a refresh; null until the database has been read. */
+  start: StartKind | null;
   bootProgress: BootProgress;
   profile: Profile;
   settings: Settings;
@@ -38,6 +39,9 @@ interface AppState {
 }
 
 const Ctx = createContext<AppState | null>(null);
+
+/** Settled once per page load: a retry or a remount never turns a refresh into a launch. */
+let startOnce: Promise<StartKind> | null = null;
 
 function systemPrefersDark() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
@@ -69,7 +73,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [bootError, setBootError] = useState<string | null>(null);
   const [bootProgress, setBootProgress] = useState<BootProgress>(() => stepProgress('open'));
   const [bootKey, setBootKey] = useState(0);
-  const [firstLaunch, setFirstLaunch] = useState<boolean | null>(null);
+  const [start, setStart] = useState<StartKind | null>(null);
   const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
   const [systemDark, setSystemDark] = useState(systemPrefersDark());
 
@@ -84,16 +88,18 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         setBootProgress(stepProgress('open'));
         await db.open();
         // Before the study materials are installed: that is how an app set up before this
-        // record existed is told apart from a brand-new one. Read once per page load.
-        const first = await readFirstLaunch();
-        if (!cancelled) setFirstLaunch((cur) => cur ?? first);
+        // record existed is told apart from a brand-new one.
+        startOnce ??= readLaunchState().then(settleStart);
+        const kind = await startOnce;
+        if (!cancelled) setStart(kind);
         await db.transaction('rw', db.profile, db.settings, async () => {
           if (!(await db.profile.get('me'))) await db.profile.put(defaultProfile());
           const s = await db.settings.get('app');
           // Merge so settings added in later versions get defaults.
           await db.settings.put(mergeSettings(s));
         });
-        await ensureContent((step, fraction) => { if (!cancelled) setBootProgress(stepProgress(step, fraction)); });
+        // A refresh does not wait long to hear about new study materials: the next opening gets them.
+        await ensureContent((step, fraction) => { if (!cancelled) setBootProgress(stepProgress(step, fraction)); }, kind === 'restore' ? 2000 : undefined);
         if (!cancelled) {
           setBootProgress({ label: 'Ready', value: 1 });
           setReady(true);
@@ -140,7 +146,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const value: AppState = {
     ready: ready && !!profile && !!settings,
     bootError,
-    firstLaunch,
+    start,
     bootProgress,
     profile: profile ?? defaultProfile(),
     settings: effectiveSettings,

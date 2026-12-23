@@ -1,8 +1,12 @@
 /**
- * Drives the launch screen that index.html paints before any app code runs (#aflr-launch).
+ * Takes the app from page load to its interface.
+ *
+ * Opening the app shows the launch screen that index.html paints before any app code runs
+ * (#aflr-launch). A refresh does not: the launch screen stays hidden, nothing is timed, and the
+ * page the user was on appears as soon as the database is ready (RestoreStart, below). See startKind.ts.
  *
  * The sky, clouds, castle, butterflies, title and progress panel are static HTML and CSS, so
- * React never re-creates them. This component:
+ * React never re-creates them. LaunchBook:
  *  - writes the real start-up progress into the panel (database, study materials; nothing is faked),
  *  - keeps the screen up for at least 10 seconds on the first launch on this device and 5 seconds
  *    on every launch after it, and in any case until start-up has really finished,
@@ -19,6 +23,7 @@ import { useApp } from '@/state/AppState';
 import { detectWebGL, isHandheld, networkCost, prefersReducedMotion } from '@/kyle/avatar/capabilities';
 import { launchMinMs, launchStartedAt, progressPercent, remainingMs, STUCK_AFTER_MS } from './launchTiming';
 import { markFirstLaunchComplete } from './firstLaunch';
+import { finishStart, isRestoring, startFinished } from './startKind';
 import { chooseBookRenderer, cssSequenceVars, sceneDeadline, sceneTier, type BookRenderer, type SceneTier } from './bookMode';
 import { fitSequence, FULL_SEQUENCE, SHORT_SEQUENCE } from './book/bookTimeline';
 
@@ -33,8 +38,77 @@ const SCENE_MIN_LEFT_MS = 1500;
 /** How long the burst and fade into the app may take before the launch screen is removed regardless. */
 const FADE_TIMEOUT_MS = 1500;
 
-export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
-  const { ready, bootError, bootProgress, retryBoot, settings, firstLaunch } = useApp();
+/** ready: the app is rendered (hidden) and can be shown. */
+export function LaunchScreen({ ready, onOpen }: { ready: boolean; onOpen: () => void }) {
+  const { start } = useApp();
+  // Mounted again after the start was over (a remount or a hot reload): nothing to show or time.
+  const [finished] = useState(startFinished);
+  if (finished) return null;
+  return isRestoring() && start !== 'first-launch' ? <RestoreStart ready={ready} onOpen={onOpen} /> : <LaunchBook onOpen={onOpen} />;
+}
+
+/** Start-up that stops moving (a download or a database that never answers) must not wait for ever. */
+function useStuck(): boolean {
+  const { ready, bootError, bootProgress } = useApp();
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    setStuck(false);
+    if (ready || bootError) return;
+    const t = window.setTimeout(() => setStuck(true), STUCK_AFTER_MS);
+    return () => window.clearTimeout(t);
+  }, [bootProgress.label, bootProgress.value, ready, bootError]);
+  return stuck && !ready && !bootError;
+}
+
+/** What went wrong and a retry, or nothing. */
+function StartProblem({ stuck }: { stuck: boolean }) {
+  const { bootError, retryBoot } = useApp();
+  if (bootError) {
+    return (
+      <>
+        <p className="launch__error" role="alert">We couldn't finish setting up: {bootError}</p>
+        <p className="launch__note">{isRestoring() ? 'Check your internet connection, then try again. Your saved records are safe.' : 'The first launch needs an internet connection to download the study materials. After that, AFLR RPm works offline.'}</p>
+        <button type="button" className="launch__retry" onClick={retryBoot}>Try again</button>
+      </>
+    );
+  }
+  if (!stuck) return null;
+  return (
+    <>
+      <p className="launch__error" role="alert">This is taking longer than usual.</p>
+      <p className="launch__note">Check your internet connection and close other tabs of AFLR RPm, then try again. Your saved records are safe.</p>
+      <button type="button" className="launch__retry" onClick={() => location.reload()}>Try again</button>
+    </>
+  );
+}
+
+/**
+ * A refresh: no launch screen, no book, no minimum time. The app appears as soon as it is ready.
+ * Only when that takes unusually long does a small line say what is happening (its delay is in
+ * launch.css), and a problem still shows at once.
+ */
+function RestoreStart({ ready, onOpen }: { ready: boolean; onOpen: () => void }) {
+  const { start, bootError, bootProgress } = useApp();
+  const [el] = useState(() => document.getElementById('aflr-restore'));
+  const [done, setDone] = useState(false);
+  const stuck = useStuck();
+  const problem = !!bootError || stuck;
+  // Before the browser paints, so no frame is drawn with the app still covered.
+  useLayoutEffect(() => {
+    if (done || !ready || !start) return;
+    // The page was refreshed during the first launch: its setup is finished now.
+    void markFirstLaunchComplete();
+    finishStart();
+    onOpen();
+    setDone(true);
+  }, [done, ready, start, onOpen]);
+  useLayoutEffect(() => { if (el) el.dataset.state = problem ? 'error' : 'loading'; }, [el, problem]);
+  if (!el || done) return null;
+  return createPortal(problem ? <StartProblem stuck={stuck} /> : <p className="restore__status" role="status">{bootProgress.label}</p>, el);
+}
+
+function LaunchBook({ onOpen }: { onOpen: () => void }) {
+  const { ready, bootError, bootProgress, settings, start } = useApp();
   const [el] = useState(() => document.getElementById('aflr-launch'));
   const [phase, setPhase] = useState<Phase>('shown');
   const [book, setBook] = useState<Book>({ mode: 'pending' });
@@ -46,8 +120,8 @@ export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
   // rather than closing and reopening it.
   const fallBack = () => setBook({ mode: shownRef.current ? 'static' : 'css' });
   // Until the database says otherwise (or cannot be read), treat this as a later launch.
-  const first = firstLaunch === true;
-  const known = firstLaunch !== null;
+  const first = start === 'first-launch';
+  const known = start !== null;
   const [debug] = useState(() => {
     try { return localStorage.getItem('aflr-debug-launch') === '1' || import.meta.env.DEV; } catch { return false; }
   });
@@ -65,22 +139,14 @@ export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
     // Start fetching the 3D chunk straight away, while the database opens.
     if (renderer === '3d' && worth3d(launchStartedAt() + launchMinMs(false))) void loadScene().catch(() => { /* reported when it mounts */ });
     if (renderer !== 'static' && !known && !bootError) return;
-    if (renderer === '3d' && !worth3d(launchStartedAt() + launchMinMs(firstLaunch === true))) setBook({ mode: 'css' });
+    if (renderer === '3d' && !worth3d(launchStartedAt() + launchMinMs(first))) setBook({ mode: 'css' });
     else if (renderer === '3d') {
       requested.current = performance.now();
       setBook({ mode: '3d', tier: sceneTier({ deviceMemory: memory, cores: navigator.hardwareConcurrency, saveData: networkCost().saveData, handheld: isHandheld() }) });
     } else setBook({ mode: renderer });
-  }, [book.mode, el, known, bootError, settings.reduceMotion, firstLaunch]);
+  }, [book.mode, el, known, bootError, settings.reduceMotion, first]);
 
-  // Start-up that stops moving (a download or a database that never answers) must not wait for ever.
-  const [stuck, setStuck] = useState(false);
-  useEffect(() => {
-    setStuck(false);
-    if (ready || bootError) return;
-    const t = window.setTimeout(() => setStuck(true), STUCK_AFTER_MS);
-    return () => window.clearTimeout(t);
-  }, [bootProgress.label, bootProgress.value, ready, bootError]);
-
+  const stuck = useStuck();
   const launchEnd = launchStartedAt() + launchMinMs(first);
 
   // The book's mode → the markup (CSS shows the right book). The CSS book is timed to fit.
@@ -136,7 +202,7 @@ export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
     if (first) void markFirstLaunchComplete();
     document.getElementById('root')?.removeAttribute('inert');
     onOpen();
-    if (!el) { setPhase('gone'); return; }
+    if (!el) return;
     el.classList.add('launch--out');
     el.setAttribute('aria-hidden', 'true');
     const done = () => setPhase('gone');
@@ -146,29 +212,14 @@ export function LaunchScreen({ onOpen }: { onOpen: () => void }) {
     return () => { el.removeEventListener('transitionend', onEnd); window.clearTimeout(t); };
   }, [phase, el, onOpen, first]);
 
-  useEffect(() => { if (phase === 'gone') el?.remove(); }, [phase, el]);
+  useEffect(() => { if (phase === 'gone') finishStart(); }, [phase]);
 
   if (!el || phase === 'gone') return null;
   const errorSlot = el.querySelector('#aflr-launch-error');
   const slot3d = el.querySelector('#aflr-launch-3d');
   return (
     <>
-      {bootError && errorSlot && createPortal(
-        <>
-          <p className="launch__error" role="alert">We couldn't finish setting up: {bootError}</p>
-          <p className="launch__note">The first launch needs an internet connection to download the study materials. After that, AFLR RPm works offline.</p>
-          <button type="button" className="launch__retry" onClick={retryBoot}>Try again</button>
-        </>,
-        errorSlot,
-      )}
-      {stuck && !ready && !bootError && errorSlot && createPortal(
-        <>
-          <p className="launch__error" role="alert">This is taking longer than usual.</p>
-          <p className="launch__note">Check your internet connection and close other tabs of AFLR RPm, then try again. Your saved records are safe.</p>
-          <button type="button" className="launch__retry" onClick={() => location.reload()}>Try again</button>
-        </>,
-        errorSlot,
-      )}
+      {errorSlot && createPortal(<StartProblem stuck={stuck} />, errorSlot)}
       {book.mode === '3d' && book.tier && slot3d && createPortal(
         <Quiet onError={fallBack}>
           <Suspense fallback={null}>

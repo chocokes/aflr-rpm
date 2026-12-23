@@ -45,3 +45,15 @@ export async function maxMouth(page: Page, id: string, ms = 1500, step = 120) {
   }
   return max;
 }
+
+/** Reads a row of the app's own IndexedDB meta table (the first-launch and onboarding records). */
+export const readMeta = <T,>(page: Page, key: string) => page.evaluate((k) => new Promise<T | undefined>((resolve, reject) => {
+  const req = indexedDB.open('aflr-rpm');
+  req.onerror = () => reject(req.error);
+  req.onsuccess = () => {
+    const idb = req.result;
+    const get = idb.transaction('meta', 'readonly').objectStore('meta').get(k);
+    get.onsuccess = () => { idb.close(); resolve((get.result as { value?: T } | undefined)?.value); };
+    get.onerror = () => { idb.close(); reject(get.error); };
+  };
+}), key);

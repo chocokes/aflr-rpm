@@ -430,3 +430,28 @@
 .reduce-motion .launch__stage, .reduce-motion .launch__bar, .reduce-motion .launch__book3d, .reduce-motion .launch::after { transition: none !important; }
 .reduce-motion .launch--out::after { opacity: 0; }
 .reduce-motion .launch__bar.is-busy { width: 100%; opacity: 0.45; }
+
+/* ---------------------------------------------------------------- refresh: no launch screen */
+/* data-start is set before the first paint (public/theme-init.js), so not one frame of the launch
+   screen is drawn. The app's own background shows until the page is back, normally well under a
+   second; only a longer wait adds one quiet line, and a problem shows at once. */
+html[data-start='restore'] .launch, .restore { display: none; }
+html[data-start='restore'] .restore {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font: 500 14px/1.5 'Inter Variable', system-ui, sans-serif;
+  visibility: hidden;
+  animation: restore-late 0.3s 2.5s ease-out forwards;
+}
+html[data-start='restore'] .restore[data-state='error'] { visibility: visible; animation: none; }
+.restore__status { margin: 0; }
+.restore .launch__error { color: var(--text); text-shadow: none; }
+.restore .launch__note { max-width: 36ch; color: var(--text-muted); }
+@keyframes restore-late { from { visibility: visible; opacity: 0; } to { visibility: visible; opacity: 1; } }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowDown, ArrowLeft, BookMarked, Cpu, Download, History, Maximize2, MessageSquarePlus, Minimize2, Pause, Play, RotateCcw, Send, Settings2, ShieldCheck, SlidersHorizontal, Square, Trash2, Volume2 } from 'lucide-react';
 import { db } from '@/db/db';
@@ -49,10 +49,15 @@ export default function Kyle() {
   const { settings, profile, updateSettings, online } = useApp();
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const { confirm, confirmNode } = useConfirm();
   const toast = useToast();
   const saveFailed = useRef(false);
   const [threadId, setThreadId] = useState<string | null>(null);
+  // The open conversation is noted in this page's history entry, which survives a refresh (and
+  // Back): the same saved conversation then opens again. A question sent here from a lesson starts its own.
+  const [returnTo] = useState(() => (params.get('lesson') || params.get('question') ? undefined : (location.state as { thread?: string } | null)?.thread));
+  const [returning, setReturning] = useState(!!returnTo);
   const [messages, setMessages] = useState<UiMessage[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -185,6 +190,12 @@ export default function Kyle() {
     el.style.overflowY = el.scrollHeight + 2 > max ? 'auto' : 'hidden';
   }, [input]);
 
+  /** Notes which saved conversation is open, for a refresh. The address does not change. */
+  function noteThread(id: string | null) {
+    const { pathname, search, hash } = window.location;
+    navigate({ pathname, search, hash }, { replace: true, state: id ? { thread: id } : null });
+  }
+
   async function openThread(id: string) {
     const msgs = await db.chatMessages.where('threadId').equals(id).sortBy('createdAt');
     followRef.current = true;
@@ -192,7 +203,27 @@ export default function Kyle() {
     setThreadId(id);
     setMessages(msgs);
     setHistoryOpen(false);
+    noteThread(id);
   }
+
+  // Back to the conversation that was open before the refresh.
+  useEffect(() => {
+    if (!returnTo) return;
+    let alive = true;
+    void (async () => {
+      const msgs = await db.chatMessages.where('threadId').equals(returnTo).sortBy('createdAt');
+      if (!alive) return;
+      const last = msgs[msgs.length - 1];
+      if (!last) { noteThread(null); return; } // deleted since
+      // Only finished answers are saved. One that a refresh (or Stop) cut off is said to be missing, with the usual retry.
+      const cutOff = last.role === 'user' && Date.parse(last.createdAt) < performance.timeOrigin;
+      followRef.current = true;
+      forceFollowRef.current = true;
+      setThreadId(returnTo);
+      setMessages(cutOff ? [...msgs, { id: uid('m'), threadId: returnTo, role: 'assistant', content: 'This question has no saved answer. It was stopped, or the page was refreshed or closed, before I finished.', createdAt: nowIso(), error: true }] : msgs);
+    })().catch((e) => console.warn('Could not reopen the conversation', e)).finally(() => { if (alive) setReturning(false); });
+    return () => { alive = false; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   function newChat() {
     abortRef.current?.abort();
@@ -202,6 +233,7 @@ export default function Kyle() {
     setMessages([]);
     setExtra(undefined);
     setHistoryOpen(false);
+    noteThread(null);
   }
 
   function goBack() {
@@ -239,9 +271,12 @@ export default function Kyle() {
 
   async function send(textArg?: string, again?: { asked: UiMessage; failed: UiMessage }) {
     const text = (textArg ?? input).trim();
-    if (!text || busy) return;
+    if (!text || busy || returning) return;
     const tid = threadId ?? uid('chat');
-    if (!threadId) setThreadId(tid);
+    if (!threadId) {
+      setThreadId(tid);
+      if (settings.saveChatHistory) noteThread(tid);
+    }
     // Sending always brings the conversation to the newest message.
     followRef.current = true;
     forceFollowRef.current = true;
@@ -290,7 +325,7 @@ export default function Kyle() {
     }
   }
 
-  const empty = messages.length === 0;
+  const empty = messages.length === 0 && !returning;
   const langLabel: Record<TutorLanguage, string> = { en: 'English', fil: 'Filipino', taglish: 'Taglish' };
   const localOnly = settings.aiMode === 'local-only';
   const talking = speech.state === 'speaking' || speech.state === 'preparing' || speech.state === 'resuming' || speech.state === 'paused';

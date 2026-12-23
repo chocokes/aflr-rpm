@@ -21,7 +21,8 @@ It is a progressive web app (PWA). One codebase runs in the browser on iPhone, i
 | **My Study Planner** | Daily and weekly plan to exam day that adapts to results. Complete, skip, reschedule, edit; overdue tasks are offered again. |
 | **Statistics and Weakness Analysis** | Progress by subject and topic, weak concepts, repeated mistakes and trends, with HIMMEL's explanation of the calculated results. |
 | **Achievements** | XP, levels, eight badges, streaks and a study calendar, all from real study records. No challenges. |
-| **HIMMEL's welcome** | One greeting each time the app is opened, by name and based on real progress; can be muted or turned off. |
+| **HIMMEL's welcome** | One greeting each time the app is opened (not on a refresh), by name and based on real progress; can be muted or turned off. |
+| **Start and refresh** | The magical Psychology book opens for 10 seconds the first time and 5 seconds each time the app is opened again. A refresh goes straight back to the same page, chat or exam. |
 | **Notes and bookmarks, PDF reports** | Notes on any lesson or question; printable progress and exam reports. |
 | **Backup and restore** | Export or import everything as a file (optionally encrypted), with backup reminders. |
 

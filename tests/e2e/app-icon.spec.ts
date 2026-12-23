@@ -1,7 +1,7 @@
 import type { APIRequestContext, BrowserContext, Page } from '@playwright/test';
 import sharp from 'sharp';
 import { expect, test } from './fixtures';
-import { MOCK_SPEECH, REAL_LAUNCH, skipOnboarding } from './helpers';
+import { MOCK_SPEECH, readMeta, REAL_LAUNCH, skipOnboarding } from './helpers';
 
 /**
  * Official app icon, web app manifest, browser/OS icon links and the launch screen.
@@ -179,17 +179,6 @@ const RECORD_SPLASH = () => {
 };
 const splashLog = (page: Page) => page.evaluate(() => (globalThis as unknown as { __splash: SplashLog }).__splash);
 
-/** Reads a row of the app's own IndexedDB meta table (the first-launch and onboarding records). */
-const readMeta = <T,>(page: Page, key: string) => page.evaluate((k) => new Promise<T | undefined>((resolve, reject) => {
-  const req = indexedDB.open('aflr-rpm');
-  req.onerror = () => reject(req.error);
-  req.onsuccess = () => {
-    const idb = req.result;
-    const get = idb.transaction('meta', 'readonly').objectStore('meta').get(k);
-    get.onsuccess = () => { idb.close(); resolve((get.result as { value?: T } | undefined)?.value); };
-    get.onerror = () => { idb.close(); reject(get.error); };
-  };
-}), key);
 type LaunchRecord = { hasCompletedFirstLaunch: boolean; firstSeenAt?: string; completedAt?: string };
 type OnboardingRecord = { introCompletedAt?: string; introSkipped?: boolean };
 
@@ -324,7 +313,7 @@ test.describe('launch screen', () => {
     expect((await readMeta<OnboardingRecord>(page, 'onboarding'))?.introCompletedAt).toBeUndefined();
   });
 
-  test('2 and 6. refresh after the first launch: 5 seconds, and the HIMMEL introduction still appears until it is finished', async ({ page }) => {
+  test('2 and 6. opening the app again: 5 seconds, and the HIMMEL introduction still appears until it is finished', async ({ page }) => {
     await page.addInitScript(REAL_LAUNCH);
     await page.addInitScript(RECORD_SPLASH);
     await page.addInitScript({ path: MOCK_SPEECH });
@@ -335,8 +324,9 @@ test.describe('launch screen', () => {
     expect(firstLog.out! - firstLog.start, 'first launch: at least 10 s').toBeGreaterThanOrEqual(10_000);
     await expect(page.getByTestId('kyle-intro')).toBeVisible();
 
-    // Refresh before finishing the introduction: the short launch, then the introduction again.
-    await page.reload();
+    // Opened again before finishing the introduction: the short launch, then the introduction again.
+    // (A refresh shows no launch screen at all: startup.spec.ts.)
+    await page.goto('/');
     let log = await expectReturningLaunch(page);
     expect(log.seen.map((s) => s.label)).not.toContain('Downloading study materials…');
     const ready = log.seen.find((s) => s.label === 'Ready')!;
@@ -344,10 +334,10 @@ test.describe('launch screen', () => {
     expect(log.removed! - log.out!, 'fade length').toBeLessThan(2500);
     await expect(page.getByTestId('kyle-intro')).toBeVisible();
 
-    // Finish (skip) the introduction: the next refresh is the short launch straight into the app.
+    // Finish (skip) the introduction: the next opening is the short launch straight into the app.
     await skipOnboarding(page);
     expect((await readMeta<OnboardingRecord>(page, 'onboarding'))?.introCompletedAt).toBeTruthy();
-    await page.reload();
+    await page.goto('/');
     log = await expectReturningLaunch(page);
     await expect(page.getByTestId('app-top-bar')).toBeVisible();
     await expect(page.getByTestId('kyle-intro')).toHaveCount(0);
@@ -376,7 +366,7 @@ test.describe('launch screen', () => {
     await context.setOffline(true);
     await page.addInitScript(REAL_LAUNCH);
     await page.addInitScript(RECORD_SPLASH);
-    await page.reload();
+    await page.goto('/');
     const log = await expectReturningLaunch(page);
     expect(log.seen.find((s) => s.label === 'Ready'), 'start-up finished offline').toBeTruthy();
     await expect(page.getByTestId('kyle-intro')).toBeVisible();
@@ -551,7 +541,7 @@ test.describe('launch screen', () => {
     expect(await page.evaluate(() => '__aflrBook' in window)).toBe(false);
 
     // A later launch: the same book with the shorter opening, 5 seconds in all.
-    await page.reload();
+    await page.goto('/');
     await expect(splash).toHaveAttribute('data-book', '3d', { timeout: 8_000 });
     log = await expectReturningLaunch(page);
     trace = await bookTrace(page);

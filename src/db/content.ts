@@ -63,14 +63,15 @@ async function readManifest(signal: AbortSignal): Promise<ContentManifest> {
  * Seeds (or upgrades) the built-in lessons and question bank into IndexedDB.
  * User data (attempts, stats, reviews, imported questions, flashcard progress) is never touched.
  * Works offline once the service worker has cached /data/*.
+ * `checkMs`: how long an app that already has its study materials waits to hear about newer ones.
  */
-export async function ensureContent(onProgress?: ContentProgress): Promise<{ version: string; updated: boolean }> {
+export async function ensureContent(onProgress?: ContentProgress, checkMs = 6000): Promise<{ version: string; updated: boolean }> {
   onProgress?.('check');
   const current = await getMeta<string>('contentVersion');
   let manifest: ContentManifest;
   try {
     // With the study materials already installed, a dead connection must not hold up the app.
-    manifest = await fetchManifest(current ? 6000 : 30_000);
+    manifest = await fetchManifest(current ? checkMs : 30_000);
   } catch (err) {
     if (current) return { version: current, updated: false }; // offline but already seeded
     throw err;

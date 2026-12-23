@@ -77,7 +77,7 @@ Every award has a key naming what earned it, so reloading, restoring a backup or
 
 ## HIMMEL's greeting
 
-Once each time the app is opened (or comes back after 3 hours in the background), never when moving between pages. It uses the active profile's name and only facts from the records: the streak, last exam, readiness, due cards, today's plan, days to the exam or days away. It is written on the device, so it works offline and costs no AI request.
+Once each time the app is opened (or comes back after 3 hours in the background), never on a refresh or when moving between pages. It uses the active profile's name and only facts from the records: the streak, last exam, readiness, due cards, today's plan, days to the exam or days away. It is written on the device, so it works offline and costs no AI request.
 
 **Sound.** Settings → Himmel Preferences → **Enable sound** (on by default):
 

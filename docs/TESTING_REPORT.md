@@ -73,7 +73,7 @@ Details: [QUESTION_BANK_AUDIT.md](QUESTION_BANK_AUDIT.md).
 | Database migrations | v1 → v2 upgrade keeps data and back-fills fields (`db.test`) | Pass |
 | Exam generation | All 9 modes (Reviewer Import: see below), filters, PRC weights, determinism, eligibility of reviewed items only (`generator.test`); Random and Mock Board in the browser (`exams.spec`) | Pass |
 | Exam scoring | RA 10029 rule (≥75% weighted average, no subject below 60%), 20/20/20/40 weights, blanks (`scoring.test`, `exams.spec`) | Pass |
-| Autosave | Answer, mark, reload mid-exam, resume at the same question (`exams.spec`); timer auto-submit | Pass |
+| Autosave | Answer, mark, reload mid-exam, resume at the same question with the same answers, marks and time (`exams.spec`, `startup.spec`); timer auto-submit | Pass |
 | Flashcards | SM-2 intervals (`srs.test`); review session, keyboard, persistence (`flashcards.spec`) | Pass |
 | Notes | Create, tag, search, reload (`study-tools.spec`) | Pass |
 | Bookmarks | Bookmark a lesson, list, remove (`study-tools.spec`) | Pass |
@@ -85,7 +85,7 @@ Details: [QUESTION_BANK_AUDIT.md](QUESTION_BANK_AUDIT.md).
 | Planner | Rest days, subject weighting, exam-day stop, valid iCalendar export (`planner.test`) | Pass (logic; page loads in the sweeps) |
 | HIMMEL identity | Official introduction (see below), no tutor "KYLE" on any page, name origin, old `/kyle` links (`himmel.spec`, `intro.spec`, `persona.test`) | Pass |
 | 3D avatar (new model, `rg141uu1.glb`) | Lip sync follows speech, pause and resume, mute, greeting, listening, never during exams, 2D fallback without WebGL and after losing the graphics context, only the new model file requested (`kyle-avatar*.spec`; see [HIMMEL's new 3D model](#himmels-new-3d-model)) | Pass (software WebGL) |
-| App icon and launch screen | Manifest, icon sizes and alpha, favicons; the magical 3D book launch screen: real progress, 10-second first launch and 5-second later launches (refresh, reopen, offline), slow start, errors, the HIMMEL introduction afterwards, clearing data, the 3D opening sequence, the CSS and still books, reduced motion, 11 sizes (`app-icon.spec`, `launchTiming.test`, `firstLaunch.test`, `bookMode.test`, `bookTimeline.test`) | Pass |
+| App icon and launch screen | Manifest, icon sizes and alpha, favicons; the magical 3D book launch screen: real progress, 10-second first launch, 5-second later openings (also offline) and none on a refresh (`startup.spec`, see [Opening or refresh](#opening-or-refresh)), slow start, errors, the HIMMEL introduction afterwards, clearing data, the 3D opening sequence, the CSS and still books, reduced motion, 11 sizes (`app-icon.spec`, `launchTiming.test`, `firstLaunch.test`, `bookMode.test`, `bookTimeline.test`) | Pass |
 
 ## AI testing
 
@@ -254,12 +254,39 @@ Three Fiber, loaded as a separate chunk. HIMMEL is no longer on the launch scree
 | # | What | Result |
 |---|---|---|
 | 1 | Fresh installation on a slow connection (900 KB/s): `data-first-launch="true"`; the book, "AFLR RPm", "The RPm Journey", "Loading for the Future RPm…" and the tagline show, with no picture of HIMMEL; the steps appear in order (Preparing your journey… → Opening your study space… → Checking study materials… → Downloading study materials… → Saving to this device… → Ready); values only rise; at least 3 intermediate download values; 100 % only with "Ready"; the app underneath is `inert`; the first launch is **not** marked completed while it plays; the screen leaves **≥ 10 s** after it first painted, never before "Ready", and within 1.5 s of both; then the HIMMEL introduction opens. Afterwards the database holds `hasCompletedFirstLaunch: true` and the onboarding record has no `introCompletedAt` | Pass |
-| 2 | Refresh after the first launch (which itself took ≥ 10 s): `data-first-launch="false"`, no download step, the work finished in under 4 s, the screen leaves between **5 and 6.5 s**, the fade takes < 2.5 s | Pass |
+| 2 | Opened again after the first launch (which itself took ≥ 10 s): `data-first-launch="false"`, no download step, the work finished in under 4 s, the screen leaves between **5 and 6.5 s**, the fade takes < 2.5 s | Pass |
 | 3 | Close and reopen: every page of the browser profile closed, a new page opens the app: 5 to 6.5 s, then the introduction | Pass (same browser profile, emulated; not an installed app on a device) |
-| 4 | Offline reopening: after the service worker took control, the network is switched off and the app reloaded: 5 to 6.5 s, start-up reaches "Ready" from the cached files and IndexedDB, and the app opens (introduction, then the dashboard) | Pass |
+| 4 | Offline reopening: after the service worker took control, the network is switched off and the app opened again: 5 to 6.5 s, start-up reaches "Ready" from the cached files and IndexedDB, and the app opens (introduction, then the dashboard) | Pass |
 | 5 | Slow start: with the question bank held back past 11.5 s (beyond the 10 s minimum) the screen stays up, still says "Downloading study materials…", the bar is below 100 % and the first launch is not marked completed; once released, it leaves within 1.5 s of "Ready" | Pass |
-| 6 | The HIMMEL introduction: it opens after the first launch; a refresh before finishing it gives the 5 s launch and the introduction again (the launch record never marks it); once skipped, a refresh gives the 5 s launch straight into the dashboard | Pass |
+| 6 | The HIMMEL introduction: it opens after the first launch; opening the app again before finishing it gives the 5 s launch and the introduction again (the launch record never marks it); once skipped, the next opening is the 5 s launch straight into the dashboard | Pass |
 | 7 | Clearing the data: Settings → **Delete all data on this device** → the app restarts with `data-first-launch="true"` and a launch of **≥ 10 s**, then the introduction. Clearing the site's data in the browser (DevTools `Storage.clearDataForOrigin`) also gives `data-first-launch="true"` | Pass |
+
+### Opening or refresh
+
+What a page load is, is decided once, before anything is painted, and never by a component mounting (`src/launch/startKind.ts`):
+
+1. `public/theme-init.js` reads the browser's Navigation Timing in the page head. A reload, a tab the browser had dropped, or a full page load that started inside the app marks the page `data-start="restore"`, and `src/launch.css` then never draws the launch screen.
+2. The first-launch record in the app's database (Dexie, `meta` table, key `launch`) tells a first launch from a later opening. No `sessionStorage` is used.
+3. Moving between pages is not a page load, so it never gets there. Once the launch screen has gone its markup is gone too, so a remount or a hot reload finds nothing to show.
+
+`startup.spec` (real times, production build) looks at every drawn frame, so a launch screen that only flashes fails too. Desktop and phone emulation, 9 tests on each, 2026-12-23:
+
+| Scenario | Expected | Result |
+|---|---|---|
+| First-ever opening | 10 s | Pass; the record is saved once and not rewritten later |
+| Normal later opening | 5 s | Pass (5 to 7.5 s allowed; the machine was busy) |
+| Browser refresh, `location.reload()`, a refresh during the 5 s | No launch screen | Pass: 0 frames, no 3D book file requested, no timer |
+| Refresh on the dashboard | Straight back to it | Pass, also three times in a row |
+| Refresh in the HIMMEL chat | Same page and saved conversation | Pass: it continues as the same saved chat. An answer cut off by the refresh is marked, with **Try again**. A new, empty chat stays empty |
+| Refresh during an examination | Same saved state | Pass: same question, answers, marks and attempt; the clock goes on from the last save (every 5 s) |
+| Moving between pages, Back and Forward | No launch screen | Pass: 0 frames |
+| Closed and reopened | 5 s | Pass (same browser profile; not an installed app on a device) |
+| Refresh during the first launch, with the download held back | No second launch screen | Pass: the setup finishes, the record is saved, the next opening is 5 s |
+| Refresh on a device whose data was cleared | 10 s (it is a first launch) | Pass |
+| A failed download on a refresh | Said at once, with a retry | Pass; the first version of this message was invisible (a `hidden` attribute won over the style), found here and fixed |
+| HIMMEL's welcome | On an opening, not on a refresh | Pass |
+
+Also checked by script: pressing **Update** in the previous release (`80b09e8`) with this one deployed: 0 launch frames and back on My Study Planner in 0.2 s. Hot reload of six source files on the development server: 0 launch frames, no page load. The page was complete 0.3 s after a refresh on the test machine and 0.7 to 1.1 s with the processor slowed six times. **Not tested:** real phones, Safari, Firefox, and tabs dropped by a real low-memory phone (unit test only).
 
 **The book and the rest of the screen:**
 

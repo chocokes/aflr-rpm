@@ -1,6 +1,6 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, matchPath, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppStateProvider, useApp } from '@/state/AppState';
 import { AppShell } from '@/components/layout/AppShell';
 import { Spinner, ToastProvider, useToast } from '@/components/ui';
@@ -13,27 +13,42 @@ import { useLearningSync } from '@/lib/learning/sync';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { WelcomeGreeting } from '@/components/WelcomeGreeting';
 import { LaunchScreen } from '@/launch/LaunchScreen';
+import { isRestoring, startFinished } from '@/launch/startKind';
+import { lazyPage } from '@/lib/lazyPage';
 
-const Dashboard = lazy(() => import('@/pages/Dashboard'));
-const Subjects = lazy(() => import('@/pages/Subjects'));
-const SubjectDetail = lazy(() => import('@/pages/SubjectDetail'));
-const LessonView = lazy(() => import('@/pages/LessonView'));
-const ExamHome = lazy(() => import('@/pages/exams/ExamHome'));
-const ExamTake = lazy(() => import('@/pages/exams/ExamTake'));
-const ExamResults = lazy(() => import('@/pages/exams/ExamResults'));
-const Flashcards = lazy(() => import('@/pages/Flashcards'));
-const Himmel = lazy(() => import('@/pages/Kyle'));
-const Weakness = lazy(() => import('@/pages/Weakness'));
-const Achievements = lazy(() => import('@/pages/Achievements'));
-const Analytics = lazy(() => import('@/pages/Analytics'));
-const Planner = lazy(() => import('@/pages/Planner'));
-const Notes = lazy(() => import('@/pages/Notes'));
-const ImportPage = lazy(() => import('@/pages/Import'));
-const Reports = lazy(() => import('@/pages/Reports'));
-const Review = lazy(() => import('@/pages/Review'));
-const SettingsPage = lazy(() => import('@/pages/Settings'));
-const Help = lazy(() => import('@/pages/Help'));
-const NotFound = lazy(() => import('@/pages/NotFound'));
+const PAGES = {
+  '/': lazyPage(() => import('@/pages/Dashboard')),
+  '/subjects': lazyPage(() => import('@/pages/Subjects')),
+  '/subjects/:subjectId': lazyPage(() => import('@/pages/SubjectDetail')),
+  '/lessons/:lessonId': lazyPage(() => import('@/pages/LessonView')),
+  '/exams': lazyPage(() => import('@/pages/exams/ExamHome')),
+  '/exams/take/:attemptId': lazyPage(() => import('@/pages/exams/ExamTake')),
+  '/exams/results/:attemptId': lazyPage(() => import('@/pages/exams/ExamResults')),
+  '/flashcards': lazyPage(() => import('@/pages/Flashcards')),
+  '/himmel': lazyPage(() => import('@/pages/Kyle')),
+  '/weakness': lazyPage(() => import('@/pages/Weakness')),
+  '/analytics': lazyPage(() => import('@/pages/Analytics')),
+  '/achievements': lazyPage(() => import('@/pages/Achievements')),
+  '/planner': lazyPage(() => import('@/pages/Planner')),
+  '/notes': lazyPage(() => import('@/pages/Notes')),
+  '/import': lazyPage(() => import('@/pages/Import')),
+  '/reports': lazyPage(() => import('@/pages/Reports')),
+  '/review': lazyPage(() => import('@/pages/Review')),
+  '/settings': lazyPage(() => import('@/pages/Settings')),
+  '/help': lazyPage(() => import('@/pages/Help')),
+  '*': lazyPage(() => import('@/pages/NotFound')),
+};
+const routes = Object.entries(PAGES).map(([path, { Page }]) => <Route key={path} path={path} element={<Page />} />);
+
+/** Fetches the code of the page at this address, so that it is there as soon as the app is ready. */
+function preloadPage(pathname: string): Promise<unknown> {
+  const page = Object.entries(PAGES).find(([path]) => matchPath(path, pathname))?.[1];
+  return page ? page.preload().catch(() => undefined) : Promise.resolve(); // a failure is reported when the page renders
+}
+/** Only after a refresh: when the app is opened, the page would render just as the launch screen's book starts to open, and make it stutter. */
+const firstPage = isRestoring() ? preloadPage(window.location.pathname) : undefined;
+/** After a refresh the app waits this long at most for the page's own code, rather than showing the page empty first. */
+const PAGE_WAIT_MS = 1000;
 
 /** The tutor's page moved from /kyle to /himmel; old links, bookmarks and shortcuts still work. */
 function LegacyTutorRedirect() {
@@ -45,11 +60,26 @@ function PageFallback() {
   return <div className="flex items-center gap-2 p-6 text-sm text-muted"><Spinner /> Loading…</div>;
 }
 
+/** True straight away when the app is opened (the launch screen covers it); after a refresh, once the page's code is here. */
+function useFirstPage(): boolean {
+  const [here, setHere] = useState(() => !firstPage || startFinished());
+  useEffect(() => {
+    if (here) return;
+    const done = () => setHere(true);
+    void firstPage?.then(done);
+    const t = window.setTimeout(done, PAGE_WAIT_MS);
+    return () => window.clearTimeout(t);
+  }, [here]);
+  return here;
+}
+
 function Shell() {
-  const { ready, settings } = useApp();
+  const { ready: booted, settings } = useApp();
+  const pageReady = useFirstPage();
+  const ready = booted && pageReady;
   const toast = useToast();
-  // True once the launch screen starts fading into the app.
-  const [opened, setOpened] = useState(false);
+  // True once the launch screen starts fading into the app (after a refresh: as soon as it is ready).
+  const [opened, setOpened] = useState(startFinished);
   const onOpen = useCallback(() => setOpened(true), []);
   useStudyTimer();
   useReminders(ready && settings.notifications, toast);
@@ -59,7 +89,7 @@ function Shell() {
       {/* The app renders under the launch screen as soon as it is ready, so the launch screen can
           fade straight into it. */}
       {ready && <ErrorBoundary><ReadyApp opened={opened} /></ErrorBoundary>}
-      <LaunchScreen onOpen={onOpen} />
+      <LaunchScreen ready={ready} onOpen={onOpen} />
     </MotionConfig>
   );
 }
@@ -75,27 +105,8 @@ function ReadyApp({ opened }: { opened: boolean }) {
         <ErrorBoundary resetKey={pathname}>
         <Suspense fallback={<PageFallback />}>
           <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/subjects" element={<Subjects />} />
-            <Route path="/subjects/:subjectId" element={<SubjectDetail />} />
-            <Route path="/lessons/:lessonId" element={<LessonView />} />
-            <Route path="/exams" element={<ExamHome />} />
-            <Route path="/exams/take/:attemptId" element={<ExamTake />} />
-            <Route path="/exams/results/:attemptId" element={<ExamResults />} />
-            <Route path="/flashcards" element={<Flashcards />} />
-            <Route path="/himmel" element={<Himmel />} />
+            {routes}
             <Route path="/kyle" element={<LegacyTutorRedirect />} />
-            <Route path="/weakness" element={<Weakness />} />
-            <Route path="/analytics" element={<Analytics />} />
-            <Route path="/achievements" element={<Achievements />} />
-            <Route path="/planner" element={<Planner />} />
-            <Route path="/notes" element={<Notes />} />
-            <Route path="/import" element={<ImportPage />} />
-            <Route path="/reports" element={<Reports />} />
-            <Route path="/review" element={<Review />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="/help" element={<Help />} />
-            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
         </ErrorBoundary>

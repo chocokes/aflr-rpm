@@ -40,8 +40,8 @@ The app's service worker uses an update **prompt** (it does not take over open p
 
 The local database (Dexie / IndexedDB, `src/db/db.ts`) can only move **forward**. If a release raises the schema version and you roll back to code with a lower version, the older code cannot open the upgraded database, and the app stops at its launch screen with an error for visitors who already ran the newer release.
 
-- Current schema version: **2**. Every commit in this repository's history uses version 2, so rolling back to any of them is safe.
-- When a future release adds `this.version(3)`, note it in the release notes and in this file. To undo such a release, **fix forward** (ship a new release that keeps version 3) rather than rolling back across it.
+- Current schema version: **3**, since commit `33af6a0` (2026-12-22). Rolling back to that commit or a later one is safe. Do not roll back to an earlier one: it uses version 2 and cannot open a database that version 3 has upgraded.
+- When a future release adds `this.version(4)`, note it in the release notes and in this file. To undo such a release, **fix forward** (ship a new release that keeps the new version) rather than rolling back across it.
 - Visitors can always export a backup (Profile & Settings → Backup & restore) before an update, and restore it into any version that can read it.
 
 ## After a rollback

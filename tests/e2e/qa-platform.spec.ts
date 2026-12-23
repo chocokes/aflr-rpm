@@ -49,11 +49,18 @@ test.describe('without a service worker', () => {
   test('a dead connection does not hold up an app that is already set up', async ({ page }) => {
     await start(page);
     await page.route('**/data/manifest.json', () => undefined);
-    const t = Date.now();
-    await page.reload();
+    const name = page.getByText('FUTURE ANNE FRANCINE LOVENARIO RODANILLO, RPm.');
+    // Opened again: it waits a few seconds for an answer, then opens with what it has.
+    let t = Date.now();
+    await page.goto('/');
     await expect(page.getByTestId('splash')).toBeHidden({ timeout: 20_000 });
+    await expect(name).toBeVisible();
     expect(Date.now() - t).toBeLessThan(12_000);
-    await expect(page.getByText('FUTURE ANNE FRANCINE LOVENARIO RODANILLO, RPm.')).toBeVisible();
+    // Refreshed: it hardly waits at all.
+    t = Date.now();
+    await page.reload();
+    await expect(name).toBeVisible();
+    expect(Date.now() - t).toBeLessThan(4500);
   });
 });
 

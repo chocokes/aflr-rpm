@@ -36,7 +36,7 @@ const turnedOffForTests = () => (window as unknown as { __aflrNoGreeting?: boole
  * Its sound is a setting (Settings → Himmel Preferences → Enable sound), on by default.
  */
 export function WelcomeGreeting() {
-  const { settings, profile } = useApp();
+  const { settings, profile, start } = useApp();
   const { pathname } = useLocation();
   const [greeting, setGreeting] = useState<(Greeting & { step?: Recommendation }) | null>(null);
   const [round, setRound] = useState(0);
@@ -56,6 +56,8 @@ export function WelcomeGreeting() {
 
   useEffect(() => {
     if (greeted || turnedOffForTests()) return;
+    // A refresh is not a new opening: straight back to the page.
+    if (start === 'restore' && round === 0) { greeted = true; return; }
     let alive = true;
     void (async () => {
       const now = latest.current;
@@ -72,7 +74,7 @@ export function WelcomeGreeting() {
       void setMeta(LAST_KEY, g.topic).catch(() => undefined);
     })().catch((e) => { greeted = true; console.warn('No greeting this time', e); });
     return () => { alive = false; };
-  }, [round]);
+  }, [round, start]);
 
   const close = useCallback(() => {
     if (kyleSpeech.getSnapshot().sourceId === GREETING_SOURCE) kyleSpeech.stop();

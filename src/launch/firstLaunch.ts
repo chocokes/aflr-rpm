@@ -20,35 +20,41 @@ export interface LaunchRecord {
 }
 
 /**
+ * 'new': the app has never started on this device before now. 'unfinished': an earlier page load
+ * began the first launch but did not finish it. 'completed': any later launch.
+ */
+export type LaunchState = 'new' | 'unfinished' | 'completed';
+
+/**
  * Reads the record after the database has opened and BEFORE the study materials are installed:
  *  - a record exists: it decides;
  *  - no record, but the study materials are already installed: the app was set up before this
- *    record existed, so this is not a first launch (recorded as such);
- *  - no record and nothing installed: a first launch (recorded as started, not completed).
- * Returns true for a first launch. A storage error never stops the app: it counts as a later
- * launch (the shorter screen).
+ *    record existed, so its first launch is over (recorded as such);
+ *  - no record and nothing installed: a new device (recorded as started, not completed).
+ * A storage error never stops the app: it counts as a later launch (the shorter screen).
  */
-export async function readFirstLaunch(): Promise<boolean> {
+export async function readLaunchState(): Promise<LaunchState> {
   try {
     const rec = await getMeta<LaunchRecord>(LAUNCH_META_KEY);
-    if (rec && typeof rec.hasCompletedFirstLaunch === 'boolean') return !rec.hasCompletedFirstLaunch;
+    if (rec && typeof rec.hasCompletedFirstLaunch === 'boolean') return rec.hasCompletedFirstLaunch ? 'completed' : 'unfinished';
     const now = new Date().toISOString();
     if (await getMeta<string>('contentVersion')) {
       await setMeta(LAUNCH_META_KEY, { hasCompletedFirstLaunch: true, firstSeenAt: now, completedAt: now, inferredFromExistingSetup: true } satisfies LaunchRecord);
-      return false;
+      return 'completed';
     }
     await setMeta(LAUNCH_META_KEY, { hasCompletedFirstLaunch: false, firstSeenAt: now } satisfies LaunchRecord);
-    return true;
+    return 'new';
   } catch (err) {
     console.warn('Could not read the first-launch record; using the shorter launch screen.', err);
-    return false;
+    return 'completed';
   }
 }
 
 /**
- * Marks the first launch as completed. Called only once start-up has finished successfully and
- * the welcome has played to its end (the launch screen starts fading into the app). Errors are
- * logged, never thrown: the worst case is the long welcome once more.
+ * Marks the first launch as completed. Called only once start-up has finished successfully: when
+ * the launch screen starts fading into the app, or, if the page was refreshed during the first
+ * launch, when the setup it had begun is done. Errors are logged, never thrown: the worst case is
+ * the long welcome once more.
  */
 export async function markFirstLaunchComplete(): Promise<void> {
   try {
