@@ -330,25 +330,99 @@ test('HIMMEL greets once per opening, by the profile’s name, aloud, and not ag
   expect((await spoken(page)).length).toBe(n);
 });
 
-test('the greeting without permission to play sound: the text stays and one tap turns the voice on', async ({ page }) => {
+/** Like Chrome on a phone: the page may not speak before the first tap. */
+const BLOCK_SOUND = () => {
+  const s = window.speechSynthesis; const real = s.speak.bind(s);
+  s.speak = (u) => { if (navigator.userActivation.hasBeenActive) real(u); else setTimeout(() => u.onerror?.({ error: 'not-allowed' } as SpeechSynthesisErrorEvent), 5); };
+};
+
+test('sound is on by default: when the browser blocks it, the first tap anywhere starts HIMMEL, with no button to find', async ({ page }) => {
   await page.addInitScript(GREETING);
   await openApp(page);
   await skipOnboarding(page);
-  await page.addInitScript(() => {
-    // Like Chrome: refuse to speak before the first tap.
-    const s = window.speechSynthesis; const real = s.speak.bind(s);
-    s.speak = (u) => { if (navigator.userActivation.hasBeenActive) real(u); else setTimeout(() => u.onerror?.({ error: 'not-allowed' } as SpeechSynthesisErrorEvent), 5); };
-  });
+  await page.addInitScript(BLOCK_SOUND);
   await page.goto('/');
-  await expect(page.getByTestId('greeting-text')).toBeVisible();
-  const enable = welcome(page).getByRole('button', { name: 'Enable sound' });
-  await expect(enable).toBeVisible({ timeout: 8000 });
+  await expect(welcome(page)).toContainText('Tap anywhere and HIMMEL will speak.', { timeout: 8000 });
+  await expect(page.getByRole('button', { name: 'Enable sound' })).toHaveCount(0);
   expect(await spoken(page)).toEqual([]);
-  await enable.click();
+  await page.getByTestId('greeting-text').click(); // plain text, not a control
   await expect.poll(async () => (await spoken(page)).length).toBeGreaterThan(0);
+  expect((await spoken(page))[0].text).toContain('Anne');
+  await expect(welcome(page)).not.toContainText('Tap anywhere');
   await expect(welcome(page).getByRole('button', { name: 'Stop' })).toBeVisible();
+  // One tap is one start, although it is several events.
+  expect((await spoken(page)).filter((u) => u.text.includes('Anne')).length).toBe(1);
+  await welcome(page).getByRole('button', { name: 'Stop' }).click();
+  await expect(welcome(page).getByRole('button', { name: 'Replay' })).toBeVisible();
+  const n = (await spoken(page)).length;
+  await page.getByTestId('greeting-text').click(); // he was stopped: another tap does not start him again
+  await page.waitForTimeout(1000);
+  expect((await spoken(page)).length).toBe(n);
   await welcome(page).getByRole('button', { name: 'Close the welcome' }).click();
   await expect(welcome(page)).toHaveCount(0);
+});
+
+test('the first tap opens another page: HIMMEL still says his welcome there; closing it first keeps him silent', async ({ page }) => {
+  await page.addInitScript(GREETING);
+  await openApp(page);
+  await skipOnboarding(page);
+  await page.addInitScript(BLOCK_SOUND);
+  await page.goto('/');
+  await expect(welcome(page)).toContainText('Tap anywhere', { timeout: 8000 });
+  await page.locator('[data-tour="nav-exams"]:visible').first().click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Examinations' })).toBeVisible();
+  await expect.poll(async () => (await spoken(page)).length).toBeGreaterThan(0);
+  await expect(welcome(page)).toBeVisible();
+  await expect(welcome(page).getByRole('button', { name: 'Stop' })).toBeVisible();
+  await page.goBack(); // the next page change closes it as usual
+  await expect(welcome(page)).toHaveCount(0);
+  expect(await page.evaluate(() => window.speechSynthesis.speaking)).toBe(false);
+
+  await page.goto('/');
+  await expect(welcome(page)).toContainText('Tap anywhere', { timeout: 8000 });
+  await welcome(page).getByRole('button', { name: 'Close the welcome' }).click();
+  await expect(welcome(page)).toHaveCount(0);
+  await page.getByTestId('readiness-card').click({ position: { x: 5, y: 5 } });
+  await page.waitForTimeout(1000);
+  expect(await spoken(page)).toEqual([]);
+});
+
+test('Enable sound in Settings: on, he speaks every time the app opens; off, never', async ({ page }) => {
+  await page.addInitScript(GREETING);
+  await openApp(page);
+  await skipOnboarding(page);
+  const sound = page.locator('#greeting').getByRole('switch', { name: 'Enable sound' });
+  await page.goto('/settings#greeting');
+  await expect(sound).toBeChecked(); // the default
+  for (let i = 0; i < 3; i++) {
+    await page.goto('/');
+    await expect(page.getByTestId('greeting-text')).toBeVisible();
+    await expect.poll(async () => (await spoken(page)).length, { message: `opening ${i + 1}` }).toBeGreaterThan(0);
+  }
+  // Turning it off while he speaks silences him at once.
+  await page.goto('/settings#greeting');
+  await expect.poll(async () => (await spoken(page)).length).toBeGreaterThan(0);
+  await sound.click();
+  await expect(sound).not.toBeChecked();
+  await expect.poll(() => page.evaluate(() => window.speechSynthesis.speaking)).toBe(false);
+  for (let i = 0; i < 3; i++) {
+    await page.goto('/');
+    await expect(page.getByTestId('greeting-text')).toBeVisible();
+    await page.getByTestId('greeting-text').click(); // a tap does not start him either
+    await page.waitForTimeout(1200);
+    expect(await spoken(page), `opening ${i + 1}`).toEqual([]);
+    await expect(welcome(page).getByRole('button', { name: /Replay|Stop|Enable sound/ })).toHaveCount(0);
+    await expect(welcome(page)).not.toContainText('Tap anywhere');
+  }
+  // One switch is enough, even when his voice was turned off everywhere.
+  await page.goto('/settings#voice');
+  await page.locator('#voice').getByRole('switch', { name: 'HIMMEL speaks aloud' }).click();
+  await expect(sound).not.toBeChecked();
+  await sound.click();
+  await expect(sound).toBeChecked();
+  await expect(page.locator('#voice').getByRole('switch', { name: 'HIMMEL speaks aloud' })).toBeChecked();
+  await page.goto('/');
+  await expect.poll(async () => (await spoken(page)).length).toBeGreaterThan(0);
 });
 
 test('greeting settings: language, preview, silent, and off', async ({ page }) => {
@@ -360,8 +434,8 @@ test('greeting settings: language, preview, silent, and off', async ({ page }) =
   await box.getByLabel('Language').selectOption('fil');
   await box.getByRole('button', { name: 'Preview' }).click();
   await expect(page.getByTestId('greeting-preview')).toContainText(/Magandang (umaga|hapon|gabi)/);
-  await box.getByRole('switch', { name: 'Say it aloud' }).click();
-  await expect(box.getByRole('switch', { name: 'Say it aloud' })).not.toBeChecked();
+  await box.getByRole('switch', { name: 'Enable sound' }).click();
+  await expect(box.getByRole('switch', { name: 'Enable sound' })).not.toBeChecked();
   await page.goto('/');
   await expect(page.getByTestId('greeting-text')).toContainText(/Magandang (umaga|hapon|gabi)/);
   await page.waitForTimeout(1500);

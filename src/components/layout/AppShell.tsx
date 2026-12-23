@@ -11,6 +11,7 @@ import { cx } from '@/lib/utils';
 import { useAppViewport } from '@/lib/viewport';
 import type { ThemePref } from '@/types';
 import { kyleSpeech } from '@/kyle/speech/controller';
+import { GREETING_SOURCE } from '@/components/WelcomeGreeting';
 import { useKyleSpeechSettings } from '@/kyle/speech/useKyleSpeech';
 
 function Brand({ compact = false }: { compact?: boolean }) {
@@ -115,8 +116,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   useKyleSpeechSettings();
   // On short laptop screens the sidebar scrolls: keep the current page's link in view.
   useEffect(() => { document.querySelector('aside nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest' }); }, [location.pathname]);
-  // HIMMEL never talks over an exam, and speech does not follow the user to another page.
-  useEffect(() => { kyleSpeech.stop(); }, [location.pathname]);
+  // HIMMEL never talks over an exam, and speech does not follow the user to another page. The
+  // welcome closes itself on a page change, except when that same tap was the one that started it.
+  useEffect(() => { if (kyleSpeech.getSnapshot().sourceId !== GREETING_SOURCE) kyleSpeech.stop(); }, [location.pathname]);
 
   return (
     <div className="min-h-dvh">

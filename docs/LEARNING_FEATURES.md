@@ -77,7 +77,14 @@ Every award has a key naming what earned it, so reloading, restoring a backup or
 
 ## HIMMEL's greeting
 
-Once each time the app is opened (or comes back after 3 hours in the background), never when moving between pages. It uses the active profile's name and only facts from the records: the streak, last exam, readiness, due cards, today's plan, days to the exam or days away. It is written on the device, so it works offline and costs no AI request. Browsers may refuse sound before the first tap; then **Enable sound** is shown. Settings → HIMMEL Preferences turns it off, mutes it, or changes its language, kind and volume.
+Once each time the app is opened (or comes back after 3 hours in the background), never when moving between pages. It uses the active profile's name and only facts from the records: the streak, last exam, readiness, due cards, today's plan, days to the exam or days away. It is written on the device, so it works offline and costs no AI request.
+
+**Sound.** Settings → Himmel Preferences → **Enable sound** (on by default):
+
+- **On:** HIMMEL says his welcome every time. Browsers may refuse sound before the first tap; then the first tap anywhere starts him. If that tap opens another page, he finishes there, except on an exam, exam results, the chat and Help. Closing the welcome first keeps him silent.
+- **Off:** the welcome is text only, every time. Turning it off while he speaks silences him at once.
+
+The same section turns the whole welcome off and changes its language, kind and volume.
 
 ## Where it is stored
 

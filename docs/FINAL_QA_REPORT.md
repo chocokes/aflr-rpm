@@ -1,6 +1,6 @@
 # Final QA report: full testing, question bank audit and board exam alignment
 
-**Date:** 22 December 2026 · **Live:** <https://aflr.netlify.app>
+**Date:** 22 December 2026 · **Live:** <https://aflr-rpm.netlify.app>
 
 This report answers the 16 points that were asked for. Details are in the linked files.
 
@@ -30,7 +30,7 @@ Every module passed, except for the parts below. The full table: [complete QA re
 
 | Part | Result | Why |
 |---|---|---|
-| Gemini | BLOCKED | Google rejects the key set on Netlify |
+| Gemini | PASS | Answers on the live site since 23 December 2026, with the owner's new key |
 | Cloud male voice | BLOCKED | The terms of Groq's voice model are not accepted yet |
 | Sound of the voice, installing on a phone, screen readers | NOT TESTED | Needs real devices |
 | Small offline AI model | PARTIAL | Works offline, but some answers are partly wrong |
@@ -57,7 +57,7 @@ PASS at 46 screen sizes, both themes, 0 layout defects. List of sizes: [section 
 | Check | Result |
 |---|---|
 | Online: live site, Groq answer from the live page | PASS |
-| Online: Gemini | BLOCKED |
+| Online: Gemini | PASS |
 | Offline: lessons, exams, flashcards, notes, planner, results, reports | PASS |
 | Offline: on-device AI model | PASS (run earlier in this audit; large download) |
 | Update to the new version keeps all data | PASS |
@@ -162,14 +162,12 @@ PASS: no new database version was needed; upgrades from versions 1 and 2, backup
 
 PASS: `npm run build` finishes without errors (3,636 modules; 103 files, 9.2 MB, stored for offline use). The content step accepts all 1,500 questions and 47 lessons with 0 errors and 0 warnings. No API key was found in the built files.
 
-**Deployment:** the live site did not have this version at the last check (23 December 2026, 00:05 UTC). The code was pushed to GitHub on 22 December 2026, 23:25 UTC. Forty minutes later the live site still served the release built at 18:57 UTC. That release had started building within seconds of its push. The build works from a fresh clone, so the cause is most likely in the Netlify account; the owner can see it under **Deploys**.
+**Deployment:** the live site has the audited version (checked 23 December 2026, 01:06 UTC). The owner created the Netlify site again, so the address changed from `aflr.netlify.app`, which no longer exists, to <https://aflr-rpm.netlify.app>. The question data there has the version of this repository (`d8c19dfb05a3`), the main script has the same name as in the tested build, and all three online AI providers answered. Study records belong to the address they were made on: to move them, download a backup on the old address and restore it on the new one.
 
 ## 16. Remaining issues and recommendations
 
-1. **Deploy this version:** check why Netlify did not build the last push.
-2. **Expert review of the bank.** Start with the 12 disputed items, then the Unverified ones.
-3. **New questions for the gaps** in section 6. The bank was kept at 1,500 items.
-4. **Longest-option pattern:** the right answer is the longest option in 46 % of the items (57 % before; 25 % would be chance).
-5. **A working Gemini key** on Netlify.
-6. **Tests on real devices**, Safari and screen readers.
-7. **Difficulty levels** need answers from real examinees to be confirmed.
+1. **Expert review of the bank.** Start with the 12 disputed items, then the Unverified ones.
+2. **New questions for the gaps** in section 6. The bank was kept at 1,500 items.
+3. **Longest-option pattern:** the right answer is the longest option in 46 % of the items (57 % before; 25 % would be chance).
+4. **Tests on real devices**, Safari and screen readers.
+5. **Difficulty levels** need answers from real examinees to be confirmed.

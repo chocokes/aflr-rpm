@@ -1,6 +1,6 @@
 # AFLR RPm: complete QA report
 
-**Date:** 22 December 2026 · **Live:** <https://aflr.netlify.app> · **Code:** `main`
+**Date:** 22 December 2026 · **Live:** <https://aflr-rpm.netlify.app> · **Code:** `main`
 
 Companion reports: [question bank and final deliverables](docs/FINAL_QA_REPORT.md) · [test log by feature](docs/TESTING_REPORT.md) · [known limitations](docs/KNOWN_LIMITATIONS.md)
 
@@ -21,7 +21,7 @@ Unless a row says otherwise, a test ran on this setup: **headless Chromium 158 o
 - The main workflows work: setup, lessons, all exam modes, saved results, flashcards, planner, notes, import, reports, backup, HIMMEL online and offline.
 - No critical (P0) or blocking (P1) defect is open.
 - The audit found and fixed 18 groups of defects (section 14). The most serious: a crashed page left a blank white screen, a stuck download or database left the app loading forever, a corrected import could keep the wrong key, and one exam open in two tabs was counted twice.
-- Two things are blocked by the owner's accounts or devices: **Gemini** (Google rejects the key on Netlify) and **tests on real devices**.
+- One thing is blocked: **tests on real devices**, which only the owner can run. Gemini was blocked too until the owner set a new key; it answers since 23 December 2026.
 - The question bank was audited item by item. 1,353 of 1,500 answers are supported by a named source or a calculation; the others are labelled Unverified in the app and stay out of the mock board exam. No human expert has reviewed the bank yet.
 
 ## 2. Application modules inspected
@@ -44,7 +44,7 @@ Unless a row says otherwise, a test ran on this setup: **headless Chromium 158 o
 | Settings, backup, offline model, help | `/settings`, `/help` | PASS |
 | Service worker, manifest, updates | – | PASS |
 | Local database (IndexedDB, version 3) | – | PASS |
-| AI gateway and voice gateway (Netlify functions) | `/api/ai`, `/api/tts` | PARTIAL (Groq works, Gemini blocked) |
+| AI gateway and voice gateway (Netlify functions) | `/api/ai`, `/api/tts` | PASS for chat (Groq, Gemini and the third slot answer on the live site); the cloud voice is not set up |
 
 ## 3. Devices and viewport sizes tested
 
@@ -103,9 +103,9 @@ One screenshot from the owner's Android phone (Chrome) showed the live app with 
 
 | Check | Method and evidence | Result |
 |---|---|---|
-| Groq on the live site | One question asked from the live page on 22 December 2026: HTTP 200, correct answer | PASS |
-| Gemini on the live site | Same question: HTTP 502, `AUTH_ERROR` ("Provider rejected the server credentials"). A key is set on Netlify, but Google refuses it. | BLOCKED: needs a working `GEMINI_API_KEY` |
-| Other provider | Not configured | NOT TESTED live; unit tests pass |
+| Groq on the live site | One question to the live gateway on 23 December 2026: HTTP 200, correct answer (`gpt-oss-120b`) | PASS |
+| Gemini on the live site | Same question: HTTP 200, correct answer (`gemini-3.5-flash-lite`). The key used before was refused by Google (`AUTH_ERROR`); the owner replaced it. | PASS |
+| Other provider | Same question: HTTP 200, correct answer (Groq `gpt-oss-20b`, which has its own limits) | PASS |
 | Order of providers, rate limit (429), time-outs, hanging provider, recovery, Try again | `qa-himmel.spec` with simulated providers, `src/ai` unit tests | PASS |
 | Local AI Only never contacts a server | `qa-himmel.spec` | PASS |
 | Real on-device model, network off | SmolLM2 360M (WebAssembly) downloaded and used in Chromium; `local-ai.spec` (opt-in) | PASS; run earlier in this audit, not in the final regression |
@@ -224,13 +224,11 @@ All 18 are fixed and were tested again. Number 15 is only reduced: the right ans
 ## 15. Remaining limitations
 
 1. **Real devices, Safari, Firefox, screen readers and the sound of the voice were not tested.**
-2. **Gemini does not work** until the owner sets a valid key. Groq is the only online provider.
-3. **The question bank has no human expert review.** 145 items have no open source for their answer yet.
-4. **The bank does not match the official Table of Specifications evenly**: see [TOS_COVERAGE.md](docs/TOS_COVERAGE.md).
-5. The right answer is still the longest option more often than chance.
-6. Text enlarged to 150–200 % makes some pages scroll sideways on a phone.
-7. Reminders appear only while the app is open.
-8. The live site still had the previous release at the last check (see section 16).
+2. **The question bank has no human expert review.** 145 items have no open source for their answer yet.
+3. **The bank does not match the official Table of Specifications evenly**: see [TOS_COVERAGE.md](docs/TOS_COVERAGE.md).
+4. The right answer is still the longest option more often than chance.
+5. Text enlarged to 150–200 % makes some pages scroll sideways on a phone.
+6. Reminders appear only while the app is open.
 
 The full list: [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
@@ -250,15 +248,13 @@ The full list: [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 - **The repeat:** after the full run only quotes in the question data changed. The two builds were compared file by file: the question data and the list of offline files differ, the code does not.
 - **An earlier full run** the same day had 3 failures: one real defect (old XP came back after a reset) and two mistakes in the tests. All were fixed before the run above.
 
-**The live site did not have this version at the last check (23 December 2026, 00:05 UTC).** The code was pushed to GitHub on 22 December 2026, 23:25 UTC. Forty minutes later the live site still served the release built at 18:57 UTC. That release had started building within seconds of its push. The build works from a fresh clone, so the cause is most likely in the Netlify account; the owner can see it under **Deploys**.
+**The live site has the audited version** (checked 23 December 2026, 01:06 UTC). The owner created the Netlify site again, so the address changed from `aflr.netlify.app`, which no longer exists, to <https://aflr-rpm.netlify.app>. The question data there has the version of this repository (`d8c19dfb05a3`), the main script has the same name as in the tested build, and all three online AI providers answered. Study records belong to the address they were made on: to move them, download a backup on the old address and restore it on the new one.
 
 ## 17. Recommended next improvements
 
-1. Open **Deploys** in Netlify and see why the last push was not built.
-2. Set a working `GEMINI_API_KEY` in Netlify, then **Deploys → Trigger deploy**.
-3. Try the app on one iPhone, one Android phone and one Windows PC with the checklist in [TESTING_REPORT.md](docs/TESTING_REPORT.md#real-devices).
-4. Ask a licensed psychometrician or psychologist to check [QUESTIONS_FOR_REVIEW.md](docs/QUESTIONS_FOR_REVIEW.md), starting with the 12 items that an AI checker disputes.
-5. Write questions for the missing competencies, such as organizational structures, team development, Mahler, sleep and sexual disorders, RA 11036 and COVID-19.
-6. Make the longest-option pattern smaller in the remaining items.
-7. Let pages wrap better at 200 % text.
-8. Accept the terms of Groq's voice model if a cloud male voice is wanted.
+1. Try the app on one iPhone, one Android phone and one Windows PC with the checklist in [TESTING_REPORT.md](docs/TESTING_REPORT.md#real-devices).
+2. Ask a licensed psychometrician or psychologist to check [QUESTIONS_FOR_REVIEW.md](docs/QUESTIONS_FOR_REVIEW.md), starting with the 12 items that an AI checker disputes.
+3. Write questions for the missing competencies, such as organizational structures, team development, Mahler, sleep and sexual disorders, RA 11036 and COVID-19.
+4. Make the longest-option pattern smaller in the remaining items.
+5. Let pages wrap better at 200 % text.
+6. Accept the terms of Groq's voice model if a cloud male voice is wanted.

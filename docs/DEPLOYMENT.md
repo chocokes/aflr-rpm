@@ -4,7 +4,7 @@ Netlify hosts the app and its two serverless functions; GitHub holds the source.
 
 The setup is **not** zero-configuration: you authorize Netlify to read the repository, choose the repository, and enter the AI keys yourself.
 
-> **Status:** live at <https://aflr.netlify.app> since December 2026. What was checked there is in the [testing report](TESTING_REPORT.md#the-live-site).
+> **Status:** live at <https://aflr-rpm.netlify.app> since December 2026. What was checked there is in the [testing report](TESTING_REPORT.md#the-live-site).
 
 ## What gets deployed
 

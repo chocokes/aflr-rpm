@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { HandHeart, PlayCircle } from 'lucide-react';
 import { Toggle, useToast } from '@/components/ui';
-import { GREETING_SOURCE, previewGreeting } from '@/components/WelcomeGreeting';
+import { GREETING_PREVIEW_SOURCE, previewGreeting } from '@/components/WelcomeGreeting';
 import { kyleSpeech } from '@/kyle/speech/controller';
 import { useApp } from '@/state/AppState';
 import type { Settings } from '@/types';
@@ -15,14 +15,15 @@ export function HimmelPreferences() {
   const on = settings.greetingEnabled !== false;
   const aloud = settings.greetingVoice !== false;
   const volume = settings.greetingVolume ?? 0.9;
-  useEffect(() => () => { if (kyleSpeech.getSnapshot().sourceId === GREETING_SOURCE) kyleSpeech.stop(); }, []);
+  useEffect(() => () => { if (kyleSpeech.getSnapshot().sourceId === GREETING_PREVIEW_SOURCE) kyleSpeech.stop(); }, []);
   return (
     <Section id="greeting" icon={<HandHeart size={18} />} title="Himmel Preferences">
       <h3 className="font-semibold">Welcome Greeting</h3>
       <Toggle checked={on} onChange={(v) => updateSettings({ greetingEnabled: v })} label="Greet me when I open the app" description="Once each time the app is opened, never during an exam." />
       {on && (
         <>
-          <Toggle checked={aloud && settings.voiceEnabled} disabled={!settings.voiceEnabled} onChange={(v) => updateSettings({ greetingVoice: v })} label="Say it aloud" description={settings.voiceEnabled ? 'Some browsers need one tap before sound can play. Then an “Enable sound” button appears.' : 'HIMMEL’s voice is off in the voice settings below.'} />
+          <Toggle checked={aloud && settings.voiceEnabled} onChange={(v) => updateSettings(v ? { greetingVoice: true, voiceEnabled: true } : { greetingVoice: false })} label="Enable sound"
+            description="On: HIMMEL says his welcome every time you open the app. If the browser blocks sound at first, he starts on your first tap. Off: the welcome is text only." />
           <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <label><span className="label">Language</span>
               <select className="select" value={settings.greetingLanguage ?? 'app'} onChange={(e) => updateSettings({ greetingLanguage: e.target.value as Settings['greetingLanguage'] })}>

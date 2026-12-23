@@ -163,7 +163,7 @@ export interface Settings {
   faithContent?: 'when-helpful' | 'on-request';
   /** HIMMEL's welcome greeting, once each time the app is opened. */
   greetingEnabled?: boolean;
-  /** Say the greeting aloud when the browser allows it. */
+  /** "Enable sound": say the greeting aloud every time the app is opened (default on). Off: text only. */
   greetingVoice?: boolean;
   /** 0–1, for the greeting only. */
   greetingVolume?: number;

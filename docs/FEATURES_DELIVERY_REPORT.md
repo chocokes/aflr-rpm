@@ -1,12 +1,12 @@
 # Learning features: delivery report
 
-**Date:** 2026-12-22 · **Live:** <https://aflr.netlify.app> · How each feature works: [LEARNING_FEATURES.md](LEARNING_FEATURES.md)
+**Date:** 2026-12-22 · **Live:** <https://aflr-rpm.netlify.app> · How each feature works: [LEARNING_FEATURES.md](LEARNING_FEATURES.md)
 
 ## 1. What was implemented
 
 | Feature | Status | In short |
 |---|---|---|
-| HIMMEL's welcome greeting | Done | By name, from real results, once per opening, spoken where the browser allows; settings for on/off, voice, language, kind, volume and preview |
+| HIMMEL's welcome greeting | Done | By name, from real results, once per opening, spoken every time while **Enable sound** is on in Settings (the default); settings for on/off, language, kind, volume and preview |
 | RPm Readiness Score | Done | 0–100%, level, weekly and monthly change, strongest and weakest subject, next step, history chart and table |
 | Smart Flashcards | Done | Wrong answers become cards without duplicates; Again/Hard/Good/Easy, filters, search, notes, bookmarks, history, HIMMEL's help |
 | My Study Planner | Done, one limit | Adaptive daily and weekly plan; complete, skip, reschedule, edit, overdue. Reminders appear only while the app is open. |
@@ -52,8 +52,8 @@ All browser checks used headless Chromium. **No physical iPhone, iPad, Android p
 
 - The Readiness Score's weights are design choices and were not validated against board exam results.
 - No notification can be sent while the app is closed.
-- Phones usually need one tap (**Enable sound**) before HIMMEL can speak.
-- Gemini is not available on the live site now, so Groq is the only online provider.
+- Phones usually need one tap, anywhere on the screen, before HIMMEL can speak.
+- Gemini answers on the live site since 23 December 2026, after the owner set a new key.
 - More: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
 ## 7. Environment variables
@@ -66,6 +66,5 @@ Every push to `main` deploys by itself (`npm run build`, publish `dist`). After 
 
 ## 9. Remaining
 
-1. A working Gemini key on Netlify (owner).
-2. The checklist on real devices (owner).
-3. The rest of the quality audit, and the audit of all 1,500 questions.
+1. The checklist on real devices (owner).
+2. The rest of the quality audit, and the audit of all 1,500 questions.

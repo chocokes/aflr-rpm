@@ -28,9 +28,9 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 | Lesson fact-check (`scripts/review-lessons.mjs`, two reviewer models) | **47 of 47 lessons AI-checked, 0 open flags**: 14 statements corrected and re-checked, the other flags answered with cited sources (see the bug table and the QC report). **0 VERIFIED**: no named human expert has reviewed them. |
 | Live AI gateway → Groq | **Pass** (chat and JSON mode) |
 | Live faith persona → Groq | **Pass on `gpt-oss-20b`, 11 of 11 scenarios, in two runs** (the second with `npm run faith:live`); on `gpt-oss-120b` (the default model) 6 scenarios ran before the daily token limit was reached, which found two problems that were fixed (see Faith persona) |
-| Live AI gateway → Gemini | **Blocked** (see AI testing) |
+| Live AI gateway → Gemini | **Pass** since 2026-12-23 (`gemini-3.5-flash-lite`, new key) |
 | Real devices (iPhone, iPad, Android, Windows) | **Not tested** by checklist. One screenshot from the owner's Android phone found a layout bug (see the bug table). |
-| Deployed site | <https://aflr.netlify.app>: checked from outside, see [The live site](#the-live-site). Installing it as an app was **not tested**. |
+| Deployed site | <https://aflr-rpm.netlify.app>: checked from outside, see [The live site](#the-live-site). Installing it as an app was **not tested**. |
 
 ## Learning features (Readiness, Smart Flashcards, planner, XP, Weakness Analysis, greeting)
 
@@ -38,6 +38,7 @@ Every end-to-end test fails if the page logs a Content-Security-Policy violation
 |---|---|---|
 | Formulas and rules | `src/lib/learning/learning.test.ts`, `src/ai/progress.test.ts`, `db.test` | Pass |
 | All features in the browser, desktop and phone | `features.spec`: 15 tests on each | Pass (30 of 30) |
+| Welcome sound (2026-12-23) | `features.spec`, desktop and phone, simulated voice: on by default and spoken on each of 3 openings; with sound blocked before the first tap, one tap anywhere starts him once, also when that tap opens another page; off, silent on each of 3 openings, also after a tap | Pass (not heard on a real phone) |
 | Offline (network off after the first visit) | `features.spec`: greeting, score, new plan, cards, a review, achievements, explanation | Pass |
 | Backup → reset → restore of the new tables | `features.spec`: same records, XP not paid twice | Pass |
 | Upgrade from the previous release in the same browser profile | The previous production build with 6 exams, a note, a plan and flashcards; then this build through the app's own **Update** button; every table compared row by row | Pass, database 2 → 3. The first run replaced the old untouched plan items; fixed so an existing plan is kept (unit test added). |
@@ -92,7 +93,7 @@ Details: [QUESTION_BANK_AUDIT.md](QUESTION_BANK_AUDIT.md).
 |---|---|---|---|
 | 1 | Groq success | **Live:** gateway → Groq (`openai/gpt-oss-120b`) answered a psychology question in 0.7 s, and JSON mode in 0.5 s. Unit: router uses Groq first. | **Pass (live)** |
 | 2 | Groq rate-limit → Gemini | Unit: 429 is not retried, Groq cools down for the advised time, Gemini answers | Pass (simulated) |
-| 3 | Gemini failure fallback | Unit: Groq → Gemini → other, with the switch reported | Pass (simulated). **Live Gemini blocked:** the build environment's Gemini credential is sent as an OAuth token and Google returns 401. The gateway sends API keys correctly (`x-goog-api-key`). |
+| 3 | Gemini failure fallback | Unit: Groq → Gemini → other, with the switch reported | Pass (simulated). Live: each provider answers on its own; the switch itself was not provoked on the live site. |
 | 4 | Other provider fallback | Unit | Pass (simulated); not configured live |
 | 5 | All online providers fail | Unit: honest "no provider" message; uses the offline model if installed | Pass (simulated) |
 | 6 | Local model fallback | Unit; in the browser, a missing gateway is treated as no online providers | Pass |
@@ -202,7 +203,7 @@ Also checked:
 
 ## The live site
 
-<https://aflr.netlify.app>, checked with plain web requests on 2026-12-22.
+<https://aflr-rpm.netlify.app>, checked with plain web requests. The security, file and script checks ran on 2026-12-22 on the previous site (`aflr.netlify.app`, since removed); the AI rows ran on 2026-12-23 on this one.
 
 | What | Result |
 |---|---|
@@ -211,9 +212,10 @@ Also checked:
 | The model served is the same file as in the repository (same SHA-256) | Pass |
 | Service worker and web app manifest are served with the right types | Pass |
 | No Groq or Gemini key pattern in the main JavaScript file | Pass |
-| `/api/ai/status` | Groq and Gemini are configured, "other provider" is not |
-| One question through Groq, asked from the live page | Pass: HTTP 200, correct answer (`gpt-oss-120b`) |
-| The same question through Gemini | **Fail: HTTP 502, `AUTH_ERROR`.** Google refuses the key set on Netlify. |
+| `/api/ai/status` | Groq, Gemini and the third slot (Groq 20B) are configured |
+| One question through Groq | Pass: HTTP 200, correct answer (`gpt-oss-120b`) |
+| The same question through Gemini | Pass: HTTP 200, correct answer (`gemini-3.5-flash-lite`) |
+| The same question through the third slot | Pass: HTTP 200, correct answer (`gpt-oss-20b`) |
 | Answers through Groq, HIMMEL in 3D, speech started | Seen in the owner's screenshot (Android phone, Chrome) |
 | Installing as an app, offline use of the installed app | **Not tested** on the live site |
 
