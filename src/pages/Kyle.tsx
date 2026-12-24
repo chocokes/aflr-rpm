@@ -9,6 +9,7 @@ import { Markdown } from '@/components/Markdown';
 import { KyleStatusChip } from '@/components/layout/AppShell';
 import { isLessonVetted, KIND_LABEL, type Hit } from '@/ai/rag';
 import { AiError } from '@/ai/router';
+import { finishedPart, joinAnswer } from '@/ai/continueAnswer';
 import { getQuestionsByIds } from '@/db/content';
 import { cx, LETTERS, nowIso, uid, useMediaQuery } from '@/lib/utils';
 import { kyleSpeech } from '@/kyle/speech/controller';
@@ -34,7 +35,7 @@ const STAGE_KEY = 'aflr-himmel-stage';
 /** Within this many pixels of the end, the conversation counts as "at the latest message". */
 const NEAR_END_PX = 96;
 
-interface UiMessage extends ChatMessage { streaming?: boolean; errorCode?: string; sourceHits?: Hit[]; needsProgress?: boolean }
+interface UiMessage extends ChatMessage { streaming?: boolean; continuing?: boolean; errorCode?: string; sourceHits?: Hit[]; needsProgress?: boolean }
 
 function readStagePref(): boolean | null {
   try { const v = localStorage.getItem(STAGE_KEY); return v === '1' ? true : v === '0' ? false : null; } catch { return null; }
@@ -309,7 +310,7 @@ export default function Kyle() {
       });
       setExtra(undefined);
       const done: UiMessage = {
-        id: pendingId, threadId: tid, role: 'assistant', content: res.content, createdAt: nowIso(), provider: res.provider, model: res.model,
+        id: pendingId, threadId: tid, role: 'assistant', content: res.content, createdAt: nowIso(), provider: res.provider, model: res.model, truncated: res.truncated || undefined,
         sources: res.sources.map((s) => ({ id: s.id, title: s.title, kind: s.kind, verified: s.verified })), sourceHits: res.sources,
       };
       setMessages((m) => m.map((x) => (x.id === pendingId ? { ...done, needsProgress: res.needsProgress } : x)));
@@ -319,6 +320,40 @@ export default function Kyle() {
       const err = e as AiError;
       const content = err.code === 'ABORTED' ? '_Stopped._' : err.message || 'Something went wrong.';
       setMessages((m) => m.map((x) => (x.id === pendingId ? { ...x, content: x.content ? `${x.content}\n\n_(stopped)_` : content, streaming: false, error: err.code !== 'ABORTED', errorCode: err.code } : x)));
+    } finally {
+      setBusy(false);
+      abortRef.current = null;
+    }
+  }
+
+  /** Goes on with an answer that stopped at the length limit: the rest joins the same message. */
+  async function goOn(m: UiMessage) {
+    const at = messages.findIndex((x) => x.id === m.id);
+    const asked = messages[at - 1];
+    if (busy || asked?.role !== 'user') return;
+    const first = finishedPart(m.content);
+    const show = (patch: Partial<UiMessage>) => setMessages((list) => list.map((x) => (x.id === m.id ? { ...x, ...patch } : x)));
+    const ac = new AbortController();
+    abortRef.current = ac;
+    setBusy(true);
+    show({ continuing: true });
+    let written = '';
+    try {
+      const { continueKyle } = await import('@/ai/tasks');
+      const res = await continueKyle({
+        history: messages.slice(0, at - 1).filter((x) => !x.error).map((x) => ({ role: x.role, content: x.content })),
+        question: asked.content, answer: first.text, sources: m.sourceHits, signal: ac.signal,
+        onToken: (t) => { written += t; show({ content: joinAnswer(first, written) }); },
+      });
+      const whole: UiMessage = { ...m, content: joinAnswer(first, res.content), truncated: res.truncated || undefined, model: res.model && res.model !== m.model ? [m.model, res.model].filter(Boolean).join(' + ') : m.model };
+      setMessages((list) => list.map((x) => (x.id === m.id ? whole : x)));
+      void persist(whole, asked.content);
+      // Only the new part is read aloud: the first part has been heard already.
+      if (settings.kyleAutoSpeak) kyleSpeech.load(markdownToSpeech(res.content), { sourceId: m.id, autoplay: true, idleExpression: 'friendly' });
+    } catch (e) {
+      // What was already there stays, and Continue can be tried again.
+      show({ content: m.content, continuing: undefined });
+      if ((e as AiError).code !== 'ABORTED') toast(e instanceof Error && e.message ? e.message : 'HIMMEL could not go on right now. Please try again.', 'error');
     } finally {
       setBusy(false);
       abortRef.current = null;
@@ -478,6 +513,16 @@ export default function Kyle() {
                             </div>
                           ) : <Markdown text={m.content} />}
                           {!m.error && !m.streaming && !m.official && <VerseNotes text={m.content} />}
+                          {m.truncated && !m.error && !m.streaming && (
+                            <div className="glass-soft mt-2 flex flex-wrap items-center gap-2 p-3 text-sm" data-testid="chat-truncated">
+                              {m.continuing ? <span className="flex items-center gap-2 text-muted"><Spinner size={14} /> HIMMEL is writing the rest…</span> : (
+                                <>
+                                  <span className="min-w-40 flex-1">This answer reached the length limit and is not finished.</span>
+                                  {m.id === messages[messages.length - 1].id && !busy && <button className="btn btn-sm btn-primary" onClick={() => void goOn(m)}>Continue</button>}
+                                </>
+                              )}
+                            </div>
+                          )}
                           {m.errorCode === 'LOCAL_MODEL_REQUIRED' && <Link className="btn btn-sm mt-2 mr-2" to="/settings#kyle-ai"><Download size={14} /> Get the offline model</Link>}
                           {m.needsProgress && !m.streaming && m.id === messages[messages.length - 1].id && !busy && (
                             <div className="glass-soft mt-2 p-3 text-sm" data-testid="share-progress">

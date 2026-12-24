@@ -85,10 +85,14 @@ async function generate(msg: GenerateMsg) {
   if (!generator) throw new Error('Local model is not loaded');
   stopper.reset();
   let text = '';
+  let written = 0;
+  let ended = false; // the model closed its answer itself
+  const special = new Set<bigint>(generator.tokenizer.all_special_ids.map(BigInt));
   const streamer = new TextStreamer(generator.tokenizer, {
     skip_prompt: true,
     skip_special_tokens: true,
     callback_function: (t: string) => { text += t; scope.postMessage({ type: 'token', id: msg.id, text: t }); },
+    token_callback_function: (tokens: bigint[]) => { written += tokens.length; ended = special.has(BigInt(tokens[tokens.length - 1])); },
   });
   const t0 = performance.now();
   const out = await generator(msg.messages as never, {
@@ -102,7 +106,7 @@ async function generate(msg: GenerateMsg) {
   } as never);
   const result = (out as unknown as { generated_text: { role: string; content: string }[] }[])[0]?.generated_text;
   const final = Array.isArray(result) ? result.at(-1)?.content ?? text : text;
-  scope.postMessage({ type: 'done', id: msg.id, text: final.trim(), ms: Math.round(performance.now() - t0) });
+  scope.postMessage({ type: 'done', id: msg.id, text: final.trim(), ms: Math.round(performance.now() - t0), truncated: !ended && written >= msg.maxTokens });
 }
 
 async function unload() {

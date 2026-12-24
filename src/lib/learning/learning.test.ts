@@ -14,7 +14,7 @@ import { recommend } from './recommend';
 import { adaptPlan, buildPlan, PLAN_META_KEY, planBasis, planStatus } from './plan';
 import { db } from '@/db/db';
 import { composeGreeting, greetingFacts, partOfDay } from './greeting';
-import { acceptSection, analysisFacts, localSections, mergeSections } from './explain';
+import { acceptSection, analysisFacts, claimsNoGaps, localSections, mergeSections } from './explain';
 import { activeDatesFrom, longestStreak } from '@/lib/analytics';
 
 const NOW = new Date(2026, 5, 15, 10, 0, 0); // a Monday
@@ -404,14 +404,53 @@ describe('HIMMEL’s explanation', () => {
   it('keeps the good sections and uses this device’s own wording for the rest', () => {
     const own = localSections(a, [], 'Anne', 'en');
     const ai = { weaknesses: 'Abnormal Psychology is at 25% right now.', why: 'You may be mixing up similar terms.', strengths: 'You scored 99% everywhere, amazing!', trend: 'Results look steady at the moment.' };
-    const merged = mergeSections(ai, facts, own)!;
+    const merged = mergeSections(ai, facts, own, a)!;
     expect(merged.find((s) => s.id === 'weaknesses')!.text).toBe(ai.weaknesses);
     expect(merged.find((s) => s.id === 'strengths')!.text).toBe(own.find((s) => s.id === 'strengths')!.text);
     expect(merged).toHaveLength(6);
-    expect(mergeSections({ weaknesses: 'x' }, facts, own)).toBeNull();
-    expect(mergeSections(null, facts, own)).toBeNull();
+    expect(mergeSections({ weaknesses: 'x' }, facts, own, a)).toBeNull();
+    expect(mergeSections(null, facts, own, a)).toBeNull();
   });
   it.each(['en', 'fil', 'taglish'] as const)('its own wording (%s) uses only numbers from the results', (lang) => {
     for (const s of localSections(a, recommend(learning([]), 3), 'Anne', lang)) expect(acceptSection(s.text, `${facts}\n${recommend(learning([]), 3).map((r) => r.title).join()}`), s.text).toBeTruthy();
+  });
+});
+
+describe('HIMMEL’s explanation with few answers', () => {
+  // 20 answers in one subject, 25% correct, never more than two in a topic: nothing can be said about topics yet.
+  const few = analyzeWeakness(learning([exam(0, ids('assessment', 0, 20), (i) => i % 4 === 0)]))!;
+  const facts = analysisFacts(few, []);
+  const good = 'Psychological Assessment is at 25% right now.';
+  const base = { weaknesses: good, why: 'You may be mixing up similar terms.', trend: 'It is too early to see a trend.', next: 'Start with a short exam.', encouragement: 'We do this together, step by step.' };
+
+  it('tells the AI that topics cannot be judged, not that none is weak', () => {
+    expect(few).toMatchObject({ percent: 25, weakTopics: [], strongTopics: [] });
+    expect(facts).toContain('Topics: none can be judged yet');
+    expect(facts).toContain('Overall is below the 75% passing mark');
+    expect(facts).not.toMatch(/No topic with .* is below 75%/);
+  });
+  it.each([
+    'Overall 25% correct ka na, kaya wala ka pang major gaps.', 'Walang major gaps sa ngayon!', 'You have no major gaps so far.', 'Wala kang malaking problema.', 'There are no weak topics.', 'You don’t have any weaknesses.',
+  ])('does not accept: %s', (strengths) => {
+    expect(claimsNoGaps(strengths)).toBe(true);
+    const own = localSections(few, [], 'Juan', 'en');
+    const merged = mergeSections({ ...base, strengths }, facts, own, few)!;
+    expect(merged.find((s) => s.id === 'strengths')!.text).toBe(own.find((s) => s.id === 'strengths')!.text);
+    expect(merged.find((s) => s.id === 'weaknesses')!.text).toBe(good);
+  });
+  it.each(['Wala pang weak topic na masusuri dahil kulang pa ang sagot.', 'No weak topics can be judged yet.', 'Nagsisimula ka pa lang, at normal ang score na ito.', 'You know the basics of reliability.'])('accepts: %s', (t) => expect(claimsNoGaps(t)).toBe(false));
+  it('lets HIMMEL say it when every judged subject and topic is at the passing mark', () => {
+    const strong = analyzeWeakness(learning([exam(0, mixed(0, 40), (i) => i % 20 !== 0)]))!;
+    const own = localSections(strong, [], 'Juan', 'en');
+    const text = 'You have no major gaps right now.';
+    expect(mergeSections({ ...base, weaknesses: text, strengths: text }, analysisFacts(strong, []), own, strong)!.find((s) => s.id === 'strengths')!.text).toBe(text);
+  });
+  it.each(['en', 'fil', 'taglish'] as const)('its own wording (%s) says it is too early, and claims nothing else', (lang) => {
+    const next = recommend(learning([]), 3);
+    const own = localSections(few, next, 'Juan', lang);
+    const known = analysisFacts(few, next);
+    expect(own[0].text).toMatch(lang === 'en' ? /too early to say which topics are weak/ : /hindi pa masasabi kung aling topic/);
+    expect(own[1].text).not.toMatch(/spread out|Kalat/);
+    for (const s of own) { expect(claimsNoGaps(s.text)).toBe(false); expect(acceptSection(s.text, known), s.text).toBeTruthy(); }
   });
 });

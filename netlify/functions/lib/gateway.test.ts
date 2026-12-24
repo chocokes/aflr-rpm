@@ -35,6 +35,16 @@ describe('AI gateway', () => {
     expect(res.headers.get('cache-control')).toBe('no-store');
   });
 
+  it('says when an answer was stopped at the length limit, for every provider format', async () => {
+    const openai = (finish_reason: string) => (async () => new Response(JSON.stringify({ choices: [{ message: { content: 'Reliability is' }, finish_reason }] }), { status: 200 })) as unknown as typeof fetch;
+    const gemini = (finishReason: string) => (async () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Reliability is' }] }, finishReason }] }), { status: 200 })) as unknown as typeof fetch;
+    const cut = async (provider: string, fetchImpl: typeof fetch) => (await (await handleAiRequest(post({ ...ask, provider }), { env, clientIp: '1.1.1.9', fetchImpl })).json()).truncated;
+    expect(await cut('groq', openai('length'))).toBe(true);
+    expect(await cut('groq', openai('stop'))).toBe(false);
+    expect(await cut('gemini', gemini('MAX_TOKENS'))).toBe(true);
+    expect(await cut('gemini', gemini('STOP'))).toBe(false);
+  });
+
   it('does not log prompts or answers', async () => {
     const log = vi.spyOn(console, 'log');
     await handleAiRequest(post(ask), { env, clientIp: '1.1.1.2', fetchImpl: okFetch() as unknown as typeof fetch });

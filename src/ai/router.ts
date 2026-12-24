@@ -24,6 +24,8 @@ export interface RouterResult {
   content: string;
   provider: ProviderId;
   model?: string;
+  /** The answer reached the length limit and stops early. */
+  truncated?: boolean;
   latencyMs: number;
   attempts: { provider: ProviderId; code?: string; ok: boolean }[];
 }
@@ -49,7 +51,7 @@ export interface RouterDeps {
   random: () => number;
   local: {
     available: () => Promise<boolean>;
-    generate: (messages: ChatMsg[], opts: { maxTokens: number; temperature: number; signal?: AbortSignal; onToken?: (t: string) => void }) => Promise<{ text: string; model?: string }>;
+    generate: (messages: ChatMsg[], opts: { maxTokens: number; temperature: number; signal?: AbortSignal; onToken?: (t: string) => void }) => Promise<{ text: string; model?: string; truncated?: boolean }>;
   };
   onStatus: (mode: KyleMode, detail?: string, provider?: ProviderId, model?: string) => void;
 }
@@ -139,7 +141,7 @@ export class AiRouter {
             b.failures = 0; b.trips = 0; b.openUntil = 0; b.lastCode = undefined;
             attempts.push({ provider: p, ok: true });
             onStatus(ONLINE_MODE[p], undefined, p, r.model);
-            return { content: r.content!, provider: p, model: r.model, latencyMs: this.deps.now() - started, attempts };
+            return { content: r.content!, provider: p, model: r.model, truncated: r.truncated, latencyMs: this.deps.now() - started, attempts };
           }
           attempts.push({ provider: p, ok: false, code: r.code });
           b.lastCode = r.code;
@@ -184,7 +186,7 @@ export class AiRouter {
       onStatus('offline-local', 'Running on this device', 'local');
       const out = await this.deps.local.generate(messages, { maxTokens: req.localMaxTokens ?? Math.min(req.maxTokens ?? 500, 500), temperature: req.temperature ?? 0.4, signal: req.signal, onToken: req.onToken });
       attempts.push({ provider: 'local', ok: true });
-      return { content: out.text, provider: 'local', model: out.model, latencyMs: this.deps.now() - started, attempts };
+      return { content: out.text, provider: 'local', model: out.model, truncated: out.truncated, latencyMs: this.deps.now() - started, attempts };
     } catch (e) {
       attempts.push({ provider: 'local', ok: false, code: 'LOCAL_FAILED' });
       if (req.signal?.aborted) throw new AiError('ABORTED', 'Request cancelled', attempts);
@@ -198,7 +200,7 @@ export class AiRouter {
     await this.deps.sleep(BASE_BACKOFF * 2 ** attempt + this.deps.random() * 300, req.signal).catch(() => { throw new AiError('ABORTED', 'Request cancelled', attempts); });
   }
 
-  private async callOnline(provider: OnlineProvider, messages: ChatMsg[], req: RouterRequest): Promise<{ ok: boolean; content?: string; model?: string; code?: string; retryAfterMs?: number }> {
+  private async callOnline(provider: OnlineProvider, messages: ChatMsg[], req: RouterRequest): Promise<{ ok: boolean; content?: string; model?: string; truncated?: boolean; code?: string; retryAfterMs?: number }> {
     try {
       const signal = req.signal ? AbortSignal.any([req.signal, AbortSignal.timeout(20_000)]) : AbortSignal.timeout(20_000);
       const res = await this.deps.fetchImpl('/api/ai', {
@@ -207,9 +209,9 @@ export class AiRouter {
         body: JSON.stringify({ provider, messages, maxTokens: req.maxTokens ?? 700, temperature: req.temperature ?? 0.5, json: req.json ?? false }),
         signal,
       });
-      let data: { ok?: boolean; content?: string; model?: string; code?: string; retryAfterMs?: number } = {};
+      let data: { ok?: boolean; content?: string; model?: string; truncated?: boolean; code?: string; retryAfterMs?: number } = {};
       try { data = await res.json(); } catch { data = { ok: false, code: res.status === 404 ? 'NOT_CONFIGURED' : res.ok ? 'UPSTREAM_ERROR' : undefined }; } // not JSON, e.g. the host's own error page
-      if (res.ok && data.ok && data.content) return { ok: true, content: data.content, model: data.model };
+      if (res.ok && data.ok && data.content) return { ok: true, content: data.content, model: data.model, truncated: data.truncated === true };
       return { ok: false, code: data.code ?? (res.status === 429 ? 'RATE_LIMITED' : res.status >= 500 ? 'PROVIDER_DOWN' : 'UPSTREAM_ERROR'), retryAfterMs: data.retryAfterMs };
     } catch (e) {
       if (req.signal?.aborted) return { ok: false, code: 'ABORTED' };
@@ -239,7 +241,7 @@ export function getRouter(): AiRouter {
         const { installedModel } = await import('./local/installer');
         const rec = await installedModel();
         const out = await localGenerate(messages, opts);
-        return { text: out.text, model: rec ? `${rec.id} (${rec.backend})` : undefined };
+        return { text: out.text, model: rec ? `${rec.id} (${rec.backend})` : undefined, truncated: out.truncated };
       },
     },
     onStatus: (mode, detail, provider, model) => setKyleStatus({ mode, detail, provider, model }),

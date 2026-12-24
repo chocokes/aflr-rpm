@@ -64,6 +64,9 @@ export function answerTrend(answers: Pick<Answer, 'correct'>[], min = MIN_TREND_
   return { earlier, later, change, direction: change >= STEADY_POINTS ? 'up' : change <= -STEADY_POINTS ? 'down' : 'steady', answers: answers.length };
 }
 
+/** Whether any topic has enough answers to be called weak or strong. Without one, "no weak topics" would be a guess. */
+export const topicsJudged = (a: Pick<WeaknessAnalysis, 'weakTopics' | 'strongTopics'>) => a.weakTopics.length + a.strongTopics.length > 0;
+
 export const answeredCount = (stats: QuestionStat[]) => stats.reduce((n, s) => n + s.seen, 0);
 
 /** null when there is not enough data for a fair analysis. */

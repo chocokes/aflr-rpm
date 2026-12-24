@@ -6,6 +6,7 @@ import { db } from '@/db/db';
 import { getAllQuestions, invalidateQuestionCache } from '@/db/content';
 import { invalidateKnowledge } from '@/ai/rag';
 import { generateFlashcards, summarizeText } from '@/ai/tasks';
+import { finishedPart } from '@/ai/continueAnswer';
 import { AiError } from '@/ai/router';
 import { SUBJECTS, SUBJECT_MAP } from '@/data/subjects';
 import { Card, EmptyState, PageHeader, ProgressBar, Spinner, Tabs, Toggle, useConfirm, useToast } from '@/components/ui';
@@ -239,7 +240,8 @@ function ImportReview({ record, onDeleted }: { record: ImportRecord; onDeleted: 
     setBusy('summary');
     try {
       const r = await summarizeText(record.fileName, record.pageTexts.join('\n\n'));
-      await db.imports.update(record.id, { summary: r.content });
+      // A summary that hit the length limit says so instead of ending mid-sentence.
+      await db.imports.update(record.id, { summary: r.truncated ? `${finishedPart(r.content).text}\n\n_This summary reached the length limit, so the last part may be missing._` : r.content });
       setTab('summary');
     } catch (e) {
       toast(e instanceof AiError ? e.message : 'HIMMEL could not summarise this right now.', 'error');

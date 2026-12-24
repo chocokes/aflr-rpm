@@ -182,7 +182,7 @@ async function callOpenAiCompatible(fetchImpl: typeof fetch, baseUrl: string, ap
   const content: string = (choice?.message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
   if (choice?.finish_reason === 'content_filter') throw new ProviderError('CONTENT_BLOCKED', 'Provider blocked the response', 422);
   if (!content) throw new ProviderError('UPSTREAM_ERROR', 'Provider returned an empty response', 502);
-  return { content, usage: { input: data.usage?.prompt_tokens, output: data.usage?.completion_tokens } };
+  return { content, truncated: choice?.finish_reason === 'length', usage: { input: data.usage?.prompt_tokens, output: data.usage?.completion_tokens } };
 }
 
 async function callGemini(fetchImpl: typeof fetch, apiKey: string, model: string, req: GatewayRequest, timeoutMs: number) {
@@ -199,7 +199,7 @@ async function callGemini(fetchImpl: typeof fetch, apiKey: string, model: string
   if (cand?.finishReason === 'SAFETY' || cand?.finishReason === 'PROHIBITED_CONTENT') throw new ProviderError('CONTENT_BLOCKED', 'Provider blocked the response', 422);
   const content: string = (cand?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? '').join('').trim();
   if (!content) throw new ProviderError('UPSTREAM_ERROR', 'Provider returned an empty response', 502);
-  return { content, usage: { input: data.usageMetadata?.promptTokenCount, output: data.usageMetadata?.candidatesTokenCount } };
+  return { content, truncated: cand?.finishReason === 'MAX_TOKENS', usage: { input: data.usageMetadata?.promptTokenCount, output: data.usageMetadata?.candidatesTokenCount } };
 }
 
 export async function callProvider(req: GatewayRequest, ctx: GatewayContext) {
@@ -254,8 +254,8 @@ export async function handleAiRequest(request: Request, ctx: GatewayContext): Pr
   try {
     const out = await callProvider(req, ctx);
     const latencyMs = Date.now() - started;
-    console.log(JSON.stringify({ evt: 'ai', provider: req.provider, model: out.model, ok: true, ms: latencyMs, in: out.usage.input, out: out.usage.output }));
-    return json(200, { ok: true, provider: req.provider, model: out.model, content: out.content, usage: out.usage, latencyMs });
+    console.log(JSON.stringify({ evt: 'ai', provider: req.provider, model: out.model, ok: true, ms: latencyMs, in: out.usage.input, out: out.usage.output, cut: out.truncated }));
+    return json(200, { ok: true, provider: req.provider, model: out.model, content: out.content, truncated: out.truncated, usage: out.usage, latencyMs });
   } catch (e) {
     const err = e instanceof ProviderError ? e : new ProviderError('UPSTREAM_ERROR', 'Unexpected gateway error', 502);
     console.log(JSON.stringify({ evt: 'ai', provider: req.provider, ok: false, code: err.code, ms: Date.now() - started }));

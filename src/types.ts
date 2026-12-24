@@ -476,6 +476,8 @@ export interface ChatMessage {
   model?: string;
   sources?: { id: string; title: string; kind: string; verified: boolean }[];
   error?: boolean;
+  /** The provider stopped this answer at its length limit; the chat says so and offers Continue. */
+  truncated?: boolean;
   /** Fixed text from the app, not written by a model ('intro': HIMMEL's official introduction). */
   official?: 'intro';
 }
