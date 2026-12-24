@@ -9,7 +9,7 @@
  */
 import { SUBJECT_MAP } from '@/data/subjects';
 import type { AnalysisSection, SavedAnalysis, SubjectId, TutorLanguage } from '@/types';
-import type { WeaknessAnalysis } from './weakness';
+import { MIN_TOPIC_ANSWERS, PASS_MARK, topicsJudged, type WeaknessAnalysis } from './weakness';
 import type { Recommendation } from './recommend';
 
 export const SECTION_TITLE: Record<AnalysisSection['id'], string> = {
@@ -23,12 +23,14 @@ export function analysisFacts(a: WeaknessAnalysis, next: Recommendation[]): stri
   const lines = [
     `Answers counted: ${a.answered} (blank answers are not counted). Scored exams: ${a.exams}. Overall: ${a.percent}% correct.`,
     a.subjects.length ? `Subjects, weakest first: ${a.subjects.map((s) => `${s.name} ${s.percent}% (${s.correct} of ${s.total})`).join('; ')}.` : 'No subject has enough answers to be judged yet.',
+    a.percent < PASS_MARK ? `Overall is below the ${PASS_MARK}% passing mark, so there is still work to do.` : '',
     a.untested.length ? `Not enough answers to judge: ${a.untested.map((s) => SUBJECT_MAP[s].name).join(', ')}.` : '',
-    a.weakTopics.length ? `Weakest topics: ${a.weakTopics.slice(0, 5).map((t) => `${t.topic} ${t.percent}% (${t.correct} of ${t.total}, ${SUBJECT_MAP[t.subject].name})`).join('; ')}.` : 'No topic with enough answers is below 75%.',
+    a.weakTopics.length ? `Weakest topics: ${a.weakTopics.slice(0, 5).map((t) => `${t.topic} ${t.percent}% (${t.correct} of ${t.total}, ${SUBJECT_MAP[t.subject].name})`).join('; ')}.` : topicsJudged(a) ? `No topic with ${MIN_TOPIC_ANSWERS} or more answers is below ${PASS_MARK}%. Topics with fewer answers are not judged.`
+        : `Topics: none can be judged yet, because each has fewer than ${MIN_TOPIC_ANSWERS} answers. This does not mean the student has no weak topics.`,
     a.concepts.length ? `Concepts missed most often: ${a.concepts.slice(0, 5).map((c) => `${c.concept} (${c.wrong} wrong of ${c.total})`).join('; ')}.` : '',
     a.repeated.length ? `Questions missed two or more times: ${a.repeated.length}.` : '',
     a.openMistakes ? `Questions still wrong at the last try: ${a.openMistakes}.` : '',
-    a.strongSubjects.length || a.strongTopics.length ? `Strengths: ${[...a.strongSubjects.map((s) => `${s.name} ${s.percent}%`), ...a.strongTopics.slice(0, 4).map((t) => `${t.topic} ${t.percent}% (a topic in ${SUBJECT_MAP[t.subject].name})`)].join('; ')}.` : 'No subject or topic is at 75% yet.',
+    a.strongSubjects.length || a.strongTopics.length ? `Strengths: ${[...a.strongSubjects.map((s) => `${s.name} ${s.percent}%`), ...a.strongTopics.slice(0, 4).map((t) => `${t.topic} ${t.percent}% (a topic in ${SUBJECT_MAP[t.subject].name})`)].join('; ')}.` : `No subject or topic is at ${PASS_MARK}% yet.`,
     a.trend ? `Trend over time, across exam sessions: older answers ${a.trend.earlier}% correct, most recent answers ${a.trend.later}% (${a.trend.direction === 'steady' ? 'about the same' : `${Math.abs(a.trend.change)} points ${a.trend.direction}`}).` : 'Trend: not enough answers yet to tell.',
     ...Object.entries(a.subjectTrends).filter(([, t]) => t!.direction !== 'steady').map(([s, t]) => `${SUBJECT_MAP[s as SubjectId].name} over time: ${t!.earlier}% in older answers, ${t!.later}% in recent ones.`),
     `Next steps the app offers: ${next.map((r) => r.title).join('; ')}.`,
@@ -53,7 +55,7 @@ ${facts}
 
 Write to ${opts.name || 'the student'} as "you". Return exactly this JSON, each value ${opts.local ? '1 to 2 short sentences' : '2 to 4 sentences'} of plain text:
 {"weaknesses":"the subjects and topics that need work, with their percentages","why":"possible reasons, clearly as possibilities (may, might), never as a judgement of the student","strengths":"what is going well","trend":"whether results are rising, falling or steady","next":"what to study next, using the app's next steps","encouragement":"a short, kind closing line"}
-${opts.firstLook ? 'There are still few answers, so call this a first look.' : ''} Write every value in the language asked for above. ${LANGUAGE[opts.language]} Do not promise a passing result and do not describe the student's ability or personality.`,
+${opts.firstLook ? 'There are still few answers, so call this a first look.' : ''} Write every value in the language asked for above. ${LANGUAGE[opts.language]} If something cannot be judged yet, say there are too few answers to tell; never turn that into good news such as "no major gaps" or "no weaknesses". Do not promise a passing result and do not describe the student's ability or personality.`,
     },
   ];
 }
@@ -68,6 +70,19 @@ export function acceptSection(value: unknown, facts: string): string | null {
   if (/[<>{}]/.test(text)) return null;
   const known = new Set(numbersIn(facts));
   return numbersIn(text).every((n) => known.has(n)) ? text : null;
+}
+
+/**
+ * "No major gaps", "wala ka pang kahinaan": good news the results do not support unless every
+ * subject could be judged and none of them, and no judged topic, is below the passing mark. Saying that something cannot be
+ * judged yet is fine.
+ */
+const NO_GAPS = /\b(?:no|without(?: any)?|zero|(?:do not|don['’]t) have(?: any)?|wala(?:ng)?(?:\s+(?:ka|kang|pa|pang|naman|namang|masyado|masyadong|gaano|gaanong|talaga|talagang|nakikita|nakikitang))*)\s+(?:[\w-]+\s+){0,2}?(?:gaps?|weak(?:ness(?:es)?| (?:spots?|areas?|points?|topics?|subjects?))|problems?|problema|kahinaan)\b/i;
+const CANNOT_TELL = /\b(?:judged?|enough|too few|cannot (?:tell|say|see)|can't (?:tell|say|see)|masuri|masusuri|sapat|kulang|masabi|masasabi|matukoy)\b/i;
+const allAtPass = (a: WeaknessAnalysis) => a.percent >= PASS_MARK && !a.untested.length && !a.weakSubjects.length && !a.weakTopics.length && topicsJudged(a);
+
+export function claimsNoGaps(text: string): boolean {
+  return text.split(/(?<=[.!?])\s+|\n+/).some((s) => NO_GAPS.test(s) && !CANNOT_TELL.test(s));
 }
 
 const list = (items: string[], and: string) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items[items.length - 1]}`);
@@ -85,14 +100,17 @@ export function localSections(a: WeaknessAnalysis, next: Recommendation[], name:
     weakest.length ? (en ? `${you}the subject${weakest.length > 1 ? 's' : ''} that need${weakest.length > 1 ? '' : 's'} the most work right now: ${list(weakest, and)}.` : `${you}ito ang mga subject na kailangan pa ng practice ngayon: ${list(weakest, and)}.`)
       : a.subjects.length ? (en ? `${you}no subject with enough answers is below 75% right now.` : `${you}walang subject na mababa sa 75% ngayon, sa mga may sapat na sagot.`)
         : (en ? `${you}no single subject has enough answers to be judged yet.` : `${you}wala pang subject na may sapat na sagot para masuri.`),
-    topics.length ? (en ? `Your lowest topics are ${list(topics, and)}.` : `Pinakamababa ang mga topic na ${list(topics, and)}.`) : '',
+    topics.length ? (en ? `Your lowest topics are ${list(topics, and)}.` : `Pinakamababa ang mga topic na ${list(topics, and)}.`)
+      : !topicsJudged(a) ? (en ? `No topic has ${MIN_TOPIC_ANSWERS} answers yet, so it is too early to say which topics are weak.` : `Wala pang topic na may ${MIN_TOPIC_ANSWERS} na sagot, kaya hindi pa masasabi kung aling topic ang mahina.`) : '',
     a.concepts[0] ? (en ? `The idea you miss most often is “${a.concepts[0].concept}” (${a.concepts[0].wrong} wrong of ${a.concepts[0].total}).` : `Madalas mamali sa “${a.concepts[0].concept}” (${a.concepts[0].wrong} mali sa ${a.concepts[0].total}).`) : '',
     a.untested.length ? (en ? `${list(a.untested.map((s) => SUBJECT_MAP[s].name), and)} cannot be judged yet: too few answers.` : `Hindi pa masusuri ang ${list(a.untested.map((s) => SUBJECT_MAP[s].name), and)}: kulang pa ang sagot.`) : '',
   ];
   const why = [
     a.firstLook ? (en ? `This is a first look from ${a.answered} answers, so it may still change.` : `First look pa lang ito mula sa ${a.answered} na sagot, kaya maaari pang magbago.`) : '',
     a.repeated.length ? (en ? `You missed ${a.repeated.length} ${a.repeated.length === 1 ? 'question' : 'questions'} more than once. It might help to go back to the explanations instead of only trying again.` : `May ${a.repeated.length} tanong na higit sa isang beses namali. Maaaring makatulong na balikan ang explanation, hindi lang ulitin ang tanong.`)
-      : a.weakTopics.length ? (en ? 'These topics may simply be newer to you, or have terms that are easy to mix up.' : 'Maaaring bago pa lang sa iyo ang mga topic na ito, o may mga terms na madaling mapagpalit.') : (en ? 'Your misses are spread out and do not point to one cause.' : 'Kalat ang mga mali at hindi tumuturo sa iisang dahilan.'),
+      : a.weakTopics.length ? (en ? 'These topics may simply be newer to you, or have terms that are easy to mix up.' : 'Maaaring bago pa lang sa iyo ang mga topic na ito, o may mga terms na madaling mapagpalit.')
+        : !topicsJudged(a) ? (en ? 'There are still too few answers in each topic to point to a cause.' : 'Kaunti pa ang sagot sa bawat topic para matukoy ang dahilan.')
+          : (en ? 'Your misses are spread out and do not point to one cause.' : 'Kalat ang mga mali at hindi tumuturo sa iisang dahilan.'),
     en ? 'Only you can tell which one fits.' : 'Ikaw ang mas nakakaalam kung alin dito ang tama.',
   ];
   const strong = [...a.strongSubjects.slice(0, 2).map((s) => `${s.name} (${s.percent}%)`), ...a.strongTopics.slice(0, 3).map((t) => `${t.topic} (${t.percent}%)`)];
@@ -112,11 +130,13 @@ export function localSections(a: WeaknessAnalysis, next: Recommendation[], name:
 }
 
 /** The AI's sections where they pass the check, this device's own wording for the rest. `null` when too few pass to call it HIMMEL's explanation. */
-export function mergeSections(ai: Record<string, unknown> | null, facts: string, own: AnalysisSection[]): AnalysisSection[] | null {
+export function mergeSections(ai: Record<string, unknown> | null, facts: string, own: AnalysisSection[], a: WeaknessAnalysis): AnalysisSection[] | null {
   if (!ai) return null;
-  const passed = SECTION_IDS.filter((id) => acceptSection(ai[id], facts));
+  const good = allAtPass(a);
+  const accept = (id: AnalysisSection['id']) => { const text = acceptSection(ai[id], facts); return text && (good || !claimsNoGaps(text)) ? text : null; };
+  const passed = SECTION_IDS.filter((id) => accept(id));
   if (passed.length < 3 || !passed.includes('weaknesses')) return null;
-  return own.map((s) => ({ id: s.id, text: acceptSection(ai[s.id], facts) ?? s.text }));
+  return own.map((s) => ({ id: s.id, text: accept(s.id) ?? s.text }));
 }
 
 /** Newest first; only the last few are kept. */

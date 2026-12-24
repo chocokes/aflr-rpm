@@ -171,3 +171,14 @@ describe('HIMMEL hybrid router', () => {
     await expect(router.chat({ ...req, signal: ctrl.signal }, 'auto')).rejects.toBeInstanceOf(AiError);
   });
 });
+
+describe('answers stopped at the length limit', () => {
+  it('passes the mark on from the gateway and from the offline model', async () => {
+    const cut = setup({ script: { groq: [{ status: 200, body: { ok: true, content: 'Validity is', truncated: true } }] } });
+    expect((await cut.router.chat(req, 'auto')).truncated).toBe(true);
+    expect((await setup().router.chat(req, 'auto')).truncated).toBe(false);
+    const off = setup({ online: false, local: true });
+    off.local.generate.mockResolvedValueOnce({ text: 'Validity is', model: 'm', truncated: true } as never);
+    expect((await off.router.chat(req, 'auto')).truncated).toBe(true);
+  });
+});

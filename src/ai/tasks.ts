@@ -3,6 +3,7 @@ import { invalidateQuestionCache } from '@/db/content';
 import { SUBJECT_MAP } from '@/data/subjects';
 import { getRouter, type RouterResult } from './router';
 import { buildMessages, type ChatMsg } from './prompts';
+import { CONTINUE_REQUEST } from './continueAnswer';
 import { identityLine } from './persona';
 import { retrieve, type Hit } from './rag';
 import { daysBetween, hashString, localDate, nowIso, parseLocalDate, uid } from '@/lib/utils';
@@ -44,6 +45,9 @@ export async function studySummary(): Promise<string> {
   });
 }
 
+/** As much as the gateway allows by default (AI_MAX_OUTPUT_TOKENS). A longer answer says it was cut and can be continued. */
+const CHAT_TOKENS = 1200;
+
 export async function askKyle(opts: { history: ChatMsg[]; userText: string; signal?: AbortSignal; onToken?: (t: string) => void; extraContext?: Hit[]; retry?: boolean }): Promise<KyleAnswer> {
   const s = await settings();
   const name = await nickname();
@@ -53,7 +57,7 @@ export async function askKyle(opts: { history: ChatMsg[]; userText: string; sign
   const summary = s.shareProgress || asksAboutProgress(opts.userText) ? await studySummary().catch(() => undefined) : undefined;
   const res = await getRouter().chat({
     build: (target) => buildMessages({ history: opts.history, userText: opts.userText, passages: sources, nickname: name, language: s.language, local: target === 'local', faith: s.faithContent, progress: target === 'local' || s.shareProgress ? summary : undefined }),
-    maxTokens: 900,
+    maxTokens: CHAT_TOKENS,
     localMaxTokens: 380,
     temperature: 0.5,
     signal: opts.signal,
@@ -62,6 +66,24 @@ export async function askKyle(opts: { history: ChatMsg[]; userText: string; sign
     dedupeKey: `chat:${hashString(JSON.stringify([opts.history.slice(-4), opts.userText, !!s.shareProgress]))}`,
   }, s.aiMode);
   return { ...res, sources, needsProgress: res.provider !== 'local' && !s.shareProgress && asksAboutProgress(opts.userText) };
+}
+
+/** Writes the rest of an answer that stopped at the length limit, from the end of its finished part. */
+export async function continueKyle(opts: { history: ChatMsg[]; question: string; answer: string; sources?: Hit[]; signal?: AbortSignal; onToken?: (t: string) => void }): Promise<RouterResult> {
+  const s = await settings();
+  const name = await nickname();
+  // The same passages in the same order, so [1] and [2] keep their meaning.
+  const passages = opts.sources ?? await retrieve(opts.question, 5);
+  const summary = s.shareProgress || asksAboutProgress(opts.question) ? await studySummary().catch(() => undefined) : undefined;
+  return getRouter().chat({
+    build: (target) => [
+      ...buildMessages({ history: opts.history.slice(-4), userText: opts.question, passages, nickname: name, language: s.language, local: target === 'local', faith: s.faithContent, progress: target === 'local' || s.shareProgress ? summary : undefined }),
+      { role: 'assistant', content: opts.answer.slice(target === 'local' ? -1200 : -6000) },
+      { role: 'user', content: CONTINUE_REQUEST },
+    ],
+    maxTokens: CHAT_TOKENS, localMaxTokens: 380, temperature: 0.5, signal: opts.signal, onToken: opts.onToken,
+    dedupeKey: `continue:${hashString(opts.question + opts.answer)}`,
+  }, s.aiMode);
 }
 
 /** Pulls the first JSON object/array out of model output (models sometimes add prose or fences). */
@@ -189,7 +211,7 @@ export async function explainWeakness(analysis: WeaknessAnalysis, next: Recommen
       build: (target) => explainMessages(facts, { name, language: s.language, firstLook: analysis.firstLook, local: target === 'local', identity: identityLine() }),
       maxTokens: 1300, localMaxTokens: 600, temperature: 0.4, json: true, signal: opts.signal,
     }, s.aiMode);
-    const merged = mergeSections(extractJson<Record<string, unknown>>(res.content), facts, own);
+    const merged = mergeSections(extractJson<Record<string, unknown>>(res.content), facts, own, analysis);
     if (merged) { sections = merged; provider = res.provider; model = res.model; } else reason = 'HIMMEL’s answer did not match your results, so it was not used.';
   } catch (e) {
     if (opts.signal?.aborted) throw e;

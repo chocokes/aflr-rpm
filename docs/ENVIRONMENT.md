@@ -42,7 +42,7 @@ HIMMEL tries the providers in this order: **Groq → Gemini → other provider �
 |---|---|---|
 | `AI_RATE_LIMIT_PER_MIN` | `20` | Requests per minute per visitor IP. |
 | `AI_DAILY_REQUEST_CAP` | `2000` | Requests per UTC day for the whole site; above it HIMMEL falls back to the offline model. |
-| `AI_MAX_OUTPUT_TOKENS` | `1200` | Upper bound on the length of any answer (the app asks for less). |
+| `AI_MAX_OUTPUT_TOKENS` | `1200` | Upper bound on the length of any answer. A chat answer that reaches it says so and offers **Continue**. |
 | `AI_PROVIDER_TIMEOUT_MS` | `8500` | Time allowed per provider before HIMMEL moves to the next one. |
 | `AI_ALLOWED_ORIGINS` | – | Extra browser origins allowed to call the gateway, comma-separated (e.g. a custom domain: `https://review.example.com`). The site's own Netlify URLs (`URL`, `DEPLOY_PRIME_URL`, `DEPLOY_URL`, set by Netlify) are always allowed. |
 | `AI_ALLOW_NO_ORIGIN` | – | `1` accepts AI and voice requests without an `Origin` header on Netlify. Not recommended: it makes it easier for scripts outside a browser to use your quota. (The status routes always accept a missing `Origin`, because browsers leave it out of same-origin GET requests; they reveal no keys.) |

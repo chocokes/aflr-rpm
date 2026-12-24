@@ -10,7 +10,7 @@ import { useLearning } from '@/lib/learning/data';
 import { lessonFor, recommend, weakSpots } from '@/lib/learning/recommend';
 import { useStartTask } from '@/lib/learning/tasks';
 import { analyzeWeakness, answeredCount, answerTrend, MIN_TOPIC_ANSWERS, NOT_ENOUGH_DATA } from '@/lib/learning/weakness';
-import { repeatedMistakes, subjectPerformance } from '@/lib/analytics';
+import { repeatedMistakes, subjectPerformance, topicPerformance } from '@/lib/analytics';
 
 export default function Weakness() {
   const data = useLearning();
@@ -35,6 +35,8 @@ export default function Weakness() {
   }
 
   const weak = weakSpots(stats).slice(0, 10);
+  // Without a topic that has enough answers, "no weak topics" would be a guess.
+  const judged = topicPerformance(stats).some((t) => t.total >= MIN_TOPIC_ANSWERS);
   const subjects = subjectPerformance(stats).filter((s) => s.total > 0).sort((a, b) => a.lower - b.lower);
   const trend = answerTrend(data.answers);
   const next = recommend(data, 4);
@@ -89,7 +91,9 @@ export default function Weakness() {
         </div>
         <Card>
           <h2 className="section-title mb-3">Weak topics</h2>
-          {weak.length === 0 ? <p className="text-sm text-muted">No topic with {MIN_TOPIC_ANSWERS} or more answers is below 75%. Keep going!</p> : (
+          {weak.length === 0 ? <p className="text-sm text-muted" data-testid="weak-topics-none">{judged
+            ? `No topic with ${MIN_TOPIC_ANSWERS} or more answers is below 75%. Keep going!`
+            : `Too early to tell: no topic has ${MIN_TOPIC_ANSWERS} answers yet. Answer more questions to see which topics need work.`}</p> : (
             <ul className="flex flex-col gap-2">
               {weak.map((t) => {
                 const lesson = lessonFor(lessons, t.subject, t.topic);

@@ -78,7 +78,7 @@ let seq = 0;
 export async function localGenerate(
   messages: { role: string; content: string }[],
   opts: { maxTokens?: number; temperature?: number; signal?: AbortSignal; onToken?: (t: string) => void } = {},
-): Promise<{ text: string; ms: number }> {
+): Promise<{ text: string; ms: number; truncated: boolean }> {
   await ensureLocalLoaded();
   const w = getWorker();
   const id = `g${++seq}`;
@@ -92,7 +92,7 @@ export async function localGenerate(
       if (d.type === 'done' || d.type === 'error') {
         w.removeEventListener('message', onMsg);
         opts.signal?.removeEventListener('abort', onAbort);
-        if (d.type === 'done') resolve({ text: d.text, ms: d.ms });
+        if (d.type === 'done') resolve({ text: d.text, ms: d.ms, truncated: d.truncated === true });
         else reject(new Error(d.message));
       }
     };
