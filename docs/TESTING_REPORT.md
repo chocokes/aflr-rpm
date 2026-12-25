@@ -288,6 +288,37 @@ What a page load is, is decided once, before anything is painted, and never by a
 
 Also checked by script: pressing **Update** in the previous release (`80b09e8`) with this one deployed: 0 launch frames and back on My Study Planner in 0.2 s. Hot reload of six source files on the development server: 0 launch frames, no page load. The page was complete 0.3 s after a refresh on the test machine and 0.7 to 1.1 s with the processor slowed six times. **Not tested:** real phones, Safari, Firefox, and tabs dropped by a real low-memory phone (unit test only).
 
+### Google Chrome and Safari recommendation
+
+What it does and what each device allows: [BROWSERS.md](BROWSERS.md). Tests: `browser-reminder.spec` (production build), `detect.test`, `record.test`, `external.test`, `storage.test`. 2026-12-25.
+
+**All of this is emulation:** Chromium with the user agent, screen and touch of the other browser. It shows what AFLR RPm decides, displays and saves. It does not show what the real Facebook, Messenger, Chrome or Safari do after the button is tapped. **Not tested on any real phone, iPad, Mac or in-app browser.**
+
+| # | Scenario | Result (emulated) |
+|---|---|---|
+| 1 | First launch, Android Chrome | Pass: no recommendation in any drawn frame, launch screen and introduction as before, then Subjects; `lastConfirmedBrowser: chrome-android` |
+| 2, 3 | First launch, iPhone Safari and iPad Safari (the iPad says it is a Mac) | Pass, the same |
+| 4 | First launch, Facebook (Android and iPhone) | Pass: the recommendation first; until it is answered no launch screen frame, no introduction, no download, no launch record |
+| 5 | First launch, Messenger (Android and iPhone) | Pass, the same |
+| 6 | First launch, desktop Chrome (and Safari on a Mac) | Pass: no recommendation |
+| 7 | First launch, unsupported browsers: Edge, Firefox, Samsung Internet, an unknown in-app browser | Pass: recommendation, one click to stay |
+| 8 | Opening the external browser | Android: the link is exactly the documented format, to exactly the Subjects page, once per tap even when tapped twice. Blocked, covered, Chrome missing, and an error page in its place: each gives an honest answer and the steps, never a claim of success, no new tabs, no reload. iPhone, iPad, Windows: copies the link and shows the steps, no navigation. **Whether Chrome really opens needs a real Android phone.** |
+| 9 | Manual instructions | Pass: fit the device and the app; the link is really on the clipboard; a refused copy is reported as refused |
+| 10 | Refresh after the browser is confirmed | Pass: 0 frames of the recommendation, launch screen or introduction |
+| 11 | Internal navigation | Pass: none |
+| 12 | Closed and reopened | Pass: none, also after "Continue in this browser" (`sessionStorage` is gone by then, IndexedDB remembers) |
+| 13 | Existing study records | Pass: a note made in "Facebook" is still there after the recommendation; launch and introduction records unchanged |
+| 14 | Backup and restore | Pass: the backup from the recommendation restores in a separate "Chrome" profile; the browser record does not travel with it |
+
+| Also checked | Result |
+|---|---|
+| Detection | 51 browsers and apps by user agent and brand list, and the head script gives the same answer for each |
+| Real launch times | Reading the recommendation for 3 s does not shorten the first launch: still 10 s |
+| Its own code or styles cannot be downloaded | The app opens without it. The first two versions left an empty page here; found by this test and fixed |
+| Storage | `navigator.storage.persist()` asked once per opening; a save refused with `QuotaExceededError` shows a message |
+| Look | 11 sizes from 320 × 454 to 1920 × 1000, light and dark: no sideways scrolling, buttons in reach. Text at 150 % and 200 %: the same. Lowest text contrast 5.5:1 (measured against the drawn pixels). axe-core: no violations. Keyboard: in order, with a visible focus ring |
+| Regression | All unit tests (577 passed, 1 skipped) and all browser suites on the desktop layout, plus start-up, introduction, features and layout on the phone layout. One existing test is unsteady on this machine: the 3D book test in `app-icon.spec` sometimes misses the short "awakening" phase, because software 3D draws only a few frames a second. Run alone, it failed 3 of 8 times on the previous release and 1 of 11 on this one |
+
 **The book and the rest of the screen:**
 
 | What | Result |

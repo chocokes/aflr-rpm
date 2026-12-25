@@ -23,6 +23,7 @@ It is a progressive web app (PWA). One codebase runs in the browser on iPhone, i
 | **Achievements** | XP, levels, eight badges, streaks and a study calendar, all from real study records. No challenges. |
 | **HIMMEL's welcome** | One greeting each time the app is opened (not on a refresh), by name and based on real progress; can be muted or turned off. |
 | **Start and refresh** | The magical Psychology book opens for 10 seconds the first time and 5 seconds each time the app is opened again. A refresh goes straight back to the same page, chat or exam. |
+| **Chrome or Safari** | Opened inside Facebook, Messenger or another browser, the app first recommends Google Chrome or Safari, with a button that opens Chrome where Android allows it and clear steps everywhere else. [What each device really allows](docs/BROWSERS.md). |
 | **Notes and bookmarks, PDF reports** | Notes on any lesson or question; printable progress and exam reports. |
 | **Backup and restore** | Export or import everything as a file (optionally encrypted), with backup reminders. |
 
@@ -71,6 +72,7 @@ To use the online AI gateway locally, copy `.env.example` to `.env`, add a key, 
 ```
 src/
   pages/            screens (dashboard, subjects, lessons, exams, flashcards, HIMMEL, …)
+  browser/          browser check, Chrome/Safari recommendation
   components/       shared UI, layout, onboarding, settings
   ai/               provider router, prompts, persona, retrieval (RAG), offline model (local/)
   kyle/             HIMMEL's avatar, speech, lip sync and expressions (internal folder name kept)
@@ -89,6 +91,7 @@ docs/               deployment, environment, rollback, testing report, limitatio
 - [Environment variables](docs/ENVIRONMENT.md)
 - [Rollback guide](docs/ROLLBACK.md)
 - [Testing report](docs/TESTING_REPORT.md): what was tested and the results
+- [Google Chrome and Safari recommendation](docs/BROWSERS.md): what each device allows, what is saved
 - [Known limitations and blockers](docs/KNOWN_LIMITATIONS.md)
 - [Complete QA report](AFLR_RPM_COMPLETE_QA_REPORT.md)
 - [Final QA report: testing, question bank audit, board exam alignment](docs/FINAL_QA_REPORT.md)

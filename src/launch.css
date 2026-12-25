@@ -435,8 +435,10 @@
 /* data-start is set before the first paint (public/theme-init.js), so not one frame of the launch
    screen is drawn. The app's own background shows until the page is back, normally well under a
    second; only a longer wait adds one quiet line, and a problem shows at once. */
-html[data-start='restore'] .launch, .restore { display: none; }
-html[data-start='restore'] .restore {
+/* data-browser is set there too, for a browser that may get the recommendation to use Chrome or Safari
+   first (src/browser): the same quiet cover until that is decided, then the start goes on as usual. */
+html[data-start='restore'] .launch, html[data-browser='ask'] .launch, .restore { display: none; }
+html[data-start='restore'] .restore, html[data-browser='ask'] .restore {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -451,6 +453,7 @@ html[data-start='restore'] .restore {
   animation: restore-late 0.3s 2.5s ease-out forwards;
 }
 html[data-start='restore'] .restore[data-state='error'] { visibility: visible; animation: none; }
+html[data-browser='ask'] .restore:empty::before { content: 'Opening AFLR RPm…'; }
 .restore__status { margin: 0; }
 .restore .launch__error { color: var(--text); text-shadow: none; }
 .restore .launch__note { max-width: 36ch; color: var(--text-muted); }

@@ -1,4 +1,4 @@
-// Runs synchronously in the head, before the first paint: the start kind, then the theme.
+// Runs synchronously in the head, before the first paint: the start kind, the browser, then the theme.
 (function () {
   // Is the app being opened, or is a page that was already open loading again? Only an opening
   // shows the launch screen, so this has to be known before anything is painted (src/launch.css
@@ -13,6 +13,17 @@
     var inside = type === 'navigate' && !!document.referrer && new URL(document.referrer).origin === location.origin;
     if (type === 'reload' || document.wasDiscarded === true || inside) document.documentElement.setAttribute('data-start', 'restore');
   } catch (e) { /* cannot tell: an opening */ }
+  // Neither Google Chrome, Safari nor the installed app? Then the browser recommendation may come
+  // first, so the launch screen waits (src/launch.css) until src/browser/BrowserGate.tsx has decided.
+  // The same rules as src/browser/detect.ts, which explains them; its tests run both.
+  try {
+    var ua = navigator.userAgent, data = navigator.userAgentData, brands = (data && data.brands) || [];
+    var chrome = /AppleWebKit\/[\d.]+ \(KHTML, like Gecko\) (Headless)?Chrome\/[\d.]+ (Mobile )?Safari\/[\d.]+$/.test(ua) && !/; wv\)/.test(ua) &&
+      (!brands.length || brands.some(function (b) { return b.brand === 'Google Chrome' || b.brand === 'HeadlessChrome'; }));
+    var apple = !/Android/.test(ua) && /AppleWebKit\/[\d.]+ \(KHTML, like Gecko\) (CriOS\/[\d.]+ (Version\/[\d.]+ )?|Version\/[\d.]+ )(Mobile\/\w+ )?Safari\/[\d.]+$/.test(ua);
+    var app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches;
+    if (!((chrome || apple) && !navigator.brave) && !app) document.documentElement.setAttribute('data-browser', 'ask');
+  } catch (e) { /* cannot tell: the app decides */ }
   // When the launch screen starts (it paints right after this): its minimum time (10 s on the first
   // launch, 5 s after) counts from here.
   try { window.__aflrLaunchStart = performance.now(); } catch (e) { /* older browsers */ }

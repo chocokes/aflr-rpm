@@ -11,6 +11,7 @@ import { ModelManager } from '@/components/settings/ModelManager';
 import { BackupPanel } from '@/components/settings/BackupPanel';
 import { ONBOARDING_META_KEY, replayIntro, replayTour, type OnboardingState } from '@/components/onboarding/Onboarding';
 import { eraseEverything, resetStudyProgress } from '@/lib/backup';
+import { BrowserStatus } from '@/components/settings/BrowserStatus';
 import { getStorageInfo, requestPersistentStorage, type StorageInfo } from '@/lib/storage';
 import { HimmelPreferences } from '@/components/settings/GreetingSettings';
 import { VoiceSection } from '@/components/settings/VoiceSettings';
@@ -271,6 +272,7 @@ function StorageSection() {
           </div>
         </>
       )}
+      <BrowserStatus />
       <p className="mt-2 text-xs text-faint">Each device and browser keeps its own separate copy — nothing syncs automatically. Clearing browsing data for this site deletes everything.</p>
     </Section>
   );

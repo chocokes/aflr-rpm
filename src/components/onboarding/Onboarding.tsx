@@ -74,6 +74,9 @@ export function Onboarding() {
   const [replay, setReplay] = useState(false);
   const [state, setState] = useState<OnboardingState | null>(null);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  // The page the app was opened on, for example a shared link to Subjects.
+  const [openedOn] = useState(pathname);
 
   useEffect(() => {
     let alive = true;
@@ -127,8 +130,11 @@ export function Onboarding() {
       {phase === 'tour' && (
         <Walkthrough
           onDone={async (skipped) => {
+            // The walkthrough visits the Dashboard. The first one gives back the page the user came for.
+            const first = !state.tourCompletedAt;
             await save({ tourCompletedAt: new Date().toISOString(), tourSkipped: skipped });
             setPhase('none');
+            if (first && openedOn !== '/') navigate(openedOn, { replace: true });
           }}
         />
       )}

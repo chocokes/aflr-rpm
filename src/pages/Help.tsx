@@ -77,6 +77,7 @@ export default function Help() {
           <ul>
             <li>No account, no login and no cloud database. Your profile, answers, notes and imports are stored in this browser on this device.</li>
             <li><b>Devices do not sync.</b> Your phone and laptop each keep their own data. Use <Link className="text-accent" to="/settings#backup">Backup & Restore</Link> to move data between devices.</li>
+            <li><b>Use Google Chrome</b> (Android and computers) <b>or Safari</b> (iPhone and iPad), and always the same one. Every browser keeps its own copy: opening AFLR RPm in another browser, or inside Facebook or Messenger, starts without your records. Move them with a backup.</li>
             <li>Browsers can delete website data when storage is low or if you clear browsing data. On iPhone/iPad, Safari may remove data of sites you haven't opened for a few weeks unless the app is installed to the Home Screen. <b>Export backups regularly.</b></li>
             <li>Installing the app and allowing “persistent storage” in Settings makes eviction much less likely.</li>
           </ul>

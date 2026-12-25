@@ -15,6 +15,8 @@ import { WelcomeGreeting } from '@/components/WelcomeGreeting';
 import { LaunchScreen } from '@/launch/LaunchScreen';
 import { isRestoring, startFinished } from '@/launch/startKind';
 import { lazyPage } from '@/lib/lazyPage';
+import { BrowserGate } from '@/browser/BrowserGate';
+import { useStorageProtection } from '@/lib/useStorageProtection';
 
 const PAGES = {
   '/': lazyPage(() => import('@/pages/Dashboard')),
@@ -84,6 +86,7 @@ function Shell() {
   useStudyTimer();
   useReminders(ready && settings.notifications, toast);
   useLearningSync(opened);
+  useStorageProtection(opened);
   return (
     <MotionConfig reducedMotion={settings.reduceMotion ? 'always' : 'user'}>
       {/* The app renders under the launch screen as soon as it is ready, so the launch screen can
@@ -120,12 +123,15 @@ function ReadyApp({ opened }: { opened: boolean }) {
 
 export function App() {
   return (
-    <AppStateProvider>
-      <ToastProvider>
-        <BrowserRouter>
-          <Shell />
-        </BrowserRouter>
-      </ToastProvider>
-    </AppStateProvider>
+    // First of all: outside Chrome and Safari, the recommendation. Nothing below starts before it is answered.
+    <BrowserGate>
+      <AppStateProvider>
+        <ToastProvider>
+          <BrowserRouter>
+            <Shell />
+          </BrowserRouter>
+        </ToastProvider>
+      </AppStateProvider>
+    </BrowserGate>
   );
 }

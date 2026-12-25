@@ -1,0 +1,95 @@
+/* The browser recommendation (BrowserReminder.tsx): one frosted card over the app's lavender light.
+   The text scrolls and the buttons stay in reach; a phone held sideways has them beside the text. */
+.browser-reminder {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  color: var(--text);
+  background:
+    radial-gradient(40rem 30rem at 0% 0%, var(--orb-1), transparent 62%),
+    radial-gradient(38rem 32rem at 100% 24%, var(--orb-2), transparent 64%),
+    radial-gradient(36rem 28rem at 30% 108%, var(--orb-3), transparent 62%),
+    linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%);
+  animation: br-fade 0.45s ease-out both;
+}
+.browser-reminder__card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 35rem;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  animation: br-rise 0.6s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+.browser-reminder__scroll { flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: 1.25rem 1.1rem 0.9rem; }
+.browser-reminder__actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; flex: none; padding: 0.8rem 1.1rem 0.9rem; border-top: 1px solid var(--border); }
+.browser-reminder__actions .btn { text-align: center; letter-spacing: 0.01em; }
+
+/* Focused by the app so screen readers start there; not something to press. */
+.browser-reminder h1:focus-visible, .browser-reminder [role='region']:focus-visible { outline: none; }
+
+.browser-reminder__icons { display: flex; align-items: center; justify-content: center; gap: 0.7rem; margin-bottom: 0.9rem; }
+.browser-reminder__icons span {
+  display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.35rem;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(150deg, var(--glass-highlight), var(--glass-soft-fill));
+  box-shadow: 0 14px 30px -12px var(--glow), inset 0 1px 0 0 var(--glass-highlight);
+  animation: br-float 5.5s ease-in-out infinite alternate;
+}
+.browser-reminder__icons span:last-child { animation-delay: -2.6s; }
+.browser-reminder__icons svg { width: 2.6rem; height: 2.6rem; }
+.browser-reminder__icons b { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; color: #fff; background: var(--brand-grad); box-shadow: var(--brand-glow); }
+.browser-reminder__icons b svg { width: 1.35rem; height: 1.35rem; }
+
+.browser-reminder__steps { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; counter-reset: step; font-size: 0.9rem; line-height: 1.5; }
+.browser-reminder__steps li { position: relative; padding-left: 2.1rem; counter-increment: step; }
+.browser-reminder__steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0.02rem; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 999px;
+  color: #fff; background: var(--brand-grad); font-size: 0.78rem; font-weight: 700;
+}
+
+/* Soft lights drifting behind the card. */
+.browser-reminder__sky { position: absolute; inset: 0; pointer-events: none; }
+.browser-reminder__sky i { position: absolute; width: 0.9rem; aspect-ratio: 1; border-radius: 999px; background: radial-gradient(circle at 35% 30%, #fff, var(--orb-4) 60%, transparent 72%); opacity: 0.75; animation: br-float 7s ease-in-out infinite alternate; }
+.browser-reminder__sky i:nth-child(1) { top: 7%; left: 8%; }
+.browser-reminder__sky i:nth-child(2) { top: 13%; right: 9%; width: 1.4rem; animation-delay: -1.8s; }
+.browser-reminder__sky i:nth-child(3) { top: 46%; left: 3%; width: 1.7rem; animation-delay: -3.4s; }
+.browser-reminder__sky i:nth-child(4) { top: 60%; right: 4%; animation-delay: -4.6s; }
+.browser-reminder__sky i:nth-child(5) { bottom: 7%; left: 14%; width: 1.2rem; animation-delay: -2.7s; }
+.browser-reminder__sky i:nth-child(6) { bottom: 11%; right: 16%; width: 0.7rem; animation-delay: -5.5s; }
+
+@media (min-width: 40em) {
+  .browser-reminder__scroll { padding: 1.7rem 1.9rem 1.1rem; }
+  .browser-reminder__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem 1.9rem 1.1rem; }
+  .browser-reminder__actions .btn { padding-inline: 0.6rem; font-size: 0.875rem; white-space: nowrap; }
+  .browser-reminder__actions .btn-ghost { grid-column: 1 / -1; }
+}
+/* Low windows: the message comes before decoration. (Sizes in em, so that large text counts as less room.) */
+@media (max-height: 33.75em) {
+  .browser-reminder__icons { display: none; }
+  .browser-reminder__actions { gap: 0.35rem; padding-block: 0.55rem; }
+}
+/* A phone held sideways: text on the left, buttons on the right. */
+@media (max-height: 33.75em) and (min-width: 35em) {
+  .browser-reminder__card { flex-direction: row; max-width: 52rem; }
+  .browser-reminder__scroll { padding: 1.1rem 1.2rem; }
+  .browser-reminder__actions { flex: 0 0 15.5rem; grid-template-columns: minmax(0, 1fr); align-content: center; padding: 0.8rem 0.9rem; border-top: 0; border-left: 1px solid var(--border); }
+}
+/* Hardly any height (split screen, or very large text): nothing is pinned, the whole card scrolls. */
+@media (max-height: 26em) and (max-width: 34.99em) {
+  .browser-reminder { place-items: start center; overflow: hidden auto; }
+  .browser-reminder__card { max-height: none; }
+  .browser-reminder__scroll { overflow: visible; }
+}
+
+@keyframes br-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes br-rise { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes br-float { from { transform: translateY(-4px); } to { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .browser-reminder, .browser-reminder * { animation: none !important; } }
+.reduce-motion .browser-reminder, .reduce-motion .browser-reminder * { animation: none !important; }

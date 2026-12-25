@@ -148,6 +148,9 @@ export const USER_QUESTION_SOURCES = ['import', 'ai', 'custom'] as const;
  */
 export const LAUNCH_META_KEY = 'launch';
 
+/** The browser recommendation's record (src/browser/record.ts). It describes this browser only. */
+export const BROWSER_META_KEY = 'browserReminder';
+
 /**
  * Changes whenever the study records are wiped or replaced. An update of XP, badges and readiness
  * that started before that reads the old records, and must not write its result afterwards.
@@ -157,11 +160,12 @@ export const newRecordsEpoch = () => db.meta.put({ key: RECORDS_EPOCH_KEY, value
 
 /**
  * Meta rows that describe this device rather than the user's study records: the installed study
- * materials ('content…'), the launch-screen record and the records epoch. Restoring a backup never replaces them.
+ * materials ('content…'), the launch-screen record, the browser record and the records epoch.
+ * Restoring a backup never replaces them.
  */
 export function isDeviceMetaKey(key: unknown): boolean {
   const k = String(key);
-  return k.startsWith('content') || k === LAUNCH_META_KEY || k === RECORDS_EPOCH_KEY;
+  return k.startsWith('content') || k === LAUNCH_META_KEY || k === BROWSER_META_KEY || k === RECORDS_EPOCH_KEY;
 }
 
 export async function getMeta<T>(key: string): Promise<T | undefined> {
